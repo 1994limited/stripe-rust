@@ -5295,3 +5295,3310 @@ impl V2MoneyManagementTransactionUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\UnknownEventNotification`.
+    ///
+    /// A class representing an EventNotification that the SDK doesn't have types for.
+    UnknownEventNotification, "stripe::events::UnknownEventNotification",
+    lookup: None,
+    event: crate::generated::resources::v2::core::Event,
+    related: RelatedObject => crate::stripe_object::StripeObject
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1AccountApplicationAuthorizedEventNotification`.
+    ///
+    /// Notification of a `v1.account.application.authorized` event.
+    V1AccountApplicationAuthorizedEventNotification, "stripe::events::V1AccountApplicationAuthorizedEventNotification",
+    lookup: Some("v1.account.application.authorized"),
+    event: crate::generated::resources::events::V1AccountApplicationAuthorizedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1AccountApplicationDeauthorizedEventNotification`.
+    ///
+    /// Notification of a `v1.account.application.deauthorized` event.
+    V1AccountApplicationDeauthorizedEventNotification, "stripe::events::V1AccountApplicationDeauthorizedEventNotification",
+    lookup: Some("v1.account.application.deauthorized"),
+    event: crate::generated::resources::events::V1AccountApplicationDeauthorizedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1AccountExternalAccountCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.account.external_account.created` event.
+    V1AccountExternalAccountCreatedEventNotification, "stripe::events::V1AccountExternalAccountCreatedEventNotification",
+    lookup: Some("v1.account.external_account.created"),
+    event: crate::generated::resources::events::V1AccountExternalAccountCreatedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1AccountExternalAccountDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.account.external_account.deleted` event.
+    V1AccountExternalAccountDeletedEventNotification, "stripe::events::V1AccountExternalAccountDeletedEventNotification",
+    lookup: Some("v1.account.external_account.deleted"),
+    event: crate::generated::resources::events::V1AccountExternalAccountDeletedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1AccountExternalAccountUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.account.external_account.updated` event.
+    V1AccountExternalAccountUpdatedEventNotification, "stripe::events::V1AccountExternalAccountUpdatedEventNotification",
+    lookup: Some("v1.account.external_account.updated"),
+    event: crate::generated::resources::events::V1AccountExternalAccountUpdatedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1AccountUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.account.updated` event.
+    V1AccountUpdatedEventNotification, "stripe::events::V1AccountUpdatedEventNotification",
+    lookup: Some("v1.account.updated"),
+    event: crate::generated::resources::events::V1AccountUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ApplicationFeeCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.application_fee.created` event.
+    V1ApplicationFeeCreatedEventNotification, "stripe::events::V1ApplicationFeeCreatedEventNotification",
+    lookup: Some("v1.application_fee.created"),
+    event: crate::generated::resources::events::V1ApplicationFeeCreatedEvent,
+    related: RelatedObject => crate::generated::resources::ApplicationFee
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ApplicationFeeRefundUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.application_fee.refund.updated` event.
+    V1ApplicationFeeRefundUpdatedEventNotification, "stripe::events::V1ApplicationFeeRefundUpdatedEventNotification",
+    lookup: Some("v1.application_fee.refund.updated"),
+    event: crate::generated::resources::events::V1ApplicationFeeRefundUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::ApplicationFeeRefund
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ApplicationFeeRefundedEventNotification`.
+    ///
+    /// Notification of a `v1.application_fee.refunded` event.
+    V1ApplicationFeeRefundedEventNotification, "stripe::events::V1ApplicationFeeRefundedEventNotification",
+    lookup: Some("v1.application_fee.refunded"),
+    event: crate::generated::resources::events::V1ApplicationFeeRefundedEvent,
+    related: RelatedObject => crate::generated::resources::ApplicationFee
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BalanceAvailableEventNotification`.
+    ///
+    /// Notification of a `v1.balance.available` event.
+    V1BalanceAvailableEventNotification, "stripe::events::V1BalanceAvailableEventNotification",
+    lookup: Some("v1.balance.available"),
+    event: crate::generated::resources::events::V1BalanceAvailableEvent,
+    related: RelatedSingletonObject => crate::generated::resources::Balance
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BalanceSettingsUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.balance_settings.updated` event.
+    V1BalanceSettingsUpdatedEventNotification, "stripe::events::V1BalanceSettingsUpdatedEventNotification",
+    lookup: Some("v1.balance_settings.updated"),
+    event: crate::generated::resources::events::V1BalanceSettingsUpdatedEvent,
+    related: RelatedSingletonObject => crate::generated::resources::BalanceSettings
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingAlertTriggeredEventNotification`.
+    ///
+    /// Notification of a `v1.billing.alert.triggered` event.
+    V1BillingAlertTriggeredEventNotification, "stripe::events::V1BillingAlertTriggeredEventNotification",
+    lookup: Some("v1.billing.alert.triggered"),
+    event: crate::generated::resources::events::V1BillingAlertTriggeredEvent,
+    related: RelatedObject => crate::generated::resources::billing::Alert
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingCreditBalanceTransactionCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing.credit_balance_transaction.created` event.
+    V1BillingCreditBalanceTransactionCreatedEventNotification, "stripe::events::V1BillingCreditBalanceTransactionCreatedEventNotification",
+    lookup: Some("v1.billing.credit_balance_transaction.created"),
+    event: crate::generated::resources::events::V1BillingCreditBalanceTransactionCreatedEvent,
+    related: RelatedObject => crate::generated::resources::billing::CreditBalanceTransaction
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingCreditGrantCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing.credit_grant.created` event.
+    V1BillingCreditGrantCreatedEventNotification, "stripe::events::V1BillingCreditGrantCreatedEventNotification",
+    lookup: Some("v1.billing.credit_grant.created"),
+    event: crate::generated::resources::events::V1BillingCreditGrantCreatedEvent,
+    related: RelatedObject => crate::generated::resources::billing::CreditGrant
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingCreditGrantUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing.credit_grant.updated` event.
+    V1BillingCreditGrantUpdatedEventNotification, "stripe::events::V1BillingCreditGrantUpdatedEventNotification",
+    lookup: Some("v1.billing.credit_grant.updated"),
+    event: crate::generated::resources::events::V1BillingCreditGrantUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::billing::CreditGrant
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingMeterCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing.meter.created` event.
+    V1BillingMeterCreatedEventNotification, "stripe::events::V1BillingMeterCreatedEventNotification",
+    lookup: Some("v1.billing.meter.created"),
+    event: crate::generated::resources::events::V1BillingMeterCreatedEvent,
+    related: RelatedObject => crate::generated::resources::billing::Meter
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingMeterDeactivatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing.meter.deactivated` event.
+    V1BillingMeterDeactivatedEventNotification, "stripe::events::V1BillingMeterDeactivatedEventNotification",
+    lookup: Some("v1.billing.meter.deactivated"),
+    event: crate::generated::resources::events::V1BillingMeterDeactivatedEvent,
+    related: RelatedObject => crate::generated::resources::billing::Meter
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingMeterErrorReportTriggeredEventNotification`.
+    ///
+    /// Notification of a `v1.billing.meter.error_report_triggered` event.
+    V1BillingMeterErrorReportTriggeredEventNotification, "stripe::events::V1BillingMeterErrorReportTriggeredEventNotification",
+    lookup: Some("v1.billing.meter.error_report_triggered"),
+    event: crate::generated::resources::events::V1BillingMeterErrorReportTriggeredEvent,
+    related: RelatedObject => crate::generated::resources::billing::Meter
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingMeterNoMeterFoundEventNotification`.
+    ///
+    /// Notification of a `v1.billing.meter.no_meter_found` event.
+    V1BillingMeterNoMeterFoundEventNotification, "stripe::events::V1BillingMeterNoMeterFoundEventNotification",
+    lookup: Some("v1.billing.meter.no_meter_found"),
+    event: crate::generated::resources::events::V1BillingMeterNoMeterFoundEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingMeterReactivatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing.meter.reactivated` event.
+    V1BillingMeterReactivatedEventNotification, "stripe::events::V1BillingMeterReactivatedEventNotification",
+    lookup: Some("v1.billing.meter.reactivated"),
+    event: crate::generated::resources::events::V1BillingMeterReactivatedEvent,
+    related: RelatedObject => crate::generated::resources::billing::Meter
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingMeterUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing.meter.updated` event.
+    V1BillingMeterUpdatedEventNotification, "stripe::events::V1BillingMeterUpdatedEventNotification",
+    lookup: Some("v1.billing.meter.updated"),
+    event: crate::generated::resources::events::V1BillingMeterUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::billing::Meter
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingPortalConfigurationCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing_portal.configuration.created` event.
+    V1BillingPortalConfigurationCreatedEventNotification, "stripe::events::V1BillingPortalConfigurationCreatedEventNotification",
+    lookup: Some("v1.billing_portal.configuration.created"),
+    event: crate::generated::resources::events::V1BillingPortalConfigurationCreatedEvent,
+    related: RelatedObject => crate::generated::resources::billing_portal::Configuration
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingPortalConfigurationUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing_portal.configuration.updated` event.
+    V1BillingPortalConfigurationUpdatedEventNotification, "stripe::events::V1BillingPortalConfigurationUpdatedEventNotification",
+    lookup: Some("v1.billing_portal.configuration.updated"),
+    event: crate::generated::resources::events::V1BillingPortalConfigurationUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::billing_portal::Configuration
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1BillingPortalSessionCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.billing_portal.session.created` event.
+    V1BillingPortalSessionCreatedEventNotification, "stripe::events::V1BillingPortalSessionCreatedEventNotification",
+    lookup: Some("v1.billing_portal.session.created"),
+    event: crate::generated::resources::events::V1BillingPortalSessionCreatedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CapabilityUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.capability.updated` event.
+    V1CapabilityUpdatedEventNotification, "stripe::events::V1CapabilityUpdatedEventNotification",
+    lookup: Some("v1.capability.updated"),
+    event: crate::generated::resources::events::V1CapabilityUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Capability
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CashBalanceFundsAvailableEventNotification`.
+    ///
+    /// Notification of a `v1.cash_balance.funds_available` event.
+    V1CashBalanceFundsAvailableEventNotification, "stripe::events::V1CashBalanceFundsAvailableEventNotification",
+    lookup: Some("v1.cash_balance.funds_available"),
+    event: crate::generated::resources::events::V1CashBalanceFundsAvailableEvent,
+    related: RelatedSingletonObject => crate::generated::resources::CashBalance
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeCapturedEventNotification`.
+    ///
+    /// Notification of a `v1.charge.captured` event.
+    V1ChargeCapturedEventNotification, "stripe::events::V1ChargeCapturedEventNotification",
+    lookup: Some("v1.charge.captured"),
+    event: crate::generated::resources::events::V1ChargeCapturedEvent,
+    related: RelatedObject => crate::generated::resources::Charge
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeDisputeClosedEventNotification`.
+    ///
+    /// Notification of a `v1.charge.dispute.closed` event.
+    V1ChargeDisputeClosedEventNotification, "stripe::events::V1ChargeDisputeClosedEventNotification",
+    lookup: Some("v1.charge.dispute.closed"),
+    event: crate::generated::resources::events::V1ChargeDisputeClosedEvent,
+    related: RelatedObject => crate::generated::resources::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeDisputeCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.charge.dispute.created` event.
+    V1ChargeDisputeCreatedEventNotification, "stripe::events::V1ChargeDisputeCreatedEventNotification",
+    lookup: Some("v1.charge.dispute.created"),
+    event: crate::generated::resources::events::V1ChargeDisputeCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeDisputeFundsReinstatedEventNotification`.
+    ///
+    /// Notification of a `v1.charge.dispute.funds_reinstated` event.
+    V1ChargeDisputeFundsReinstatedEventNotification, "stripe::events::V1ChargeDisputeFundsReinstatedEventNotification",
+    lookup: Some("v1.charge.dispute.funds_reinstated"),
+    event: crate::generated::resources::events::V1ChargeDisputeFundsReinstatedEvent,
+    related: RelatedObject => crate::generated::resources::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeDisputeFundsWithdrawnEventNotification`.
+    ///
+    /// Notification of a `v1.charge.dispute.funds_withdrawn` event.
+    V1ChargeDisputeFundsWithdrawnEventNotification, "stripe::events::V1ChargeDisputeFundsWithdrawnEventNotification",
+    lookup: Some("v1.charge.dispute.funds_withdrawn"),
+    event: crate::generated::resources::events::V1ChargeDisputeFundsWithdrawnEvent,
+    related: RelatedObject => crate::generated::resources::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeDisputeUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.charge.dispute.updated` event.
+    V1ChargeDisputeUpdatedEventNotification, "stripe::events::V1ChargeDisputeUpdatedEventNotification",
+    lookup: Some("v1.charge.dispute.updated"),
+    event: crate::generated::resources::events::V1ChargeDisputeUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeExpiredEventNotification`.
+    ///
+    /// Notification of a `v1.charge.expired` event.
+    V1ChargeExpiredEventNotification, "stripe::events::V1ChargeExpiredEventNotification",
+    lookup: Some("v1.charge.expired"),
+    event: crate::generated::resources::events::V1ChargeExpiredEvent,
+    related: RelatedObject => crate::generated::resources::Charge
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeFailedEventNotification`.
+    ///
+    /// Notification of a `v1.charge.failed` event.
+    V1ChargeFailedEventNotification, "stripe::events::V1ChargeFailedEventNotification",
+    lookup: Some("v1.charge.failed"),
+    event: crate::generated::resources::events::V1ChargeFailedEvent,
+    related: RelatedObject => crate::generated::resources::Charge
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargePendingEventNotification`.
+    ///
+    /// Notification of a `v1.charge.pending` event.
+    V1ChargePendingEventNotification, "stripe::events::V1ChargePendingEventNotification",
+    lookup: Some("v1.charge.pending"),
+    event: crate::generated::resources::events::V1ChargePendingEvent,
+    related: RelatedObject => crate::generated::resources::Charge
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeRefundUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.charge.refund.updated` event.
+    V1ChargeRefundUpdatedEventNotification, "stripe::events::V1ChargeRefundUpdatedEventNotification",
+    lookup: Some("v1.charge.refund.updated"),
+    event: crate::generated::resources::events::V1ChargeRefundUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Refund
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeRefundedEventNotification`.
+    ///
+    /// Notification of a `v1.charge.refunded` event.
+    V1ChargeRefundedEventNotification, "stripe::events::V1ChargeRefundedEventNotification",
+    lookup: Some("v1.charge.refunded"),
+    event: crate::generated::resources::events::V1ChargeRefundedEvent,
+    related: RelatedObject => crate::generated::resources::Charge
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.charge.succeeded` event.
+    V1ChargeSucceededEventNotification, "stripe::events::V1ChargeSucceededEventNotification",
+    lookup: Some("v1.charge.succeeded"),
+    event: crate::generated::resources::events::V1ChargeSucceededEvent,
+    related: RelatedObject => crate::generated::resources::Charge
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ChargeUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.charge.updated` event.
+    V1ChargeUpdatedEventNotification, "stripe::events::V1ChargeUpdatedEventNotification",
+    lookup: Some("v1.charge.updated"),
+    event: crate::generated::resources::events::V1ChargeUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Charge
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CheckoutSessionAsyncPaymentFailedEventNotification`.
+    ///
+    /// Notification of a `v1.checkout.session.async_payment_failed` event.
+    V1CheckoutSessionAsyncPaymentFailedEventNotification, "stripe::events::V1CheckoutSessionAsyncPaymentFailedEventNotification",
+    lookup: Some("v1.checkout.session.async_payment_failed"),
+    event: crate::generated::resources::events::V1CheckoutSessionAsyncPaymentFailedEvent,
+    related: RelatedObject => crate::generated::resources::checkout::Session
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CheckoutSessionAsyncPaymentSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.checkout.session.async_payment_succeeded` event.
+    V1CheckoutSessionAsyncPaymentSucceededEventNotification, "stripe::events::V1CheckoutSessionAsyncPaymentSucceededEventNotification",
+    lookup: Some("v1.checkout.session.async_payment_succeeded"),
+    event: crate::generated::resources::events::V1CheckoutSessionAsyncPaymentSucceededEvent,
+    related: RelatedObject => crate::generated::resources::checkout::Session
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CheckoutSessionCompletedEventNotification`.
+    ///
+    /// Notification of a `v1.checkout.session.completed` event.
+    V1CheckoutSessionCompletedEventNotification, "stripe::events::V1CheckoutSessionCompletedEventNotification",
+    lookup: Some("v1.checkout.session.completed"),
+    event: crate::generated::resources::events::V1CheckoutSessionCompletedEvent,
+    related: RelatedObject => crate::generated::resources::checkout::Session
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CheckoutSessionExpiredEventNotification`.
+    ///
+    /// Notification of a `v1.checkout.session.expired` event.
+    V1CheckoutSessionExpiredEventNotification, "stripe::events::V1CheckoutSessionExpiredEventNotification",
+    lookup: Some("v1.checkout.session.expired"),
+    event: crate::generated::resources::events::V1CheckoutSessionExpiredEvent,
+    related: RelatedObject => crate::generated::resources::checkout::Session
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ClimateOrderCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.climate.order.canceled` event.
+    V1ClimateOrderCanceledEventNotification, "stripe::events::V1ClimateOrderCanceledEventNotification",
+    lookup: Some("v1.climate.order.canceled"),
+    event: crate::generated::resources::events::V1ClimateOrderCanceledEvent,
+    related: RelatedObject => crate::generated::resources::climate::Order
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ClimateOrderCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.climate.order.created` event.
+    V1ClimateOrderCreatedEventNotification, "stripe::events::V1ClimateOrderCreatedEventNotification",
+    lookup: Some("v1.climate.order.created"),
+    event: crate::generated::resources::events::V1ClimateOrderCreatedEvent,
+    related: RelatedObject => crate::generated::resources::climate::Order
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ClimateOrderDelayedEventNotification`.
+    ///
+    /// Notification of a `v1.climate.order.delayed` event.
+    V1ClimateOrderDelayedEventNotification, "stripe::events::V1ClimateOrderDelayedEventNotification",
+    lookup: Some("v1.climate.order.delayed"),
+    event: crate::generated::resources::events::V1ClimateOrderDelayedEvent,
+    related: RelatedObject => crate::generated::resources::climate::Order
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ClimateOrderDeliveredEventNotification`.
+    ///
+    /// Notification of a `v1.climate.order.delivered` event.
+    V1ClimateOrderDeliveredEventNotification, "stripe::events::V1ClimateOrderDeliveredEventNotification",
+    lookup: Some("v1.climate.order.delivered"),
+    event: crate::generated::resources::events::V1ClimateOrderDeliveredEvent,
+    related: RelatedObject => crate::generated::resources::climate::Order
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ClimateOrderProductSubstitutedEventNotification`.
+    ///
+    /// Notification of a `v1.climate.order.product_substituted` event.
+    V1ClimateOrderProductSubstitutedEventNotification, "stripe::events::V1ClimateOrderProductSubstitutedEventNotification",
+    lookup: Some("v1.climate.order.product_substituted"),
+    event: crate::generated::resources::events::V1ClimateOrderProductSubstitutedEvent,
+    related: RelatedObject => crate::generated::resources::climate::Order
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ClimateProductCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.climate.product.created` event.
+    V1ClimateProductCreatedEventNotification, "stripe::events::V1ClimateProductCreatedEventNotification",
+    lookup: Some("v1.climate.product.created"),
+    event: crate::generated::resources::events::V1ClimateProductCreatedEvent,
+    related: RelatedObject => crate::generated::resources::climate::Product
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ClimateProductPricingUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.climate.product.pricing_updated` event.
+    V1ClimateProductPricingUpdatedEventNotification, "stripe::events::V1ClimateProductPricingUpdatedEventNotification",
+    lookup: Some("v1.climate.product.pricing_updated"),
+    event: crate::generated::resources::events::V1ClimateProductPricingUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::climate::Product
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CouponCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.coupon.created` event.
+    V1CouponCreatedEventNotification, "stripe::events::V1CouponCreatedEventNotification",
+    lookup: Some("v1.coupon.created"),
+    event: crate::generated::resources::events::V1CouponCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Coupon
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CouponDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.coupon.deleted` event.
+    V1CouponDeletedEventNotification, "stripe::events::V1CouponDeletedEventNotification",
+    lookup: Some("v1.coupon.deleted"),
+    event: crate::generated::resources::events::V1CouponDeletedEvent,
+    related: RelatedObject => crate::generated::resources::Coupon
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CouponUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.coupon.updated` event.
+    V1CouponUpdatedEventNotification, "stripe::events::V1CouponUpdatedEventNotification",
+    lookup: Some("v1.coupon.updated"),
+    event: crate::generated::resources::events::V1CouponUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Coupon
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CreditNoteCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.credit_note.created` event.
+    V1CreditNoteCreatedEventNotification, "stripe::events::V1CreditNoteCreatedEventNotification",
+    lookup: Some("v1.credit_note.created"),
+    event: crate::generated::resources::events::V1CreditNoteCreatedEvent,
+    related: RelatedObject => crate::generated::resources::CreditNote
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CreditNoteUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.credit_note.updated` event.
+    V1CreditNoteUpdatedEventNotification, "stripe::events::V1CreditNoteUpdatedEventNotification",
+    lookup: Some("v1.credit_note.updated"),
+    event: crate::generated::resources::events::V1CreditNoteUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::CreditNote
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CreditNoteVoidedEventNotification`.
+    ///
+    /// Notification of a `v1.credit_note.voided` event.
+    V1CreditNoteVoidedEventNotification, "stripe::events::V1CreditNoteVoidedEventNotification",
+    lookup: Some("v1.credit_note.voided"),
+    event: crate::generated::resources::events::V1CreditNoteVoidedEvent,
+    related: RelatedObject => crate::generated::resources::CreditNote
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerCashBalanceTransactionCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.customer_cash_balance_transaction.created` event.
+    V1CustomerCashBalanceTransactionCreatedEventNotification, "stripe::events::V1CustomerCashBalanceTransactionCreatedEventNotification",
+    lookup: Some("v1.customer_cash_balance_transaction.created"),
+    event: crate::generated::resources::events::V1CustomerCashBalanceTransactionCreatedEvent,
+    related: RelatedObject => crate::generated::resources::CustomerCashBalanceTransaction
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.created` event.
+    V1CustomerCreatedEventNotification, "stripe::events::V1CustomerCreatedEventNotification",
+    lookup: Some("v1.customer.created"),
+    event: crate::generated::resources::events::V1CustomerCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Customer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.deleted` event.
+    V1CustomerDeletedEventNotification, "stripe::events::V1CustomerDeletedEventNotification",
+    lookup: Some("v1.customer.deleted"),
+    event: crate::generated::resources::events::V1CustomerDeletedEvent,
+    related: RelatedObject => crate::generated::resources::Customer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerDiscountCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.discount.created` event.
+    V1CustomerDiscountCreatedEventNotification, "stripe::events::V1CustomerDiscountCreatedEventNotification",
+    lookup: Some("v1.customer.discount.created"),
+    event: crate::generated::resources::events::V1CustomerDiscountCreatedEvent,
+    related: RelatedSingletonObject => crate::generated::resources::Discount
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerDiscountDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.discount.deleted` event.
+    V1CustomerDiscountDeletedEventNotification, "stripe::events::V1CustomerDiscountDeletedEventNotification",
+    lookup: Some("v1.customer.discount.deleted"),
+    event: crate::generated::resources::events::V1CustomerDiscountDeletedEvent,
+    related: RelatedSingletonObject => crate::generated::resources::Discount
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerDiscountSourceChangedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.discount.source_changed` event.
+    V1CustomerDiscountSourceChangedEventNotification, "stripe::events::V1CustomerDiscountSourceChangedEventNotification",
+    lookup: Some("v1.customer.discount.source_changed"),
+    event: crate::generated::resources::events::V1CustomerDiscountSourceChangedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerDiscountUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.discount.updated` event.
+    V1CustomerDiscountUpdatedEventNotification, "stripe::events::V1CustomerDiscountUpdatedEventNotification",
+    lookup: Some("v1.customer.discount.updated"),
+    event: crate::generated::resources::events::V1CustomerDiscountUpdatedEvent,
+    related: RelatedSingletonObject => crate::generated::resources::Discount
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionActiveEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.active` event.
+    V1CustomerSubscriptionActiveEventNotification, "stripe::events::V1CustomerSubscriptionActiveEventNotification",
+    lookup: Some("v1.customer.subscription.active"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionActiveEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionCancelAtChangedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.cancel_at_changed` event.
+    V1CustomerSubscriptionCancelAtChangedEventNotification, "stripe::events::V1CustomerSubscriptionCancelAtChangedEventNotification",
+    lookup: Some("v1.customer.subscription.cancel_at_changed"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionCancelAtChangedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.created` event.
+    V1CustomerSubscriptionCreatedEventNotification, "stripe::events::V1CustomerSubscriptionCreatedEventNotification",
+    lookup: Some("v1.customer.subscription.created"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionDefaultPaymentMethodChangedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.default_payment_method_changed` event.
+    V1CustomerSubscriptionDefaultPaymentMethodChangedEventNotification, "stripe::events::V1CustomerSubscriptionDefaultPaymentMethodChangedEventNotification",
+    lookup: Some("v1.customer.subscription.default_payment_method_changed"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionDefaultPaymentMethodChangedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.deleted` event.
+    V1CustomerSubscriptionDeletedEventNotification, "stripe::events::V1CustomerSubscriptionDeletedEventNotification",
+    lookup: Some("v1.customer.subscription.deleted"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionDeletedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionIncompleteEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.incomplete` event.
+    V1CustomerSubscriptionIncompleteEventNotification, "stripe::events::V1CustomerSubscriptionIncompleteEventNotification",
+    lookup: Some("v1.customer.subscription.incomplete"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionIncompleteEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionIncompleteExpiredEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.incomplete_expired` event.
+    V1CustomerSubscriptionIncompleteExpiredEventNotification, "stripe::events::V1CustomerSubscriptionIncompleteExpiredEventNotification",
+    lookup: Some("v1.customer.subscription.incomplete_expired"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionIncompleteExpiredEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionItemAddedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.item_added` event.
+    V1CustomerSubscriptionItemAddedEventNotification, "stripe::events::V1CustomerSubscriptionItemAddedEventNotification",
+    lookup: Some("v1.customer.subscription.item_added"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionItemAddedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionItemPriceChangedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.item_price_changed` event.
+    V1CustomerSubscriptionItemPriceChangedEventNotification, "stripe::events::V1CustomerSubscriptionItemPriceChangedEventNotification",
+    lookup: Some("v1.customer.subscription.item_price_changed"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionItemPriceChangedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionItemQuantityChangedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.item_quantity_changed` event.
+    V1CustomerSubscriptionItemQuantityChangedEventNotification, "stripe::events::V1CustomerSubscriptionItemQuantityChangedEventNotification",
+    lookup: Some("v1.customer.subscription.item_quantity_changed"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionItemQuantityChangedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionItemRemovedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.item_removed` event.
+    V1CustomerSubscriptionItemRemovedEventNotification, "stripe::events::V1CustomerSubscriptionItemRemovedEventNotification",
+    lookup: Some("v1.customer.subscription.item_removed"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionItemRemovedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionItemTaxRatesChangedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.item_tax_rates_changed` event.
+    V1CustomerSubscriptionItemTaxRatesChangedEventNotification, "stripe::events::V1CustomerSubscriptionItemTaxRatesChangedEventNotification",
+    lookup: Some("v1.customer.subscription.item_tax_rates_changed"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionItemTaxRatesChangedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionPastDueEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.past_due` event.
+    V1CustomerSubscriptionPastDueEventNotification, "stripe::events::V1CustomerSubscriptionPastDueEventNotification",
+    lookup: Some("v1.customer.subscription.past_due"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionPastDueEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionPausedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.paused` event.
+    V1CustomerSubscriptionPausedEventNotification, "stripe::events::V1CustomerSubscriptionPausedEventNotification",
+    lookup: Some("v1.customer.subscription.paused"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionPausedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionPendingUpdateAppliedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.pending_update_applied` event.
+    V1CustomerSubscriptionPendingUpdateAppliedEventNotification, "stripe::events::V1CustomerSubscriptionPendingUpdateAppliedEventNotification",
+    lookup: Some("v1.customer.subscription.pending_update_applied"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionPendingUpdateAppliedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionPendingUpdateExpiredEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.pending_update_expired` event.
+    V1CustomerSubscriptionPendingUpdateExpiredEventNotification, "stripe::events::V1CustomerSubscriptionPendingUpdateExpiredEventNotification",
+    lookup: Some("v1.customer.subscription.pending_update_expired"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionPendingUpdateExpiredEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionResumedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.resumed` event.
+    V1CustomerSubscriptionResumedEventNotification, "stripe::events::V1CustomerSubscriptionResumedEventNotification",
+    lookup: Some("v1.customer.subscription.resumed"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionResumedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionTrialWillEndEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.trial_will_end` event.
+    V1CustomerSubscriptionTrialWillEndEventNotification, "stripe::events::V1CustomerSubscriptionTrialWillEndEventNotification",
+    lookup: Some("v1.customer.subscription.trial_will_end"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionTrialWillEndEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionTrialingEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.trialing` event.
+    V1CustomerSubscriptionTrialingEventNotification, "stripe::events::V1CustomerSubscriptionTrialingEventNotification",
+    lookup: Some("v1.customer.subscription.trialing"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionTrialingEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionUnpaidEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.unpaid` event.
+    V1CustomerSubscriptionUnpaidEventNotification, "stripe::events::V1CustomerSubscriptionUnpaidEventNotification",
+    lookup: Some("v1.customer.subscription.unpaid"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionUnpaidEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerSubscriptionUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.subscription.updated` event.
+    V1CustomerSubscriptionUpdatedEventNotification, "stripe::events::V1CustomerSubscriptionUpdatedEventNotification",
+    lookup: Some("v1.customer.subscription.updated"),
+    event: crate::generated::resources::events::V1CustomerSubscriptionUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Subscription
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerTaxIdCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.tax_id.created` event.
+    V1CustomerTaxIdCreatedEventNotification, "stripe::events::V1CustomerTaxIdCreatedEventNotification",
+    lookup: Some("v1.customer.tax_id.created"),
+    event: crate::generated::resources::events::V1CustomerTaxIdCreatedEvent,
+    related: RelatedObject => crate::generated::resources::TaxId
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerTaxIdDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.tax_id.deleted` event.
+    V1CustomerTaxIdDeletedEventNotification, "stripe::events::V1CustomerTaxIdDeletedEventNotification",
+    lookup: Some("v1.customer.tax_id.deleted"),
+    event: crate::generated::resources::events::V1CustomerTaxIdDeletedEvent,
+    related: RelatedObject => crate::generated::resources::TaxId
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerTaxIdUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.tax_id.updated` event.
+    V1CustomerTaxIdUpdatedEventNotification, "stripe::events::V1CustomerTaxIdUpdatedEventNotification",
+    lookup: Some("v1.customer.tax_id.updated"),
+    event: crate::generated::resources::events::V1CustomerTaxIdUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::TaxId
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1CustomerUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.customer.updated` event.
+    V1CustomerUpdatedEventNotification, "stripe::events::V1CustomerUpdatedEventNotification",
+    lookup: Some("v1.customer.updated"),
+    event: crate::generated::resources::events::V1CustomerUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Customer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification`.
+    ///
+    /// Notification of a `v1.entitlements.active_entitlement_summary.entitlement_added` event.
+    V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification, "stripe::events::V1EntitlementsActiveEntitlementSummaryEntitlementAddedEventNotification",
+    lookup: Some("v1.entitlements.active_entitlement_summary.entitlement_added"),
+    event: crate::generated::resources::events::V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification`.
+    ///
+    /// Notification of a `v1.entitlements.active_entitlement_summary.entitlement_removed` event.
+    V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification, "stripe::events::V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEventNotification",
+    lookup: Some("v1.entitlements.active_entitlement_summary.entitlement_removed"),
+    event: crate::generated::resources::events::V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1EntitlementsActiveEntitlementSummaryUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.entitlements.active_entitlement_summary.updated` event.
+    V1EntitlementsActiveEntitlementSummaryUpdatedEventNotification, "stripe::events::V1EntitlementsActiveEntitlementSummaryUpdatedEventNotification",
+    lookup: Some("v1.entitlements.active_entitlement_summary.updated"),
+    event: crate::generated::resources::events::V1EntitlementsActiveEntitlementSummaryUpdatedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FileCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.file.created` event.
+    V1FileCreatedEventNotification, "stripe::events::V1FileCreatedEventNotification",
+    lookup: Some("v1.file.created"),
+    event: crate::generated::resources::events::V1FileCreatedEvent,
+    related: RelatedObject => crate::generated::resources::File
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountAccountNumbersUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.account_numbers_updated` event.
+    V1FinancialConnectionsAccountAccountNumbersUpdatedEventNotification, "stripe::events::V1FinancialConnectionsAccountAccountNumbersUpdatedEventNotification",
+    lookup: Some("v1.financial_connections.account.account_numbers_updated"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountAccountNumbersUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountBalanceRefreshFailedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.balance_refresh_failed` event.
+    V1FinancialConnectionsAccountBalanceRefreshFailedEventNotification, "stripe::events::V1FinancialConnectionsAccountBalanceRefreshFailedEventNotification",
+    lookup: Some("v1.financial_connections.account.balance_refresh_failed"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountBalanceRefreshFailedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountBalanceRefreshSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.balance_refresh_succeeded` event.
+    V1FinancialConnectionsAccountBalanceRefreshSucceededEventNotification, "stripe::events::V1FinancialConnectionsAccountBalanceRefreshSucceededEventNotification",
+    lookup: Some("v1.financial_connections.account.balance_refresh_succeeded"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountBalanceRefreshSucceededEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.created` event.
+    V1FinancialConnectionsAccountCreatedEventNotification, "stripe::events::V1FinancialConnectionsAccountCreatedEventNotification",
+    lookup: Some("v1.financial_connections.account.created"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountCreatedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountDeactivatedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.deactivated` event.
+    V1FinancialConnectionsAccountDeactivatedEventNotification, "stripe::events::V1FinancialConnectionsAccountDeactivatedEventNotification",
+    lookup: Some("v1.financial_connections.account.deactivated"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountDeactivatedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountDisconnectedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.disconnected` event.
+    V1FinancialConnectionsAccountDisconnectedEventNotification, "stripe::events::V1FinancialConnectionsAccountDisconnectedEventNotification",
+    lookup: Some("v1.financial_connections.account.disconnected"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountDisconnectedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.expected_deactivation_date_updated` event.
+    V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEventNotification, "stripe::events::V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEventNotification",
+    lookup: Some("v1.financial_connections.account.expected_deactivation_date_updated"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountInferredBalancesRefreshFailedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.inferred_balances_refresh_failed` event.
+    V1FinancialConnectionsAccountInferredBalancesRefreshFailedEventNotification, "stripe::events::V1FinancialConnectionsAccountInferredBalancesRefreshFailedEventNotification",
+    lookup: Some("v1.financial_connections.account.inferred_balances_refresh_failed"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountInferredBalancesRefreshFailedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.inferred_balances_refresh_succeeded` event.
+    V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEventNotification, "stripe::events::V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEventNotification",
+    lookup: Some("v1.financial_connections.account.inferred_balances_refresh_succeeded"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountOwnershipRefreshFailedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.ownership_refresh_failed` event.
+    V1FinancialConnectionsAccountOwnershipRefreshFailedEventNotification, "stripe::events::V1FinancialConnectionsAccountOwnershipRefreshFailedEventNotification",
+    lookup: Some("v1.financial_connections.account.ownership_refresh_failed"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountOwnershipRefreshFailedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountOwnershipRefreshSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.ownership_refresh_succeeded` event.
+    V1FinancialConnectionsAccountOwnershipRefreshSucceededEventNotification, "stripe::events::V1FinancialConnectionsAccountOwnershipRefreshSucceededEventNotification",
+    lookup: Some("v1.financial_connections.account.ownership_refresh_succeeded"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountOwnershipRefreshSucceededEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountReactivatedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.reactivated` event.
+    V1FinancialConnectionsAccountReactivatedEventNotification, "stripe::events::V1FinancialConnectionsAccountReactivatedEventNotification",
+    lookup: Some("v1.financial_connections.account.reactivated"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountReactivatedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountRefreshedBalanceEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.refreshed_balance` event.
+    V1FinancialConnectionsAccountRefreshedBalanceEventNotification, "stripe::events::V1FinancialConnectionsAccountRefreshedBalanceEventNotification",
+    lookup: Some("v1.financial_connections.account.refreshed_balance"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountRefreshedBalanceEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountRefreshedOwnershipEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.refreshed_ownership` event.
+    V1FinancialConnectionsAccountRefreshedOwnershipEventNotification, "stripe::events::V1FinancialConnectionsAccountRefreshedOwnershipEventNotification",
+    lookup: Some("v1.financial_connections.account.refreshed_ownership"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountRefreshedOwnershipEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountRefreshedTransactionsEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.refreshed_transactions` event.
+    V1FinancialConnectionsAccountRefreshedTransactionsEventNotification, "stripe::events::V1FinancialConnectionsAccountRefreshedTransactionsEventNotification",
+    lookup: Some("v1.financial_connections.account.refreshed_transactions"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountRefreshedTransactionsEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.risk_intelligence_refresh_failed` event.
+    V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEventNotification, "stripe::events::V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEventNotification",
+    lookup: Some("v1.financial_connections.account.risk_intelligence_refresh_failed"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.risk_intelligence_refresh_succeeded` event.
+    V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEventNotification, "stripe::events::V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEventNotification",
+    lookup: Some("v1.financial_connections.account.risk_intelligence_refresh_succeeded"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.supported_payment_method_types_updated` event.
+    V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEventNotification, "stripe::events::V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEventNotification",
+    lookup: Some("v1.financial_connections.account.supported_payment_method_types_updated"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountTransactionsRefreshFailedEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.transactions_refresh_failed` event.
+    V1FinancialConnectionsAccountTransactionsRefreshFailedEventNotification, "stripe::events::V1FinancialConnectionsAccountTransactionsRefreshFailedEventNotification",
+    lookup: Some("v1.financial_connections.account.transactions_refresh_failed"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountTransactionsRefreshFailedEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountTransactionsRefreshSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.transactions_refresh_succeeded` event.
+    V1FinancialConnectionsAccountTransactionsRefreshSucceededEventNotification, "stripe::events::V1FinancialConnectionsAccountTransactionsRefreshSucceededEventNotification",
+    lookup: Some("v1.financial_connections.account.transactions_refresh_succeeded"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountTransactionsRefreshSucceededEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.upcoming_account_number_expiry` event.
+    V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEventNotification, "stripe::events::V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEventNotification",
+    lookup: Some("v1.financial_connections.account.upcoming_account_number_expiry"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1FinancialConnectionsAccountUpcomingDeactivationEventNotification`.
+    ///
+    /// Notification of a `v1.financial_connections.account.upcoming_deactivation` event.
+    V1FinancialConnectionsAccountUpcomingDeactivationEventNotification, "stripe::events::V1FinancialConnectionsAccountUpcomingDeactivationEventNotification",
+    lookup: Some("v1.financial_connections.account.upcoming_deactivation"),
+    event: crate::generated::resources::events::V1FinancialConnectionsAccountUpcomingDeactivationEvent,
+    related: RelatedObject => crate::generated::resources::financial_connections::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IdentityVerificationSessionCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.identity.verification_session.canceled` event.
+    V1IdentityVerificationSessionCanceledEventNotification, "stripe::events::V1IdentityVerificationSessionCanceledEventNotification",
+    lookup: Some("v1.identity.verification_session.canceled"),
+    event: crate::generated::resources::events::V1IdentityVerificationSessionCanceledEvent,
+    related: RelatedObject => crate::generated::resources::identity::VerificationSession
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IdentityVerificationSessionCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.identity.verification_session.created` event.
+    V1IdentityVerificationSessionCreatedEventNotification, "stripe::events::V1IdentityVerificationSessionCreatedEventNotification",
+    lookup: Some("v1.identity.verification_session.created"),
+    event: crate::generated::resources::events::V1IdentityVerificationSessionCreatedEvent,
+    related: RelatedObject => crate::generated::resources::identity::VerificationSession
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IdentityVerificationSessionProcessingEventNotification`.
+    ///
+    /// Notification of a `v1.identity.verification_session.processing` event.
+    V1IdentityVerificationSessionProcessingEventNotification, "stripe::events::V1IdentityVerificationSessionProcessingEventNotification",
+    lookup: Some("v1.identity.verification_session.processing"),
+    event: crate::generated::resources::events::V1IdentityVerificationSessionProcessingEvent,
+    related: RelatedObject => crate::generated::resources::identity::VerificationSession
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IdentityVerificationSessionRedactedEventNotification`.
+    ///
+    /// Notification of a `v1.identity.verification_session.redacted` event.
+    V1IdentityVerificationSessionRedactedEventNotification, "stripe::events::V1IdentityVerificationSessionRedactedEventNotification",
+    lookup: Some("v1.identity.verification_session.redacted"),
+    event: crate::generated::resources::events::V1IdentityVerificationSessionRedactedEvent,
+    related: RelatedObject => crate::generated::resources::identity::VerificationSession
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IdentityVerificationSessionRequiresInputEventNotification`.
+    ///
+    /// Notification of a `v1.identity.verification_session.requires_input` event.
+    V1IdentityVerificationSessionRequiresInputEventNotification, "stripe::events::V1IdentityVerificationSessionRequiresInputEventNotification",
+    lookup: Some("v1.identity.verification_session.requires_input"),
+    event: crate::generated::resources::events::V1IdentityVerificationSessionRequiresInputEvent,
+    related: RelatedObject => crate::generated::resources::identity::VerificationSession
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IdentityVerificationSessionVerifiedEventNotification`.
+    ///
+    /// Notification of a `v1.identity.verification_session.verified` event.
+    V1IdentityVerificationSessionVerifiedEventNotification, "stripe::events::V1IdentityVerificationSessionVerifiedEventNotification",
+    lookup: Some("v1.identity.verification_session.verified"),
+    event: crate::generated::resources::events::V1IdentityVerificationSessionVerifiedEvent,
+    related: RelatedObject => crate::generated::resources::identity::VerificationSession
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.created` event.
+    V1InvoiceCreatedEventNotification, "stripe::events::V1InvoiceCreatedEventNotification",
+    lookup: Some("v1.invoice.created"),
+    event: crate::generated::resources::events::V1InvoiceCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.deleted` event.
+    V1InvoiceDeletedEventNotification, "stripe::events::V1InvoiceDeletedEventNotification",
+    lookup: Some("v1.invoice.deleted"),
+    event: crate::generated::resources::events::V1InvoiceDeletedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceDiscountAddedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.discount_added` event.
+    V1InvoiceDiscountAddedEventNotification, "stripe::events::V1InvoiceDiscountAddedEventNotification",
+    lookup: Some("v1.invoice.discount_added"),
+    event: crate::generated::resources::events::V1InvoiceDiscountAddedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceDiscountRemovedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.discount_removed` event.
+    V1InvoiceDiscountRemovedEventNotification, "stripe::events::V1InvoiceDiscountRemovedEventNotification",
+    lookup: Some("v1.invoice.discount_removed"),
+    event: crate::generated::resources::events::V1InvoiceDiscountRemovedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceFinalizationFailedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.finalization_failed` event.
+    V1InvoiceFinalizationFailedEventNotification, "stripe::events::V1InvoiceFinalizationFailedEventNotification",
+    lookup: Some("v1.invoice.finalization_failed"),
+    event: crate::generated::resources::events::V1InvoiceFinalizationFailedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceFinalizedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.finalized` event.
+    V1InvoiceFinalizedEventNotification, "stripe::events::V1InvoiceFinalizedEventNotification",
+    lookup: Some("v1.invoice.finalized"),
+    event: crate::generated::resources::events::V1InvoiceFinalizedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceLineItemAddedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.line_item_added` event.
+    V1InvoiceLineItemAddedEventNotification, "stripe::events::V1InvoiceLineItemAddedEventNotification",
+    lookup: Some("v1.invoice.line_item_added"),
+    event: crate::generated::resources::events::V1InvoiceLineItemAddedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceLineItemPricingChangedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.line_item_pricing_changed` event.
+    V1InvoiceLineItemPricingChangedEventNotification, "stripe::events::V1InvoiceLineItemPricingChangedEventNotification",
+    lookup: Some("v1.invoice.line_item_pricing_changed"),
+    event: crate::generated::resources::events::V1InvoiceLineItemPricingChangedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceLineItemQuantityChangedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.line_item_quantity_changed` event.
+    V1InvoiceLineItemQuantityChangedEventNotification, "stripe::events::V1InvoiceLineItemQuantityChangedEventNotification",
+    lookup: Some("v1.invoice.line_item_quantity_changed"),
+    event: crate::generated::resources::events::V1InvoiceLineItemQuantityChangedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceLineItemRemovedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.line_item_removed` event.
+    V1InvoiceLineItemRemovedEventNotification, "stripe::events::V1InvoiceLineItemRemovedEventNotification",
+    lookup: Some("v1.invoice.line_item_removed"),
+    event: crate::generated::resources::events::V1InvoiceLineItemRemovedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceMarkedUncollectibleEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.marked_uncollectible` event.
+    V1InvoiceMarkedUncollectibleEventNotification, "stripe::events::V1InvoiceMarkedUncollectibleEventNotification",
+    lookup: Some("v1.invoice.marked_uncollectible"),
+    event: crate::generated::resources::events::V1InvoiceMarkedUncollectibleEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceOverdueEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.overdue` event.
+    V1InvoiceOverdueEventNotification, "stripe::events::V1InvoiceOverdueEventNotification",
+    lookup: Some("v1.invoice.overdue"),
+    event: crate::generated::resources::events::V1InvoiceOverdueEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceOverpaidEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.overpaid` event.
+    V1InvoiceOverpaidEventNotification, "stripe::events::V1InvoiceOverpaidEventNotification",
+    lookup: Some("v1.invoice.overpaid"),
+    event: crate::generated::resources::events::V1InvoiceOverpaidEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoicePaidEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.paid` event.
+    V1InvoicePaidEventNotification, "stripe::events::V1InvoicePaidEventNotification",
+    lookup: Some("v1.invoice.paid"),
+    event: crate::generated::resources::events::V1InvoicePaidEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoicePaymentActionRequiredEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.payment_action_required` event.
+    V1InvoicePaymentActionRequiredEventNotification, "stripe::events::V1InvoicePaymentActionRequiredEventNotification",
+    lookup: Some("v1.invoice.payment_action_required"),
+    event: crate::generated::resources::events::V1InvoicePaymentActionRequiredEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoicePaymentAttemptRequiredEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.payment_attempt_required` event.
+    V1InvoicePaymentAttemptRequiredEventNotification, "stripe::events::V1InvoicePaymentAttemptRequiredEventNotification",
+    lookup: Some("v1.invoice.payment_attempt_required"),
+    event: crate::generated::resources::events::V1InvoicePaymentAttemptRequiredEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoicePaymentCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.invoice_payment.canceled` event.
+    V1InvoicePaymentCanceledEventNotification, "stripe::events::V1InvoicePaymentCanceledEventNotification",
+    lookup: Some("v1.invoice_payment.canceled"),
+    event: crate::generated::resources::events::V1InvoicePaymentCanceledEvent,
+    related: RelatedObject => crate::generated::resources::InvoicePayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoicePaymentFailedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.payment_failed` event.
+    V1InvoicePaymentFailedEventNotification, "stripe::events::V1InvoicePaymentFailedEventNotification",
+    lookup: Some("v1.invoice.payment_failed"),
+    event: crate::generated::resources::events::V1InvoicePaymentFailedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoicePaymentOpenEventNotification`.
+    ///
+    /// Notification of a `v1.invoice_payment.open` event.
+    V1InvoicePaymentOpenEventNotification, "stripe::events::V1InvoicePaymentOpenEventNotification",
+    lookup: Some("v1.invoice_payment.open"),
+    event: crate::generated::resources::events::V1InvoicePaymentOpenEvent,
+    related: RelatedObject => crate::generated::resources::InvoicePayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoicePaymentPaidEventNotification`.
+    ///
+    /// Notification of a `v1.invoice_payment.paid` event.
+    V1InvoicePaymentPaidEventNotification, "stripe::events::V1InvoicePaymentPaidEventNotification",
+    lookup: Some("v1.invoice_payment.paid"),
+    event: crate::generated::resources::events::V1InvoicePaymentPaidEvent,
+    related: RelatedObject => crate::generated::resources::InvoicePayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoicePaymentSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.payment_succeeded` event.
+    V1InvoicePaymentSucceededEventNotification, "stripe::events::V1InvoicePaymentSucceededEventNotification",
+    lookup: Some("v1.invoice.payment_succeeded"),
+    event: crate::generated::resources::events::V1InvoicePaymentSucceededEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceSentEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.sent` event.
+    V1InvoiceSentEventNotification, "stripe::events::V1InvoiceSentEventNotification",
+    lookup: Some("v1.invoice.sent"),
+    event: crate::generated::resources::events::V1InvoiceSentEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceUpcomingEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.upcoming` event.
+    V1InvoiceUpcomingEventNotification, "stripe::events::V1InvoiceUpcomingEventNotification",
+    lookup: Some("v1.invoice.upcoming"),
+    event: crate::generated::resources::events::V1InvoiceUpcomingEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.updated` event.
+    V1InvoiceUpdatedEventNotification, "stripe::events::V1InvoiceUpdatedEventNotification",
+    lookup: Some("v1.invoice.updated"),
+    event: crate::generated::resources::events::V1InvoiceUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceVoidedEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.voided` event.
+    V1InvoiceVoidedEventNotification, "stripe::events::V1InvoiceVoidedEventNotification",
+    lookup: Some("v1.invoice.voided"),
+    event: crate::generated::resources::events::V1InvoiceVoidedEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceWillBeDueEventNotification`.
+    ///
+    /// Notification of a `v1.invoice.will_be_due` event.
+    V1InvoiceWillBeDueEventNotification, "stripe::events::V1InvoiceWillBeDueEventNotification",
+    lookup: Some("v1.invoice.will_be_due"),
+    event: crate::generated::resources::events::V1InvoiceWillBeDueEvent,
+    related: RelatedObject => crate::generated::resources::Invoice
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceitemAmountChangedEventNotification`.
+    ///
+    /// Notification of a `v1.invoiceitem.amount_changed` event.
+    V1InvoiceitemAmountChangedEventNotification, "stripe::events::V1InvoiceitemAmountChangedEventNotification",
+    lookup: Some("v1.invoiceitem.amount_changed"),
+    event: crate::generated::resources::events::V1InvoiceitemAmountChangedEvent,
+    related: RelatedObject => crate::generated::resources::InvoiceItem
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceitemCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.invoiceitem.created` event.
+    V1InvoiceitemCreatedEventNotification, "stripe::events::V1InvoiceitemCreatedEventNotification",
+    lookup: Some("v1.invoiceitem.created"),
+    event: crate::generated::resources::events::V1InvoiceitemCreatedEvent,
+    related: RelatedObject => crate::generated::resources::InvoiceItem
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceitemDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.invoiceitem.deleted` event.
+    V1InvoiceitemDeletedEventNotification, "stripe::events::V1InvoiceitemDeletedEventNotification",
+    lookup: Some("v1.invoiceitem.deleted"),
+    event: crate::generated::resources::events::V1InvoiceitemDeletedEvent,
+    related: RelatedObject => crate::generated::resources::InvoiceItem
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceitemDiscountAddedEventNotification`.
+    ///
+    /// Notification of a `v1.invoiceitem.discount_added` event.
+    V1InvoiceitemDiscountAddedEventNotification, "stripe::events::V1InvoiceitemDiscountAddedEventNotification",
+    lookup: Some("v1.invoiceitem.discount_added"),
+    event: crate::generated::resources::events::V1InvoiceitemDiscountAddedEvent,
+    related: RelatedObject => crate::generated::resources::InvoiceItem
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1InvoiceitemDiscountRemovedEventNotification`.
+    ///
+    /// Notification of a `v1.invoiceitem.discount_removed` event.
+    V1InvoiceitemDiscountRemovedEventNotification, "stripe::events::V1InvoiceitemDiscountRemovedEventNotification",
+    lookup: Some("v1.invoiceitem.discount_removed"),
+    event: crate::generated::resources::events::V1InvoiceitemDiscountRemovedEvent,
+    related: RelatedObject => crate::generated::resources::InvoiceItem
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingAuthorizationCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_authorization.created` event.
+    V1IssuingAuthorizationCreatedEventNotification, "stripe::events::V1IssuingAuthorizationCreatedEventNotification",
+    lookup: Some("v1.issuing_authorization.created"),
+    event: crate::generated::resources::events::V1IssuingAuthorizationCreatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Authorization
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingAuthorizationRequestEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_authorization.request` event.
+    V1IssuingAuthorizationRequestEventNotification, "stripe::events::V1IssuingAuthorizationRequestEventNotification",
+    lookup: Some("v1.issuing_authorization.request"),
+    event: crate::generated::resources::events::V1IssuingAuthorizationRequestEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Authorization
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingAuthorizationUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_authorization.updated` event.
+    V1IssuingAuthorizationUpdatedEventNotification, "stripe::events::V1IssuingAuthorizationUpdatedEventNotification",
+    lookup: Some("v1.issuing_authorization.updated"),
+    event: crate::generated::resources::events::V1IssuingAuthorizationUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Authorization
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingCardCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_card.created` event.
+    V1IssuingCardCreatedEventNotification, "stripe::events::V1IssuingCardCreatedEventNotification",
+    lookup: Some("v1.issuing_card.created"),
+    event: crate::generated::resources::events::V1IssuingCardCreatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Card
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingCardUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_card.updated` event.
+    V1IssuingCardUpdatedEventNotification, "stripe::events::V1IssuingCardUpdatedEventNotification",
+    lookup: Some("v1.issuing_card.updated"),
+    event: crate::generated::resources::events::V1IssuingCardUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Card
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingCardholderCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_cardholder.created` event.
+    V1IssuingCardholderCreatedEventNotification, "stripe::events::V1IssuingCardholderCreatedEventNotification",
+    lookup: Some("v1.issuing_cardholder.created"),
+    event: crate::generated::resources::events::V1IssuingCardholderCreatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Cardholder
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingCardholderUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_cardholder.updated` event.
+    V1IssuingCardholderUpdatedEventNotification, "stripe::events::V1IssuingCardholderUpdatedEventNotification",
+    lookup: Some("v1.issuing_cardholder.updated"),
+    event: crate::generated::resources::events::V1IssuingCardholderUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Cardholder
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingDisputeClosedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_dispute.closed` event.
+    V1IssuingDisputeClosedEventNotification, "stripe::events::V1IssuingDisputeClosedEventNotification",
+    lookup: Some("v1.issuing_dispute.closed"),
+    event: crate::generated::resources::events::V1IssuingDisputeClosedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingDisputeCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_dispute.created` event.
+    V1IssuingDisputeCreatedEventNotification, "stripe::events::V1IssuingDisputeCreatedEventNotification",
+    lookup: Some("v1.issuing_dispute.created"),
+    event: crate::generated::resources::events::V1IssuingDisputeCreatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingDisputeFundsReinstatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_dispute.funds_reinstated` event.
+    V1IssuingDisputeFundsReinstatedEventNotification, "stripe::events::V1IssuingDisputeFundsReinstatedEventNotification",
+    lookup: Some("v1.issuing_dispute.funds_reinstated"),
+    event: crate::generated::resources::events::V1IssuingDisputeFundsReinstatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingDisputeFundsRescindedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_dispute.funds_rescinded` event.
+    V1IssuingDisputeFundsRescindedEventNotification, "stripe::events::V1IssuingDisputeFundsRescindedEventNotification",
+    lookup: Some("v1.issuing_dispute.funds_rescinded"),
+    event: crate::generated::resources::events::V1IssuingDisputeFundsRescindedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingDisputeSubmittedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_dispute.submitted` event.
+    V1IssuingDisputeSubmittedEventNotification, "stripe::events::V1IssuingDisputeSubmittedEventNotification",
+    lookup: Some("v1.issuing_dispute.submitted"),
+    event: crate::generated::resources::events::V1IssuingDisputeSubmittedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingDisputeUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_dispute.updated` event.
+    V1IssuingDisputeUpdatedEventNotification, "stripe::events::V1IssuingDisputeUpdatedEventNotification",
+    lookup: Some("v1.issuing_dispute.updated"),
+    event: crate::generated::resources::events::V1IssuingDisputeUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Dispute
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingPersonalizationDesignActivatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_personalization_design.activated` event.
+    V1IssuingPersonalizationDesignActivatedEventNotification, "stripe::events::V1IssuingPersonalizationDesignActivatedEventNotification",
+    lookup: Some("v1.issuing_personalization_design.activated"),
+    event: crate::generated::resources::events::V1IssuingPersonalizationDesignActivatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::PersonalizationDesign
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingPersonalizationDesignDeactivatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_personalization_design.deactivated` event.
+    V1IssuingPersonalizationDesignDeactivatedEventNotification, "stripe::events::V1IssuingPersonalizationDesignDeactivatedEventNotification",
+    lookup: Some("v1.issuing_personalization_design.deactivated"),
+    event: crate::generated::resources::events::V1IssuingPersonalizationDesignDeactivatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::PersonalizationDesign
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingPersonalizationDesignRejectedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_personalization_design.rejected` event.
+    V1IssuingPersonalizationDesignRejectedEventNotification, "stripe::events::V1IssuingPersonalizationDesignRejectedEventNotification",
+    lookup: Some("v1.issuing_personalization_design.rejected"),
+    event: crate::generated::resources::events::V1IssuingPersonalizationDesignRejectedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::PersonalizationDesign
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingPersonalizationDesignUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_personalization_design.updated` event.
+    V1IssuingPersonalizationDesignUpdatedEventNotification, "stripe::events::V1IssuingPersonalizationDesignUpdatedEventNotification",
+    lookup: Some("v1.issuing_personalization_design.updated"),
+    event: crate::generated::resources::events::V1IssuingPersonalizationDesignUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::PersonalizationDesign
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingTokenCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_token.created` event.
+    V1IssuingTokenCreatedEventNotification, "stripe::events::V1IssuingTokenCreatedEventNotification",
+    lookup: Some("v1.issuing_token.created"),
+    event: crate::generated::resources::events::V1IssuingTokenCreatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Token
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingTokenUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_token.updated` event.
+    V1IssuingTokenUpdatedEventNotification, "stripe::events::V1IssuingTokenUpdatedEventNotification",
+    lookup: Some("v1.issuing_token.updated"),
+    event: crate::generated::resources::events::V1IssuingTokenUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Token
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingTransactionCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_transaction.created` event.
+    V1IssuingTransactionCreatedEventNotification, "stripe::events::V1IssuingTransactionCreatedEventNotification",
+    lookup: Some("v1.issuing_transaction.created"),
+    event: crate::generated::resources::events::V1IssuingTransactionCreatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Transaction
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_transaction.purchase_details_receipt_updated` event.
+    V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification, "stripe::events::V1IssuingTransactionPurchaseDetailsReceiptUpdatedEventNotification",
+    lookup: Some("v1.issuing_transaction.purchase_details_receipt_updated"),
+    event: crate::generated::resources::events::V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Transaction
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1IssuingTransactionUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.issuing_transaction.updated` event.
+    V1IssuingTransactionUpdatedEventNotification, "stripe::events::V1IssuingTransactionUpdatedEventNotification",
+    lookup: Some("v1.issuing_transaction.updated"),
+    event: crate::generated::resources::events::V1IssuingTransactionUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::issuing::Transaction
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1MandateUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.mandate.updated` event.
+    V1MandateUpdatedEventNotification, "stripe::events::V1MandateUpdatedEventNotification",
+    lookup: Some("v1.mandate.updated"),
+    event: crate::generated::resources::events::V1MandateUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Mandate
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentIntentAmountCapturableUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_intent.amount_capturable_updated` event.
+    V1PaymentIntentAmountCapturableUpdatedEventNotification, "stripe::events::V1PaymentIntentAmountCapturableUpdatedEventNotification",
+    lookup: Some("v1.payment_intent.amount_capturable_updated"),
+    event: crate::generated::resources::events::V1PaymentIntentAmountCapturableUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentIntentCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.payment_intent.canceled` event.
+    V1PaymentIntentCanceledEventNotification, "stripe::events::V1PaymentIntentCanceledEventNotification",
+    lookup: Some("v1.payment_intent.canceled"),
+    event: crate::generated::resources::events::V1PaymentIntentCanceledEvent,
+    related: RelatedObject => crate::generated::resources::PaymentIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentIntentCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_intent.created` event.
+    V1PaymentIntentCreatedEventNotification, "stripe::events::V1PaymentIntentCreatedEventNotification",
+    lookup: Some("v1.payment_intent.created"),
+    event: crate::generated::resources::events::V1PaymentIntentCreatedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentIntentPartiallyFundedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_intent.partially_funded` event.
+    V1PaymentIntentPartiallyFundedEventNotification, "stripe::events::V1PaymentIntentPartiallyFundedEventNotification",
+    lookup: Some("v1.payment_intent.partially_funded"),
+    event: crate::generated::resources::events::V1PaymentIntentPartiallyFundedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentIntentPaymentFailedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_intent.payment_failed` event.
+    V1PaymentIntentPaymentFailedEventNotification, "stripe::events::V1PaymentIntentPaymentFailedEventNotification",
+    lookup: Some("v1.payment_intent.payment_failed"),
+    event: crate::generated::resources::events::V1PaymentIntentPaymentFailedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentIntentProcessingEventNotification`.
+    ///
+    /// Notification of a `v1.payment_intent.processing` event.
+    V1PaymentIntentProcessingEventNotification, "stripe::events::V1PaymentIntentProcessingEventNotification",
+    lookup: Some("v1.payment_intent.processing"),
+    event: crate::generated::resources::events::V1PaymentIntentProcessingEvent,
+    related: RelatedObject => crate::generated::resources::PaymentIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentIntentRequiresActionEventNotification`.
+    ///
+    /// Notification of a `v1.payment_intent.requires_action` event.
+    V1PaymentIntentRequiresActionEventNotification, "stripe::events::V1PaymentIntentRequiresActionEventNotification",
+    lookup: Some("v1.payment_intent.requires_action"),
+    event: crate::generated::resources::events::V1PaymentIntentRequiresActionEvent,
+    related: RelatedObject => crate::generated::resources::PaymentIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentIntentSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.payment_intent.succeeded` event.
+    V1PaymentIntentSucceededEventNotification, "stripe::events::V1PaymentIntentSucceededEventNotification",
+    lookup: Some("v1.payment_intent.succeeded"),
+    event: crate::generated::resources::events::V1PaymentIntentSucceededEvent,
+    related: RelatedObject => crate::generated::resources::PaymentIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentLinkCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_link.created` event.
+    V1PaymentLinkCreatedEventNotification, "stripe::events::V1PaymentLinkCreatedEventNotification",
+    lookup: Some("v1.payment_link.created"),
+    event: crate::generated::resources::events::V1PaymentLinkCreatedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentLink
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentLinkUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_link.updated` event.
+    V1PaymentLinkUpdatedEventNotification, "stripe::events::V1PaymentLinkUpdatedEventNotification",
+    lookup: Some("v1.payment_link.updated"),
+    event: crate::generated::resources::events::V1PaymentLinkUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentLink
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentMethodAttachedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_method.attached` event.
+    V1PaymentMethodAttachedEventNotification, "stripe::events::V1PaymentMethodAttachedEventNotification",
+    lookup: Some("v1.payment_method.attached"),
+    event: crate::generated::resources::events::V1PaymentMethodAttachedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentMethod
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentMethodAutomaticallyUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_method.automatically_updated` event.
+    V1PaymentMethodAutomaticallyUpdatedEventNotification, "stripe::events::V1PaymentMethodAutomaticallyUpdatedEventNotification",
+    lookup: Some("v1.payment_method.automatically_updated"),
+    event: crate::generated::resources::events::V1PaymentMethodAutomaticallyUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentMethod
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentMethodDetachedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_method.detached` event.
+    V1PaymentMethodDetachedEventNotification, "stripe::events::V1PaymentMethodDetachedEventNotification",
+    lookup: Some("v1.payment_method.detached"),
+    event: crate::generated::resources::events::V1PaymentMethodDetachedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentMethod
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PaymentMethodUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.payment_method.updated` event.
+    V1PaymentMethodUpdatedEventNotification, "stripe::events::V1PaymentMethodUpdatedEventNotification",
+    lookup: Some("v1.payment_method.updated"),
+    event: crate::generated::resources::events::V1PaymentMethodUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::PaymentMethod
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PayoutCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.payout.canceled` event.
+    V1PayoutCanceledEventNotification, "stripe::events::V1PayoutCanceledEventNotification",
+    lookup: Some("v1.payout.canceled"),
+    event: crate::generated::resources::events::V1PayoutCanceledEvent,
+    related: RelatedObject => crate::generated::resources::Payout
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PayoutCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.payout.created` event.
+    V1PayoutCreatedEventNotification, "stripe::events::V1PayoutCreatedEventNotification",
+    lookup: Some("v1.payout.created"),
+    event: crate::generated::resources::events::V1PayoutCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Payout
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PayoutFailedEventNotification`.
+    ///
+    /// Notification of a `v1.payout.failed` event.
+    V1PayoutFailedEventNotification, "stripe::events::V1PayoutFailedEventNotification",
+    lookup: Some("v1.payout.failed"),
+    event: crate::generated::resources::events::V1PayoutFailedEvent,
+    related: RelatedObject => crate::generated::resources::Payout
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PayoutPaidEventNotification`.
+    ///
+    /// Notification of a `v1.payout.paid` event.
+    V1PayoutPaidEventNotification, "stripe::events::V1PayoutPaidEventNotification",
+    lookup: Some("v1.payout.paid"),
+    event: crate::generated::resources::events::V1PayoutPaidEvent,
+    related: RelatedObject => crate::generated::resources::Payout
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PayoutReconciliationCompletedEventNotification`.
+    ///
+    /// Notification of a `v1.payout.reconciliation_completed` event.
+    V1PayoutReconciliationCompletedEventNotification, "stripe::events::V1PayoutReconciliationCompletedEventNotification",
+    lookup: Some("v1.payout.reconciliation_completed"),
+    event: crate::generated::resources::events::V1PayoutReconciliationCompletedEvent,
+    related: RelatedObject => crate::generated::resources::Payout
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PayoutUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.payout.updated` event.
+    V1PayoutUpdatedEventNotification, "stripe::events::V1PayoutUpdatedEventNotification",
+    lookup: Some("v1.payout.updated"),
+    event: crate::generated::resources::events::V1PayoutUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Payout
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PersonCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.person.created` event.
+    V1PersonCreatedEventNotification, "stripe::events::V1PersonCreatedEventNotification",
+    lookup: Some("v1.person.created"),
+    event: crate::generated::resources::events::V1PersonCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Person
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PersonDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.person.deleted` event.
+    V1PersonDeletedEventNotification, "stripe::events::V1PersonDeletedEventNotification",
+    lookup: Some("v1.person.deleted"),
+    event: crate::generated::resources::events::V1PersonDeletedEvent,
+    related: RelatedObject => crate::generated::resources::Person
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PersonUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.person.updated` event.
+    V1PersonUpdatedEventNotification, "stripe::events::V1PersonUpdatedEventNotification",
+    lookup: Some("v1.person.updated"),
+    event: crate::generated::resources::events::V1PersonUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Person
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PlanCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.plan.created` event.
+    V1PlanCreatedEventNotification, "stripe::events::V1PlanCreatedEventNotification",
+    lookup: Some("v1.plan.created"),
+    event: crate::generated::resources::events::V1PlanCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Plan
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PlanDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.plan.deleted` event.
+    V1PlanDeletedEventNotification, "stripe::events::V1PlanDeletedEventNotification",
+    lookup: Some("v1.plan.deleted"),
+    event: crate::generated::resources::events::V1PlanDeletedEvent,
+    related: RelatedObject => crate::generated::resources::Plan
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PlanUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.plan.updated` event.
+    V1PlanUpdatedEventNotification, "stripe::events::V1PlanUpdatedEventNotification",
+    lookup: Some("v1.plan.updated"),
+    event: crate::generated::resources::events::V1PlanUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Plan
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PriceActivatedEventNotification`.
+    ///
+    /// Notification of a `v1.price.activated` event.
+    V1PriceActivatedEventNotification, "stripe::events::V1PriceActivatedEventNotification",
+    lookup: Some("v1.price.activated"),
+    event: crate::generated::resources::events::V1PriceActivatedEvent,
+    related: RelatedObject => crate::generated::resources::Price
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PriceCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.price.created` event.
+    V1PriceCreatedEventNotification, "stripe::events::V1PriceCreatedEventNotification",
+    lookup: Some("v1.price.created"),
+    event: crate::generated::resources::events::V1PriceCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Price
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PriceDeactivatedEventNotification`.
+    ///
+    /// Notification of a `v1.price.deactivated` event.
+    V1PriceDeactivatedEventNotification, "stripe::events::V1PriceDeactivatedEventNotification",
+    lookup: Some("v1.price.deactivated"),
+    event: crate::generated::resources::events::V1PriceDeactivatedEvent,
+    related: RelatedObject => crate::generated::resources::Price
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PriceDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.price.deleted` event.
+    V1PriceDeletedEventNotification, "stripe::events::V1PriceDeletedEventNotification",
+    lookup: Some("v1.price.deleted"),
+    event: crate::generated::resources::events::V1PriceDeletedEvent,
+    related: RelatedObject => crate::generated::resources::Price
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PriceLookupKeyChangedEventNotification`.
+    ///
+    /// Notification of a `v1.price.lookup_key_changed` event.
+    V1PriceLookupKeyChangedEventNotification, "stripe::events::V1PriceLookupKeyChangedEventNotification",
+    lookup: Some("v1.price.lookup_key_changed"),
+    event: crate::generated::resources::events::V1PriceLookupKeyChangedEvent,
+    related: RelatedObject => crate::generated::resources::Price
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PriceTaxBehaviorChangedEventNotification`.
+    ///
+    /// Notification of a `v1.price.tax_behavior_changed` event.
+    V1PriceTaxBehaviorChangedEventNotification, "stripe::events::V1PriceTaxBehaviorChangedEventNotification",
+    lookup: Some("v1.price.tax_behavior_changed"),
+    event: crate::generated::resources::events::V1PriceTaxBehaviorChangedEvent,
+    related: RelatedObject => crate::generated::resources::Price
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PriceUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.price.updated` event.
+    V1PriceUpdatedEventNotification, "stripe::events::V1PriceUpdatedEventNotification",
+    lookup: Some("v1.price.updated"),
+    event: crate::generated::resources::events::V1PriceUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Price
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ProductActivatedEventNotification`.
+    ///
+    /// Notification of a `v1.product.activated` event.
+    V1ProductActivatedEventNotification, "stripe::events::V1ProductActivatedEventNotification",
+    lookup: Some("v1.product.activated"),
+    event: crate::generated::resources::events::V1ProductActivatedEvent,
+    related: RelatedObject => crate::generated::resources::Product
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ProductCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.product.created` event.
+    V1ProductCreatedEventNotification, "stripe::events::V1ProductCreatedEventNotification",
+    lookup: Some("v1.product.created"),
+    event: crate::generated::resources::events::V1ProductCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Product
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ProductDeactivatedEventNotification`.
+    ///
+    /// Notification of a `v1.product.deactivated` event.
+    V1ProductDeactivatedEventNotification, "stripe::events::V1ProductDeactivatedEventNotification",
+    lookup: Some("v1.product.deactivated"),
+    event: crate::generated::resources::events::V1ProductDeactivatedEvent,
+    related: RelatedObject => crate::generated::resources::Product
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ProductDefaultPriceChangedEventNotification`.
+    ///
+    /// Notification of a `v1.product.default_price_changed` event.
+    V1ProductDefaultPriceChangedEventNotification, "stripe::events::V1ProductDefaultPriceChangedEventNotification",
+    lookup: Some("v1.product.default_price_changed"),
+    event: crate::generated::resources::events::V1ProductDefaultPriceChangedEvent,
+    related: RelatedObject => crate::generated::resources::Product
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ProductDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.product.deleted` event.
+    V1ProductDeletedEventNotification, "stripe::events::V1ProductDeletedEventNotification",
+    lookup: Some("v1.product.deleted"),
+    event: crate::generated::resources::events::V1ProductDeletedEvent,
+    related: RelatedObject => crate::generated::resources::Product
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ProductTaxCodeChangedEventNotification`.
+    ///
+    /// Notification of a `v1.product.tax_code_changed` event.
+    V1ProductTaxCodeChangedEventNotification, "stripe::events::V1ProductTaxCodeChangedEventNotification",
+    lookup: Some("v1.product.tax_code_changed"),
+    event: crate::generated::resources::events::V1ProductTaxCodeChangedEvent,
+    related: RelatedObject => crate::generated::resources::Product
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ProductUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.product.updated` event.
+    V1ProductUpdatedEventNotification, "stripe::events::V1ProductUpdatedEventNotification",
+    lookup: Some("v1.product.updated"),
+    event: crate::generated::resources::events::V1ProductUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Product
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PromotionCodeCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.promotion_code.created` event.
+    V1PromotionCodeCreatedEventNotification, "stripe::events::V1PromotionCodeCreatedEventNotification",
+    lookup: Some("v1.promotion_code.created"),
+    event: crate::generated::resources::events::V1PromotionCodeCreatedEvent,
+    related: RelatedObject => crate::generated::resources::PromotionCode
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PromotionCodeFullyRedeemedEventNotification`.
+    ///
+    /// Notification of a `v1.promotion_code.fully_redeemed` event.
+    V1PromotionCodeFullyRedeemedEventNotification, "stripe::events::V1PromotionCodeFullyRedeemedEventNotification",
+    lookup: Some("v1.promotion_code.fully_redeemed"),
+    event: crate::generated::resources::events::V1PromotionCodeFullyRedeemedEvent,
+    related: RelatedObject => crate::generated::resources::PromotionCode
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1PromotionCodeUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.promotion_code.updated` event.
+    V1PromotionCodeUpdatedEventNotification, "stripe::events::V1PromotionCodeUpdatedEventNotification",
+    lookup: Some("v1.promotion_code.updated"),
+    event: crate::generated::resources::events::V1PromotionCodeUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::PromotionCode
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1QuoteAcceptedEventNotification`.
+    ///
+    /// Notification of a `v1.quote.accepted` event.
+    V1QuoteAcceptedEventNotification, "stripe::events::V1QuoteAcceptedEventNotification",
+    lookup: Some("v1.quote.accepted"),
+    event: crate::generated::resources::events::V1QuoteAcceptedEvent,
+    related: RelatedObject => crate::generated::resources::Quote
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1QuoteCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.quote.canceled` event.
+    V1QuoteCanceledEventNotification, "stripe::events::V1QuoteCanceledEventNotification",
+    lookup: Some("v1.quote.canceled"),
+    event: crate::generated::resources::events::V1QuoteCanceledEvent,
+    related: RelatedObject => crate::generated::resources::Quote
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1QuoteCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.quote.created` event.
+    V1QuoteCreatedEventNotification, "stripe::events::V1QuoteCreatedEventNotification",
+    lookup: Some("v1.quote.created"),
+    event: crate::generated::resources::events::V1QuoteCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Quote
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1QuoteFinalizedEventNotification`.
+    ///
+    /// Notification of a `v1.quote.finalized` event.
+    V1QuoteFinalizedEventNotification, "stripe::events::V1QuoteFinalizedEventNotification",
+    lookup: Some("v1.quote.finalized"),
+    event: crate::generated::resources::events::V1QuoteFinalizedEvent,
+    related: RelatedObject => crate::generated::resources::Quote
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1RadarEarlyFraudWarningCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.radar.early_fraud_warning.created` event.
+    V1RadarEarlyFraudWarningCreatedEventNotification, "stripe::events::V1RadarEarlyFraudWarningCreatedEventNotification",
+    lookup: Some("v1.radar.early_fraud_warning.created"),
+    event: crate::generated::resources::events::V1RadarEarlyFraudWarningCreatedEvent,
+    related: RelatedObject => crate::generated::resources::radar::EarlyFraudWarning
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1RadarEarlyFraudWarningUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.radar.early_fraud_warning.updated` event.
+    V1RadarEarlyFraudWarningUpdatedEventNotification, "stripe::events::V1RadarEarlyFraudWarningUpdatedEventNotification",
+    lookup: Some("v1.radar.early_fraud_warning.updated"),
+    event: crate::generated::resources::events::V1RadarEarlyFraudWarningUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::radar::EarlyFraudWarning
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1RefundCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.refund.created` event.
+    V1RefundCreatedEventNotification, "stripe::events::V1RefundCreatedEventNotification",
+    lookup: Some("v1.refund.created"),
+    event: crate::generated::resources::events::V1RefundCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Refund
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1RefundFailedEventNotification`.
+    ///
+    /// Notification of a `v1.refund.failed` event.
+    V1RefundFailedEventNotification, "stripe::events::V1RefundFailedEventNotification",
+    lookup: Some("v1.refund.failed"),
+    event: crate::generated::resources::events::V1RefundFailedEvent,
+    related: RelatedObject => crate::generated::resources::Refund
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1RefundUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.refund.updated` event.
+    V1RefundUpdatedEventNotification, "stripe::events::V1RefundUpdatedEventNotification",
+    lookup: Some("v1.refund.updated"),
+    event: crate::generated::resources::events::V1RefundUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Refund
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ReviewClosedEventNotification`.
+    ///
+    /// Notification of a `v1.review.closed` event.
+    V1ReviewClosedEventNotification, "stripe::events::V1ReviewClosedEventNotification",
+    lookup: Some("v1.review.closed"),
+    event: crate::generated::resources::events::V1ReviewClosedEvent,
+    related: RelatedObject => crate::generated::resources::Review
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1ReviewOpenedEventNotification`.
+    ///
+    /// Notification of a `v1.review.opened` event.
+    V1ReviewOpenedEventNotification, "stripe::events::V1ReviewOpenedEventNotification",
+    lookup: Some("v1.review.opened"),
+    event: crate::generated::resources::events::V1ReviewOpenedEvent,
+    related: RelatedObject => crate::generated::resources::Review
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SetupIntentCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.setup_intent.canceled` event.
+    V1SetupIntentCanceledEventNotification, "stripe::events::V1SetupIntentCanceledEventNotification",
+    lookup: Some("v1.setup_intent.canceled"),
+    event: crate::generated::resources::events::V1SetupIntentCanceledEvent,
+    related: RelatedObject => crate::generated::resources::SetupIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SetupIntentCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.setup_intent.created` event.
+    V1SetupIntentCreatedEventNotification, "stripe::events::V1SetupIntentCreatedEventNotification",
+    lookup: Some("v1.setup_intent.created"),
+    event: crate::generated::resources::events::V1SetupIntentCreatedEvent,
+    related: RelatedObject => crate::generated::resources::SetupIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SetupIntentRequiresActionEventNotification`.
+    ///
+    /// Notification of a `v1.setup_intent.requires_action` event.
+    V1SetupIntentRequiresActionEventNotification, "stripe::events::V1SetupIntentRequiresActionEventNotification",
+    lookup: Some("v1.setup_intent.requires_action"),
+    event: crate::generated::resources::events::V1SetupIntentRequiresActionEvent,
+    related: RelatedObject => crate::generated::resources::SetupIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SetupIntentSetupFailedEventNotification`.
+    ///
+    /// Notification of a `v1.setup_intent.setup_failed` event.
+    V1SetupIntentSetupFailedEventNotification, "stripe::events::V1SetupIntentSetupFailedEventNotification",
+    lookup: Some("v1.setup_intent.setup_failed"),
+    event: crate::generated::resources::events::V1SetupIntentSetupFailedEvent,
+    related: RelatedObject => crate::generated::resources::SetupIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SetupIntentSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.setup_intent.succeeded` event.
+    V1SetupIntentSucceededEventNotification, "stripe::events::V1SetupIntentSucceededEventNotification",
+    lookup: Some("v1.setup_intent.succeeded"),
+    event: crate::generated::resources::events::V1SetupIntentSucceededEvent,
+    related: RelatedObject => crate::generated::resources::SetupIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SigmaScheduledQueryRunCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.sigma.scheduled_query_run.created` event.
+    V1SigmaScheduledQueryRunCreatedEventNotification, "stripe::events::V1SigmaScheduledQueryRunCreatedEventNotification",
+    lookup: Some("v1.sigma.scheduled_query_run.created"),
+    event: crate::generated::resources::events::V1SigmaScheduledQueryRunCreatedEvent,
+    related: RelatedObject => crate::generated::resources::sigma::ScheduledQueryRun
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SourceCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.source.canceled` event.
+    V1SourceCanceledEventNotification, "stripe::events::V1SourceCanceledEventNotification",
+    lookup: Some("v1.source.canceled"),
+    event: crate::generated::resources::events::V1SourceCanceledEvent,
+    related: RelatedObject => crate::generated::resources::Source
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SourceChargeableEventNotification`.
+    ///
+    /// Notification of a `v1.source.chargeable` event.
+    V1SourceChargeableEventNotification, "stripe::events::V1SourceChargeableEventNotification",
+    lookup: Some("v1.source.chargeable"),
+    event: crate::generated::resources::events::V1SourceChargeableEvent,
+    related: RelatedObject => crate::generated::resources::Source
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SourceFailedEventNotification`.
+    ///
+    /// Notification of a `v1.source.failed` event.
+    V1SourceFailedEventNotification, "stripe::events::V1SourceFailedEventNotification",
+    lookup: Some("v1.source.failed"),
+    event: crate::generated::resources::events::V1SourceFailedEvent,
+    related: RelatedObject => crate::generated::resources::Source
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SourceRefundAttributesRequiredEventNotification`.
+    ///
+    /// Notification of a `v1.source.refund_attributes_required` event.
+    V1SourceRefundAttributesRequiredEventNotification, "stripe::events::V1SourceRefundAttributesRequiredEventNotification",
+    lookup: Some("v1.source.refund_attributes_required"),
+    event: crate::generated::resources::events::V1SourceRefundAttributesRequiredEvent,
+    related: RelatedObject => crate::generated::resources::Source
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionScheduleAbortedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.aborted` event.
+    V1SubscriptionScheduleAbortedEventNotification, "stripe::events::V1SubscriptionScheduleAbortedEventNotification",
+    lookup: Some("v1.subscription_schedule.aborted"),
+    event: crate::generated::resources::events::V1SubscriptionScheduleAbortedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionScheduleCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.canceled` event.
+    V1SubscriptionScheduleCanceledEventNotification, "stripe::events::V1SubscriptionScheduleCanceledEventNotification",
+    lookup: Some("v1.subscription_schedule.canceled"),
+    event: crate::generated::resources::events::V1SubscriptionScheduleCanceledEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionScheduleCompletedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.completed` event.
+    V1SubscriptionScheduleCompletedEventNotification, "stripe::events::V1SubscriptionScheduleCompletedEventNotification",
+    lookup: Some("v1.subscription_schedule.completed"),
+    event: crate::generated::resources::events::V1SubscriptionScheduleCompletedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionScheduleCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.created` event.
+    V1SubscriptionScheduleCreatedEventNotification, "stripe::events::V1SubscriptionScheduleCreatedEventNotification",
+    lookup: Some("v1.subscription_schedule.created"),
+    event: crate::generated::resources::events::V1SubscriptionScheduleCreatedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionScheduleExpiringEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.expiring` event.
+    V1SubscriptionScheduleExpiringEventNotification, "stripe::events::V1SubscriptionScheduleExpiringEventNotification",
+    lookup: Some("v1.subscription_schedule.expiring"),
+    event: crate::generated::resources::events::V1SubscriptionScheduleExpiringEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionSchedulePhaseAddedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.phase_added` event.
+    V1SubscriptionSchedulePhaseAddedEventNotification, "stripe::events::V1SubscriptionSchedulePhaseAddedEventNotification",
+    lookup: Some("v1.subscription_schedule.phase_added"),
+    event: crate::generated::resources::events::V1SubscriptionSchedulePhaseAddedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.phase_default_tax_rates_changed` event.
+    V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEventNotification, "stripe::events::V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEventNotification",
+    lookup: Some("v1.subscription_schedule.phase_default_tax_rates_changed"),
+    event: crate::generated::resources::events::V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionSchedulePhaseEndDateChangedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.phase_end_date_changed` event.
+    V1SubscriptionSchedulePhaseEndDateChangedEventNotification, "stripe::events::V1SubscriptionSchedulePhaseEndDateChangedEventNotification",
+    lookup: Some("v1.subscription_schedule.phase_end_date_changed"),
+    event: crate::generated::resources::events::V1SubscriptionSchedulePhaseEndDateChangedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionSchedulePhaseRemovedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.phase_removed` event.
+    V1SubscriptionSchedulePhaseRemovedEventNotification, "stripe::events::V1SubscriptionSchedulePhaseRemovedEventNotification",
+    lookup: Some("v1.subscription_schedule.phase_removed"),
+    event: crate::generated::resources::events::V1SubscriptionSchedulePhaseRemovedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionSchedulePhaseTrialEndChangedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.phase_trial_end_changed` event.
+    V1SubscriptionSchedulePhaseTrialEndChangedEventNotification, "stripe::events::V1SubscriptionSchedulePhaseTrialEndChangedEventNotification",
+    lookup: Some("v1.subscription_schedule.phase_trial_end_changed"),
+    event: crate::generated::resources::events::V1SubscriptionSchedulePhaseTrialEndChangedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionScheduleReleasedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.released` event.
+    V1SubscriptionScheduleReleasedEventNotification, "stripe::events::V1SubscriptionScheduleReleasedEventNotification",
+    lookup: Some("v1.subscription_schedule.released"),
+    event: crate::generated::resources::events::V1SubscriptionScheduleReleasedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1SubscriptionScheduleUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.subscription_schedule.updated` event.
+    V1SubscriptionScheduleUpdatedEventNotification, "stripe::events::V1SubscriptionScheduleUpdatedEventNotification",
+    lookup: Some("v1.subscription_schedule.updated"),
+    event: crate::generated::resources::events::V1SubscriptionScheduleUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::SubscriptionSchedule
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TaxRateCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.tax_rate.created` event.
+    V1TaxRateCreatedEventNotification, "stripe::events::V1TaxRateCreatedEventNotification",
+    lookup: Some("v1.tax_rate.created"),
+    event: crate::generated::resources::events::V1TaxRateCreatedEvent,
+    related: RelatedObject => crate::generated::resources::TaxRate
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TaxRateUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.tax_rate.updated` event.
+    V1TaxRateUpdatedEventNotification, "stripe::events::V1TaxRateUpdatedEventNotification",
+    lookup: Some("v1.tax_rate.updated"),
+    event: crate::generated::resources::events::V1TaxRateUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::TaxRate
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TaxSettingsUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.tax.settings.updated` event.
+    V1TaxSettingsUpdatedEventNotification, "stripe::events::V1TaxSettingsUpdatedEventNotification",
+    lookup: Some("v1.tax.settings.updated"),
+    event: crate::generated::resources::events::V1TaxSettingsUpdatedEvent,
+    related: RelatedSingletonObject => crate::generated::resources::tax::Settings
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TerminalReaderActionFailedEventNotification`.
+    ///
+    /// Notification of a `v1.terminal.reader.action_failed` event.
+    V1TerminalReaderActionFailedEventNotification, "stripe::events::V1TerminalReaderActionFailedEventNotification",
+    lookup: Some("v1.terminal.reader.action_failed"),
+    event: crate::generated::resources::events::V1TerminalReaderActionFailedEvent,
+    related: RelatedObject => crate::generated::resources::terminal::Reader
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TerminalReaderActionSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.terminal.reader.action_succeeded` event.
+    V1TerminalReaderActionSucceededEventNotification, "stripe::events::V1TerminalReaderActionSucceededEventNotification",
+    lookup: Some("v1.terminal.reader.action_succeeded"),
+    event: crate::generated::resources::events::V1TerminalReaderActionSucceededEvent,
+    related: RelatedObject => crate::generated::resources::terminal::Reader
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TerminalReaderActionUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.terminal.reader.action_updated` event.
+    V1TerminalReaderActionUpdatedEventNotification, "stripe::events::V1TerminalReaderActionUpdatedEventNotification",
+    lookup: Some("v1.terminal.reader.action_updated"),
+    event: crate::generated::resources::events::V1TerminalReaderActionUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::terminal::Reader
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TestHelpersTestClockAdvancingEventNotification`.
+    ///
+    /// Notification of a `v1.test_helpers.test_clock.advancing` event.
+    V1TestHelpersTestClockAdvancingEventNotification, "stripe::events::V1TestHelpersTestClockAdvancingEventNotification",
+    lookup: Some("v1.test_helpers.test_clock.advancing"),
+    event: crate::generated::resources::events::V1TestHelpersTestClockAdvancingEvent,
+    related: RelatedObject => crate::generated::resources::test_helpers::TestClock
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TestHelpersTestClockCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.test_helpers.test_clock.created` event.
+    V1TestHelpersTestClockCreatedEventNotification, "stripe::events::V1TestHelpersTestClockCreatedEventNotification",
+    lookup: Some("v1.test_helpers.test_clock.created"),
+    event: crate::generated::resources::events::V1TestHelpersTestClockCreatedEvent,
+    related: RelatedObject => crate::generated::resources::test_helpers::TestClock
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TestHelpersTestClockDeletedEventNotification`.
+    ///
+    /// Notification of a `v1.test_helpers.test_clock.deleted` event.
+    V1TestHelpersTestClockDeletedEventNotification, "stripe::events::V1TestHelpersTestClockDeletedEventNotification",
+    lookup: Some("v1.test_helpers.test_clock.deleted"),
+    event: crate::generated::resources::events::V1TestHelpersTestClockDeletedEvent,
+    related: RelatedObject => crate::generated::resources::test_helpers::TestClock
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TestHelpersTestClockInternalFailureEventNotification`.
+    ///
+    /// Notification of a `v1.test_helpers.test_clock.internal_failure` event.
+    V1TestHelpersTestClockInternalFailureEventNotification, "stripe::events::V1TestHelpersTestClockInternalFailureEventNotification",
+    lookup: Some("v1.test_helpers.test_clock.internal_failure"),
+    event: crate::generated::resources::events::V1TestHelpersTestClockInternalFailureEvent,
+    related: RelatedObject => crate::generated::resources::test_helpers::TestClock
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TestHelpersTestClockReadyEventNotification`.
+    ///
+    /// Notification of a `v1.test_helpers.test_clock.ready` event.
+    V1TestHelpersTestClockReadyEventNotification, "stripe::events::V1TestHelpersTestClockReadyEventNotification",
+    lookup: Some("v1.test_helpers.test_clock.ready"),
+    event: crate::generated::resources::events::V1TestHelpersTestClockReadyEvent,
+    related: RelatedObject => crate::generated::resources::test_helpers::TestClock
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TopupCanceledEventNotification`.
+    ///
+    /// Notification of a `v1.topup.canceled` event.
+    V1TopupCanceledEventNotification, "stripe::events::V1TopupCanceledEventNotification",
+    lookup: Some("v1.topup.canceled"),
+    event: crate::generated::resources::events::V1TopupCanceledEvent,
+    related: RelatedObject => crate::generated::resources::Topup
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TopupCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.topup.created` event.
+    V1TopupCreatedEventNotification, "stripe::events::V1TopupCreatedEventNotification",
+    lookup: Some("v1.topup.created"),
+    event: crate::generated::resources::events::V1TopupCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Topup
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TopupFailedEventNotification`.
+    ///
+    /// Notification of a `v1.topup.failed` event.
+    V1TopupFailedEventNotification, "stripe::events::V1TopupFailedEventNotification",
+    lookup: Some("v1.topup.failed"),
+    event: crate::generated::resources::events::V1TopupFailedEvent,
+    related: RelatedObject => crate::generated::resources::Topup
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TopupReversedEventNotification`.
+    ///
+    /// Notification of a `v1.topup.reversed` event.
+    V1TopupReversedEventNotification, "stripe::events::V1TopupReversedEventNotification",
+    lookup: Some("v1.topup.reversed"),
+    event: crate::generated::resources::events::V1TopupReversedEvent,
+    related: RelatedObject => crate::generated::resources::Topup
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TopupSucceededEventNotification`.
+    ///
+    /// Notification of a `v1.topup.succeeded` event.
+    V1TopupSucceededEventNotification, "stripe::events::V1TopupSucceededEventNotification",
+    lookup: Some("v1.topup.succeeded"),
+    event: crate::generated::resources::events::V1TopupSucceededEvent,
+    related: RelatedObject => crate::generated::resources::Topup
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TransferCreatedEventNotification`.
+    ///
+    /// Notification of a `v1.transfer.created` event.
+    V1TransferCreatedEventNotification, "stripe::events::V1TransferCreatedEventNotification",
+    lookup: Some("v1.transfer.created"),
+    event: crate::generated::resources::events::V1TransferCreatedEvent,
+    related: RelatedObject => crate::generated::resources::Transfer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TransferReversedEventNotification`.
+    ///
+    /// Notification of a `v1.transfer.reversed` event.
+    V1TransferReversedEventNotification, "stripe::events::V1TransferReversedEventNotification",
+    lookup: Some("v1.transfer.reversed"),
+    event: crate::generated::resources::events::V1TransferReversedEvent,
+    related: RelatedObject => crate::generated::resources::Transfer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V1TransferUpdatedEventNotification`.
+    ///
+    /// Notification of a `v1.transfer.updated` event.
+    V1TransferUpdatedEventNotification, "stripe::events::V1TransferUpdatedEventNotification",
+    lookup: Some("v1.transfer.updated"),
+    event: crate::generated::resources::events::V1TransferUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::Transfer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CommerceProductCatalogImportsFailedEventNotification`.
+    ///
+    /// Notification of a `v2.commerce.product_catalog.imports.failed` event.
+    V2CommerceProductCatalogImportsFailedEventNotification, "stripe::events::V2CommerceProductCatalogImportsFailedEventNotification",
+    lookup: Some("v2.commerce.product_catalog.imports.failed"),
+    event: crate::generated::resources::events::V2CommerceProductCatalogImportsFailedEvent,
+    related: RelatedObject => crate::generated::resources::v2::commerce::ProductCatalogImport
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CommerceProductCatalogImportsProcessingEventNotification`.
+    ///
+    /// Notification of a `v2.commerce.product_catalog.imports.processing` event.
+    V2CommerceProductCatalogImportsProcessingEventNotification, "stripe::events::V2CommerceProductCatalogImportsProcessingEventNotification",
+    lookup: Some("v2.commerce.product_catalog.imports.processing"),
+    event: crate::generated::resources::events::V2CommerceProductCatalogImportsProcessingEvent,
+    related: RelatedObject => crate::generated::resources::v2::commerce::ProductCatalogImport
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CommerceProductCatalogImportsSucceededEventNotification`.
+    ///
+    /// Notification of a `v2.commerce.product_catalog.imports.succeeded` event.
+    V2CommerceProductCatalogImportsSucceededEventNotification, "stripe::events::V2CommerceProductCatalogImportsSucceededEventNotification",
+    lookup: Some("v2.commerce.product_catalog.imports.succeeded"),
+    event: crate::generated::resources::events::V2CommerceProductCatalogImportsSucceededEvent,
+    related: RelatedObject => crate::generated::resources::v2::commerce::ProductCatalogImport
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification`.
+    ///
+    /// Notification of a `v2.commerce.product_catalog.imports.succeeded_with_errors` event.
+    V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification, "stripe::events::V2CommerceProductCatalogImportsSucceededWithErrorsEventNotification",
+    lookup: Some("v2.commerce.product_catalog.imports.succeeded_with_errors"),
+    event: crate::generated::resources::events::V2CommerceProductCatalogImportsSucceededWithErrorsEvent,
+    related: RelatedObject => crate::generated::resources::v2::commerce::ProductCatalogImport
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountClosedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account.closed` event.
+    V2CoreAccountClosedEventNotification, "stripe::events::V2CoreAccountClosedEventNotification",
+    lookup: Some("v2.core.account.closed"),
+    event: crate::generated::resources::events::V2CoreAccountClosedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account.created` event.
+    V2CoreAccountCreatedEventNotification, "stripe::events::V2CoreAccountCreatedEventNotification",
+    lookup: Some("v2.core.account.created"),
+    event: crate::generated::resources::events::V2CoreAccountCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[configuration.customer].capability_status_updated` event.
+    V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventNotification",
+    lookup: Some("v2.core.account[configuration.customer].capability_status_updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingConfigurationCustomerUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[configuration.customer].updated` event.
+    V2CoreAccountIncludingConfigurationCustomerUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingConfigurationCustomerUpdatedEventNotification",
+    lookup: Some("v2.core.account[configuration.customer].updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingConfigurationCustomerUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[configuration.merchant].capability_status_updated` event.
+    V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventNotification",
+    lookup: Some("v2.core.account[configuration.merchant].capability_status_updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingConfigurationMerchantUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[configuration.merchant].updated` event.
+    V2CoreAccountIncludingConfigurationMerchantUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingConfigurationMerchantUpdatedEventNotification",
+    lookup: Some("v2.core.account[configuration.merchant].updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingConfigurationMerchantUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[configuration.recipient].capability_status_updated` event.
+    V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventNotification",
+    lookup: Some("v2.core.account[configuration.recipient].capability_status_updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingConfigurationRecipientUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[configuration.recipient].updated` event.
+    V2CoreAccountIncludingConfigurationRecipientUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingConfigurationRecipientUpdatedEventNotification",
+    lookup: Some("v2.core.account[configuration.recipient].updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingConfigurationRecipientUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingDefaultsUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[defaults].updated` event.
+    V2CoreAccountIncludingDefaultsUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingDefaultsUpdatedEventNotification",
+    lookup: Some("v2.core.account[defaults].updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingDefaultsUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingFutureRequirementsUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[future_requirements].updated` event.
+    V2CoreAccountIncludingFutureRequirementsUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingFutureRequirementsUpdatedEventNotification",
+    lookup: Some("v2.core.account[future_requirements].updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingFutureRequirementsUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingIdentityUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[identity].updated` event.
+    V2CoreAccountIncludingIdentityUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingIdentityUpdatedEventNotification",
+    lookup: Some("v2.core.account[identity].updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingIdentityUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountIncludingRequirementsUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account[requirements].updated` event.
+    V2CoreAccountIncludingRequirementsUpdatedEventNotification, "stripe::events::V2CoreAccountIncludingRequirementsUpdatedEventNotification",
+    lookup: Some("v2.core.account[requirements].updated"),
+    event: crate::generated::resources::events::V2CoreAccountIncludingRequirementsUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountLinkReturnedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account_link.returned` event.
+    V2CoreAccountLinkReturnedEventNotification, "stripe::events::V2CoreAccountLinkReturnedEventNotification",
+    lookup: Some("v2.core.account_link.returned"),
+    event: crate::generated::resources::events::V2CoreAccountLinkReturnedEvent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountPersonCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account_person.created` event.
+    V2CoreAccountPersonCreatedEventNotification, "stripe::events::V2CoreAccountPersonCreatedEventNotification",
+    lookup: Some("v2.core.account_person.created"),
+    event: crate::generated::resources::events::V2CoreAccountPersonCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::AccountPerson
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountPersonDeletedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account_person.deleted` event.
+    V2CoreAccountPersonDeletedEventNotification, "stripe::events::V2CoreAccountPersonDeletedEventNotification",
+    lookup: Some("v2.core.account_person.deleted"),
+    event: crate::generated::resources::events::V2CoreAccountPersonDeletedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::AccountPerson
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountPersonUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account_person.updated` event.
+    V2CoreAccountPersonUpdatedEventNotification, "stripe::events::V2CoreAccountPersonUpdatedEventNotification",
+    lookup: Some("v2.core.account_person.updated"),
+    event: crate::generated::resources::events::V2CoreAccountPersonUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::AccountPerson
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreAccountUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.account.updated` event.
+    V2CoreAccountUpdatedEventNotification, "stripe::events::V2CoreAccountUpdatedEventNotification",
+    lookup: Some("v2.core.account.updated"),
+    event: crate::generated::resources::events::V2CoreAccountUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::Account
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreClaimableSandboxClaimedEventNotification`.
+    ///
+    /// Notification of a `v2.core.claimable_sandbox.claimed` event.
+    V2CoreClaimableSandboxClaimedEventNotification, "stripe::events::V2CoreClaimableSandboxClaimedEventNotification",
+    lookup: Some("v2.core.claimable_sandbox.claimed"),
+    event: crate::generated::resources::events::V2CoreClaimableSandboxClaimedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::ClaimableSandbox
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreClaimableSandboxCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.claimable_sandbox.created` event.
+    V2CoreClaimableSandboxCreatedEventNotification, "stripe::events::V2CoreClaimableSandboxCreatedEventNotification",
+    lookup: Some("v2.core.claimable_sandbox.created"),
+    event: crate::generated::resources::events::V2CoreClaimableSandboxCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::ClaimableSandbox
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreClaimableSandboxExpiredEventNotification`.
+    ///
+    /// Notification of a `v2.core.claimable_sandbox.expired` event.
+    V2CoreClaimableSandboxExpiredEventNotification, "stripe::events::V2CoreClaimableSandboxExpiredEventNotification",
+    lookup: Some("v2.core.claimable_sandbox.expired"),
+    event: crate::generated::resources::events::V2CoreClaimableSandboxExpiredEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::ClaimableSandbox
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreClaimableSandboxExpiringEventNotification`.
+    ///
+    /// Notification of a `v2.core.claimable_sandbox.expiring` event.
+    V2CoreClaimableSandboxExpiringEventNotification, "stripe::events::V2CoreClaimableSandboxExpiringEventNotification",
+    lookup: Some("v2.core.claimable_sandbox.expiring"),
+    event: crate::generated::resources::events::V2CoreClaimableSandboxExpiringEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::ClaimableSandbox
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreClaimableSandboxUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.core.claimable_sandbox.updated` event.
+    V2CoreClaimableSandboxUpdatedEventNotification, "stripe::events::V2CoreClaimableSandboxUpdatedEventNotification",
+    lookup: Some("v2.core.claimable_sandbox.updated"),
+    event: crate::generated::resources::events::V2CoreClaimableSandboxUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::ClaimableSandbox
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2CoreEventDestinationPingEventNotification`.
+    ///
+    /// Notification of a `v2.core.event_destination.ping` event.
+    V2CoreEventDestinationPingEventNotification, "stripe::events::V2CoreEventDestinationPingEventNotification",
+    lookup: Some("v2.core.event_destination.ping"),
+    event: crate::generated::resources::events::V2CoreEventDestinationPingEvent,
+    related: RelatedObject => crate::generated::resources::v2::core::EventDestination
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementAdjustmentCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.adjustment.created` event.
+    V2MoneyManagementAdjustmentCreatedEventNotification, "stripe::events::V2MoneyManagementAdjustmentCreatedEventNotification",
+    lookup: Some("v2.money_management.adjustment.created"),
+    event: crate::generated::resources::events::V2MoneyManagementAdjustmentCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::Adjustment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementFinancialAccountCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.financial_account.created` event.
+    V2MoneyManagementFinancialAccountCreatedEventNotification, "stripe::events::V2MoneyManagementFinancialAccountCreatedEventNotification",
+    lookup: Some("v2.money_management.financial_account.created"),
+    event: crate::generated::resources::events::V2MoneyManagementFinancialAccountCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::FinancialAccount
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementFinancialAccountUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.financial_account.updated` event.
+    V2MoneyManagementFinancialAccountUpdatedEventNotification, "stripe::events::V2MoneyManagementFinancialAccountUpdatedEventNotification",
+    lookup: Some("v2.money_management.financial_account.updated"),
+    event: crate::generated::resources::events::V2MoneyManagementFinancialAccountUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::FinancialAccount
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementFinancialAddressActivatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.financial_address.activated` event.
+    V2MoneyManagementFinancialAddressActivatedEventNotification, "stripe::events::V2MoneyManagementFinancialAddressActivatedEventNotification",
+    lookup: Some("v2.money_management.financial_address.activated"),
+    event: crate::generated::resources::events::V2MoneyManagementFinancialAddressActivatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::FinancialAddress
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementFinancialAddressFailedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.financial_address.failed` event.
+    V2MoneyManagementFinancialAddressFailedEventNotification, "stripe::events::V2MoneyManagementFinancialAddressFailedEventNotification",
+    lookup: Some("v2.money_management.financial_address.failed"),
+    event: crate::generated::resources::events::V2MoneyManagementFinancialAddressFailedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::FinancialAddress
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementInboundTransferAvailableEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.inbound_transfer.available` event.
+    V2MoneyManagementInboundTransferAvailableEventNotification, "stripe::events::V2MoneyManagementInboundTransferAvailableEventNotification",
+    lookup: Some("v2.money_management.inbound_transfer.available"),
+    event: crate::generated::resources::events::V2MoneyManagementInboundTransferAvailableEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::InboundTransfer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementInboundTransferBankDebitFailedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.inbound_transfer.bank_debit_failed` event.
+    V2MoneyManagementInboundTransferBankDebitFailedEventNotification, "stripe::events::V2MoneyManagementInboundTransferBankDebitFailedEventNotification",
+    lookup: Some("v2.money_management.inbound_transfer.bank_debit_failed"),
+    event: crate::generated::resources::events::V2MoneyManagementInboundTransferBankDebitFailedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::InboundTransfer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementInboundTransferBankDebitProcessingEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.inbound_transfer.bank_debit_processing` event.
+    V2MoneyManagementInboundTransferBankDebitProcessingEventNotification, "stripe::events::V2MoneyManagementInboundTransferBankDebitProcessingEventNotification",
+    lookup: Some("v2.money_management.inbound_transfer.bank_debit_processing"),
+    event: crate::generated::resources::events::V2MoneyManagementInboundTransferBankDebitProcessingEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::InboundTransfer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementInboundTransferBankDebitQueuedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.inbound_transfer.bank_debit_queued` event.
+    V2MoneyManagementInboundTransferBankDebitQueuedEventNotification, "stripe::events::V2MoneyManagementInboundTransferBankDebitQueuedEventNotification",
+    lookup: Some("v2.money_management.inbound_transfer.bank_debit_queued"),
+    event: crate::generated::resources::events::V2MoneyManagementInboundTransferBankDebitQueuedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::InboundTransfer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementInboundTransferBankDebitReturnedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.inbound_transfer.bank_debit_returned` event.
+    V2MoneyManagementInboundTransferBankDebitReturnedEventNotification, "stripe::events::V2MoneyManagementInboundTransferBankDebitReturnedEventNotification",
+    lookup: Some("v2.money_management.inbound_transfer.bank_debit_returned"),
+    event: crate::generated::resources::events::V2MoneyManagementInboundTransferBankDebitReturnedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::InboundTransfer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementInboundTransferBankDebitSucceededEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.inbound_transfer.bank_debit_succeeded` event.
+    V2MoneyManagementInboundTransferBankDebitSucceededEventNotification, "stripe::events::V2MoneyManagementInboundTransferBankDebitSucceededEventNotification",
+    lookup: Some("v2.money_management.inbound_transfer.bank_debit_succeeded"),
+    event: crate::generated::resources::events::V2MoneyManagementInboundTransferBankDebitSucceededEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::InboundTransfer
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentCanceledEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.outbound_payment.canceled` event.
+    V2MoneyManagementOutboundPaymentCanceledEventNotification, "stripe::events::V2MoneyManagementOutboundPaymentCanceledEventNotification",
+    lookup: Some("v2.money_management.outbound_payment.canceled"),
+    event: crate::generated::resources::events::V2MoneyManagementOutboundPaymentCanceledEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::OutboundPayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.outbound_payment.created` event.
+    V2MoneyManagementOutboundPaymentCreatedEventNotification, "stripe::events::V2MoneyManagementOutboundPaymentCreatedEventNotification",
+    lookup: Some("v2.money_management.outbound_payment.created"),
+    event: crate::generated::resources::events::V2MoneyManagementOutboundPaymentCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::OutboundPayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentFailedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.outbound_payment.failed` event.
+    V2MoneyManagementOutboundPaymentFailedEventNotification, "stripe::events::V2MoneyManagementOutboundPaymentFailedEventNotification",
+    lookup: Some("v2.money_management.outbound_payment.failed"),
+    event: crate::generated::resources::events::V2MoneyManagementOutboundPaymentFailedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::OutboundPayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentPostedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.outbound_payment.posted` event.
+    V2MoneyManagementOutboundPaymentPostedEventNotification, "stripe::events::V2MoneyManagementOutboundPaymentPostedEventNotification",
+    lookup: Some("v2.money_management.outbound_payment.posted"),
+    event: crate::generated::resources::events::V2MoneyManagementOutboundPaymentPostedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::OutboundPayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentReturnedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.outbound_payment.returned` event.
+    V2MoneyManagementOutboundPaymentReturnedEventNotification, "stripe::events::V2MoneyManagementOutboundPaymentReturnedEventNotification",
+    lookup: Some("v2.money_management.outbound_payment.returned"),
+    event: crate::generated::resources::events::V2MoneyManagementOutboundPaymentReturnedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::OutboundPayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentUnderReviewEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.outbound_payment.under_review` event.
+    V2MoneyManagementOutboundPaymentUnderReviewEventNotification, "stripe::events::V2MoneyManagementOutboundPaymentUnderReviewEventNotification",
+    lookup: Some("v2.money_management.outbound_payment.under_review"),
+    event: crate::generated::resources::events::V2MoneyManagementOutboundPaymentUnderReviewEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::OutboundPayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.outbound_payment.updated` event.
+    V2MoneyManagementOutboundPaymentUpdatedEventNotification, "stripe::events::V2MoneyManagementOutboundPaymentUpdatedEventNotification",
+    lookup: Some("v2.money_management.outbound_payment.updated"),
+    event: crate::generated::resources::events::V2MoneyManagementOutboundPaymentUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::OutboundPayment
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentCanceledEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.payout_intent.canceled` event.
+    V2MoneyManagementPayoutIntentCanceledEventNotification, "stripe::events::V2MoneyManagementPayoutIntentCanceledEventNotification",
+    lookup: Some("v2.money_management.payout_intent.canceled"),
+    event: crate::generated::resources::events::V2MoneyManagementPayoutIntentCanceledEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::PayoutIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.payout_intent.created` event.
+    V2MoneyManagementPayoutIntentCreatedEventNotification, "stripe::events::V2MoneyManagementPayoutIntentCreatedEventNotification",
+    lookup: Some("v2.money_management.payout_intent.created"),
+    event: crate::generated::resources::events::V2MoneyManagementPayoutIntentCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::PayoutIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentPendingEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.payout_intent.pending` event.
+    V2MoneyManagementPayoutIntentPendingEventNotification, "stripe::events::V2MoneyManagementPayoutIntentPendingEventNotification",
+    lookup: Some("v2.money_management.payout_intent.pending"),
+    event: crate::generated::resources::events::V2MoneyManagementPayoutIntentPendingEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::PayoutIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentPostedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.payout_intent.posted` event.
+    V2MoneyManagementPayoutIntentPostedEventNotification, "stripe::events::V2MoneyManagementPayoutIntentPostedEventNotification",
+    lookup: Some("v2.money_management.payout_intent.posted"),
+    event: crate::generated::resources::events::V2MoneyManagementPayoutIntentPostedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::PayoutIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentProcessingEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.payout_intent.processing` event.
+    V2MoneyManagementPayoutIntentProcessingEventNotification, "stripe::events::V2MoneyManagementPayoutIntentProcessingEventNotification",
+    lookup: Some("v2.money_management.payout_intent.processing"),
+    event: crate::generated::resources::events::V2MoneyManagementPayoutIntentProcessingEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::PayoutIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentRequiresActionEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.payout_intent.requires_action` event.
+    V2MoneyManagementPayoutIntentRequiresActionEventNotification, "stripe::events::V2MoneyManagementPayoutIntentRequiresActionEventNotification",
+    lookup: Some("v2.money_management.payout_intent.requires_action"),
+    event: crate::generated::resources::events::V2MoneyManagementPayoutIntentRequiresActionEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::PayoutIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.payout_intent.updated` event.
+    V2MoneyManagementPayoutIntentUpdatedEventNotification, "stripe::events::V2MoneyManagementPayoutIntentUpdatedEventNotification",
+    lookup: Some("v2.money_management.payout_intent.updated"),
+    event: crate::generated::resources::events::V2MoneyManagementPayoutIntentUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::PayoutIntent
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementPayoutMethodCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.payout_method.created` event.
+    V2MoneyManagementPayoutMethodCreatedEventNotification, "stripe::events::V2MoneyManagementPayoutMethodCreatedEventNotification",
+    lookup: Some("v2.money_management.payout_method.created"),
+    event: crate::generated::resources::events::V2MoneyManagementPayoutMethodCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::PayoutMethod
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementPayoutMethodUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.payout_method.updated` event.
+    V2MoneyManagementPayoutMethodUpdatedEventNotification, "stripe::events::V2MoneyManagementPayoutMethodUpdatedEventNotification",
+    lookup: Some("v2.money_management.payout_method.updated"),
+    event: crate::generated::resources::events::V2MoneyManagementPayoutMethodUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::PayoutMethod
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementReceivedCreditAvailableEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.received_credit.available` event.
+    V2MoneyManagementReceivedCreditAvailableEventNotification, "stripe::events::V2MoneyManagementReceivedCreditAvailableEventNotification",
+    lookup: Some("v2.money_management.received_credit.available"),
+    event: crate::generated::resources::events::V2MoneyManagementReceivedCreditAvailableEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::ReceivedCredit
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementReceivedCreditFailedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.received_credit.failed` event.
+    V2MoneyManagementReceivedCreditFailedEventNotification, "stripe::events::V2MoneyManagementReceivedCreditFailedEventNotification",
+    lookup: Some("v2.money_management.received_credit.failed"),
+    event: crate::generated::resources::events::V2MoneyManagementReceivedCreditFailedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::ReceivedCredit
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementReceivedCreditReturnedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.received_credit.returned` event.
+    V2MoneyManagementReceivedCreditReturnedEventNotification, "stripe::events::V2MoneyManagementReceivedCreditReturnedEventNotification",
+    lookup: Some("v2.money_management.received_credit.returned"),
+    event: crate::generated::resources::events::V2MoneyManagementReceivedCreditReturnedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::ReceivedCredit
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementReceivedCreditSucceededEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.received_credit.succeeded` event.
+    V2MoneyManagementReceivedCreditSucceededEventNotification, "stripe::events::V2MoneyManagementReceivedCreditSucceededEventNotification",
+    lookup: Some("v2.money_management.received_credit.succeeded"),
+    event: crate::generated::resources::events::V2MoneyManagementReceivedCreditSucceededEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::ReceivedCredit
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementRecipientVerificationCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.recipient_verification.created` event.
+    V2MoneyManagementRecipientVerificationCreatedEventNotification, "stripe::events::V2MoneyManagementRecipientVerificationCreatedEventNotification",
+    lookup: Some("v2.money_management.recipient_verification.created"),
+    event: crate::generated::resources::events::V2MoneyManagementRecipientVerificationCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::RecipientVerification
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementRecipientVerificationUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.recipient_verification.updated` event.
+    V2MoneyManagementRecipientVerificationUpdatedEventNotification, "stripe::events::V2MoneyManagementRecipientVerificationUpdatedEventNotification",
+    lookup: Some("v2.money_management.recipient_verification.updated"),
+    event: crate::generated::resources::events::V2MoneyManagementRecipientVerificationUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::RecipientVerification
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementTransactionCreatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.transaction.created` event.
+    V2MoneyManagementTransactionCreatedEventNotification, "stripe::events::V2MoneyManagementTransactionCreatedEventNotification",
+    lookup: Some("v2.money_management.transaction.created"),
+    event: crate::generated::resources::events::V2MoneyManagementTransactionCreatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::Transaction
+);
+
+crate::event_notification_class!(
+    /// Class of `Stripe\Events\V2MoneyManagementTransactionUpdatedEventNotification`.
+    ///
+    /// Notification of a `v2.money_management.transaction.updated` event.
+    V2MoneyManagementTransactionUpdatedEventNotification, "stripe::events::V2MoneyManagementTransactionUpdatedEventNotification",
+    lookup: Some("v2.money_management.transaction.updated"),
+    event: crate::generated::resources::events::V2MoneyManagementTransactionUpdatedEvent,
+    related: RelatedObject => crate::generated::resources::v2::money_management::Transaction
+);

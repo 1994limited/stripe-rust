@@ -16,7 +16,16 @@ use stripe::base_stripe_client::{ClientConfig, StripeContextSetting};
 use stripe::http_client::{ClientInterface, RawResponse, ReadBodyChunk, ReqwestClient, ReqwestOptions, RequestBody, StreamingClientInterface};
 use stripe::util::CaseInsensitiveArray;
 use stripe::util::api_version;
-use stripe::{ApiErrorKind, ApiRequestor, BaseStripeClient, Map, RequestOptions, Stripe, StripeClient, StripeContext, StripeObject, Value, json};
+use stripe::events::{UnknownEventNotification, V1BillingMeterErrorReportTriggeredEventNotification, V1ProductUpdatedEventNotification};
+use stripe::v2::core::EventNotification;
+use stripe::v2::event_notification::EventNotificationMeta;
+use stripe::{
+    AnyRelatedObject, ApiErrorKind, ApiRequestor, BaseStripeClient, Map, RelatedObject, RelatedObjectClass, RelatedSingletonObject, RequestOptions, Stripe, StripeClient, StripeContext,
+    StripeObject, Value, Webhook, WebhookSignature, json,
+};
+
+/// `WebhookTest::SECRET`.
+const WEBHOOK_SECRET: &str = "whsec_test_secret";
 
 type Execute = Box<dyn Fn(&ReqwestOptions, &str, Option<i64>) -> RawResponse + Send + Sync>;
 
@@ -970,6 +979,92 @@ fn test_config_validation_finds_extra_app_info_keys() {
     assert!(err.is_invalid_argument());
 }
 
+#[test]
+fn test_parse_event_notification() {
+    let _t = TestHelper::set_up();
+    let json_event = json!({
+        "id": "evt_234",
+        "object": "v2.core.event",
+        "type": "v1.billing.meter.error_report_triggered",
+        "created": "2022-02-15T00:27:45.330Z",
+        "context": "acct_123",
+        "livemode": false,
+        "related_object": {
+            "id": "meter_123",
+            "type": "billing.meter",
+            "url": "/v1/financial_accounts/meter_123",
+        },
+    });
+
+    let event_data = stripe::util::php_json::encode(&json_event.into());
+    let client = client(json!({"api_key": "sk_test_client", "api_base": mock_url(), "stripe_account": "acc_123"}));
+
+    let sig_header = WebhookSignature::generate_signature_header(&event_data, WEBHOOK_SECRET, ());
+    let event = client.parse_event_notification(&event_data, &sig_header, WEBHOOK_SECRET, Webhook::DEFAULT_TOLERANCE).unwrap();
+
+    assert_eq!(event.id, "evt_234");
+    assert_eq!(event.object, "v2.core.event");
+    assert_eq!(event.type_, "v1.billing.meter.error_report_triggered");
+    assert_eq!("acct_123", event.context.as_ref().unwrap().to_string());
+    assert_eq!(event.created, "2022-02-15T00:27:45.330Z");
+    assert_eq!(Value::Bool(false), event.livemode);
+
+    assert!(event.is::<V1BillingMeterErrorReportTriggeredEventNotification>());
+
+    let event = event.downcast::<V1BillingMeterErrorReportTriggeredEventNotification>().unwrap();
+    let related_object: &RelatedObject = event.related_object().unwrap();
+    assert_eq!(related_object.id, "meter_123");
+}
+
+#[tokio::test]
+async fn test_event_fetched_related_object_retains_context() {
+    let _t = TestHelper::set_up();
+    let curl_client_stub = CurlClientStub::new(|opts, url, _| {
+        let deleted = url.contains("/v1/products/prod_shared") && opts.method.as_deref() == Some("delete");
+
+        (stripe::util::php_json::encode(&json!({"id": "prod_shared", "object": "product", "deleted": deleted}).into()), 200, CaseInsensitiveArray::new())
+    });
+    ApiRequestor::set_http_client(curl_client_stub.clone());
+
+    let payload = stripe::util::php_json::encode(
+        &json!({
+            "id": "evt_123",
+            "object": "v2.core.event",
+            "type": "v1.product.updated",
+            "created": "2022-02-15T00:27:45.330Z",
+            "context": "acct_child",
+            "related_object": {
+                "id": "prod_shared",
+                "type": "product",
+                "url": "/v1/products/prod_shared",
+            },
+        })
+        .into(),
+    );
+    let client = client(json!({
+        "api_key": "sk_test_client",
+        "api_base": mock_url(),
+        "stripe_account": "acct_platform",
+        "stripe_context": "ctx_platform",
+    }));
+    let signature = WebhookSignature::generate_signature_header(&payload, WEBHOOK_SECRET, ());
+
+    let notification = client.parse_event_notification(&payload, &signature, WEBHOOK_SECRET, Webhook::DEFAULT_TOLERANCE).unwrap();
+    assert!(notification.is::<V1ProductUpdatedEventNotification>());
+    let notification = notification.downcast::<V1ProductUpdatedEventNotification>().unwrap();
+    let mut product: stripe::Product = notification.fetch_related_object().await.unwrap().unwrap();
+    product.delete((), ()).await.unwrap();
+
+    let requests = curl_client_stub.calls();
+    assert_eq!(2, requests.len());
+    for request in &requests {
+        assert_eq!(format!("{}/v1/products/prod_shared", mock_url()), request.abs_url);
+        assert!(contains(&request.opts.headers, "Authorization: Bearer sk_test_client"));
+        assert!(contains(&request.opts.headers, "Stripe-Context: acct_child"));
+        assert!(!contains(&request.opts.headers, "Stripe-Account: acct_platform"));
+    }
+}
+
 const PRODUCT_UPDATED_EVENT: &str = r#"{"id":"evt_123","object":"v2.core.event","type":"v1.product.updated","created":"2022-02-15T00:27:45.330Z","context":"acct_child","related_object":{"id":"prod_shared","type":"product","url":"/v1/products/prod_shared"}}"#;
 
 #[tokio::test]
@@ -1051,6 +1146,135 @@ async fn test_event_retrieved_directly_fetched_related_object_does_not_inherit_g
     }
 }
 
+/// PHP swaps the generated subclass for an anonymous one "with the same shape
+/// codegen produces"; here that is a notification class declared by the test.
+static SINGLETON_NOTIFICATION: EventNotificationMeta = EventNotificationMeta {
+    name: "class@anonymous",
+    lookup_type: None,
+    related_object_class: RelatedObjectClass::RelatedSingletonObject,
+};
+
+/// `RELATED_OBJECT_CLASS` is a class constant so that a notification for a
+/// singleton resource can declare its related object has no id. Swap the
+/// generated subclass for one with the same shape codegen produces and check
+/// the base constructor picks it up.
+#[test]
+fn test_related_object_class_override_selects_singleton_object() {
+    let _t = TestHelper::set_up();
+    let json: Value = json!({
+        "id": "evt_234",
+        "object": "v2.core.event",
+        "type": "v1.balance.available",
+        "created": "2022-02-15T00:27:45.330Z",
+        "livemode": false,
+        "related_object": {
+            "id": null,
+            "type": "balance",
+            "url": "/v1/balance",
+        },
+    })
+    .into();
+    let client = client(json!({"api_key": "sk_test_client", "api_base": mock_url()}));
+
+    let notification = EventNotification::new(&SINGLETON_NOTIFICATION, &json, &client).unwrap();
+
+    let related_object: &RelatedSingletonObject = match notification.any_related_object().unwrap() {
+        AnyRelatedObject::Singleton(related_object) => related_object,
+        AnyRelatedObject::Object(_) => panic!("expected a RelatedSingletonObject"),
+    };
+    assert_eq!(related_object.type_, "balance");
+    assert_eq!(related_object.url, "/v1/balance");
+
+    // the base class default is unaffected
+    assert_eq!(RelatedObjectClass::RelatedObject, EventNotification::RELATED_OBJECT_CLASS);
+}
+
+#[test]
+fn test_related_singleton_object_exposes_no_id() {
+    let related = RelatedSingletonObject::new(
+        &json!({
+            "type": "balance",
+            "url": "/v1/balance",
+        })
+        .into(),
+    );
+
+    assert_eq!(related.type_, "balance");
+    assert_eq!(related.url, "/v1/balance");
+    // An exhaustive destructuring: the struct has these two fields and no
+    // others (no `id`), or this would not compile.
+    let RelatedSingletonObject { type_: _, url: _ } = &related;
+    let debug = format!("{related:?}");
+    assert!(!debug.contains("id"), "{debug}");
+    assert!(debug.find("type_").unwrap() < debug.find("url").unwrap());
+}
+
+#[tokio::test]
+async fn test_parse_unknown_event_notification() {
+    let _t = TestHelper::set_up();
+    let json_event = json!({
+        "id": "evt_234",
+        "object": "v2.core.event",
+        "type": "imaginary",
+        "livemode": true,
+        "created": "2022-02-15T00:27:45.330Z",
+    });
+
+    let event_data = stripe::util::php_json::encode(&json_event.into());
+    let client = client(json!({"api_key": "sk_test_client", "api_base": mock_url(), "stripe_account": "acc_123"}));
+
+    let sig_header = WebhookSignature::generate_signature_header(&event_data, WEBHOOK_SECRET, ());
+    let event = client.parse_event_notification(&event_data, &sig_header, WEBHOOK_SECRET, Webhook::DEFAULT_TOLERANCE).unwrap();
+
+    assert_eq!(event.id, "evt_234");
+    assert_eq!(event.type_, "imaginary");
+    assert!(event.context.is_none());
+    assert_eq!(event.created, "2022-02-15T00:27:45.330Z");
+    assert_eq!(Value::Bool(true), event.livemode);
+
+    assert!(event.is::<UnknownEventNotification>());
+    let event = event.downcast::<UnknownEventNotification>().unwrap();
+    assert!(event.related_object().is_none());
+    assert!(event.fetch_related_object().await.unwrap().is_none());
+}
+
+#[test]
+fn test_event_notification_serialization_and_debug_output_omit_api_key() {
+    let _t = TestHelper::set_up();
+    let notification = parse_meter_event_notification("sk_test_notification_secret");
+
+    for (label, output) in notification_serialized_and_debug_outputs(&notification) {
+        assert!(!output.contains("sk_test_notification_secret"), "{label} contains the API key");
+    }
+    assert!(format!("{notification:?}").contains("evt_234"));
+}
+
+#[tokio::test]
+async fn test_unserialized_event_notification_keeps_fields_but_cannot_make_requests() {
+    let _t = TestHelper::set_up();
+    let serialized = serde_json::to_string(&parse_meter_event_notification("sk_test_notification_secret")).unwrap();
+    let restored: EventNotification = serde_json::from_str(&serialized).unwrap();
+
+    assert!(restored.is::<V1BillingMeterErrorReportTriggeredEventNotification>());
+    let restored = restored.downcast::<V1BillingMeterErrorReportTriggeredEventNotification>().unwrap();
+    assert_eq!(restored.id, "evt_234");
+    assert_eq!(restored.type_, "v1.billing.meter.error_report_triggered");
+    assert_eq!("acct_123", restored.context.as_ref().unwrap().to_string());
+    assert_eq!(restored.related_object().unwrap().url, "/v1/billing/meters/meter_123");
+
+    let fetch_event = restored.fetch_event().await.map(|_| ());
+    let fetch_related_object = restored.fetch_related_object().await.map(|_| ());
+    for (method, result) in [("fetchEvent", fetch_event), ("fetchRelatedObject", fetch_related_object)] {
+        match result {
+            Ok(()) => panic!("{method} should throw on a restored notification"),
+            Err(e) => {
+                assert!(e.is_api(ApiErrorKind::Authentication), "{method}: {e:?}");
+                assert!(e.message().contains("parseEventNotification()"));
+            }
+        }
+    }
+}
+
 /// The port of `serializedAndDebugOutputs` for a client: PHP's
 /// `serialize()`, `print_r()` and `var_dump()` become the serialized form
 /// and the `Debug` / `debug_info()` renderings.
@@ -1088,6 +1312,30 @@ fn test_unserializing_legacy_client_data_discards_api_key() {
 
     assert!(restored.get_api_key().is_none());
     assert_eq!(BaseStripeClient::DEFAULT_API_BASE, restored.get_api_base());
+}
+
+#[test]
+fn test_parse_event_notification_rejects_v1_payload() {
+    let _t = TestHelper::set_up();
+    let json_event = json!({
+        "id": "evt_234",
+        "object": "event",
+        "type": "charge.succeeded",
+        "data": {"object": {"id": "ch_123", "object": "charge"}},
+    });
+
+    let event_data = stripe::util::php_json::encode(&json_event.into());
+    let client = client(json!({"api_key": "sk_test_client", "api_base": mock_url(), "stripe_account": "acc_123"}));
+
+    let sig_header = WebhookSignature::generate_signature_header(&event_data, WEBHOOK_SECRET, ());
+
+    match client.parse_event_notification(&event_data, &sig_header, WEBHOOK_SECRET, Webhook::DEFAULT_TOLERANCE) {
+        Ok(_) => panic!("Expected UnexpectedValueException was not thrown"),
+        Err(e) => {
+            assert!(e.is_unexpected_value());
+            assert!(e.message().contains("constructEvent"));
+        }
+    }
 }
 
 #[tokio::test]
@@ -1215,4 +1463,44 @@ fn test_client_throws_for_null_retries_value() {
     let message = err.message();
     let at = message.find("max_network_retries").expect("message names max_network_retries");
     assert!(message[at..].contains("int"), "{message}");
+}
+
+fn parse_meter_event_notification(api_key: &str) -> EventNotification {
+    let payload = stripe::util::php_json::encode(
+        &json!({
+            "id": "evt_234",
+            "object": "v2.core.event",
+            "type": "v1.billing.meter.error_report_triggered",
+            "created": "2022-02-15T00:27:45.330Z",
+            "context": "acct_123",
+            "livemode": false,
+            "related_object": {
+                "id": "meter_123",
+                "type": "billing.meter",
+                "url": "/v1/billing/meters/meter_123",
+            },
+        })
+        .into(),
+    );
+    let client = StripeClient::new(json!({"api_key": api_key, "api_base": mock_url()})).unwrap();
+    let sig_header = WebhookSignature::generate_signature_header(&payload, WEBHOOK_SECRET, ());
+
+    client.parse_event_notification(&payload, &sig_header, WEBHOOK_SECRET, Webhook::DEFAULT_TOLERANCE).unwrap()
+}
+
+/// The port of `serializedAndDebugOutputs` for a notification: PHP's
+/// `serialize()` is the serde serialization (and the `serialize()` data it
+/// writes), `print_r()` and `var_dump()` are the `Debug` renderings, of the
+/// notification and of its typed form.
+fn notification_serialized_and_debug_outputs(notification: &EventNotification) -> Vec<(&'static str, String)> {
+    let typed = notification.clone().downcast::<V1BillingMeterErrorReportTriggeredEventNotification>().unwrap();
+    vec![
+        ("serialize", serde_json::to_string(notification).unwrap()),
+        ("serialize (typed)", serde_json::to_string(&typed).unwrap()),
+        ("serialize data", format!("{:?}", notification.serialize())),
+        ("serialized form", format!("{:?}", notification.to_serialized_form())),
+        ("print_r", format!("{notification:?}")),
+        ("var_dump", format!("{notification:#?}")),
+        ("print_r (typed)", format!("{typed:?}")),
+    ]
 }

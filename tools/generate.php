@@ -12,6 +12,13 @@
  *                   constants, API methods)
  *   services/       every service and service factory, `StripeClient` accessors
  *   object_types.rs the `ObjectTypes` / `EventTypes` lookup tables
+ *   event_notification_types.rs   the `EventNotificationTypes` lookup table
+ *   event_notification_handler.rs the `on_*` registration methods of
+ *                   `AbstractEventNotificationHandler`
+ *
+ * The event notification classes (`Stripe\Events\*EventNotification`, which
+ * are not `StripeObject`s) are written into `resources/events/` next to the
+ * event classes.
  *   MANIFEST.txt    what was generated, what must be hand-written in
  *                   `src/resources_ext/` and `src/service/ext.rs`, and what
  *                   was skipped
@@ -260,6 +267,7 @@ sort($allClasses, SORT_STRING);
 $resources = [];
 $services = [];
 $factories = [];
+$notifications = [];
 $outOfScope = [];
 foreach ($allClasses as $cls) {
     if (!class_exists($cls)) {
@@ -280,6 +288,15 @@ foreach ($allClasses as $cls) {
         } elseif ($rc->isSubclassOf('Stripe\Service\AbstractService')) {
             $services[$cls] = $rc;
         }
+    } elseif ($rc->isSubclassOf('Stripe\V2\Core\EventNotification')) {
+        if (!str_starts_with($cls, 'Stripe\Events\\')) {
+            fwrite(STDERR, "event notification class outside Stripe\\Events: {$cls}\n");
+            exit(1);
+        }
+        $notifications[$cls] = $rc;
+    } elseif ('Stripe\V2\Core\EventNotification' === $cls) {
+        // ported by hand: src/v2/event_notification.rs
+        continue;
     } elseif (str_starts_with($cls, 'Stripe\Events\\') || str_starts_with($cls, 'Stripe\EventData\\') || str_starts_with($cls, 'Stripe\V2\\')) {
         $outOfScope[] = $cls;
     }
@@ -735,6 +752,67 @@ foreach ($resources as $cls => $rc) {
     $ns = implode('/', array_map('snake', nsParts($cls)));
     $byNs[$ns] = ($byNs[$ns] ?? '') . "\n" . generateResource($cls, $rc);
 }
+// ---------------------------------------------------------------- event notifications
+
+/**
+ * One `Stripe\Events\*EventNotification` class: an `event_notification_class!`
+ * invocation (see src/v2/event_notification.rs).
+ */
+function generateNotification($cls, ReflectionClass $rc)
+{
+    $short = shortName($cls);
+    $lookup = $rc->hasConstant('LOOKUP_TYPE') ? 'Some(' . rstr($rc->getConstant('LOOKUP_TYPE')) . ')' : 'None';
+
+    // fetchEvent(): typed by the override's `@return`, the base class' type otherwise.
+    $eventClass = 'Stripe\V2\Core\Event';
+    $m = $rc->getMethod('fetchEvent');
+    if ($m->getDeclaringClass()->getName() === $cls) {
+        [, $body] = methodSource($m);
+        $eventClass = resolveClass((string) docReturn($m->getDocComment()), $cls);
+        if ('return parent::fetchEvent();' !== $body || null === $eventClass) {
+            fwrite(STDERR, "unexpected fetchEvent() in {$cls}\n");
+            exit(1);
+        }
+    }
+
+    // fetchRelatedObject() is protected on the base class and re-exposed by
+    // the classes that have a related object.
+    $relatedClass = shortName($rc->getConstant('RELATED_OBJECT_CLASS'));
+    if (!in_array($relatedClass, ['RelatedObject', 'RelatedSingletonObject'], true)) {
+        fwrite(STDERR, "unexpected RELATED_OBJECT_CLASS in {$cls}\n");
+        exit(1);
+    }
+    $related = '';
+    $m = $rc->getMethod('fetchRelatedObject');
+    $exposed = $m->isPublic() && $m->getDeclaringClass()->getName() === $cls;
+    $property = $rc->hasProperty('related_object') && $rc->getProperty('related_object')->isPublic();
+    if ($exposed !== $property || (!$exposed && 'RelatedObject' !== $relatedClass)) {
+        fwrite(STDERR, "inconsistent related object declarations in {$cls}\n");
+        exit(1);
+    }
+    if ($exposed) {
+        [, $body] = methodSource($m);
+        if ('return parent::fetchRelatedObject();' !== $body) {
+            fwrite(STDERR, "unexpected fetchRelatedObject() in {$cls}\n");
+            exit(1);
+        }
+        $related = ",\n    related: {$relatedClass} => " . rustType(docReturn($m->getDocComment()), $cls);
+    }
+
+    $doc = docLines($rc->getDocComment(), '    ');
+    if ('' === $doc || str_starts_with($doc, '    /// @')) {
+        $doc = '    /// Notification of a `' . $rc->getConstant('LOOKUP_TYPE') . "` event.\n";
+    }
+
+    return "crate::event_notification_class!(\n    /// Class of `{$cls}`.\n    ///\n{$doc}    {$short}, " . rstr(rustClassName($cls)) . ",\n    lookup: {$lookup},\n    event: " . rustTypePath($eventClass) . "{$related}\n);\n";
+}
+
+foreach ($notifications as $cls => $rc) {
+    $byNs['events'] = ($byNs['events'] ?? '') . "\n" . generateNotification($cls, $rc);
+}
+// `Stripe\V2\Core\EventNotification` is hand-written.
+$byNs['v2/core'] = ($byNs['v2/core'] ?? '') . "\npub use crate::v2::event_notification::EventNotification;\n";
+
 $resourceImports = <<<'RS'
 #![allow(unused_imports)]
 use crate::api_resource;
@@ -894,12 +972,55 @@ $ot .= $emitMap('v2_event_mapping', '`EventTypes::v2EventMapping`: v2 event `typ
 $ot .= "/// The class of `Stripe\\V2\\Core\\Event`.\npub fn v2_core_event_class() -> &'static ClassMeta {\n    &" . rustStaticPath('Stripe\V2\Core\Event') . "\n}\n";
 writeFile($OUT . '/object_types.rs', $ot);
 
-writeFile($OUT . '/mod.rs', HEADER . "\n//! Code generated from the stripe-php sources by `tools/generate.php`.\n#![allow(non_upper_case_globals, clippy::too_many_arguments, clippy::module_inception, clippy::new_ret_no_self)]\n#![allow(rustdoc::bare_urls, rustdoc::broken_intra_doc_links, rustdoc::invalid_html_tags)]\n\npub mod object_types;\npub mod resources;\npub mod services;\n");
+// ---------------------------------------------------------------- event notification types and handler methods
+
+$nt = HEADER . "\n//! Port of `Stripe\\Util\\EventNotificationTypes`.\n\nuse crate::v2::event_notification::{EventNotificationClass, EventNotificationMeta};\n\n";
+$nt .= "/// `EventNotificationTypes::v2EventMapping`: v2 event `type` to notification class.\npub fn v2_event_mapping(event_type: &str) -> Option<&'static EventNotificationMeta> {\n    Some(match event_type {\n";
+$mapped = [];
+foreach (Stripe\Util\EventNotificationTypes::v2EventMapping as $type => $class) {
+    if (!isset($notifications[$class]) || $type !== $class::LOOKUP_TYPE) {
+        fwrite(STDERR, "unexpected EventNotificationTypes entry: {$type}\n");
+        exit(1);
+    }
+    $mapped[$class] = true;
+    $nt .= '        ' . rstr($type) . ' => ' . rustTypePath($class) . "::CLASS,\n";
+}
+$nt .= "        _ => return None,\n    })\n}\n";
+writeFile($OUT . '/event_notification_types.rs', $nt);
+
+// AbstractEventNotificationHandler::on*(): `$this->register('<type>', $handler);`
+$hm = HEADER . "\n//! The per-event-type registration methods of `Stripe\\AbstractEventNotificationHandler`.\n\ncrate::event_notification_handler_methods! {\n";
+$handlerRc = new ReflectionClass('Stripe\AbstractEventNotificationHandler');
+$handlerMethods = array_filter($handlerRc->getMethods(ReflectionMethod::IS_PUBLIC), static fn ($m) => (bool) preg_match('/^on[A-Z0-9]/', $m->getName()));
+usort($handlerMethods, static fn ($a, $b) => strcmp($a->getName(), $b->getName()));
+$handled = [];
+foreach ($handlerMethods as $m) {
+    [, $body] = methodSource($m);
+    if (!preg_match('#^\$this->register\(\'([^\']+)\', \$handler\);$#', $body, $mm)) {
+        fwrite(STDERR, "unexpected body in AbstractEventNotificationHandler::{$m->getName()}\n");
+        exit(1);
+    }
+    $class = null;
+    if (preg_match('/@param callable\(Events\\\\(\w+), StripeClient\): void \$handler/', (string) $m->getDocComment(), $dm)) {
+        $class = 'Stripe\Events\\' . $dm[1];
+    }
+    if (null === $class || !isset($notifications[$class]) || $class::LOOKUP_TYPE !== $mm[1]) {
+        fwrite(STDERR, "cannot determine the notification class of AbstractEventNotificationHandler::{$m->getName()}\n");
+        exit(1);
+    }
+    $handled[$class] = true;
+    $hm .= docLines($m->getDocComment(), '    ') . '    ' . ident($m->getName()) . ', ' . rstr($mm[1]) . ', ' . rustTypePath($class) . ";\n";
+}
+$hm .= "}\n";
+writeFile($OUT . '/event_notification_handler.rs', $hm);
+
+writeFile($OUT . '/mod.rs', HEADER . "\n//! Code generated from the stripe-php sources by `tools/generate.php`.\n#![allow(non_upper_case_globals, clippy::too_many_arguments, clippy::module_inception, clippy::new_ret_no_self)]\n#![allow(rustdoc::bare_urls, rustdoc::broken_intra_doc_links, rustdoc::invalid_html_tags)]\n\npub mod event_notification_handler;\npub mod event_notification_types;\npub mod object_types;\npub mod resources;\npub mod services;\n");
 
 // ---------------------------------------------------------------- manifest
 
 $man = "Generated by tools/generate.php from stripe-php. Do not edit by hand.\n\n";
 $man .= 'resources: ' . count($resources) . "\nservices: " . count($services) . "\nservice factories: " . count($factories) . "\n";
+$man .= 'event notification classes: ' . count($notifications) . ' (' . count($mapped) . ' in EventNotificationTypes, ' . count($handled) . " with a handler registration method)\n";
 $man .= "\n[hand-written] items the generated code expects in src/resources_ext/ and src/service/ext.rs:\n";
 foreach ($manifest['ext'] as $l) {
     $man .= "  {$l}\n";

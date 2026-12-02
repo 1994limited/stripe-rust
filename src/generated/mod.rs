@@ -4,6 +4,8 @@
 #![allow(non_upper_case_globals, clippy::too_many_arguments, clippy::module_inception, clippy::new_ret_no_self)]
 #![allow(rustdoc::bare_urls, rustdoc::broken_intra_doc_links, rustdoc::invalid_html_tags)]
 
+pub mod event_notification_handler;
+pub mod event_notification_types;
 pub mod object_types;
 pub mod resources;
 pub mod services;

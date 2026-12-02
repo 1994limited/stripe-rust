@@ -1,15 +1,15 @@
 //! Port of `Stripe\BaseStripeClient`.
-//!
-//! Not ported yet (they depend on the event-notification code):
-//! `parseEventNotification`, `parseEventNotificationWithoutVerification`,
-//! `notificationHandler` and `notificationHandlerWithoutVerification`.
 
 use crate::api_requestor::ApiRequestor;
 use crate::api_response::ApiResponse;
 use crate::error::{ApiErrorKind, Error, Result};
 use crate::http_client::ReadBodyChunk;
+use crate::abstract_event_notification_handler::HandlerResult;
 use crate::stripe_context::StripeContext;
+use crate::stripe_event_notification_handler::{StripeEventNotificationHandler, StripeEventNotificationHandlerWithoutVerification};
 use crate::stripe_object::StripeObject;
+use crate::unhandled_notification_details::UnhandledNotificationDetails;
+use crate::v2::event_notification::EventNotification;
 use crate::util::agent_plugin_hint::AgentPluginHint;
 use crate::util::request_options::{Opts, RequestOptions};
 use crate::util::{api_version, util};
@@ -708,6 +708,75 @@ impl BaseStripeClient {
     /// or is a v2 thin event.
     pub fn construct_event_without_verification(&self, payload: impl AsRef<[u8]>) -> Result<StripeObject> {
         crate::webhook::Webhook::construct_event_without_verification(payload)
+    }
+
+    /// Returns a [thin event notification](https://docs.stripe.com/event-destinations#thin-payload)
+    /// (of the class registered for its `type`, e.g.
+    /// `stripe::events::V1BillingMeterErrorReportTriggeredEventNotification`)
+    /// using the provided JSON payload. Returns an
+    /// `Error::UnexpectedValue` if the payload is not valid JSON or is a v1
+    /// event, and an `Error::SignatureVerification` if the signature
+    /// verification fails for any reason. To work with a webhook that has
+    /// already been verified (i.e. one from a cloud provider, an
+    /// asynchronous queue, or during testing), see
+    /// [`parse_event_notification_without_verification`](Self::parse_event_notification_without_verification).
+    ///
+    /// * `payload` — the payload sent by Stripe
+    /// * `sig_header` — the contents of the signature header sent by Stripe
+    /// * `secret` — secret used to generate the signature
+    /// * `tolerance` — maximum difference allowed between the header's
+    ///   timestamp and the current time (PHP's default is
+    ///   [`Webhook::DEFAULT_TOLERANCE`](crate::Webhook::DEFAULT_TOLERANCE),
+    ///   300 seconds)
+    pub fn parse_event_notification(&self, payload: impl AsRef<[u8]>, sig_header: impl AsRef<[u8]>, secret: impl crate::stripe::IntoOptString, tolerance: i64) -> Result<EventNotification> {
+        let payload = payload.as_ref();
+        crate::webhook_signature::WebhookSignature::verify_header(payload, sig_header, secret, Some(tolerance))?;
+
+        EventNotification::from_json(util::utf8_bytes(payload), self)
+    }
+
+    /// Constructs a [thin event notification](https://docs.stripe.com/event-destinations#thin-payload)
+    /// from an incoming webhook without first verifying its authenticity.
+    /// Should be used after calling
+    /// [`WebhookSignature::verify_header`](crate::WebhookSignature::verify_header)
+    /// or with input from a trusted source (such as an
+    /// [AWS EventBridge](https://docs.stripe.com/event-destinations/eventbridge)
+    /// or [Azure Event Grid](https://docs.stripe.com/event-destinations/eventgrid)
+    /// payload). Or, to verify & parse in a single call, use
+    /// [`parse_event_notification`](Self::parse_event_notification) instead.
+    ///
+    /// Fails with `Error::UnexpectedValue` if the payload is not valid JSON
+    /// or is a v1 event.
+    pub fn parse_event_notification_without_verification(&self, payload: impl AsRef<[u8]>) -> Result<EventNotification> {
+        EventNotification::from_json(crate::webhook::Webhook::maybe_extract_from_cloud_provider_envelope(payload)?, self)
+    }
+
+    /// Creates a new [`StripeEventNotificationHandler`] associated with this
+    /// client.
+    ///
+    /// * `webhook_secret` — the webhook secret to use for verifying incoming
+    ///   webhook signatures
+    /// * `fallback_callback` — a function to call if no other handler
+    ///   processes an event notification
+    pub fn notification_handler<F, Fut>(&self, webhook_secret: &str, fallback_callback: F) -> Result<StripeEventNotificationHandler>
+    where
+        F: Fn(EventNotification, crate::StripeClient, UnhandledNotificationDetails) -> Fut + Send + Sync + 'static,
+        Fut: std::future::Future<Output = HandlerResult> + Send + 'static,
+    {
+        StripeEventNotificationHandler::new(self, webhook_secret, fallback_callback)
+    }
+
+    /// Creates a handler that processes events without webhook signature
+    /// verification. Intended for pre-authenticated channels like AWS
+    /// EventBridge or Azure Event Grid.
+    ///
+    /// * `fallback_callback` — a callback that's invoked for unhandled events
+    pub fn notification_handler_without_verification<F, Fut>(&self, fallback_callback: F) -> StripeEventNotificationHandlerWithoutVerification
+    where
+        F: Fn(EventNotification, crate::StripeClient, UnhandledNotificationDetails) -> Fut + Send + Sync + 'static,
+        Fut: std::future::Future<Output = HandlerResult> + Send + 'static,
+    {
+        StripeEventNotificationHandler::without_verification(self, fallback_callback)
     }
 }
 

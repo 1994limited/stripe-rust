@@ -7,6 +7,7 @@
 
 use indexmap::IndexMap;
 use stripe::base_stripe_client::{ClientConfig, StripeContextSetting};
+use stripe::v2::core::EventNotification;
 use stripe::{Map, RequestOptions, StripeClient, StripeContext, Value, json};
 
 /// `['stripe_context' => $context]`.
@@ -58,6 +59,50 @@ fn test_stripe_client_with_null_context() {
 fn test_stripe_client_rejects_invalid_context() {
     let err = StripeClient::new(json!({"api_key": "sk_test_123", "stripe_context": 123})).unwrap_err();
     assert!(err.is_invalid_argument());
+}
+
+#[test]
+fn test_event_notification_parsing() {
+    let payload = r#"{"id":"evt_123","type":"test.event","created":"2023-01-01T00:00:00Z","livemode":false,"context":"a/b/c"}"#;
+    let client = StripeClient::new(json!({"api_key": "sk_test_123"})).unwrap();
+
+    let notification = EventNotification::from_json(payload, &client).unwrap();
+
+    let context: &StripeContext = notification.context.as_ref().unwrap();
+    assert_eq!(["a", "b", "c"], context.get_segments());
+    assert_eq!("a/b/c", context.to_string());
+}
+
+#[test]
+fn test_event_notification_no_context() {
+    let payload = r#"{"id":"evt_123","type":"test.event","created":"2023-01-01T00:00:00Z","livemode":false}"#;
+    let client = StripeClient::new(json!({"api_key": "sk_test_123"})).unwrap();
+
+    let notification = EventNotification::from_json(payload, &client).unwrap();
+
+    assert!(notification.context.is_none());
+}
+
+#[test]
+fn test_event_notification_empty_context() {
+    let payload = r#"{"id":"evt_123","type":"test.event","created":"2023-01-01T00:00:00Z","livemode":false,"context":""}"#;
+    let client = StripeClient::new(json!({"api_key": "sk_test_123"})).unwrap();
+
+    let notification = EventNotification::from_json(payload, &client).unwrap();
+
+    let context: &StripeContext = notification.context.as_ref().unwrap();
+    assert!(context.get_segments().is_empty());
+    assert_eq!("", context.to_string());
+}
+
+#[test]
+fn test_event_notification_null_context() {
+    let payload = r#"{"id":"evt_123","type":"test.event","created":"2023-01-01T00:00:00Z","livemode":false,"context":null}"#;
+    let client = StripeClient::new(json!({"api_key": "sk_test_123"})).unwrap();
+
+    let notification = EventNotification::from_json(payload, &client).unwrap();
+
+    assert!(notification.context.is_none());
 }
 
 #[test]

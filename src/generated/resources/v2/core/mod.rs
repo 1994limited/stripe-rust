@@ -141,3 +141,5 @@ impl EventDestination {
     pub const TYPE_WEBHOOK_ENDPOINT: &'static str = "webhook_endpoint";
     crate::api_resource_methods!();
 }
+
+pub use crate::v2::event_notification::EventNotification;

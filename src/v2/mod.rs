@@ -2,6 +2,7 @@
 
 pub mod collection;
 pub mod deleted_object;
+pub mod event_notification;
 pub mod search_result;
 
 pub use collection::Collection;

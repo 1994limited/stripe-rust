@@ -4,6 +4,7 @@ pub mod agent_plugin_hint;
 pub mod api_version;
 pub mod case_insensitive_array;
 pub mod default_logger;
+pub mod event_notification_types;
 pub mod int64;
 pub mod logger_interface;
 pub mod php_json;

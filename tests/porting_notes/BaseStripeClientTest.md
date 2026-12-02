@@ -1,6 +1,6 @@
 # tests/Stripe/BaseStripeClientTest.php -> tests/base_stripe_client_test.rs
 
-60 of the 68 PHP tests are ported; 8 are blocked on code that is not ported yet (see the end).
+All 68 PHP tests are ported.
 
 Throughout:
 
@@ -27,14 +27,10 @@ Per test:
 - `testClientSerializationAndDebugOutputOmitApiKey`: there is no `serialize()`, `print_r()` or `var_dump()`. The outputs checked for the key are the `Debug` rendering of `client.serialize()` (the port of `__serialize`) and of `client.to_serialized_form()`, `{:?}` and `{:#?}` of the client, and the JSON of `client.debug_info()` (the port of `__debugInfo`). `unserialize(serialize($client))` is `client.to_serialized_form()`.
 - `testUnserializingLegacyClientDataDiscardsApiKey`: PHP hand-builds a legacy `O:...` serialization string with the key in `config`. The port passes the same two properties (a config holding the key, default request options) to `StripeClient::unserialize` (the port of `__unserialize`); `assertInstanceOf(StripeClient::class, ...)` is the static return type.
 - `testClientThrowsForNullRetriesValue`: the regex `/max_network_retries.*int/` is a `find` + `contains` on the message.
-
-Not ported, blocked: `BaseStripeClient::parseEventNotification()` and the event-notification classes (`Stripe\V2\Core\EventNotification`, `Stripe\Events\*EventNotification`, `Stripe\RelatedObject`, `Stripe\RelatedSingletonObject`) do not exist in the Rust crate yet.
-
-- `testParseEventNotification`
-- `testEventFetchedRelatedObjectRetainsContext`
-- `testRelatedObjectClassOverrideSelectsSingletonObject`
-- `testRelatedSingletonObjectExposesNoId`
-- `testParseUnknownEventNotification`
-- `testEventNotificationSerializationAndDebugOutputOmitApiKey`
-- `testUnserializedEventNotificationKeepsFieldsButCannotMakeRequests`
-- `testParseEventNotificationRejectsV1Payload`
+- `testParseEventNotification`, `testParseUnknownEventNotification`, `testParseEventNotificationRejectsV1Payload`: `WebhookTest::SECRET` is the local `WEBHOOK_SECRET`; the optional `$timestamp` / `$tolerance` arguments are passed explicitly (`()` and `Webhook::DEFAULT_TOLERANCE`). Notification fields are `Value`s read as fields (`event.id`, `event.type_`); `assertInstanceOf(X::class, $event)` is `event.is::<X>()`, and the `@var X $event` narrowing that follows is `event.downcast::<X>().unwrap()`. `$event->related_object` is the typed notification's `related_object()` (`assertInstanceOf(RelatedObject::class, ...)` is its return type, `Option<&RelatedObject>`).
+- `testEventFetchedRelatedObjectRetainsContext`: `fetchRelatedObject()` returns `Result<Option<Product>>` (PHP returns `null` when the payload has no related object), hence the second `unwrap()`.
+- `testRelatedObjectClassOverrideSelectsSingletonObject`: PHP declares an anonymous `EventNotification` subclass overriding `RELATED_OBJECT_CLASS` and re-declaring `$related_object` as public. A notification class is an `EventNotificationMeta` here, so the test declares one (`related_object_class: RelatedObjectClass::RelatedSingletonObject`) and instantiates it with `EventNotification::new(class, json, client)`, the port of the PHP constructor. The (otherwise protected) `$related_object` is read with `any_related_object()`; `assertInstanceOf(RelatedSingletonObject::class, ...)` is matching its `AnyRelatedObject::Singleton` variant. `EventNotification::RELATED_OBJECT_CLASS` is a `RelatedObjectClass` value instead of a class name.
+- `testRelatedSingletonObjectExposesNoId`: `property_exists($related, 'id')` and `array_keys(get_object_vars($related))` have no runtime counterpart: a struct's fields are fixed at compile time. The port destructures the struct exhaustively (`let RelatedSingletonObject { type_: _, url: _ } = &related;` does not compile if there is any other field) and additionally checks that the `Debug` output has no `id` and lists `type_` before `url`.
+- `testParseUnknownEventNotification`: `assertNull($event->related_object)` / `assertNull($event->fetchRelatedObject())` are `is_none()` on `related_object()` and on the `Ok` value of `fetch_related_object().await`.
+- `testEventNotificationSerializationAndDebugOutputOmitApiKey`: there is no `serialize()`, `print_r()` or `var_dump()`. The outputs checked for the key are the serde JSON serialization of the notification and of its typed form (the Rust counterpart of `serialize()`), the `Debug` rendering of `notification.serialize()` (the port of `__serialize`) and of `notification.to_serialized_form()`, and `{:?}` / `{:#?}` of the notification and `{:?}` of its typed form (the port of `__debugInfo`). `print_r` containing `evt_234` is `{:?}` containing it.
+- `testUnserializedEventNotificationKeepsFieldsButCannotMakeRequests`: `unserialize(serialize($notification))` is a serde round trip through a JSON string (`serde_json::to_string` / `serde_json::from_str::<EventNotification>`, the latter being the port of `__unserialize`). Calling the two methods by name in a loop (`$restored->{$method}()`) is two explicit calls whose results are checked in the same loop; `catch (AuthenticationException $e)` is `is_api(ApiErrorKind::Authentication)`.

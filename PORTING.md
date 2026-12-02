@@ -22,6 +22,8 @@ by porting stripe-php's own PHPUnit suite. Read this before touching code.
 | `HttpClient\ClientInterface`, `CurlClient` | `http_client::ClientInterface` (async trait), `http_client::ReqwestClient`. |
 | `ApiRequestor`, `ApiResource`, `ApiOperations\*` | `src/api_requestor.rs`, `src/api_resource.rs` (free functions over `StripeObject` + `ClassMeta`; resource types expose them as inherent methods). |
 | `BaseStripeClient` / `StripeClient` | `BaseStripeClient` / `StripeClient` (derefs to the base client). |
+| `V2\Core\EventNotification` and the `Events\*EventNotification` subclasses (not `StripeObject`s) | one concrete `stripe::v2::core::EventNotification` (public fields; `src/v2/event_notification.rs`) carrying its class, plus a typed wrapper per subclass (`stripe::events::V1…EventNotification`, generated, `Deref`s to the base) with the typed `fetch_event()` / `fetch_related_object()`. `notification.is::<T>()` is `instanceof`, `notification.downcast::<T>()` narrows. |
+| `StripeEventNotificationHandler` (+ `…WithoutVerification`) | same names; both deref to `AbstractEventNotificationHandler`, which has the generated `on_<event>` methods. Callbacks are async closures returning `HandlerResult`; `handle()` is async. |
 
 Everything that does I/O is `async` (Tokio). There is no blocking API.
 

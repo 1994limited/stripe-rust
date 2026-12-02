@@ -977,6 +977,40 @@ async fn test_raw_request_rejects_hostile_path_without_issuing_request() {
 }
 
 #[tokio::test]
+async fn test_fetch_related_object_rejects_hostile_url_without_issuing_request() {
+    let t = TestHelper::set_up();
+    ApiRequestor::set_http_client(t.client_mock.clone());
+
+    let client = StripeClient::new(json!({"api_key": "sk_test_123"})).unwrap();
+    let payload = stripe::util::php_json::encode(
+        &json!({
+            "id": "evt_123",
+            "object": "v2.core.event",
+            "type": "v2.core.account.created",
+            "created": "2026-01-01T00:00:00Z",
+            "related_object": {
+                "id": "acct_123",
+                "type": "account",
+                "url": "@evil.example/v1/leak",
+            },
+        })
+        .into(),
+    );
+    let secret = "whsec_test_secret";
+    let sig_header = stripe::WebhookSignature::generate_signature_header(&payload, secret, ());
+
+    let notification = client.parse_event_notification(&payload, &sig_header, secret, stripe::Webhook::DEFAULT_TOLERANCE).unwrap();
+    // fetch_related_object() is not exposed by the base notification; each
+    // generated notification class that has a related object exposes it.
+    assert!(notification.is::<stripe::events::V2CoreAccountCreatedEventNotification>());
+    let notification = notification.downcast::<stripe::events::V2CoreAccountCreatedEventNotification>().unwrap();
+
+    let err = notification.fetch_related_object().await.unwrap_err();
+    assert!(err.is_invalid_argument());
+    assert_eq!(0, *t.client_mock.calls.lock().unwrap());
+}
+
+#[tokio::test]
 async fn test_auto_paging_iterator_rejects_hostile_next_page_url_without_issuing_request() {
     let t = TestHelper::set_up();
     ApiRequestor::set_http_client(t.client_mock.clone());
