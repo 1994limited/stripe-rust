@@ -283,13 +283,11 @@ impl Value {
     }
 }
 
-/// Formats a float the way PHP's string conversion does for common cases.
+/// Formats a float exactly as PHP's `(string)` cast does (14 significant
+/// digits, exponent form such as `1.0E+15` outside the fixed-point range).
+/// This is what ends up in form bodies and query strings.
 pub fn format_php_float(f: f64) -> String {
-    if f.is_finite() && f == f.trunc() && f.abs() < 1e15 {
-        format!("{}", f as i64)
-    } else {
-        format!("{}", f)
-    }
+    crate::util::int64::php_float_to_string(f).0
 }
 
 impl fmt::Debug for Value {

@@ -96,7 +96,7 @@ impl WebhookSignature {
 
         // Check if timestamp is within tolerance
         if let Some(tolerance) = tolerance {
-            if tolerance > 0 && (Self::time() - timestamp).abs() > tolerance {
+            if tolerance > 0 && Self::time().saturating_sub(timestamp).unsigned_abs() > tolerance.unsigned_abs() {
                 return Err(fail("Timestamp outside the tolerance zone"));
             }
         }

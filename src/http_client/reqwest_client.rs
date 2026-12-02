@@ -101,7 +101,7 @@ impl RequestBody {
 ///
 /// The first group of fields can be given as default options. The second
 /// group is filled in (overridden) by request construction, as in PHP.
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Default, PartialEq)]
 pub struct ReqwestOptions {
     /// `CURLOPT_PROXY`, e.g. `localhost:80` or `http://proxy:3128`.
     pub proxy: Option<String>,
@@ -131,6 +131,42 @@ pub struct ReqwestOptions {
     pub ca_info: Option<String>,
     /// `CURLOPT_SSL_VERIFYPEER` (`true` when unset).
     pub ssl_verify_peer: Option<bool>,
+}
+
+/// Prints the `Authorization` header redacted, so a logged request never
+/// carries the API key.
+impl std::fmt::Debug for ReqwestOptions {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let headers: Vec<String> = self
+            .headers
+            .iter()
+            .map(|h| match h.split_once(':') {
+                Some((name, value)) if name.trim().eq_ignore_ascii_case("authorization") => {
+                    let value = value.trim();
+                    let redacted = match value.split_once(' ') {
+                        Some((scheme, key)) => format!("{scheme} {}", crate::util::request_options::RequestOptions::redact_api_key(Some(key))),
+                        None => crate::util::request_options::RequestOptions::redact_api_key(Some(value)),
+                    };
+                    format!("{}: {redacted}", name.trim())
+                }
+                _ => h.clone(),
+            })
+            .collect();
+        f.debug_struct("ReqwestOptions")
+            .field("proxy", &self.proxy)
+            .field("ssl_version", &self.ssl_version)
+            .field("ip_resolve", &self.ip_resolve)
+            .field("http_version", &self.http_version)
+            .field("method", &self.method)
+            .field("url", &self.url)
+            .field("headers", &headers)
+            .field("body", &self.body)
+            .field("connect_timeout", &self.connect_timeout)
+            .field("timeout", &self.timeout)
+            .field("ca_info", &self.ca_info)
+            .field("ssl_verify_peer", &self.ssl_verify_peer)
+            .finish()
+    }
 }
 
 /// The `defaultOptions` callable: receives
@@ -652,6 +688,9 @@ impl ReqwestClient {
             if parts.is_some() && name.eq_ignore_ascii_case("content-type") {
                 continue;
             }
+            // Header values are sent as raw bytes, as curl does, so UTF-8
+            // (an app name, an idempotency key) is not rejected.
+            let value = reqwest::header::HeaderValue::from_bytes(value.as_bytes()).map_err(|e| TransportError { errno: 3, message: format!("invalid value for header {name}: {e}") })?;
             req = req.header(name, value);
         }
         if let Some(parts) = parts {
@@ -661,15 +700,20 @@ impl ReqwestClient {
                     PartData::Text(s) => form = form.text(k.clone(), s.clone()),
                     PartData::File { bytes, file_name, mime_type } => {
                         let mut p = reqwest::multipart::Part::bytes(bytes.clone()).file_name(file_name.clone());
-                        if let Some(m) = mime_type {
-                            p = p.mime_str(m).map_err(|e| Self::transport_error(&e))?;
-                        }
+                        // curl labels a file part without an explicit type this way.
+                        let m = mime_type.as_deref().unwrap_or("application/octet-stream");
+                        p = p.mime_str(m).map_err(|e| Self::transport_error(&e))?;
                         form = form.part(k.clone(), p);
                     }
                 }
             }
             req = req.multipart(form);
         } else if let RequestBody::Text(body) = &opts.body {
+            if body.is_empty() && opts.method.as_deref() == Some("post") {
+                // curl sends `Content-Length: 0` for a body-less POST;
+                // without it some HTTP/1.1 intermediaries answer 411.
+                req = req.header(reqwest::header::CONTENT_LENGTH, "0");
+            }
             req = req.body(body.clone());
         }
         req.send().await.map_err(|e| Self::transport_error(&e))

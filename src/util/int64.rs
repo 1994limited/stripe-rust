@@ -308,7 +308,7 @@ pub(crate) fn php_numeric_string_to_int(s: &str) -> Option<i64> {
 
 /// PHP's `(string) $float` with the default `precision` of 14 significant
 /// digits. Returns the string and whether it is in exponent notation.
-fn php_float_to_string(value: f64) -> (String, bool) {
+pub(crate) fn php_float_to_string(value: f64) -> (String, bool) {
     if value.is_nan() {
         return ("NAN".to_string(), false);
     }

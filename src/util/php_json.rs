@@ -85,15 +85,37 @@ fn write_value(out: &mut String, v: &Value, pretty: bool, level: usize) {
     }
 }
 
+/// PHP's `json_encode` float format (`serialize_precision = -1`): the
+/// shortest digits that round-trip, integral values without a fraction, and
+/// exponent form (`1.0e+17`, `1.5e-7`) outside the fixed-point range.
 fn format_float(f: f64) -> String {
     if !f.is_finite() {
         return "0".to_string();
     }
-    if f == f.trunc() && f.abs() < 1e15 {
-        format!("{:.1}", f)
-    } else {
-        format!("{}", f)
+    if f == 0.0 {
+        return if f.is_sign_negative() { "-0".to_string() } else { "0".to_string() };
     }
+    let sign = if f < 0.0 { "-" } else { "" };
+    let formatted = format!("{:e}", f.abs());
+    let (mantissa, exponent) = formatted.split_once('e').unwrap_or((&formatted, "0"));
+    let exponent: i32 = exponent.parse().unwrap_or(0);
+    let digits: String = mantissa.chars().filter(char::is_ascii_digit).collect();
+    let decpt = exponent + 1;
+
+    if !(-3..=17).contains(&decpt) {
+        let (first, rest) = digits.split_at(1);
+        let rest = if rest.is_empty() { "0" } else { rest };
+        let exp_sign = if exponent < 0 { '-' } else { '+' };
+        return format!("{sign}{first}.{rest}e{exp_sign}{}", exponent.abs());
+    }
+    let plain = if decpt <= 0 {
+        format!("0.{}{digits}", "0".repeat((-decpt) as usize))
+    } else if decpt as usize >= digits.len() {
+        format!("{digits}{}", "0".repeat(decpt as usize - digits.len()))
+    } else {
+        format!("{}.{}", &digits[..decpt as usize], &digits[decpt as usize..])
+    };
+    format!("{sign}{plain}")
 }
 
 fn write_string(out: &mut String, s: &str) {

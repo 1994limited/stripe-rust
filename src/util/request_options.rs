@@ -6,10 +6,29 @@ use indexmap::IndexMap;
 
 /// Anything accepted where stripe-php takes `$opts`: nothing, an API key
 /// string, an options array, or a [`RequestOptions`].
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub enum Opts {
     Value(Value),
     Options(RequestOptions),
+}
+
+/// Never prints an API key in full: options commonly end up in logs and
+/// tracing spans.
+impl std::fmt::Debug for Opts {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Opts::Options(o) => f.debug_tuple("Options").field(o).finish(),
+            Opts::Value(Value::String(key)) => f.debug_tuple("Value").field(&RequestOptions::redact_api_key(Some(key))).finish(),
+            Opts::Value(Value::Map(m)) => {
+                let mut redacted = m.clone();
+                if let Some(Value::String(key)) = m.get("api_key") {
+                    redacted.insert("api_key".into(), Value::from(RequestOptions::redact_api_key(Some(key))));
+                }
+                f.debug_tuple("Value").field(&Value::Map(redacted)).finish()
+            }
+            Opts::Value(v) => f.debug_tuple("Value").field(v).finish(),
+        }
+    }
 }
 
 impl Default for Opts {
