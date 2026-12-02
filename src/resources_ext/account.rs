@@ -2,9 +2,8 @@
 
 use crate::api_resource;
 use crate::error::{Error, Result};
-use crate::generated::resources::{Account, Person};
-use crate::stripe_object::{StripeClass, StripeObject};
-use crate::util::request_options::Opts;
+use crate::generated::resources::Person;
+use crate::stripe_object::StripeObject;
 use crate::value::{Map, Value};
 
 /// `Account::instanceUrl()`: an account without an ID is the account the
@@ -89,36 +88,47 @@ fn serialize_additional_owners(legal_entity: &StripeObject, additional_owners: &
     Ok(Value::Map(update_arr))
 }
 
-impl Account {
-    /// Retrieves the details of an account. Without an ID, retrieves the
-    /// account the API key belongs to.
-    ///
-    /// `id` is the ID of the account to retrieve, or an options array
-    /// containing an `id` key; `opts` may be an API key string. For
-    /// backwards compatibility an `sk_...` string passed as the only
-    /// argument is taken to be the API key.
-    pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
-        let mut id = id.into();
-        let mut opts = opts.into();
-        let opts_falsy = match &opts {
-            Opts::Value(v) => !v.is_truthy(),
-            Opts::Options(_) => false,
-        };
-        if opts_falsy && id.as_str().is_some_and(|s| s.starts_with("sk_")) {
-            opts = Opts::Value(id);
-            id = Value::Null;
-        }
-        api_resource::retrieve(Self::CLASS, id, opts).await.map(StripeClass::from_object)
-    }
+/// The static entry points, driven by the process-wide configuration.
+#[cfg(feature = "legacy-static-api")]
+mod legacy_static_api {
+    use crate::api_resource;
+    use crate::error::Result;
+    use crate::generated::resources::Account;
+    use crate::stripe_object::{StripeClass, StripeObject};
+    use crate::util::request_options::Opts;
+    use crate::value::{Map, Value};
 
-    /// Disconnects this account from your platform.
-    ///
-    /// `client_id` is the client ID of the platform (`()` for the global
-    /// one); `opts` may carry a `connect_base`.
-    pub async fn deauthorize(&self, client_id: impl Into<Value>, opts: impl Into<Value>) -> Result<StripeObject> {
-        let mut params = Map::new();
-        params.insert("client_id".to_string(), client_id.into());
-        params.insert("stripe_user_id".to_string(), self["id"].clone());
-        crate::oauth::OAuth::deauthorize(Value::Map(params), opts).await
+    impl Account {
+        /// Retrieves the details of an account. Without an ID, retrieves the
+        /// account the API key belongs to.
+        ///
+        /// `id` is the ID of the account to retrieve, or an options array
+        /// containing an `id` key; `opts` may be an API key string. For
+        /// backwards compatibility an `sk_...` string passed as the only
+        /// argument is taken to be the API key.
+        pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
+            let mut id = id.into();
+            let mut opts = opts.into();
+            let opts_falsy = match &opts {
+                Opts::Value(v) => !v.is_truthy(),
+                Opts::Options(_) => false,
+            };
+            if opts_falsy && id.as_str().is_some_and(|s| s.starts_with("sk_")) {
+                opts = Opts::Value(id);
+                id = Value::Null;
+            }
+            api_resource::retrieve(Self::CLASS, id, opts).await.map(StripeClass::from_object)
+        }
+
+        /// Disconnects this account from your platform.
+        ///
+        /// `client_id` is the client ID of the platform (`()` for the global
+        /// one); `opts` may carry a `connect_base`.
+        pub async fn deauthorize(&self, client_id: impl Into<Value>, opts: impl Into<Value>) -> Result<StripeObject> {
+            let mut params = Map::new();
+            params.insert("client_id".to_string(), client_id.into());
+            params.insert("stripe_user_id".to_string(), self["id"].clone());
+            crate::oauth::OAuth::deauthorize(Value::Map(params), opts).await
+        }
     }
 }

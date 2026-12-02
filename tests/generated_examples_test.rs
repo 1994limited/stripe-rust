@@ -19,7 +19,7 @@ async fn test_account_links_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/account_links");
-    let result = client.v1().account_links().create(json!({"account": "acct_xxxxxxxxxxxxx", "refresh_url": "https://example.com/reauth", "return_url": "https://example.com/return", "type": "account_onboarding"}), ()).await.unwrap();
+    let result = client.v1().account_links().create(json!({"account": "acct_xxxxxxxxxxxxx", "refresh_url": "https://example.com/reauth", "return_url": "https://example.com/return", "type": "account_onboarding"})).await.unwrap();
     assert!(result.is::<stripe::AccountLink>());
 }
 
@@ -28,7 +28,7 @@ async fn test_accounts_capabilities_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/accounts/acct_xxxxxxxxxxxxx/capabilities");
-    let result = client.v1().accounts().all_capabilities("acct_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().accounts().list_capabilities("acct_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Capability>());
 }
@@ -38,7 +38,7 @@ async fn test_accounts_capabilities_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/accounts/acct_xxxxxxxxxxxxx/capabilities/card_payments");
-    let result = client.v1().accounts().retrieve_capability("acct_xxxxxxxxxxxxx", "card_payments", json!([]), ()).await.unwrap();
+    let result = client.v1().accounts().retrieve_capability("acct_xxxxxxxxxxxxx", "card_payments").await.unwrap();
     assert!(result.is::<stripe::Capability>());
 }
 
@@ -47,7 +47,7 @@ async fn test_accounts_capabilities_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/accounts/acct_xxxxxxxxxxxxx/capabilities/card_payments");
-    let result = client.v1().accounts().update_capability("acct_xxxxxxxxxxxxx", "card_payments", json!({"requested": true}), ()).await.unwrap();
+    let result = client.v1().accounts().update_capability("acct_xxxxxxxxxxxxx", "card_payments", json!({"requested": true})).await.unwrap();
     assert!(result.is::<stripe::Capability>());
 }
 
@@ -56,7 +56,7 @@ async fn test_accounts_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/accounts/acct_xxxxxxxxxxxxx");
-    let result = client.v1().accounts().delete("acct_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().accounts().delete("acct_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Account>());
 }
 
@@ -65,7 +65,7 @@ async fn test_accounts_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/accounts");
-    let result = client.v1().accounts().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().accounts().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Account>());
 }
@@ -75,7 +75,7 @@ async fn test_accounts_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/accounts/acct_xxxxxxxxxxxxx");
-    let result = client.v1().accounts().retrieve("acct_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().accounts().retrieve("acct_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Account>());
 }
 
@@ -84,7 +84,7 @@ async fn test_accounts_login_links_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/accounts/acct_xxxxxxxxxxxxx/login_links");
-    let result = client.v1().accounts().create_login_link("acct_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().accounts().create_login_link("acct_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::LoginLink>());
 }
 
@@ -93,7 +93,7 @@ async fn test_accounts_persons_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/accounts/acct_xxxxxxxxxxxxx/persons/person_xxxxxxxxxxxxx");
-    let result = client.v1().accounts().delete_person("acct_xxxxxxxxxxxxx", "person_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().accounts().delete_person("acct_xxxxxxxxxxxxx", "person_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Person>());
 }
 
@@ -102,7 +102,7 @@ async fn test_accounts_persons_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/accounts/acct_xxxxxxxxxxxxx/persons");
-    let result = client.v1().accounts().all_persons("acct_xxxxxxxxxxxxx", json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().accounts().list_persons("acct_xxxxxxxxxxxxx", json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Person>());
 }
@@ -112,7 +112,7 @@ async fn test_accounts_persons_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/accounts/acct_xxxxxxxxxxxxx/persons/person_xxxxxxxxxxxxx");
-    let result = client.v1().accounts().retrieve_person("acct_xxxxxxxxxxxxx", "person_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().accounts().retrieve_person("acct_xxxxxxxxxxxxx", "person_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Person>());
 }
 
@@ -121,7 +121,7 @@ async fn test_accounts_persons_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/accounts/acct_xxxxxxxxxxxxx/persons");
-    let result = client.v1().accounts().create_person("acct_xxxxxxxxxxxxx", json!({"first_name": "Jane", "last_name": "Diaz"}), ()).await.unwrap();
+    let result = client.v1().accounts().create_person("acct_xxxxxxxxxxxxx", json!({"first_name": "Jane", "last_name": "Diaz"})).await.unwrap();
     assert!(result.is::<stripe::Person>());
 }
 
@@ -130,7 +130,7 @@ async fn test_accounts_persons_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/accounts/acct_xxxxxxxxxxxxx/persons/person_xxxxxxxxxxxxx");
-    let result = client.v1().accounts().update_person("acct_xxxxxxxxxxxxx", "person_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().accounts().update_person("acct_xxxxxxxxxxxxx", "person_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Person>());
 }
 
@@ -139,7 +139,7 @@ async fn test_accounts_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/accounts");
-    let result = client.v1().accounts().create(json!({"type": "custom", "country": "US", "email": "jenny.rosen@example.com", "capabilities": {"card_payments": {"requested": true}, "transfers": {"requested": true}}}), ()).await.unwrap();
+    let result = client.v1().accounts().create(json!({"type": "custom", "country": "US", "email": "jenny.rosen@example.com", "capabilities": {"card_payments": {"requested": true}, "transfers": {"requested": true}}})).await.unwrap();
     assert!(result.is::<stripe::Account>());
 }
 
@@ -148,7 +148,7 @@ async fn test_accounts_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/accounts/acct_xxxxxxxxxxxxx");
-    let result = client.v1().accounts().update("acct_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().accounts().update("acct_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Account>());
 }
 
@@ -157,7 +157,7 @@ async fn test_accounts_reject_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/accounts/acct_xxxxxxxxxxxxx/reject");
-    let result = client.v1().accounts().reject("acct_xxxxxxxxxxxxx", json!({"reason": "fraud_other"}), ()).await.unwrap();
+    let result = client.v1().accounts().reject("acct_xxxxxxxxxxxxx", json!({"reason": "fraud_other"})).await.unwrap();
     assert!(result.is::<stripe::Account>());
 }
 
@@ -166,7 +166,7 @@ async fn test_application_fees_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/application_fees");
-    let result = client.v1().application_fees().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().application_fees().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::ApplicationFee>());
 }
@@ -176,7 +176,7 @@ async fn test_application_fees_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/application_fees/fee_xxxxxxxxxxxxx");
-    let result = client.v1().application_fees().retrieve("fee_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().application_fees().retrieve("fee_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::ApplicationFee>());
 }
 
@@ -185,7 +185,7 @@ async fn test_application_fees_refunds_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/application_fees/fee_xxxxxxxxxxxxx/refunds");
-    let result = client.v1().application_fees().all_refunds("fee_xxxxxxxxxxxxx", json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().application_fees().list_refunds("fee_xxxxxxxxxxxxx", json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::ApplicationFeeRefund>());
 }
@@ -195,7 +195,7 @@ async fn test_application_fees_refunds_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/application_fees/fee_xxxxxxxxxxxxx/refunds/fr_xxxxxxxxxxxxx");
-    let result = client.v1().application_fees().retrieve_refund("fee_xxxxxxxxxxxxx", "fr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().application_fees().retrieve_refund("fee_xxxxxxxxxxxxx", "fr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::ApplicationFeeRefund>());
 }
 
@@ -204,7 +204,7 @@ async fn test_application_fees_refunds_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/application_fees/fee_xxxxxxxxxxxxx/refunds");
-    let result = client.v1().application_fees().create_refund("fee_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().application_fees().create_refund("fee_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::ApplicationFeeRefund>());
 }
 
@@ -213,7 +213,7 @@ async fn test_application_fees_refunds_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/application_fees/fee_xxxxxxxxxxxxx/refunds/fr_xxxxxxxxxxxxx");
-    let result = client.v1().application_fees().update_refund("fee_xxxxxxxxxxxxx", "fr_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().application_fees().update_refund("fee_xxxxxxxxxxxxx", "fr_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::ApplicationFeeRefund>());
 }
 
@@ -222,7 +222,7 @@ async fn test_apps_secrets_delete_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/apps/secrets/delete");
-    let result = client.v1().apps().secrets().delete_where(json!({"name": "my-api-key", "scope": {"type": "account"}}), ()).await.unwrap();
+    let result = client.v1().apps().secrets().delete_where(json!({"name": "my-api-key", "scope": {"type": "account"}})).await.unwrap();
     assert!(result.is::<stripe::apps::Secret>());
 }
 
@@ -231,7 +231,7 @@ async fn test_apps_secrets_find_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/apps/secrets/find");
-    let result = client.v1().apps().secrets().find(json!({"name": "sec_123", "scope": {"type": "account"}}), ()).await.unwrap();
+    let result = client.v1().apps().secrets().find().params(json!({"name": "sec_123", "scope": {"type": "account"}})).await.unwrap();
     assert!(result.is::<stripe::apps::Secret>());
 }
 
@@ -240,7 +240,7 @@ async fn test_apps_secrets_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/apps/secrets");
-    let result = client.v1().apps().secrets().all(json!({"scope": {"type": "account"}, "limit": 2}), ()).await.unwrap();
+    let result = client.v1().apps().secrets().list(json!({"scope": {"type": "account"}, "limit": 2})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::apps::Secret>());
 }
@@ -250,7 +250,7 @@ async fn test_apps_secrets_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/apps/secrets");
-    let result = client.v1().apps().secrets().all(json!({"scope": {"type": "account"}, "limit": 2}), ()).await.unwrap();
+    let result = client.v1().apps().secrets().list(json!({"scope": {"type": "account"}, "limit": 2})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::apps::Secret>());
 }
@@ -260,7 +260,7 @@ async fn test_apps_secrets_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/apps/secrets");
-    let result = client.v1().apps().secrets().create(json!({"name": "sec_123", "payload": "very secret string", "scope": {"type": "account"}}), ()).await.unwrap();
+    let result = client.v1().apps().secrets().create(json!({"name": "sec_123", "payload": "very secret string", "scope": {"type": "account"}})).await.unwrap();
     assert!(result.is::<stripe::apps::Secret>());
 }
 
@@ -269,7 +269,7 @@ async fn test_apps_secrets_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/apps/secrets");
-    let result = client.v1().apps().secrets().create(json!({"name": "my-api-key", "payload": "secret_key_xxxxxx", "scope": {"type": "account"}}), ()).await.unwrap();
+    let result = client.v1().apps().secrets().create(json!({"name": "my-api-key", "payload": "secret_key_xxxxxx", "scope": {"type": "account"}})).await.unwrap();
     assert!(result.is::<stripe::apps::Secret>());
 }
 
@@ -278,7 +278,7 @@ async fn test_balance_transactions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/balance_transactions");
-    let result = client.v1().balance_transactions().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().balance_transactions().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::BalanceTransaction>());
 }
@@ -288,7 +288,7 @@ async fn test_balance_transactions_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/balance_transactions/txn_xxxxxxxxxxxxx");
-    let result = client.v1().balance_transactions().retrieve("txn_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().balance_transactions().retrieve("txn_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::BalanceTransaction>());
 }
 
@@ -297,7 +297,7 @@ async fn test_billing_portal_configurations_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/billing_portal/configurations");
-    let result = client.v1().billing_portal().configurations().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().billing_portal().configurations().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::billing_portal::Configuration>());
 }
@@ -307,7 +307,7 @@ async fn test_billing_portal_configurations_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/billing_portal/configurations/bpc_xxxxxxxxxxxxx");
-    let result = client.v1().billing_portal().configurations().retrieve("bpc_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().billing_portal().configurations().retrieve("bpc_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::billing_portal::Configuration>());
 }
 
@@ -316,7 +316,7 @@ async fn test_billing_portal_configurations_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/billing_portal/configurations/bpc_xxxxxxxxxxxxx");
-    let result = client.v1().billing_portal().configurations().update("bpc_xxxxxxxxxxxxx", json!({"business_profile": {"privacy_policy_url": "https://example.com/privacy", "terms_of_service_url": "https://example.com/terms"}}), ()).await.unwrap();
+    let result = client.v1().billing_portal().configurations().update("bpc_xxxxxxxxxxxxx", json!({"business_profile": {"privacy_policy_url": "https://example.com/privacy", "terms_of_service_url": "https://example.com/terms"}})).await.unwrap();
     assert!(result.is::<stripe::billing_portal::Configuration>());
 }
 
@@ -325,7 +325,7 @@ async fn test_billing_portal_sessions_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/billing_portal/sessions");
-    let result = client.v1().billing_portal().sessions().create(json!({"customer": "cus_xxxxxxxxxxxxx", "return_url": "https://example.com/account"}), ()).await.unwrap();
+    let result = client.v1().billing_portal().sessions().create(json!({"customer": "cus_xxxxxxxxxxxxx", "return_url": "https://example.com/account"})).await.unwrap();
     assert!(result.is::<stripe::billing_portal::Session>());
 }
 
@@ -334,7 +334,7 @@ async fn test_charges_capture_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/charges/ch_xxxxxxxxxxxxx/capture");
-    let result = client.v1().charges().capture("ch_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().charges().capture("ch_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Charge>());
 }
 
@@ -343,7 +343,7 @@ async fn test_charges_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/charges");
-    let result = client.v1().charges().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().charges().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Charge>());
 }
@@ -353,7 +353,7 @@ async fn test_charges_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/charges/ch_xxxxxxxxxxxxx");
-    let result = client.v1().charges().retrieve("ch_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().charges().retrieve("ch_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Charge>());
 }
 
@@ -362,7 +362,7 @@ async fn test_charges_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/charges");
-    let result = client.v1().charges().create(json!({"amount": 2000, "currency": "usd", "source": "tok_xxxx", "description": "My First Test Charge (created for API docs at https://www.stripe.com/docs/api)"}), ()).await.unwrap();
+    let result = client.v1().charges().create(json!({"amount": 2000, "currency": "usd", "source": "tok_xxxx", "description": "My First Test Charge (created for API docs at https://www.stripe.com/docs/api)"})).await.unwrap();
     assert!(result.is::<stripe::Charge>());
 }
 
@@ -371,7 +371,7 @@ async fn test_charges_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/charges/ch_xxxxxxxxxxxxx");
-    let result = client.v1().charges().update("ch_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().charges().update("ch_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Charge>());
 }
 
@@ -380,7 +380,7 @@ async fn test_charges_search_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/charges/search");
-    let result = client.v1().charges().search(json!({"query": "amount>999 AND metadata['order_id']:'6735'"}), ()).await.unwrap();
+    let result = client.v1().charges().search(json!({"query": "amount>999 AND metadata['order_id']:'6735'"})).await.unwrap();
     assert!(result.is::<stripe::SearchResult>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Charge>());
 }
@@ -390,7 +390,7 @@ async fn test_checkout_sessions_expire_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/checkout/sessions/sess_xyz/expire");
-    let result = client.v1().checkout().sessions().expire("sess_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().checkout().sessions().expire("sess_xyz", json!([])).await.unwrap();
     assert!(result.is::<stripe::checkout::Session>());
 }
 
@@ -399,7 +399,7 @@ async fn test_checkout_sessions_expire_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/checkout/sessions/cs_test_xxxxxxxxxxxxx/expire");
-    let result = client.v1().checkout().sessions().expire("cs_test_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().checkout().sessions().expire("cs_test_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::checkout::Session>());
 }
 
@@ -408,7 +408,7 @@ async fn test_checkout_sessions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/checkout/sessions");
-    let result = client.v1().checkout().sessions().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().checkout().sessions().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::checkout::Session>());
 }
@@ -418,7 +418,7 @@ async fn test_checkout_sessions_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/checkout/sessions/cs_test_xxxxxxxxxxxxx");
-    let result = client.v1().checkout().sessions().retrieve("cs_test_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().checkout().sessions().retrieve("cs_test_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::checkout::Session>());
 }
 
@@ -427,7 +427,7 @@ async fn test_checkout_sessions_line_items_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/checkout/sessions/sess_xyz/line_items");
-    let result = client.v1().checkout().sessions().all_line_items("sess_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().checkout().sessions().list_line_items("sess_xyz", json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::LineItem>());
 }
@@ -437,7 +437,7 @@ async fn test_checkout_sessions_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/checkout/sessions");
-    let result = client.v1().checkout().sessions().create(json!({"success_url": "https://example.com/success", "cancel_url": "https://example.com/cancel", "mode": "payment", "shipping_options": [{"shipping_rate": "shr_standard"}, {"shipping_rate_data": {"display_name": "Standard", "delivery_estimate": {"minimum": {"unit": "day", "value": 5}, "maximum": {"unit": "day", "value": 7}}}}]}), ()).await.unwrap();
+    let result = client.v1().checkout().sessions().create(json!({"success_url": "https://example.com/success", "cancel_url": "https://example.com/cancel", "mode": "payment", "shipping_options": [{"shipping_rate": "shr_standard"}, {"shipping_rate_data": {"display_name": "Standard", "delivery_estimate": {"minimum": {"unit": "day", "value": 5}, "maximum": {"unit": "day", "value": 7}}}}]})).await.unwrap();
     assert!(result.is::<stripe::checkout::Session>());
 }
 
@@ -446,7 +446,7 @@ async fn test_checkout_sessions_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/checkout/sessions");
-    let result = client.v1().checkout().sessions().create(json!({"success_url": "https://example.com/success", "line_items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 2}], "mode": "payment"}), ()).await.unwrap();
+    let result = client.v1().checkout().sessions().create(json!({"success_url": "https://example.com/success", "line_items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 2}], "mode": "payment"})).await.unwrap();
     assert!(result.is::<stripe::checkout::Session>());
 }
 
@@ -455,7 +455,7 @@ async fn test_core_events_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/events/ll_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.event", "changes": {"int_key": [], "string_key": "value", "boolean_key": [], "object_key": {"object_int_key": [], "object_string_key": "value", "object_boolean_key": []}, "array_key": [[], [], []]}, "context": "context", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "reason": {"request": {"id": "obj_123", "idempotency_key": "idempotency_key"}, "type": "request"}, "snapshot_event": "snapshot_event", "type": "type"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().events().retrieve("ll_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().events().retrieve("ll_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::Event>());
 }
 
@@ -464,7 +464,7 @@ async fn test_country_specs_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/country_specs");
-    let result = client.v1().country_specs().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().country_specs().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::CountrySpec>());
 }
@@ -474,7 +474,7 @@ async fn test_country_specs_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/country_specs/US");
-    let result = client.v1().country_specs().retrieve("US", json!([]), ()).await.unwrap();
+    let result = client.v1().country_specs().retrieve("US").await.unwrap();
     assert!(result.is::<stripe::CountrySpec>());
 }
 
@@ -483,7 +483,7 @@ async fn test_coupons_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/coupons/Z4OV52SU");
-    let result = client.v1().coupons().delete("Z4OV52SU", json!([]), ()).await.unwrap();
+    let result = client.v1().coupons().delete("Z4OV52SU").await.unwrap();
     assert!(result.is::<stripe::Coupon>());
 }
 
@@ -492,7 +492,7 @@ async fn test_coupons_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/coupons");
-    let result = client.v1().coupons().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().coupons().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Coupon>());
 }
@@ -502,7 +502,7 @@ async fn test_coupons_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/coupons/Z4OV52SU");
-    let result = client.v1().coupons().retrieve("Z4OV52SU", json!([]), ()).await.unwrap();
+    let result = client.v1().coupons().retrieve("Z4OV52SU").await.unwrap();
     assert!(result.is::<stripe::Coupon>());
 }
 
@@ -511,7 +511,7 @@ async fn test_coupons_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/coupons");
-    let result = client.v1().coupons().create(json!({"percent_off": 25.5, "duration": "once"}), ()).await.unwrap();
+    let result = client.v1().coupons().create(json!({"percent_off": 25.5, "duration": "once"})).await.unwrap();
     assert!(result.is::<stripe::Coupon>());
 }
 
@@ -520,7 +520,7 @@ async fn test_coupons_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/coupons/Z4OV52SU");
-    let result = client.v1().coupons().update("Z4OV52SU", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().coupons().update("Z4OV52SU", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Coupon>());
 }
 
@@ -529,7 +529,7 @@ async fn test_credit_notes_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/credit_notes");
-    let result = client.v1().credit_notes().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().credit_notes().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::CreditNote>());
 }
@@ -539,7 +539,7 @@ async fn test_credit_notes_lines_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/credit_notes/cn_xxxxxxxxxxxxx/lines");
-    let result = client.v1().credit_notes().all_lines("cn_xxxxxxxxxxxxx", json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().credit_notes().list_lines("cn_xxxxxxxxxxxxx", json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::CreditNoteLineItem>());
 }
@@ -549,7 +549,7 @@ async fn test_credit_notes_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/credit_notes");
-    let result = client.v1().credit_notes().create(json!({"invoice": "in_xxxxxxxxxxxxx", "lines": [{"type": "invoice_line_item", "invoice_line_item": "il_xxxxxxxxxxxxx", "quantity": 1}]}), ()).await.unwrap();
+    let result = client.v1().credit_notes().create(json!({"invoice": "in_xxxxxxxxxxxxx", "lines": [{"type": "invoice_line_item", "invoice_line_item": "il_xxxxxxxxxxxxx", "quantity": 1}]})).await.unwrap();
     assert!(result.is::<stripe::CreditNote>());
 }
 
@@ -558,7 +558,7 @@ async fn test_credit_notes_preview_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/credit_notes/preview");
-    let result = client.v1().credit_notes().preview(json!({"invoice": "in_xxxxxxxxxxxxx", "lines": [{"type": "invoice_line_item", "invoice_line_item": "il_xxxxxxxxxxxxx", "quantity": 1}]}), ()).await.unwrap();
+    let result = client.v1().credit_notes().preview().params(json!({"invoice": "in_xxxxxxxxxxxxx", "lines": [{"type": "invoice_line_item", "invoice_line_item": "il_xxxxxxxxxxxxx", "quantity": 1}]})).await.unwrap();
     assert!(result.is::<stripe::CreditNote>());
 }
 
@@ -567,7 +567,7 @@ async fn test_credit_notes_preview_lines_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/credit_notes/preview/lines");
-    let result = client.v1().credit_notes().preview_lines(json!({"limit": 3, "invoice": "in_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().credit_notes().preview_lines(json!({"limit": 3, "invoice": "in_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::CreditNoteLineItem>());
 }
@@ -577,7 +577,7 @@ async fn test_credit_notes_void_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/credit_notes/cn_xxxxxxxxxxxxx/void");
-    let result = client.v1().credit_notes().void_credit_note("cn_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().credit_notes().void_credit_note("cn_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::CreditNote>());
 }
 
@@ -586,7 +586,7 @@ async fn test_customer_sessions_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/customer_sessions");
-    let result = client.v1().customer_sessions().create(json!({"customer": "cus_123", "components": {"buy_button": {"enabled": true}}}), ()).await.unwrap();
+    let result = client.v1().customer_sessions().create(json!({"customer": "cus_123", "components": {"buy_button": {"enabled": true}}})).await.unwrap();
     assert!(result.is::<stripe::CustomerSession>());
 }
 
@@ -595,7 +595,7 @@ async fn test_customers_balance_transactions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers/cus_xxxxxxxxxxxxx/balance_transactions");
-    let result = client.v1().customers().all_balance_transactions("cus_xxxxxxxxxxxxx", json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().customers().list_balance_transactions("cus_xxxxxxxxxxxxx", json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::CustomerBalanceTransaction>());
 }
@@ -605,7 +605,7 @@ async fn test_customers_balance_transactions_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers/cus_xxxxxxxxxxxxx/balance_transactions/cbtxn_xxxxxxxxxxxxx");
-    let result = client.v1().customers().retrieve_balance_transaction("cus_xxxxxxxxxxxxx", "cbtxn_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().retrieve_balance_transaction("cus_xxxxxxxxxxxxx", "cbtxn_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::CustomerBalanceTransaction>());
 }
 
@@ -614,7 +614,7 @@ async fn test_customers_balance_transactions_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/customers/cus_xxxxxxxxxxxxx/balance_transactions");
-    let result = client.v1().customers().create_balance_transaction("cus_xxxxxxxxxxxxx", json!({"amount": -500, "currency": "usd"}), ()).await.unwrap();
+    let result = client.v1().customers().create_balance_transaction("cus_xxxxxxxxxxxxx", json!({"amount": -500, "currency": "usd"})).await.unwrap();
     assert!(result.is::<stripe::CustomerBalanceTransaction>());
 }
 
@@ -623,7 +623,7 @@ async fn test_customers_balance_transactions_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/customers/cus_xxxxxxxxxxxxx/balance_transactions/cbtxn_xxxxxxxxxxxxx");
-    let result = client.v1().customers().update_balance_transaction("cus_xxxxxxxxxxxxx", "cbtxn_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().customers().update_balance_transaction("cus_xxxxxxxxxxxxx", "cbtxn_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::CustomerBalanceTransaction>());
 }
 
@@ -632,7 +632,7 @@ async fn test_customers_cash_balance_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers/cus_123/cash_balance");
-    let result = client.v1().customers().retrieve_cash_balance("cus_123", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().retrieve_cash_balance("cus_123").await.unwrap();
     assert!(result.is::<stripe::CashBalance>());
 }
 
@@ -641,7 +641,7 @@ async fn test_customers_cash_balance_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/customers/cus_123/cash_balance");
-    let result = client.v1().customers().update_cash_balance("cus_123", json!({"settings": {"reconciliation_mode": "manual"}}), ()).await.unwrap();
+    let result = client.v1().customers().update_cash_balance("cus_123", json!({"settings": {"reconciliation_mode": "manual"}})).await.unwrap();
     assert!(result.is::<stripe::CashBalance>());
 }
 
@@ -650,7 +650,7 @@ async fn test_customers_cash_balance_transactions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers/cus_123/cash_balance_transactions");
-    let result = client.v1().customers().all_cash_balance_transactions("cus_123", json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().customers().list_cash_balance_transactions("cus_123", json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::CustomerCashBalanceTransaction>());
 }
@@ -660,7 +660,7 @@ async fn test_customers_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/customers/cus_xxxxxxxxxxxxx");
-    let result = client.v1().customers().delete("cus_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().delete("cus_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Customer>());
 }
 
@@ -669,7 +669,7 @@ async fn test_customers_funding_instructions_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/customers/cus_123/funding_instructions");
-    let result = client.v1().customers().create_funding_instructions("cus_123", json!({"bank_transfer": {"requested_address_types": ["zengin"], "type": "jp_bank_transfer"}, "currency": "usd", "funding_type": "bank_transfer"}), ()).await.unwrap();
+    let result = client.v1().customers().create_funding_instructions("cus_123", json!({"bank_transfer": {"requested_address_types": ["zengin"], "type": "jp_bank_transfer"}, "currency": "usd", "funding_type": "bank_transfer"})).await.unwrap();
     assert!(result.is::<stripe::FundingInstructions>());
 }
 
@@ -678,7 +678,7 @@ async fn test_customers_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers");
-    let result = client.v1().customers().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().customers().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Customer>());
 }
@@ -688,7 +688,7 @@ async fn test_customers_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers");
-    let result = client.v1().customers().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().customers().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Customer>());
 }
@@ -698,7 +698,7 @@ async fn test_customers_get3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers/cus_xxxxxxxxxxxxx");
-    let result = client.v1().customers().retrieve("cus_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().retrieve("cus_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Customer>());
 }
 
@@ -707,7 +707,7 @@ async fn test_customers_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/customers");
-    let result = client.v1().customers().create(json!({"description": "My First Test Customer (created for API docs at https://www.stripe.com/docs/api)"}), ()).await.unwrap();
+    let result = client.v1().customers().create(json!({"description": "My First Test Customer (created for API docs at https://www.stripe.com/docs/api)"})).await.unwrap();
     assert!(result.is::<stripe::Customer>());
 }
 
@@ -716,7 +716,7 @@ async fn test_customers_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/customers/cus_xxxxxxxxxxxxx");
-    let result = client.v1().customers().update("cus_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().customers().update("cus_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Customer>());
 }
 
@@ -725,7 +725,7 @@ async fn test_customers_search_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers/search");
-    let result = client.v1().customers().search(json!({"query": "name:'fakename' AND metadata['foo']:'bar'"}), ()).await.unwrap();
+    let result = client.v1().customers().search(json!({"query": "name:'fakename' AND metadata['foo']:'bar'"})).await.unwrap();
     assert!(result.is::<stripe::SearchResult>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Customer>());
 }
@@ -735,7 +735,7 @@ async fn test_customers_search_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers/search");
-    let result = client.v1().customers().search(json!({"query": "name:'fakename' AND metadata['foo']:'bar'"}), ()).await.unwrap();
+    let result = client.v1().customers().search(json!({"query": "name:'fakename' AND metadata['foo']:'bar'"})).await.unwrap();
     assert!(result.is::<stripe::SearchResult>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Customer>());
 }
@@ -745,7 +745,7 @@ async fn test_customers_tax_ids_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/customers/cus_xxxxxxxxxxxxx/tax_ids/txi_xxxxxxxxxxxxx");
-    let result = client.v1().customers().delete_tax_id("cus_xxxxxxxxxxxxx", "txi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().delete_tax_id("cus_xxxxxxxxxxxxx", "txi_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::TaxId>());
 }
 
@@ -754,7 +754,7 @@ async fn test_customers_tax_ids_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers/cus_xxxxxxxxxxxxx/tax_ids");
-    let result = client.v1().customers().all_tax_ids("cus_xxxxxxxxxxxxx", json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().customers().list_tax_ids("cus_xxxxxxxxxxxxx", json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::TaxId>());
 }
@@ -764,7 +764,7 @@ async fn test_customers_tax_ids_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/customers/cus_xxxxxxxxxxxxx/tax_ids/txi_xxxxxxxxxxxxx");
-    let result = client.v1().customers().retrieve_tax_id("cus_xxxxxxxxxxxxx", "txi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().retrieve_tax_id("cus_xxxxxxxxxxxxx", "txi_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::TaxId>());
 }
 
@@ -773,7 +773,7 @@ async fn test_customers_tax_ids_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/customers/cus_xxxxxxxxxxxxx/tax_ids");
-    let result = client.v1().customers().create_tax_id("cus_xxxxxxxxxxxxx", json!({"type": "eu_vat", "value": "DE123456789"}), ()).await.unwrap();
+    let result = client.v1().customers().create_tax_id("cus_xxxxxxxxxxxxx", json!({"type": "eu_vat", "value": "DE123456789"})).await.unwrap();
     assert!(result.is::<stripe::TaxId>());
 }
 
@@ -782,7 +782,7 @@ async fn test_disputes_close_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/disputes/dp_xxxxxxxxxxxxx/close");
-    let result = client.v1().disputes().close("dp_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().disputes().close("dp_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Dispute>());
 }
 
@@ -791,7 +791,7 @@ async fn test_disputes_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/disputes");
-    let result = client.v1().disputes().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().disputes().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Dispute>());
 }
@@ -801,7 +801,7 @@ async fn test_disputes_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/disputes/dp_xxxxxxxxxxxxx");
-    let result = client.v1().disputes().retrieve("dp_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().disputes().retrieve("dp_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Dispute>());
 }
 
@@ -810,7 +810,7 @@ async fn test_disputes_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/disputes/dp_xxxxxxxxxxxxx");
-    let result = client.v1().disputes().update("dp_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().disputes().update("dp_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Dispute>());
 }
 
@@ -819,7 +819,7 @@ async fn test_events_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/events");
-    let result = client.v1().events().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().events().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Event>());
 }
@@ -829,7 +829,7 @@ async fn test_events_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/events/evt_xxxxxxxxxxxxx");
-    let result = client.v1().events().retrieve("evt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().events().retrieve("evt_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Event>());
 }
 
@@ -838,7 +838,7 @@ async fn test_file_links_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/file_links");
-    let result = client.v1().file_links().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().file_links().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::FileLink>());
 }
@@ -848,7 +848,7 @@ async fn test_file_links_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/file_links/link_xxxxxxxxxxxxx");
-    let result = client.v1().file_links().retrieve("link_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().file_links().retrieve("link_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::FileLink>());
 }
 
@@ -857,7 +857,7 @@ async fn test_file_links_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/file_links");
-    let result = client.v1().file_links().create(json!({"file": "file_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().file_links().create(json!({"file": "file_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::FileLink>());
 }
 
@@ -866,7 +866,7 @@ async fn test_file_links_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/file_links/link_xxxxxxxxxxxxx");
-    let result = client.v1().file_links().update("link_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().file_links().update("link_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::FileLink>());
 }
 
@@ -875,7 +875,7 @@ async fn test_files_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/files");
-    let result = client.v1().files().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().files().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::File>());
 }
@@ -885,7 +885,7 @@ async fn test_files_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/files/file_xxxxxxxxxxxxx");
-    let result = client.v1().files().retrieve("file_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().files().retrieve("file_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::File>());
 }
 
@@ -894,7 +894,7 @@ async fn test_financial_connections_accounts_disconnect_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/financial_connections/accounts/fca_xyz/disconnect");
-    let result = client.v1().financial_connections().accounts().disconnect("fca_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().disconnect("fca_xyz", json!([])).await.unwrap();
     assert!(result.is::<stripe::financial_connections::Account>());
 }
 
@@ -903,7 +903,7 @@ async fn test_financial_connections_accounts_disconnect_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/financial_connections/accounts/fca_xxxxxxxxxxxxx/disconnect");
-    let result = client.v1().financial_connections().accounts().disconnect("fca_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().disconnect("fca_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::financial_connections::Account>());
 }
 
@@ -912,7 +912,7 @@ async fn test_financial_connections_accounts_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/accounts");
-    let result = client.v1().financial_connections().accounts().all(json!([]), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::financial_connections::Account>());
 }
@@ -922,7 +922,7 @@ async fn test_financial_connections_accounts_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/accounts/fca_xyz");
-    let result = client.v1().financial_connections().accounts().retrieve("fca_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().retrieve("fca_xyz").await.unwrap();
     assert!(result.is::<stripe::financial_connections::Account>());
 }
 
@@ -931,7 +931,7 @@ async fn test_financial_connections_accounts_get3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/accounts");
-    let result = client.v1().financial_connections().accounts().all(json!({"account_holder": {"customer": "cus_xxxxxxxxxxxxx"}}), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().list(json!({"account_holder": {"customer": "cus_xxxxxxxxxxxxx"}})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::financial_connections::Account>());
 }
@@ -941,7 +941,7 @@ async fn test_financial_connections_accounts_get4() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/accounts/fca_xxxxxxxxxxxxx");
-    let result = client.v1().financial_connections().accounts().retrieve("fca_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().retrieve("fca_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::financial_connections::Account>());
 }
 
@@ -950,7 +950,7 @@ async fn test_financial_connections_accounts_owners_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/accounts/fca_xyz/owners");
-    let result = client.v1().financial_connections().accounts().all_owners("fca_xyz", json!({"ownership": "fcaowns_xyz"}), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().list_owners("fca_xyz", json!({"ownership": "fcaowns_xyz"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::financial_connections::AccountOwner>());
 }
@@ -960,7 +960,7 @@ async fn test_financial_connections_accounts_owners_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/accounts/fca_xxxxxxxxxxxxx/owners");
-    let result = client.v1().financial_connections().accounts().all_owners("fca_xxxxxxxxxxxxx", json!({"limit": 3, "ownership": "fcaowns_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().list_owners("fca_xxxxxxxxxxxxx", json!({"limit": 3, "ownership": "fcaowns_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::financial_connections::AccountOwner>());
 }
@@ -970,7 +970,7 @@ async fn test_financial_connections_accounts_refresh_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/financial_connections/accounts/fca_xyz/refresh");
-    let result = client.v1().financial_connections().accounts().refresh("fca_xyz", json!({"features": ["balance"]}), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().refresh("fca_xyz", json!({"features": ["balance"]})).await.unwrap();
     assert!(result.is::<stripe::financial_connections::Account>());
 }
 
@@ -979,7 +979,7 @@ async fn test_financial_connections_accounts_subscribe_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/financial_connections/accounts/fa_123/subscribe");
-    let result = client.v1().financial_connections().accounts().subscribe("fa_123", json!({"features": ["transactions"]}), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().subscribe("fa_123", json!({"features": ["transactions"]})).await.unwrap();
     assert!(result.is::<stripe::financial_connections::Account>());
 }
 
@@ -988,7 +988,7 @@ async fn test_financial_connections_accounts_unsubscribe_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/financial_connections/accounts/fa_123/unsubscribe");
-    let result = client.v1().financial_connections().accounts().unsubscribe("fa_123", json!({"features": ["transactions"]}), ()).await.unwrap();
+    let result = client.v1().financial_connections().accounts().unsubscribe("fa_123", json!({"features": ["transactions"]})).await.unwrap();
     assert!(result.is::<stripe::financial_connections::Account>());
 }
 
@@ -997,7 +997,7 @@ async fn test_financial_connections_sessions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/sessions/fcsess_xyz");
-    let result = client.v1().financial_connections().sessions().retrieve("fcsess_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().financial_connections().sessions().retrieve("fcsess_xyz").await.unwrap();
     assert!(result.is::<stripe::financial_connections::Session>());
 }
 
@@ -1006,7 +1006,7 @@ async fn test_financial_connections_sessions_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/sessions/fcsess_xxxxxxxxxxxxx");
-    let result = client.v1().financial_connections().sessions().retrieve("fcsess_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().financial_connections().sessions().retrieve("fcsess_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::financial_connections::Session>());
 }
 
@@ -1015,7 +1015,7 @@ async fn test_financial_connections_sessions_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/financial_connections/sessions");
-    let result = client.v1().financial_connections().sessions().create(json!({"account_holder": {"type": "customer", "customer": "cus_123"}, "permissions": ["balances"]}), ()).await.unwrap();
+    let result = client.v1().financial_connections().sessions().create(json!({"account_holder": {"type": "customer", "customer": "cus_123"}, "permissions": ["balances"]})).await.unwrap();
     assert!(result.is::<stripe::financial_connections::Session>());
 }
 
@@ -1024,7 +1024,7 @@ async fn test_financial_connections_sessions_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/financial_connections/sessions");
-    let result = client.v1().financial_connections().sessions().create(json!({"account_holder": {"type": "customer", "customer": "cus_xxxxxxxxxxxxx"}, "permissions": ["payment_method", "balances"], "filters": {"country": "US"}}), ()).await.unwrap();
+    let result = client.v1().financial_connections().sessions().create(json!({"account_holder": {"type": "customer", "customer": "cus_xxxxxxxxxxxxx"}, "permissions": ["payment_method", "balances"], "filters": {"country": "US"}})).await.unwrap();
     assert!(result.is::<stripe::financial_connections::Session>());
 }
 
@@ -1033,7 +1033,7 @@ async fn test_financial_connections_transactions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/transactions/tr_123");
-    let result = client.v1().financial_connections().transactions().retrieve("tr_123", json!([]), ()).await.unwrap();
+    let result = client.v1().financial_connections().transactions().retrieve("tr_123").await.unwrap();
     assert!(result.is::<stripe::financial_connections::Transaction>());
 }
 
@@ -1042,7 +1042,7 @@ async fn test_financial_connections_transactions_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/financial_connections/transactions");
-    let result = client.v1().financial_connections().transactions().all(json!({"account": "fca_xyz"}), ()).await.unwrap();
+    let result = client.v1().financial_connections().transactions().list(json!({"account": "fca_xyz"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::financial_connections::Transaction>());
 }
@@ -1052,7 +1052,7 @@ async fn test_identity_verification_reports_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/identity/verification_reports");
-    let result = client.v1().identity().verification_reports().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().identity().verification_reports().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::identity::VerificationReport>());
 }
@@ -1062,7 +1062,7 @@ async fn test_identity_verification_reports_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/identity/verification_reports/vr_xxxxxxxxxxxxx");
-    let result = client.v1().identity().verification_reports().retrieve("vr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().identity().verification_reports().retrieve("vr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::identity::VerificationReport>());
 }
 
@@ -1071,7 +1071,7 @@ async fn test_identity_verification_sessions_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/identity/verification_sessions/vs_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().identity().verification_sessions().cancel("vs_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().identity().verification_sessions().cancel("vs_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::identity::VerificationSession>());
 }
 
@@ -1080,7 +1080,7 @@ async fn test_identity_verification_sessions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/identity/verification_sessions");
-    let result = client.v1().identity().verification_sessions().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().identity().verification_sessions().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::identity::VerificationSession>());
 }
@@ -1090,7 +1090,7 @@ async fn test_identity_verification_sessions_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/identity/verification_sessions/vs_xxxxxxxxxxxxx");
-    let result = client.v1().identity().verification_sessions().retrieve("vs_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().identity().verification_sessions().retrieve("vs_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::identity::VerificationSession>());
 }
 
@@ -1099,7 +1099,7 @@ async fn test_identity_verification_sessions_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/identity/verification_sessions");
-    let result = client.v1().identity().verification_sessions().create(json!({"type": "document"}), ()).await.unwrap();
+    let result = client.v1().identity().verification_sessions().create(json!({"type": "document"})).await.unwrap();
     assert!(result.is::<stripe::identity::VerificationSession>());
 }
 
@@ -1108,7 +1108,7 @@ async fn test_identity_verification_sessions_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/identity/verification_sessions/vs_xxxxxxxxxxxxx");
-    let result = client.v1().identity().verification_sessions().update("vs_xxxxxxxxxxxxx", json!({"type": "id_number"}), ()).await.unwrap();
+    let result = client.v1().identity().verification_sessions().update("vs_xxxxxxxxxxxxx", json!({"type": "id_number"})).await.unwrap();
     assert!(result.is::<stripe::identity::VerificationSession>());
 }
 
@@ -1117,7 +1117,7 @@ async fn test_identity_verification_sessions_redact_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/identity/verification_sessions/vs_xxxxxxxxxxxxx/redact");
-    let result = client.v1().identity().verification_sessions().redact("vs_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().identity().verification_sessions().redact("vs_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::identity::VerificationSession>());
 }
 
@@ -1126,7 +1126,7 @@ async fn test_invoiceitems_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/invoiceitems/ii_xxxxxxxxxxxxx");
-    let result = client.v1().invoice_items().delete("ii_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoice_items().delete("ii_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::InvoiceItem>());
 }
 
@@ -1135,7 +1135,7 @@ async fn test_invoiceitems_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/invoiceitems");
-    let result = client.v1().invoice_items().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().invoice_items().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::InvoiceItem>());
 }
@@ -1145,7 +1145,7 @@ async fn test_invoiceitems_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/invoiceitems/ii_xxxxxxxxxxxxx");
-    let result = client.v1().invoice_items().retrieve("ii_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoice_items().retrieve("ii_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::InvoiceItem>());
 }
 
@@ -1154,7 +1154,7 @@ async fn test_invoiceitems_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/invoiceitems");
-    let result = client.v1().invoice_items().create(json!({"customer": "cus_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().invoice_items().create(json!({"customer": "cus_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::InvoiceItem>());
 }
 
@@ -1163,7 +1163,7 @@ async fn test_invoiceitems_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/invoiceitems/ii_xxxxxxxxxxxxx");
-    let result = client.v1().invoice_items().update("ii_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().invoice_items().update("ii_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::InvoiceItem>());
 }
 
@@ -1172,7 +1172,7 @@ async fn test_invoices_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/invoices/in_xxxxxxxxxxxxx");
-    let result = client.v1().invoices().delete("in_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoices().delete("in_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1181,7 +1181,7 @@ async fn test_invoices_finalize_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/invoices/in_xxxxxxxxxxxxx/finalize");
-    let result = client.v1().invoices().finalize_invoice("in_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoices().finalize_invoice("in_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1190,7 +1190,7 @@ async fn test_invoices_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/invoices");
-    let result = client.v1().invoices().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().invoices().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Invoice>());
 }
@@ -1200,7 +1200,7 @@ async fn test_invoices_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/invoices/in_xxxxxxxxxxxxx");
-    let result = client.v1().invoices().retrieve("in_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoices().retrieve("in_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1209,7 +1209,7 @@ async fn test_invoices_get3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/invoices/in_xxxxxxxxxxxxx");
-    let result = client.v1().invoices().retrieve("in_xxxxxxxxxxxxx", json!({"expand": ["customer"]}), ()).await.unwrap();
+    let result = client.v1().invoices().retrieve("in_xxxxxxxxxxxxx").params(json!({"expand": ["customer"]})).await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1218,7 +1218,7 @@ async fn test_invoices_mark_uncollectible_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/invoices/in_xxxxxxxxxxxxx/mark_uncollectible");
-    let result = client.v1().invoices().mark_uncollectible("in_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoices().mark_uncollectible("in_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1227,7 +1227,7 @@ async fn test_invoices_pay_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/invoices/in_xxxxxxxxxxxxx/pay");
-    let result = client.v1().invoices().pay("in_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoices().pay("in_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1236,7 +1236,7 @@ async fn test_invoices_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/invoices");
-    let result = client.v1().invoices().create(json!({"customer": "cus_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().invoices().create(json!({"customer": "cus_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1245,7 +1245,7 @@ async fn test_invoices_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/invoices/in_xxxxxxxxxxxxx");
-    let result = client.v1().invoices().update("in_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().invoices().update("in_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1254,7 +1254,7 @@ async fn test_invoices_search_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/invoices/search");
-    let result = client.v1().invoices().search(json!({"query": "total>999 AND metadata['order_id']:'6735'"}), ()).await.unwrap();
+    let result = client.v1().invoices().search(json!({"query": "total>999 AND metadata['order_id']:'6735'"})).await.unwrap();
     assert!(result.is::<stripe::SearchResult>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Invoice>());
 }
@@ -1264,7 +1264,7 @@ async fn test_invoices_send_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/invoices/in_xxxxxxxxxxxxx/send");
-    let result = client.v1().invoices().send_invoice("in_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoices().send_invoice("in_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1273,7 +1273,7 @@ async fn test_invoices_void_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/invoices/in_xxxxxxxxxxxxx/void");
-    let result = client.v1().invoices().void_invoice("in_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoices().void_invoice("in_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Invoice>());
 }
 
@@ -1282,7 +1282,7 @@ async fn test_issuing_authorizations_approve_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/authorizations/iauth_xxxxxxxxxxxxx/approve");
-    let result = client.v1().issuing().authorizations().approve("iauth_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().authorizations().approve("iauth_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::Authorization>());
 }
 
@@ -1291,7 +1291,7 @@ async fn test_issuing_authorizations_decline_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/authorizations/iauth_xxxxxxxxxxxxx/decline");
-    let result = client.v1().issuing().authorizations().decline("iauth_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().authorizations().decline("iauth_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::Authorization>());
 }
 
@@ -1300,7 +1300,7 @@ async fn test_issuing_authorizations_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/authorizations");
-    let result = client.v1().issuing().authorizations().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().issuing().authorizations().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::issuing::Authorization>());
 }
@@ -1310,7 +1310,7 @@ async fn test_issuing_authorizations_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/authorizations/iauth_xxxxxxxxxxxxx");
-    let result = client.v1().issuing().authorizations().retrieve("iauth_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().authorizations().retrieve("iauth_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::issuing::Authorization>());
 }
 
@@ -1319,7 +1319,7 @@ async fn test_issuing_authorizations_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/authorizations/iauth_xxxxxxxxxxxxx");
-    let result = client.v1().issuing().authorizations().update("iauth_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().issuing().authorizations().update("iauth_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::issuing::Authorization>());
 }
 
@@ -1328,7 +1328,7 @@ async fn test_issuing_cardholders_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/cardholders");
-    let result = client.v1().issuing().cardholders().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().issuing().cardholders().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::issuing::Cardholder>());
 }
@@ -1338,7 +1338,7 @@ async fn test_issuing_cardholders_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/cardholders/ich_xxxxxxxxxxxxx");
-    let result = client.v1().issuing().cardholders().retrieve("ich_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().cardholders().retrieve("ich_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::issuing::Cardholder>());
 }
 
@@ -1347,7 +1347,7 @@ async fn test_issuing_cardholders_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/cardholders");
-    let result = client.v1().issuing().cardholders().create(json!({"type": "individual", "name": "Jenny Rosen", "email": "jenny.rosen@example.com", "phone_number": "+18888675309", "billing": {"address": {"line1": "1234 Main Street", "city": "San Francisco", "state": "CA", "country": "US", "postal_code": "94111"}}}), ()).await.unwrap();
+    let result = client.v1().issuing().cardholders().create(json!({"type": "individual", "name": "Jenny Rosen", "email": "jenny.rosen@example.com", "phone_number": "+18888675309", "billing": {"address": {"line1": "1234 Main Street", "city": "San Francisco", "state": "CA", "country": "US", "postal_code": "94111"}}})).await.unwrap();
     assert!(result.is::<stripe::issuing::Cardholder>());
 }
 
@@ -1356,7 +1356,7 @@ async fn test_issuing_cardholders_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/cardholders/ich_xxxxxxxxxxxxx");
-    let result = client.v1().issuing().cardholders().update("ich_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().issuing().cardholders().update("ich_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::issuing::Cardholder>());
 }
 
@@ -1365,7 +1365,7 @@ async fn test_issuing_cards_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/cards");
-    let result = client.v1().issuing().cards().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().issuing().cards().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::issuing::Card>());
 }
@@ -1375,7 +1375,7 @@ async fn test_issuing_cards_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/cards/ic_xxxxxxxxxxxxx");
-    let result = client.v1().issuing().cards().retrieve("ic_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().cards().retrieve("ic_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::issuing::Card>());
 }
 
@@ -1384,7 +1384,7 @@ async fn test_issuing_cards_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/cards");
-    let result = client.v1().issuing().cards().create(json!({"cardholder": "ich_xxxxxxxxxxxxx", "currency": "usd", "type": "virtual"}), ()).await.unwrap();
+    let result = client.v1().issuing().cards().create(json!({"cardholder": "ich_xxxxxxxxxxxxx", "currency": "usd", "type": "virtual"})).await.unwrap();
     assert!(result.is::<stripe::issuing::Card>());
 }
 
@@ -1393,7 +1393,7 @@ async fn test_issuing_cards_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/cards/ic_xxxxxxxxxxxxx");
-    let result = client.v1().issuing().cards().update("ic_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().issuing().cards().update("ic_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::issuing::Card>());
 }
 
@@ -1402,7 +1402,7 @@ async fn test_issuing_disputes_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/disputes");
-    let result = client.v1().issuing().disputes().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().issuing().disputes().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::issuing::Dispute>());
 }
@@ -1412,7 +1412,7 @@ async fn test_issuing_disputes_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/disputes/idp_xxxxxxxxxxxxx");
-    let result = client.v1().issuing().disputes().retrieve("idp_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().disputes().retrieve("idp_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::issuing::Dispute>());
 }
 
@@ -1421,7 +1421,7 @@ async fn test_issuing_disputes_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/disputes");
-    let result = client.v1().issuing().disputes().create(json!({"transaction": "ipi_xxxxxxxxxxxxx", "evidence": {"reason": "fraudulent", "fraudulent": {"explanation": "Purchase was unrecognized."}}}), ()).await.unwrap();
+    let result = client.v1().issuing().disputes().create(json!({"transaction": "ipi_xxxxxxxxxxxxx", "evidence": {"reason": "fraudulent", "fraudulent": {"explanation": "Purchase was unrecognized."}}})).await.unwrap();
     assert!(result.is::<stripe::issuing::Dispute>());
 }
 
@@ -1430,7 +1430,7 @@ async fn test_issuing_disputes_submit_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/disputes/idp_xxxxxxxxxxxxx/submit");
-    let result = client.v1().issuing().disputes().submit("idp_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().disputes().submit("idp_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::Dispute>());
 }
 
@@ -1439,7 +1439,7 @@ async fn test_issuing_personalization_designs_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/personalization_designs");
-    let result = client.v1().issuing().personalization_designs().all(json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().personalization_designs().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::issuing::PersonalizationDesign>());
 }
@@ -1449,7 +1449,7 @@ async fn test_issuing_personalization_designs_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/personalization_designs/pd_xyz");
-    let result = client.v1().issuing().personalization_designs().retrieve("pd_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().personalization_designs().retrieve("pd_xyz").await.unwrap();
     assert!(result.is::<stripe::issuing::PersonalizationDesign>());
 }
 
@@ -1458,7 +1458,7 @@ async fn test_issuing_personalization_designs_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/personalization_designs");
-    let result = client.v1().issuing().personalization_designs().create(json!({"physical_bundle": "pb_xyz"}), ()).await.unwrap();
+    let result = client.v1().issuing().personalization_designs().create(json!({"physical_bundle": "pb_xyz"})).await.unwrap();
     assert!(result.is::<stripe::issuing::PersonalizationDesign>());
 }
 
@@ -1467,7 +1467,7 @@ async fn test_issuing_personalization_designs_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/personalization_designs/pd_xyz");
-    let result = client.v1().issuing().personalization_designs().update("pd_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().personalization_designs().update("pd_xyz", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::PersonalizationDesign>());
 }
 
@@ -1476,7 +1476,7 @@ async fn test_issuing_physical_bundles_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/physical_bundles");
-    let result = client.v1().issuing().physical_bundles().all(json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().physical_bundles().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::issuing::PhysicalBundle>());
 }
@@ -1486,7 +1486,7 @@ async fn test_issuing_physical_bundles_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/physical_bundles/pb_xyz");
-    let result = client.v1().issuing().physical_bundles().retrieve("pb_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().physical_bundles().retrieve("pb_xyz").await.unwrap();
     assert!(result.is::<stripe::issuing::PhysicalBundle>());
 }
 
@@ -1495,7 +1495,7 @@ async fn test_issuing_transactions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/transactions");
-    let result = client.v1().issuing().transactions().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().issuing().transactions().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::issuing::Transaction>());
 }
@@ -1505,7 +1505,7 @@ async fn test_issuing_transactions_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/issuing/transactions/ipi_xxxxxxxxxxxxx");
-    let result = client.v1().issuing().transactions().retrieve("ipi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().issuing().transactions().retrieve("ipi_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::issuing::Transaction>());
 }
 
@@ -1514,7 +1514,7 @@ async fn test_issuing_transactions_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/issuing/transactions/ipi_xxxxxxxxxxxxx");
-    let result = client.v1().issuing().transactions().update("ipi_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().issuing().transactions().update("ipi_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::issuing::Transaction>());
 }
 
@@ -1523,7 +1523,7 @@ async fn test_mandates_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/mandates/mandate_xxxxxxxxxxxxx");
-    let result = client.v1().mandates().retrieve("mandate_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().mandates().retrieve("mandate_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Mandate>());
 }
 
@@ -1532,7 +1532,7 @@ async fn test_payment_intents_apply_customer_balance_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents/pi_xxxxxxxxxxxxx/apply_customer_balance");
-    let result = client.v1().payment_intents().apply_customer_balance("pi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_intents().apply_customer_balance("pi_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1541,7 +1541,7 @@ async fn test_payment_intents_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents/pi_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().payment_intents().cancel("pi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_intents().cancel("pi_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1550,7 +1550,7 @@ async fn test_payment_intents_capture_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents/pi_xxxxxxxxxxxxx/capture");
-    let result = client.v1().payment_intents().capture("pi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_intents().capture("pi_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1559,7 +1559,7 @@ async fn test_payment_intents_confirm_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents/pi_xxxxxxxxxxxxx/confirm");
-    let result = client.v1().payment_intents().confirm("pi_xxxxxxxxxxxxx", json!({"payment_method": "pm_card_visa"}), ()).await.unwrap();
+    let result = client.v1().payment_intents().confirm("pi_xxxxxxxxxxxxx", json!({"payment_method": "pm_card_visa"})).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1568,7 +1568,7 @@ async fn test_payment_intents_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_intents");
-    let result = client.v1().payment_intents().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().payment_intents().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::PaymentIntent>());
 }
@@ -1578,7 +1578,7 @@ async fn test_payment_intents_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_intents/pi_xxxxxxxxxxxxx");
-    let result = client.v1().payment_intents().retrieve("pi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_intents().retrieve("pi_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1587,7 +1587,7 @@ async fn test_payment_intents_increment_authorization_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents/pi_xxxxxxxxxxxxx/increment_authorization");
-    let result = client.v1().payment_intents().increment_authorization("pi_xxxxxxxxxxxxx", json!({"amount": 2099}), ()).await.unwrap();
+    let result = client.v1().payment_intents().increment_authorization("pi_xxxxxxxxxxxxx", json!({"amount": 2099})).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1596,7 +1596,7 @@ async fn test_payment_intents_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents");
-    let result = client.v1().payment_intents().create(json!({"amount": 1099, "currency": "eur", "automatic_payment_methods": {"enabled": true}}), ()).await.unwrap();
+    let result = client.v1().payment_intents().create(json!({"amount": 1099, "currency": "eur", "automatic_payment_methods": {"enabled": true}})).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1605,7 +1605,7 @@ async fn test_payment_intents_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents");
-    let result = client.v1().payment_intents().create(json!({"amount": 2000, "currency": "usd", "automatic_payment_methods": {"enabled": true}}), ()).await.unwrap();
+    let result = client.v1().payment_intents().create(json!({"amount": 2000, "currency": "usd", "automatic_payment_methods": {"enabled": true}})).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1614,7 +1614,7 @@ async fn test_payment_intents_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents/pi_xxxxxxxxxxxxx");
-    let result = client.v1().payment_intents().update("pi_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().payment_intents().update("pi_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1623,7 +1623,7 @@ async fn test_payment_intents_post4() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents");
-    let result = client.v1().payment_intents().create(json!({"amount": 200, "currency": "usd", "payment_method_data": {"type": "p24", "p24": {"bank": "blik"}}}), ()).await.unwrap();
+    let result = client.v1().payment_intents().create(json!({"amount": 200, "currency": "usd", "payment_method_data": {"type": "p24", "p24": {"bank": "blik"}}})).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1632,7 +1632,7 @@ async fn test_payment_intents_search_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_intents/search");
-    let result = client.v1().payment_intents().search(json!({"query": "status:'succeeded' AND metadata['order_id']:'6735'"}), ()).await.unwrap();
+    let result = client.v1().payment_intents().search(json!({"query": "status:'succeeded' AND metadata['order_id']:'6735'"})).await.unwrap();
     assert!(result.is::<stripe::SearchResult>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::PaymentIntent>());
 }
@@ -1642,7 +1642,7 @@ async fn test_payment_intents_verify_microdeposits_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents/pi_xxxxxxxxxxxxx/verify_microdeposits");
-    let result = client.v1().payment_intents().verify_microdeposits("pi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_intents().verify_microdeposits("pi_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1651,7 +1651,7 @@ async fn test_payment_intents_verify_microdeposits_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_intents/pi_xxxxxxxxxxxxx/verify_microdeposits");
-    let result = client.v1().payment_intents().verify_microdeposits("pi_xxxxxxxxxxxxx", json!({"amounts": [32, 45]}), ()).await.unwrap();
+    let result = client.v1().payment_intents().verify_microdeposits("pi_xxxxxxxxxxxxx", json!({"amounts": [32, 45]})).await.unwrap();
     assert!(result.is::<stripe::PaymentIntent>());
 }
 
@@ -1660,7 +1660,7 @@ async fn test_payment_links_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_links/pl_xyz");
-    let result = client.v1().payment_links().retrieve("pl_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_links().retrieve("pl_xyz").await.unwrap();
     assert!(result.is::<stripe::PaymentLink>());
 }
 
@@ -1669,7 +1669,7 @@ async fn test_payment_links_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_links");
-    let result = client.v1().payment_links().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().payment_links().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::PaymentLink>());
 }
@@ -1679,7 +1679,7 @@ async fn test_payment_links_get3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_links/plink_xxxxxxxxxxxxx");
-    let result = client.v1().payment_links().retrieve("plink_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_links().retrieve("plink_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::PaymentLink>());
 }
 
@@ -1688,7 +1688,7 @@ async fn test_payment_links_line_items_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_links/pl_xyz/line_items");
-    let result = client.v1().payment_links().all_line_items("pl_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_links().list_line_items("pl_xyz", json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::LineItem>());
 }
@@ -1698,7 +1698,7 @@ async fn test_payment_links_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_links");
-    let result = client.v1().payment_links().create(json!({"line_items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 1}]}), ()).await.unwrap();
+    let result = client.v1().payment_links().create(json!({"line_items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 1}]})).await.unwrap();
     assert!(result.is::<stripe::PaymentLink>());
 }
 
@@ -1707,7 +1707,7 @@ async fn test_payment_links_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_links");
-    let result = client.v1().payment_links().create(json!({"line_items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 1}]}), ()).await.unwrap();
+    let result = client.v1().payment_links().create(json!({"line_items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 1}]})).await.unwrap();
     assert!(result.is::<stripe::PaymentLink>());
 }
 
@@ -1716,7 +1716,7 @@ async fn test_payment_links_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_links/plink_xxxxxxxxxxxxx");
-    let result = client.v1().payment_links().update("plink_xxxxxxxxxxxxx", json!({"active": false}), ()).await.unwrap();
+    let result = client.v1().payment_links().update("plink_xxxxxxxxxxxxx", json!({"active": false})).await.unwrap();
     assert!(result.is::<stripe::PaymentLink>());
 }
 
@@ -1725,7 +1725,7 @@ async fn test_payment_method_configurations_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_method_configurations");
-    let result = client.v1().payment_method_configurations().all(json!({"application": "foo"}), ()).await.unwrap();
+    let result = client.v1().payment_method_configurations().list(json!({"application": "foo"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::PaymentMethodConfiguration>());
 }
@@ -1735,7 +1735,7 @@ async fn test_payment_method_configurations_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_method_configurations/foo");
-    let result = client.v1().payment_method_configurations().retrieve("foo", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_method_configurations().retrieve("foo").await.unwrap();
     assert!(result.is::<stripe::PaymentMethodConfiguration>());
 }
 
@@ -1744,7 +1744,7 @@ async fn test_payment_method_configurations_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_method_configurations");
-    let result = client.v1().payment_method_configurations().create(json!({"acss_debit": {"display_preference": {"preference": "none"}}, "affirm": {"display_preference": {"preference": "none"}}}), ()).await.unwrap();
+    let result = client.v1().payment_method_configurations().create(json!({"acss_debit": {"display_preference": {"preference": "none"}}, "affirm": {"display_preference": {"preference": "none"}}})).await.unwrap();
     assert!(result.is::<stripe::PaymentMethodConfiguration>());
 }
 
@@ -1753,7 +1753,7 @@ async fn test_payment_method_configurations_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_method_configurations/foo");
-    let result = client.v1().payment_method_configurations().update("foo", json!({"acss_debit": {"display_preference": {"preference": "on"}}}), ()).await.unwrap();
+    let result = client.v1().payment_method_configurations().update("foo", json!({"acss_debit": {"display_preference": {"preference": "on"}}})).await.unwrap();
     assert!(result.is::<stripe::PaymentMethodConfiguration>());
 }
 
@@ -1762,7 +1762,7 @@ async fn test_payment_methods_attach_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_methods/pm_xxxxxxxxxxxxx/attach");
-    let result = client.v1().payment_methods().attach("pm_xxxxxxxxxxxxx", json!({"customer": "cus_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().payment_methods().attach("pm_xxxxxxxxxxxxx", json!({"customer": "cus_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::PaymentMethod>());
 }
 
@@ -1771,7 +1771,7 @@ async fn test_payment_methods_detach_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_methods/pm_xxxxxxxxxxxxx/detach");
-    let result = client.v1().payment_methods().detach("pm_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_methods().detach("pm_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::PaymentMethod>());
 }
 
@@ -1780,7 +1780,7 @@ async fn test_payment_methods_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_methods");
-    let result = client.v1().payment_methods().all(json!({"customer": "cus_xxxxxxxxxxxxx", "type": "card"}), ()).await.unwrap();
+    let result = client.v1().payment_methods().list(json!({"customer": "cus_xxxxxxxxxxxxx", "type": "card"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::PaymentMethod>());
 }
@@ -1790,7 +1790,7 @@ async fn test_payment_methods_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payment_methods/pm_xxxxxxxxxxxxx");
-    let result = client.v1().payment_methods().retrieve("pm_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_methods().retrieve("pm_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::PaymentMethod>());
 }
 
@@ -1799,7 +1799,7 @@ async fn test_payment_methods_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_methods");
-    let result = client.v1().payment_methods().create(json!({"type": "card", "card": {"number": "4242424242424242", "exp_month": 8, "exp_year": 2024, "cvc": "314"}}), ()).await.unwrap();
+    let result = client.v1().payment_methods().create(json!({"type": "card", "card": {"number": "4242424242424242", "exp_month": 8, "exp_year": 2024, "cvc": "314"}})).await.unwrap();
     assert!(result.is::<stripe::PaymentMethod>());
 }
 
@@ -1808,7 +1808,7 @@ async fn test_payment_methods_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payment_methods/pm_xxxxxxxxxxxxx");
-    let result = client.v1().payment_methods().update("pm_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().payment_methods().update("pm_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::PaymentMethod>());
 }
 
@@ -1817,7 +1817,7 @@ async fn test_payouts_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payouts/po_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().payouts().cancel("po_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payouts().cancel("po_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Payout>());
 }
 
@@ -1826,7 +1826,7 @@ async fn test_payouts_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payouts");
-    let result = client.v1().payouts().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().payouts().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Payout>());
 }
@@ -1836,7 +1836,7 @@ async fn test_payouts_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/payouts/po_xxxxxxxxxxxxx");
-    let result = client.v1().payouts().retrieve("po_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payouts().retrieve("po_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Payout>());
 }
 
@@ -1845,7 +1845,7 @@ async fn test_payouts_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payouts");
-    let result = client.v1().payouts().create(json!({"amount": 1100, "currency": "usd"}), ()).await.unwrap();
+    let result = client.v1().payouts().create(json!({"amount": 1100, "currency": "usd"})).await.unwrap();
     assert!(result.is::<stripe::Payout>());
 }
 
@@ -1854,7 +1854,7 @@ async fn test_payouts_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payouts/po_xxxxxxxxxxxxx");
-    let result = client.v1().payouts().update("po_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().payouts().update("po_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Payout>());
 }
 
@@ -1863,7 +1863,7 @@ async fn test_payouts_reverse_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/payouts/po_xxxxxxxxxxxxx/reverse");
-    let result = client.v1().payouts().reverse("po_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payouts().reverse("po_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Payout>());
 }
 
@@ -1872,7 +1872,7 @@ async fn test_plans_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/plans/price_xxxxxxxxxxxxx");
-    let result = client.v1().plans().delete("price_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().plans().delete("price_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Plan>());
 }
 
@@ -1881,7 +1881,7 @@ async fn test_plans_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/plans");
-    let result = client.v1().plans().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().plans().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Plan>());
 }
@@ -1891,7 +1891,7 @@ async fn test_plans_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/plans/price_xxxxxxxxxxxxx");
-    let result = client.v1().plans().retrieve("price_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().plans().retrieve("price_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Plan>());
 }
 
@@ -1900,7 +1900,7 @@ async fn test_plans_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/plans");
-    let result = client.v1().plans().create(json!({"amount": 2000, "currency": "usd", "interval": "month", "product": "prod_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().plans().create(json!({"amount": 2000, "currency": "usd", "interval": "month", "product": "prod_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::Plan>());
 }
 
@@ -1909,7 +1909,7 @@ async fn test_plans_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/plans");
-    let result = client.v1().plans().create(json!({"amount": 2000, "currency": "usd", "interval": "month", "product": {"name": "My product"}}), ()).await.unwrap();
+    let result = client.v1().plans().create(json!({"amount": 2000, "currency": "usd", "interval": "month", "product": {"name": "My product"}})).await.unwrap();
     assert!(result.is::<stripe::Plan>());
 }
 
@@ -1918,7 +1918,7 @@ async fn test_plans_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/plans/price_xxxxxxxxxxxxx");
-    let result = client.v1().plans().update("price_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().plans().update("price_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Plan>());
 }
 
@@ -1927,7 +1927,7 @@ async fn test_prices_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/prices");
-    let result = client.v1().prices().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().prices().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Price>());
 }
@@ -1937,7 +1937,7 @@ async fn test_prices_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/prices/price_xxxxxxxxxxxxx");
-    let result = client.v1().prices().retrieve("price_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().prices().retrieve("price_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Price>());
 }
 
@@ -1946,7 +1946,7 @@ async fn test_prices_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/prices");
-    let result = client.v1().prices().create(json!({"unit_amount": 2000, "currency": "usd", "currency_options": {"uah": {"unit_amount": 5000}, "eur": {"unit_amount": 1800}}, "recurring": {"interval": "month"}, "product": "prod_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().prices().create(json!({"unit_amount": 2000, "currency": "usd", "currency_options": {"uah": {"unit_amount": 5000}, "eur": {"unit_amount": 1800}}, "recurring": {"interval": "month"}, "product": "prod_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::Price>());
 }
 
@@ -1955,7 +1955,7 @@ async fn test_prices_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/prices");
-    let result = client.v1().prices().create(json!({"unit_amount": 2000, "currency": "usd", "recurring": {"interval": "month"}, "product": "prod_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().prices().create(json!({"unit_amount": 2000, "currency": "usd", "recurring": {"interval": "month"}, "product": "prod_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::Price>());
 }
 
@@ -1964,7 +1964,7 @@ async fn test_prices_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/prices/price_xxxxxxxxxxxxx");
-    let result = client.v1().prices().update("price_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().prices().update("price_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Price>());
 }
 
@@ -1973,7 +1973,7 @@ async fn test_prices_search_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/prices/search");
-    let result = client.v1().prices().search(json!({"query": "active:'true' AND metadata['order_id']:'6735'"}), ()).await.unwrap();
+    let result = client.v1().prices().search(json!({"query": "active:'true' AND metadata['order_id']:'6735'"})).await.unwrap();
     assert!(result.is::<stripe::SearchResult>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Price>());
 }
@@ -1983,7 +1983,7 @@ async fn test_products_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/products/prod_xxxxxxxxxxxxx");
-    let result = client.v1().products().delete("prod_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().products().delete("prod_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Product>());
 }
 
@@ -1992,7 +1992,7 @@ async fn test_products_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/products");
-    let result = client.v1().products().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().products().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Product>());
 }
@@ -2002,7 +2002,7 @@ async fn test_products_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/products/prod_xxxxxxxxxxxxx");
-    let result = client.v1().products().retrieve("prod_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().products().retrieve("prod_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Product>());
 }
 
@@ -2011,7 +2011,7 @@ async fn test_products_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/products");
-    let result = client.v1().products().create(json!({"name": "Gold Special"}), ()).await.unwrap();
+    let result = client.v1().products().create(json!({"name": "Gold Special"})).await.unwrap();
     assert!(result.is::<stripe::Product>());
 }
 
@@ -2020,7 +2020,7 @@ async fn test_products_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/products/prod_xxxxxxxxxxxxx");
-    let result = client.v1().products().update("prod_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().products().update("prod_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Product>());
 }
 
@@ -2029,7 +2029,7 @@ async fn test_products_search_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/products/search");
-    let result = client.v1().products().search(json!({"query": "active:'true' AND metadata['order_id']:'6735'"}), ()).await.unwrap();
+    let result = client.v1().products().search(json!({"query": "active:'true' AND metadata['order_id']:'6735'"})).await.unwrap();
     assert!(result.is::<stripe::SearchResult>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Product>());
 }
@@ -2039,7 +2039,7 @@ async fn test_promotion_codes_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/promotion_codes");
-    let result = client.v1().promotion_codes().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().promotion_codes().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::PromotionCode>());
 }
@@ -2049,7 +2049,7 @@ async fn test_promotion_codes_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/promotion_codes/promo_xxxxxxxxxxxxx");
-    let result = client.v1().promotion_codes().retrieve("promo_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().promotion_codes().retrieve("promo_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::PromotionCode>());
 }
 
@@ -2058,7 +2058,7 @@ async fn test_promotion_codes_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/promotion_codes");
-    let result = client.v1().promotion_codes().create(json!({"promotion": {"type": "coupon", "coupon": "Z4OV52SU"}}), ()).await.unwrap();
+    let result = client.v1().promotion_codes().create(json!({"promotion": {"type": "coupon", "coupon": "Z4OV52SU"}})).await.unwrap();
     assert!(result.is::<stripe::PromotionCode>());
 }
 
@@ -2067,7 +2067,7 @@ async fn test_promotion_codes_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/promotion_codes/promo_xxxxxxxxxxxxx");
-    let result = client.v1().promotion_codes().update("promo_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().promotion_codes().update("promo_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::PromotionCode>());
 }
 
@@ -2076,7 +2076,7 @@ async fn test_quotes_accept_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/quotes/qt_xxxxxxxxxxxxx/accept");
-    let result = client.v1().quotes().accept("qt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().quotes().accept("qt_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Quote>());
 }
 
@@ -2085,7 +2085,7 @@ async fn test_quotes_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/quotes/qt_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().quotes().cancel("qt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().quotes().cancel("qt_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Quote>());
 }
 
@@ -2094,7 +2094,7 @@ async fn test_quotes_finalize_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/quotes/qt_xxxxxxxxxxxxx/finalize");
-    let result = client.v1().quotes().finalize_quote("qt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().quotes().finalize_quote("qt_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Quote>());
 }
 
@@ -2103,7 +2103,7 @@ async fn test_quotes_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/quotes");
-    let result = client.v1().quotes().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().quotes().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Quote>());
 }
@@ -2113,7 +2113,7 @@ async fn test_quotes_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/quotes/qt_xxxxxxxxxxxxx");
-    let result = client.v1().quotes().retrieve("qt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().quotes().retrieve("qt_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Quote>());
 }
 
@@ -2122,7 +2122,7 @@ async fn test_quotes_line_items_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/quotes/qt_xxxxxxxxxxxxx/line_items");
-    let result = client.v1().quotes().all_line_items("qt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().quotes().list_line_items("qt_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::LineItem>());
 }
@@ -2132,7 +2132,7 @@ async fn test_quotes_pdf_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request_stream("get", "/v1/quotes/qt_xxxxxxxxxxxxx/pdf", None, None, false, None);
-    let _result = client.v1().quotes().pdf("qt_xxxxxxxxxxxxx", &mut |_chunk: &[u8]| {}, json!([]), ()).await.unwrap();
+    let _result = client.v1().quotes().pdf("qt_xxxxxxxxxxxxx", &mut |_chunk: &[u8]| {}).await.unwrap();
 }
 
 #[tokio::test]
@@ -2140,7 +2140,7 @@ async fn test_quotes_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/quotes");
-    let result = client.v1().quotes().create(json!({"customer": "cus_xxxxxxxxxxxxx", "line_items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 2}]}), ()).await.unwrap();
+    let result = client.v1().quotes().create(json!({"customer": "cus_xxxxxxxxxxxxx", "line_items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 2}]})).await.unwrap();
     assert!(result.is::<stripe::Quote>());
 }
 
@@ -2149,7 +2149,7 @@ async fn test_quotes_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/quotes/qt_xxxxxxxxxxxxx");
-    let result = client.v1().quotes().update("qt_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().quotes().update("qt_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Quote>());
 }
 
@@ -2158,7 +2158,7 @@ async fn test_radar_early_fraud_warnings_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/radar/early_fraud_warnings");
-    let result = client.v1().radar().early_fraud_warnings().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().radar().early_fraud_warnings().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::radar::EarlyFraudWarning>());
 }
@@ -2168,7 +2168,7 @@ async fn test_radar_early_fraud_warnings_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/radar/early_fraud_warnings/issfr_xxxxxxxxxxxxx");
-    let result = client.v1().radar().early_fraud_warnings().retrieve("issfr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().radar().early_fraud_warnings().retrieve("issfr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::radar::EarlyFraudWarning>());
 }
 
@@ -2177,7 +2177,7 @@ async fn test_radar_value_list_items_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/radar/value_list_items/rsli_xxxxxxxxxxxxx");
-    let result = client.v1().radar().value_list_items().delete("rsli_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().radar().value_list_items().delete("rsli_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::radar::ValueListItem>());
 }
 
@@ -2186,7 +2186,7 @@ async fn test_radar_value_list_items_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/radar/value_list_items");
-    let result = client.v1().radar().value_list_items().all(json!({"limit": 3, "value_list": "rsl_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().radar().value_list_items().list(json!({"limit": 3, "value_list": "rsl_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::radar::ValueListItem>());
 }
@@ -2196,7 +2196,7 @@ async fn test_radar_value_list_items_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/radar/value_list_items/rsli_xxxxxxxxxxxxx");
-    let result = client.v1().radar().value_list_items().retrieve("rsli_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().radar().value_list_items().retrieve("rsli_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::radar::ValueListItem>());
 }
 
@@ -2205,7 +2205,7 @@ async fn test_radar_value_list_items_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/radar/value_list_items");
-    let result = client.v1().radar().value_list_items().create(json!({"value_list": "rsl_xxxxxxxxxxxxx", "value": "1.2.3.4"}), ()).await.unwrap();
+    let result = client.v1().radar().value_list_items().create(json!({"value_list": "rsl_xxxxxxxxxxxxx", "value": "1.2.3.4"})).await.unwrap();
     assert!(result.is::<stripe::radar::ValueListItem>());
 }
 
@@ -2214,7 +2214,7 @@ async fn test_radar_value_lists_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/radar/value_lists/rsl_xxxxxxxxxxxxx");
-    let result = client.v1().radar().value_lists().delete("rsl_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().radar().value_lists().delete("rsl_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::radar::ValueList>());
 }
 
@@ -2223,7 +2223,7 @@ async fn test_radar_value_lists_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/radar/value_lists");
-    let result = client.v1().radar().value_lists().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().radar().value_lists().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::radar::ValueList>());
 }
@@ -2233,7 +2233,7 @@ async fn test_radar_value_lists_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/radar/value_lists/rsl_xxxxxxxxxxxxx");
-    let result = client.v1().radar().value_lists().retrieve("rsl_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().radar().value_lists().retrieve("rsl_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::radar::ValueList>());
 }
 
@@ -2242,7 +2242,7 @@ async fn test_radar_value_lists_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/radar/value_lists");
-    let result = client.v1().radar().value_lists().create(json!({"alias": "custom_ip_xxxxxxxxxxxxx", "name": "Custom IP Blocklist", "item_type": "ip_address"}), ()).await.unwrap();
+    let result = client.v1().radar().value_lists().create(json!({"alias": "custom_ip_xxxxxxxxxxxxx", "name": "Custom IP Blocklist", "item_type": "ip_address"})).await.unwrap();
     assert!(result.is::<stripe::radar::ValueList>());
 }
 
@@ -2251,7 +2251,7 @@ async fn test_radar_value_lists_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/radar/value_lists/rsl_xxxxxxxxxxxxx");
-    let result = client.v1().radar().value_lists().update("rsl_xxxxxxxxxxxxx", json!({"name": "Updated IP Block List"}), ()).await.unwrap();
+    let result = client.v1().radar().value_lists().update("rsl_xxxxxxxxxxxxx", json!({"name": "Updated IP Block List"})).await.unwrap();
     assert!(result.is::<stripe::radar::ValueList>());
 }
 
@@ -2260,7 +2260,7 @@ async fn test_refunds_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/refunds/re_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().refunds().cancel("re_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().refunds().cancel("re_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Refund>());
 }
 
@@ -2269,7 +2269,7 @@ async fn test_refunds_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/refunds");
-    let result = client.v1().refunds().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().refunds().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Refund>());
 }
@@ -2279,7 +2279,7 @@ async fn test_refunds_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/refunds/re_xxxxxxxxxxxxx");
-    let result = client.v1().refunds().retrieve("re_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().refunds().retrieve("re_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Refund>());
 }
 
@@ -2288,7 +2288,7 @@ async fn test_refunds_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/refunds");
-    let result = client.v1().refunds().create(json!({"charge": "ch_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().refunds().create(json!({"charge": "ch_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::Refund>());
 }
 
@@ -2297,7 +2297,7 @@ async fn test_refunds_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/refunds/re_xxxxxxxxxxxxx");
-    let result = client.v1().refunds().update("re_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().refunds().update("re_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Refund>());
 }
 
@@ -2306,7 +2306,7 @@ async fn test_reporting_report_runs_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/reporting/report_runs");
-    let result = client.v1().reporting().report_runs().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().reporting().report_runs().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::reporting::ReportRun>());
 }
@@ -2316,7 +2316,7 @@ async fn test_reporting_report_runs_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/reporting/report_runs/frr_xxxxxxxxxxxxx");
-    let result = client.v1().reporting().report_runs().retrieve("frr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().reporting().report_runs().retrieve("frr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::reporting::ReportRun>());
 }
 
@@ -2325,7 +2325,7 @@ async fn test_reporting_report_runs_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/reporting/report_runs");
-    let result = client.v1().reporting().report_runs().create(json!({"report_type": "balance.summary.1", "parameters": {"interval_start": 1522540800, "interval_end": 1525132800}}), ()).await.unwrap();
+    let result = client.v1().reporting().report_runs().create(json!({"report_type": "balance.summary.1", "parameters": {"interval_start": 1522540800, "interval_end": 1525132800}})).await.unwrap();
     assert!(result.is::<stripe::reporting::ReportRun>());
 }
 
@@ -2334,7 +2334,7 @@ async fn test_reporting_report_types_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/reporting/report_types");
-    let result = client.v1().reporting().report_types().all(json!([]), ()).await.unwrap();
+    let result = client.v1().reporting().report_types().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::reporting::ReportType>());
 }
@@ -2344,7 +2344,7 @@ async fn test_reporting_report_types_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/reporting/report_types/balance.summary.1");
-    let result = client.v1().reporting().report_types().retrieve("balance.summary.1", json!([]), ()).await.unwrap();
+    let result = client.v1().reporting().report_types().retrieve("balance.summary.1").await.unwrap();
     assert!(result.is::<stripe::reporting::ReportType>());
 }
 
@@ -2353,7 +2353,7 @@ async fn test_reviews_approve_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/reviews/prv_xxxxxxxxxxxxx/approve");
-    let result = client.v1().reviews().approve("prv_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().reviews().approve("prv_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Review>());
 }
 
@@ -2362,7 +2362,7 @@ async fn test_reviews_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/reviews");
-    let result = client.v1().reviews().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().reviews().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Review>());
 }
@@ -2372,7 +2372,7 @@ async fn test_reviews_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/reviews/prv_xxxxxxxxxxxxx");
-    let result = client.v1().reviews().retrieve("prv_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().reviews().retrieve("prv_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Review>());
 }
 
@@ -2381,7 +2381,7 @@ async fn test_setup_attempts_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/setup_attempts");
-    let result = client.v1().setup_attempts().all(json!({"limit": 3, "setup_intent": "si_xyz"}), ()).await.unwrap();
+    let result = client.v1().setup_attempts().list(json!({"limit": 3, "setup_intent": "si_xyz"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::SetupAttempt>());
 }
@@ -2391,7 +2391,7 @@ async fn test_setup_intents_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/setup_intents/seti_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().setup_intents().cancel("seti_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().setup_intents().cancel("seti_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::SetupIntent>());
 }
 
@@ -2400,7 +2400,7 @@ async fn test_setup_intents_confirm_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/setup_intents/seti_xxxxxxxxxxxxx/confirm");
-    let result = client.v1().setup_intents().confirm("seti_xxxxxxxxxxxxx", json!({"payment_method": "pm_card_visa"}), ()).await.unwrap();
+    let result = client.v1().setup_intents().confirm("seti_xxxxxxxxxxxxx", json!({"payment_method": "pm_card_visa"})).await.unwrap();
     assert!(result.is::<stripe::SetupIntent>());
 }
 
@@ -2409,7 +2409,7 @@ async fn test_setup_intents_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/setup_intents");
-    let result = client.v1().setup_intents().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().setup_intents().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::SetupIntent>());
 }
@@ -2419,7 +2419,7 @@ async fn test_setup_intents_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/setup_intents/seti_xxxxxxxxxxxxx");
-    let result = client.v1().setup_intents().retrieve("seti_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().setup_intents().retrieve("seti_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::SetupIntent>());
 }
 
@@ -2428,7 +2428,7 @@ async fn test_setup_intents_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/setup_intents");
-    let result = client.v1().setup_intents().create(json!({"allowed_payment_method_types": ["card"]}), ()).await.unwrap();
+    let result = client.v1().setup_intents().create(json!({"allowed_payment_method_types": ["card"]})).await.unwrap();
     assert!(result.is::<stripe::SetupIntent>());
 }
 
@@ -2437,7 +2437,7 @@ async fn test_setup_intents_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/setup_intents/seti_xxxxxxxxxxxxx");
-    let result = client.v1().setup_intents().update("seti_xxxxxxxxxxxxx", json!({"metadata": {"user_id": "3435453"}}), ()).await.unwrap();
+    let result = client.v1().setup_intents().update("seti_xxxxxxxxxxxxx", json!({"metadata": {"user_id": "3435453"}})).await.unwrap();
     assert!(result.is::<stripe::SetupIntent>());
 }
 
@@ -2446,7 +2446,7 @@ async fn test_setup_intents_verify_microdeposits_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/setup_intents/seti_xxxxxxxxxxxxx/verify_microdeposits");
-    let result = client.v1().setup_intents().verify_microdeposits("seti_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().setup_intents().verify_microdeposits("seti_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::SetupIntent>());
 }
 
@@ -2455,7 +2455,7 @@ async fn test_setup_intents_verify_microdeposits_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/setup_intents/seti_xxxxxxxxxxxxx/verify_microdeposits");
-    let result = client.v1().setup_intents().verify_microdeposits("seti_xxxxxxxxxxxxx", json!({"amounts": [32, 45]}), ()).await.unwrap();
+    let result = client.v1().setup_intents().verify_microdeposits("seti_xxxxxxxxxxxxx", json!({"amounts": [32, 45]})).await.unwrap();
     assert!(result.is::<stripe::SetupIntent>());
 }
 
@@ -2464,7 +2464,7 @@ async fn test_shipping_rates_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/shipping_rates");
-    let result = client.v1().shipping_rates().all(json!([]), ()).await.unwrap();
+    let result = client.v1().shipping_rates().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::ShippingRate>());
 }
@@ -2474,7 +2474,7 @@ async fn test_shipping_rates_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/shipping_rates");
-    let result = client.v1().shipping_rates().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().shipping_rates().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::ShippingRate>());
 }
@@ -2484,7 +2484,7 @@ async fn test_shipping_rates_get3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/shipping_rates/shr_xxxxxxxxxxxxx");
-    let result = client.v1().shipping_rates().retrieve("shr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().shipping_rates().retrieve("shr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::ShippingRate>());
 }
 
@@ -2493,7 +2493,7 @@ async fn test_shipping_rates_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/shipping_rates");
-    let result = client.v1().shipping_rates().create(json!({"display_name": "Sample Shipper", "fixed_amount": {"currency": "usd", "amount": 400}, "type": "fixed_amount"}), ()).await.unwrap();
+    let result = client.v1().shipping_rates().create(json!({"display_name": "Sample Shipper", "fixed_amount": {"currency": "usd", "amount": 400}, "type": "fixed_amount"})).await.unwrap();
     assert!(result.is::<stripe::ShippingRate>());
 }
 
@@ -2502,7 +2502,7 @@ async fn test_shipping_rates_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/shipping_rates");
-    let result = client.v1().shipping_rates().create(json!({"display_name": "Ground shipping", "type": "fixed_amount", "fixed_amount": {"amount": 500, "currency": "usd"}}), ()).await.unwrap();
+    let result = client.v1().shipping_rates().create(json!({"display_name": "Ground shipping", "type": "fixed_amount", "fixed_amount": {"amount": 500, "currency": "usd"}})).await.unwrap();
     assert!(result.is::<stripe::ShippingRate>());
 }
 
@@ -2511,7 +2511,7 @@ async fn test_shipping_rates_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/shipping_rates/shr_xxxxxxxxxxxxx");
-    let result = client.v1().shipping_rates().update("shr_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().shipping_rates().update("shr_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::ShippingRate>());
 }
 
@@ -2520,7 +2520,7 @@ async fn test_sigma_scheduled_query_runs_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/sigma/scheduled_query_runs");
-    let result = client.v1().sigma().scheduled_query_runs().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().sigma().scheduled_query_runs().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::sigma::ScheduledQueryRun>());
 }
@@ -2530,7 +2530,7 @@ async fn test_sigma_scheduled_query_runs_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/sigma/scheduled_query_runs/sqr_xxxxxxxxxxxxx");
-    let result = client.v1().sigma().scheduled_query_runs().retrieve("sqr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().sigma().scheduled_query_runs().retrieve("sqr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::sigma::ScheduledQueryRun>());
 }
 
@@ -2539,7 +2539,7 @@ async fn test_sources_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/sources/src_xxxxxxxxxxxxx");
-    let result = client.v1().sources().retrieve("src_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().sources().retrieve("src_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Source>());
 }
 
@@ -2548,7 +2548,7 @@ async fn test_sources_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/sources/src_xxxxxxxxxxxxx");
-    let result = client.v1().sources().retrieve("src_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().sources().retrieve("src_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Source>());
 }
 
@@ -2557,7 +2557,7 @@ async fn test_sources_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/sources/src_xxxxxxxxxxxxx");
-    let result = client.v1().sources().update("src_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().sources().update("src_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Source>());
 }
 
@@ -2566,7 +2566,7 @@ async fn test_subscription_items_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/subscription_items/si_xxxxxxxxxxxxx");
-    let result = client.v1().subscription_items().delete("si_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().subscription_items().delete("si_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::SubscriptionItem>());
 }
 
@@ -2575,7 +2575,7 @@ async fn test_subscription_items_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/subscription_items");
-    let result = client.v1().subscription_items().all(json!({"subscription": "sub_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().subscription_items().list(json!({"subscription": "sub_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::SubscriptionItem>());
 }
@@ -2585,7 +2585,7 @@ async fn test_subscription_items_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/subscription_items/si_xxxxxxxxxxxxx");
-    let result = client.v1().subscription_items().retrieve("si_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().subscription_items().retrieve("si_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::SubscriptionItem>());
 }
 
@@ -2594,7 +2594,7 @@ async fn test_subscription_items_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/subscription_items");
-    let result = client.v1().subscription_items().create(json!({"subscription": "sub_xxxxxxxxxxxxx", "price": "price_xxxxxxxxxxxxx", "quantity": 2}), ()).await.unwrap();
+    let result = client.v1().subscription_items().create(json!({"subscription": "sub_xxxxxxxxxxxxx", "price": "price_xxxxxxxxxxxxx", "quantity": 2})).await.unwrap();
     assert!(result.is::<stripe::SubscriptionItem>());
 }
 
@@ -2603,7 +2603,7 @@ async fn test_subscription_items_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/subscription_items/si_xxxxxxxxxxxxx");
-    let result = client.v1().subscription_items().update("si_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().subscription_items().update("si_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::SubscriptionItem>());
 }
 
@@ -2612,7 +2612,7 @@ async fn test_subscription_schedules_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/subscription_schedules/sub_sched_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().subscription_schedules().cancel("sub_sched_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().subscription_schedules().cancel("sub_sched_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::SubscriptionSchedule>());
 }
 
@@ -2621,7 +2621,7 @@ async fn test_subscription_schedules_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/subscription_schedules");
-    let result = client.v1().subscription_schedules().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().subscription_schedules().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::SubscriptionSchedule>());
 }
@@ -2631,7 +2631,7 @@ async fn test_subscription_schedules_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/subscription_schedules/sub_sched_xxxxxxxxxxxxx");
-    let result = client.v1().subscription_schedules().retrieve("sub_sched_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().subscription_schedules().retrieve("sub_sched_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::SubscriptionSchedule>());
 }
 
@@ -2640,7 +2640,7 @@ async fn test_subscription_schedules_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/subscription_schedules");
-    let result = client.v1().subscription_schedules().create(json!({"customer": "cus_xxxxxxxxxxxxx", "start_date": 1676070661, "end_behavior": "release", "phases": [{"items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 1}]}]}), ()).await.unwrap();
+    let result = client.v1().subscription_schedules().create(json!({"customer": "cus_xxxxxxxxxxxxx", "start_date": 1676070661, "end_behavior": "release", "phases": [{"items": [{"price": "price_xxxxxxxxxxxxx", "quantity": 1}]}]})).await.unwrap();
     assert!(result.is::<stripe::SubscriptionSchedule>());
 }
 
@@ -2649,7 +2649,7 @@ async fn test_subscription_schedules_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/subscription_schedules/sub_sched_xxxxxxxxxxxxx");
-    let result = client.v1().subscription_schedules().update("sub_sched_xxxxxxxxxxxxx", json!({"end_behavior": "release"}), ()).await.unwrap();
+    let result = client.v1().subscription_schedules().update("sub_sched_xxxxxxxxxxxxx", json!({"end_behavior": "release"})).await.unwrap();
     assert!(result.is::<stripe::SubscriptionSchedule>());
 }
 
@@ -2658,7 +2658,7 @@ async fn test_subscription_schedules_release_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/subscription_schedules/sub_sched_xxxxxxxxxxxxx/release");
-    let result = client.v1().subscription_schedules().release("sub_sched_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().subscription_schedules().release("sub_sched_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::SubscriptionSchedule>());
 }
 
@@ -2667,7 +2667,7 @@ async fn test_subscriptions_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/subscriptions/sub_xxxxxxxxxxxxx");
-    let result = client.v1().subscriptions().cancel("sub_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().subscriptions().cancel("sub_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Subscription>());
 }
 
@@ -2676,7 +2676,7 @@ async fn test_subscriptions_discount_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/subscriptions/sub_xyz/discount");
-    let result = client.v1().subscriptions().delete_discount("sub_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().subscriptions().delete_discount("sub_xyz").await.unwrap();
     assert!(result.is::<stripe::Discount>());
 }
 
@@ -2685,7 +2685,7 @@ async fn test_subscriptions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/subscriptions");
-    let result = client.v1().subscriptions().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().subscriptions().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Subscription>());
 }
@@ -2695,7 +2695,7 @@ async fn test_subscriptions_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/subscriptions/sub_xxxxxxxxxxxxx");
-    let result = client.v1().subscriptions().retrieve("sub_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().subscriptions().retrieve("sub_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Subscription>());
 }
 
@@ -2704,7 +2704,7 @@ async fn test_subscriptions_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/subscriptions");
-    let result = client.v1().subscriptions().create(json!({"customer": "cus_xxxxxxxxxxxxx", "items": [{"price": "price_xxxxxxxxxxxxx"}]}), ()).await.unwrap();
+    let result = client.v1().subscriptions().create(json!({"customer": "cus_xxxxxxxxxxxxx", "items": [{"price": "price_xxxxxxxxxxxxx"}]})).await.unwrap();
     assert!(result.is::<stripe::Subscription>());
 }
 
@@ -2713,7 +2713,7 @@ async fn test_subscriptions_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/subscriptions/sub_xxxxxxxxxxxxx");
-    let result = client.v1().subscriptions().update("sub_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().subscriptions().update("sub_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Subscription>());
 }
 
@@ -2722,7 +2722,7 @@ async fn test_subscriptions_search_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/subscriptions/search");
-    let result = client.v1().subscriptions().search(json!({"query": "status:'active' AND metadata['order_id']:'6735'"}), ()).await.unwrap();
+    let result = client.v1().subscriptions().search(json!({"query": "status:'active' AND metadata['order_id']:'6735'"})).await.unwrap();
     assert!(result.is::<stripe::SearchResult>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Subscription>());
 }
@@ -2732,7 +2732,7 @@ async fn test_tax_calculations_line_items_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tax/calculations/xxx/line_items");
-    let result = client.v1().tax().calculations().all_line_items("xxx", json!([]), ()).await.unwrap();
+    let result = client.v1().tax().calculations().list_line_items("xxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::tax::CalculationLineItem>());
 }
@@ -2742,7 +2742,7 @@ async fn test_tax_calculations_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tax/calculations");
-    let result = client.v1().tax().calculations().create(json!({"currency": "usd", "line_items": [{"amount": 1000, "reference": "L1"}], "customer_details": {"address": {"line1": "354 Oyster Point Blvd", "city": "South San Francisco", "state": "CA", "postal_code": "94080", "country": "US"}, "address_source": "shipping"}}), ()).await.unwrap();
+    let result = client.v1().tax().calculations().create(json!({"currency": "usd", "line_items": [{"amount": 1000, "reference": "L1"}], "customer_details": {"address": {"line1": "354 Oyster Point Blvd", "city": "South San Francisco", "state": "CA", "postal_code": "94080", "country": "US"}, "address_source": "shipping"}})).await.unwrap();
     assert!(result.is::<stripe::tax::Calculation>());
 }
 
@@ -2751,7 +2751,7 @@ async fn test_tax_codes_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tax_codes");
-    let result = client.v1().tax_codes().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().tax_codes().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::TaxCode>());
 }
@@ -2761,7 +2761,7 @@ async fn test_tax_codes_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tax_codes/txcd_xxxxxxxxxxxxx");
-    let result = client.v1().tax_codes().retrieve("txcd_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().tax_codes().retrieve("txcd_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::TaxCode>());
 }
 
@@ -2770,7 +2770,7 @@ async fn test_tax_ids_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/tax_ids/taxid_123");
-    let result = client.v1().tax_ids().delete("taxid_123", json!([]), ()).await.unwrap();
+    let result = client.v1().tax_ids().delete("taxid_123").await.unwrap();
     assert!(result.is::<stripe::TaxId>());
 }
 
@@ -2779,7 +2779,7 @@ async fn test_tax_ids_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tax_ids");
-    let result = client.v1().tax_ids().all(json!([]), ()).await.unwrap();
+    let result = client.v1().tax_ids().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::TaxId>());
 }
@@ -2789,7 +2789,7 @@ async fn test_tax_ids_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tax_ids/taxid_123");
-    let result = client.v1().tax_ids().retrieve("taxid_123", json!([]), ()).await.unwrap();
+    let result = client.v1().tax_ids().retrieve("taxid_123").await.unwrap();
     assert!(result.is::<stripe::TaxId>());
 }
 
@@ -2798,7 +2798,7 @@ async fn test_tax_ids_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tax_ids");
-    let result = client.v1().tax_ids().create(json!({"type": "eu_vat", "value": "123"}), ()).await.unwrap();
+    let result = client.v1().tax_ids().create(json!({"type": "eu_vat", "value": "123"})).await.unwrap();
     assert!(result.is::<stripe::TaxId>());
 }
 
@@ -2807,7 +2807,7 @@ async fn test_tax_rates_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tax_rates");
-    let result = client.v1().tax_rates().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().tax_rates().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::TaxRate>());
 }
@@ -2817,7 +2817,7 @@ async fn test_tax_rates_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tax_rates/txr_xxxxxxxxxxxxx");
-    let result = client.v1().tax_rates().retrieve("txr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().tax_rates().retrieve("txr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::TaxRate>());
 }
 
@@ -2826,7 +2826,7 @@ async fn test_tax_rates_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tax_rates");
-    let result = client.v1().tax_rates().create(json!({"display_name": "VAT", "description": "VAT Germany", "jurisdiction": "DE", "percentage": 16, "inclusive": false}), ()).await.unwrap();
+    let result = client.v1().tax_rates().create(json!({"display_name": "VAT", "description": "VAT Germany", "jurisdiction": "DE", "percentage": 16, "inclusive": false})).await.unwrap();
     assert!(result.is::<stripe::TaxRate>());
 }
 
@@ -2835,7 +2835,7 @@ async fn test_tax_rates_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tax_rates/txr_xxxxxxxxxxxxx");
-    let result = client.v1().tax_rates().update("txr_xxxxxxxxxxxxx", json!({"active": false}), ()).await.unwrap();
+    let result = client.v1().tax_rates().update("txr_xxxxxxxxxxxxx", json!({"active": false})).await.unwrap();
     assert!(result.is::<stripe::TaxRate>());
 }
 
@@ -2844,7 +2844,7 @@ async fn test_tax_registrations_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tax/registrations");
-    let result = client.v1().tax().registrations().all(json!({"status": "all"}), ()).await.unwrap();
+    let result = client.v1().tax().registrations().list(json!({"status": "all"})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::tax::Registration>());
 }
@@ -2854,7 +2854,7 @@ async fn test_tax_registrations_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tax/registrations");
-    let result = client.v1().tax().registrations().create(json!({"country": "IE", "country_options": {"ie": {"type": "oss_union"}}, "active_from": "now"}), ()).await.unwrap();
+    let result = client.v1().tax().registrations().create(json!({"country": "IE", "country_options": {"ie": {"type": "oss_union"}}, "active_from": "now"})).await.unwrap();
     assert!(result.is::<stripe::tax::Registration>());
 }
 
@@ -2863,7 +2863,7 @@ async fn test_tax_registrations_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tax/registrations/taxreg_xxxxxxxxxxxxx");
-    let result = client.v1().tax().registrations().update("taxreg_xxxxxxxxxxxxx", json!({"expires_at": "now"}), ()).await.unwrap();
+    let result = client.v1().tax().registrations().update("taxreg_xxxxxxxxxxxxx", json!({"expires_at": "now"})).await.unwrap();
     assert!(result.is::<stripe::tax::Registration>());
 }
 
@@ -2872,7 +2872,7 @@ async fn test_tax_settings_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tax/settings");
-    let result = client.v1().tax().settings().retrieve(json!([]), ()).await.unwrap();
+    let result = client.v1().tax().settings().retrieve().await.unwrap();
     assert!(result.is::<stripe::tax::Settings>());
 }
 
@@ -2881,7 +2881,7 @@ async fn test_tax_settings_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tax/settings");
-    let result = client.v1().tax().settings().update(json!({"defaults": {"tax_code": "txcd_10000000"}}), ()).await.unwrap();
+    let result = client.v1().tax().settings().update(json!({"defaults": {"tax_code": "txcd_10000000"}})).await.unwrap();
     assert!(result.is::<stripe::tax::Settings>());
 }
 
@@ -2890,7 +2890,7 @@ async fn test_tax_transactions_create_from_calculation_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tax/transactions/create_from_calculation");
-    let result = client.v1().tax().transactions().create_from_calculation(json!({"calculation": "xxx", "reference": "yyy"}), ()).await.unwrap();
+    let result = client.v1().tax().transactions().create_from_calculation(json!({"calculation": "xxx", "reference": "yyy"})).await.unwrap();
     assert!(result.is::<stripe::tax::Transaction>());
 }
 
@@ -2899,7 +2899,7 @@ async fn test_terminal_configurations_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/terminal/configurations/uc_123");
-    let result = client.v1().terminal().configurations().delete("uc_123", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().configurations().delete("uc_123").await.unwrap();
     assert!(result.is::<stripe::terminal::Configuration>());
 }
 
@@ -2908,7 +2908,7 @@ async fn test_terminal_configurations_delete2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/terminal/configurations/tmc_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().configurations().delete("tmc_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().configurations().delete("tmc_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::terminal::Configuration>());
 }
 
@@ -2917,7 +2917,7 @@ async fn test_terminal_configurations_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/terminal/configurations");
-    let result = client.v1().terminal().configurations().all(json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().configurations().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::terminal::Configuration>());
 }
@@ -2927,7 +2927,7 @@ async fn test_terminal_configurations_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/terminal/configurations/uc_123");
-    let result = client.v1().terminal().configurations().retrieve("uc_123", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().configurations().retrieve("uc_123").await.unwrap();
     assert!(result.is::<stripe::terminal::Configuration>());
 }
 
@@ -2936,7 +2936,7 @@ async fn test_terminal_configurations_get3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/terminal/configurations");
-    let result = client.v1().terminal().configurations().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().terminal().configurations().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::terminal::Configuration>());
 }
@@ -2946,7 +2946,7 @@ async fn test_terminal_configurations_get4() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/terminal/configurations/tmc_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().configurations().retrieve("tmc_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().configurations().retrieve("tmc_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::terminal::Configuration>());
 }
 
@@ -2955,7 +2955,7 @@ async fn test_terminal_configurations_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/configurations/uc_123");
-    let result = client.v1().terminal().configurations().update("uc_123", json!({"tipping": {"usd": {"fixed_amounts": [10]}}}), ()).await.unwrap();
+    let result = client.v1().terminal().configurations().update("uc_123", json!({"tipping": {"usd": {"fixed_amounts": [10]}}})).await.unwrap();
     assert!(result.is::<stripe::terminal::Configuration>());
 }
 
@@ -2964,7 +2964,7 @@ async fn test_terminal_configurations_post4() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/configurations/tmc_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().configurations().update("tmc_xxxxxxxxxxxxx", json!({"bbpos_wisepos_e": {"splashscreen": "file_xxxxxxxxxxxxx"}}), ()).await.unwrap();
+    let result = client.v1().terminal().configurations().update("tmc_xxxxxxxxxxxxx", json!({"bbpos_wisepos_e": {"splashscreen": "file_xxxxxxxxxxxxx"}})).await.unwrap();
     assert!(result.is::<stripe::terminal::Configuration>());
 }
 
@@ -2973,7 +2973,7 @@ async fn test_terminal_connection_tokens_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/connection_tokens");
-    let result = client.v1().terminal().connection_tokens().create(json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().connection_tokens().create(json!([])).await.unwrap();
     assert!(result.is::<stripe::terminal::ConnectionToken>());
 }
 
@@ -2982,7 +2982,7 @@ async fn test_terminal_locations_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/terminal/locations/tml_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().locations().delete("tml_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().locations().delete("tml_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::terminal::Location>());
 }
 
@@ -2991,7 +2991,7 @@ async fn test_terminal_locations_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/terminal/locations");
-    let result = client.v1().terminal().locations().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().terminal().locations().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::terminal::Location>());
 }
@@ -3001,7 +3001,7 @@ async fn test_terminal_locations_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/terminal/locations/tml_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().locations().retrieve("tml_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().locations().retrieve("tml_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::terminal::Location>());
 }
 
@@ -3010,7 +3010,7 @@ async fn test_terminal_locations_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/locations");
-    let result = client.v1().terminal().locations().create(json!({"display_name": "My First Store", "address": {"line1": "1234 Main Street", "city": "San Francisco", "postal_code": "94111", "state": "CA", "country": "US"}}), ()).await.unwrap();
+    let result = client.v1().terminal().locations().create(json!({"display_name": "My First Store", "address": {"line1": "1234 Main Street", "city": "San Francisco", "postal_code": "94111", "state": "CA", "country": "US"}})).await.unwrap();
     assert!(result.is::<stripe::terminal::Location>());
 }
 
@@ -3019,7 +3019,7 @@ async fn test_terminal_locations_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/locations/tml_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().locations().update("tml_xxxxxxxxxxxxx", json!({"display_name": "My First Store"}), ()).await.unwrap();
+    let result = client.v1().terminal().locations().update("tml_xxxxxxxxxxxxx", json!({"display_name": "My First Store"})).await.unwrap();
     assert!(result.is::<stripe::terminal::Location>());
 }
 
@@ -3028,7 +3028,7 @@ async fn test_terminal_readers_cancel_action_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/readers/tmr_xxxxxxxxxxxxx/cancel_action");
-    let result = client.v1().terminal().readers().cancel_action("tmr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().readers().cancel_action("tmr_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::terminal::Reader>());
 }
 
@@ -3037,7 +3037,7 @@ async fn test_terminal_readers_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/terminal/readers/tmr_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().readers().delete("tmr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().readers().delete("tmr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::terminal::Reader>());
 }
 
@@ -3046,7 +3046,7 @@ async fn test_terminal_readers_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/terminal/readers");
-    let result = client.v1().terminal().readers().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().terminal().readers().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::terminal::Reader>());
 }
@@ -3056,7 +3056,7 @@ async fn test_terminal_readers_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/terminal/readers/tmr_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().readers().retrieve("tmr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().readers().retrieve("tmr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::terminal::Reader>());
 }
 
@@ -3065,7 +3065,7 @@ async fn test_terminal_readers_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/readers");
-    let result = client.v1().terminal().readers().create(json!({"registration_code": "puppies-plug-could", "label": "Blue Rabbit", "location": "tml_1234"}), ()).await.unwrap();
+    let result = client.v1().terminal().readers().create(json!({"registration_code": "puppies-plug-could", "label": "Blue Rabbit", "location": "tml_1234"})).await.unwrap();
     assert!(result.is::<stripe::terminal::Reader>());
 }
 
@@ -3074,7 +3074,7 @@ async fn test_terminal_readers_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/readers/tmr_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().readers().update("tmr_xxxxxxxxxxxxx", json!({"label": "Blue Rabbit"}), ()).await.unwrap();
+    let result = client.v1().terminal().readers().update("tmr_xxxxxxxxxxxxx", json!({"label": "Blue Rabbit"})).await.unwrap();
     assert!(result.is::<stripe::terminal::Reader>());
 }
 
@@ -3083,7 +3083,7 @@ async fn test_terminal_readers_process_payment_intent_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/readers/tmr_xxxxxxxxxxxxx/process_payment_intent");
-    let result = client.v1().terminal().readers().process_payment_intent("tmr_xxxxxxxxxxxxx", json!({"payment_intent": "pi_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().terminal().readers().process_payment_intent("tmr_xxxxxxxxxxxxx", json!({"payment_intent": "pi_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::terminal::Reader>());
 }
 
@@ -3092,7 +3092,7 @@ async fn test_terminal_readers_process_setup_intent_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/terminal/readers/tmr_xxxxxxxxxxxxx/process_setup_intent");
-    let result = client.v1().terminal().readers().process_setup_intent("tmr_xxxxxxxxxxxxx", json!({"setup_intent": "seti_xxxxxxxxxxxxx", "allow_redisplay": "always"}), ()).await.unwrap();
+    let result = client.v1().terminal().readers().process_setup_intent("tmr_xxxxxxxxxxxxx", json!({"setup_intent": "seti_xxxxxxxxxxxxx", "allow_redisplay": "always"})).await.unwrap();
     assert!(result.is::<stripe::terminal::Reader>());
 }
 
@@ -3101,7 +3101,7 @@ async fn test_test_helpers_customers_fund_cash_balance_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/customers/cus_123/fund_cash_balance");
-    let result = client.v1().test_helpers().customers().fund_cash_balance("cus_123", json!({"amount": 30, "currency": "eur"}), ()).await.unwrap();
+    let result = client.v1().test_helpers().customers().fund_cash_balance("cus_123", json!({"amount": 30, "currency": "eur"})).await.unwrap();
     assert!(result.is::<stripe::CustomerCashBalanceTransaction>());
 }
 
@@ -3110,7 +3110,7 @@ async fn test_test_helpers_issuing_authorizations_capture_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/authorizations/example_authorization/capture");
-    let result = client.v1().test_helpers().issuing().authorizations().capture("example_authorization", json!({"capture_amount": 100, "close_authorization": true, "purchase_details": {"flight": {"departure_at": 1633651200, "passenger_name": "John Doe", "refundable": true, "segments": [{"arrival_airport_code": "SFO", "carrier": "Delta", "departure_airport_code": "LAX", "flight_number": "DL100", "service_class": "Economy", "stopover_allowed": true}], "travel_agency": "Orbitz"}, "fuel": {"type": "diesel", "unit": "liter", "unit_cost_decimal": "3.5", "quantity_decimal": "10"}, "lodging": {"check_in_at": 1633651200, "nights": 2}, "receipt": [{"description": "Room charge", "quantity": "1", "total": 200, "unit_cost": 200}], "reference": "foo"}}), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().authorizations().capture("example_authorization", json!({"capture_amount": 100, "close_authorization": true, "purchase_details": {"flight": {"departure_at": 1633651200, "passenger_name": "John Doe", "refundable": true, "segments": [{"arrival_airport_code": "SFO", "carrier": "Delta", "departure_airport_code": "LAX", "flight_number": "DL100", "service_class": "Economy", "stopover_allowed": true}], "travel_agency": "Orbitz"}, "fuel": {"type": "diesel", "unit": "liter", "unit_cost_decimal": "3.5", "quantity_decimal": "10"}, "lodging": {"check_in_at": 1633651200, "nights": 2}, "receipt": [{"description": "Room charge", "quantity": "1", "total": 200, "unit_cost": 200}], "reference": "foo"}})).await.unwrap();
     assert!(result.is::<stripe::issuing::Authorization>());
 }
 
@@ -3119,7 +3119,7 @@ async fn test_test_helpers_issuing_authorizations_expire_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/authorizations/example_authorization/expire");
-    let result = client.v1().test_helpers().issuing().authorizations().expire("example_authorization", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().authorizations().expire("example_authorization", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::Authorization>());
 }
 
@@ -3128,7 +3128,7 @@ async fn test_test_helpers_issuing_authorizations_increment_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/authorizations/example_authorization/increment");
-    let result = client.v1().test_helpers().issuing().authorizations().increment("example_authorization", json!({"increment_amount": 50, "is_amount_controllable": true}), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().authorizations().increment("example_authorization", json!({"increment_amount": 50, "is_amount_controllable": true})).await.unwrap();
     assert!(result.is::<stripe::issuing::Authorization>());
 }
 
@@ -3137,7 +3137,7 @@ async fn test_test_helpers_issuing_authorizations_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/authorizations");
-    let result = client.v1().test_helpers().issuing().authorizations().create(json!({"amount": 100, "amount_details": {"atm_fee": 10, "cashback_amount": 5}, "authorization_method": "chip", "card": "foo", "currency": "usd", "is_amount_controllable": true, "merchant_data": {"category": "ac_refrigeration_repair", "city": "foo", "country": "bar", "name": "foo", "network_id": "bar", "postal_code": "foo", "state": "bar", "terminal_id": "foo"}, "network_data": {"acquiring_institution_id": "foo"}, "verification_data": {"address_line1_check": "mismatch", "address_postal_code_check": "match", "cvc_check": "match", "expiry_check": "mismatch"}, "wallet": "apple_pay"}), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().authorizations().create(json!({"amount": 100, "amount_details": {"atm_fee": 10, "cashback_amount": 5}, "authorization_method": "chip", "card": "foo", "currency": "usd", "is_amount_controllable": true, "merchant_data": {"category": "ac_refrigeration_repair", "city": "foo", "country": "bar", "name": "foo", "network_id": "bar", "postal_code": "foo", "state": "bar", "terminal_id": "foo"}, "network_data": {"acquiring_institution_id": "foo"}, "verification_data": {"address_line1_check": "mismatch", "address_postal_code_check": "match", "cvc_check": "match", "expiry_check": "mismatch"}, "wallet": "apple_pay"})).await.unwrap();
     assert!(result.is::<stripe::issuing::Authorization>());
 }
 
@@ -3146,7 +3146,7 @@ async fn test_test_helpers_issuing_authorizations_reverse_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/authorizations/example_authorization/reverse");
-    let result = client.v1().test_helpers().issuing().authorizations().reverse("example_authorization", json!({"reverse_amount": 20}), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().authorizations().reverse("example_authorization", json!({"reverse_amount": 20})).await.unwrap();
     assert!(result.is::<stripe::issuing::Authorization>());
 }
 
@@ -3155,7 +3155,7 @@ async fn test_test_helpers_issuing_cards_shipping_deliver_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/cards/card_123/shipping/deliver");
-    let result = client.v1().test_helpers().issuing().cards().deliver_card("card_123", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().cards().deliver_card("card_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::Card>());
 }
 
@@ -3164,7 +3164,7 @@ async fn test_test_helpers_issuing_cards_shipping_fail_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/cards/card_123/shipping/fail");
-    let result = client.v1().test_helpers().issuing().cards().fail_card("card_123", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().cards().fail_card("card_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::Card>());
 }
 
@@ -3173,7 +3173,7 @@ async fn test_test_helpers_issuing_cards_shipping_return_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/cards/card_123/shipping/return");
-    let result = client.v1().test_helpers().issuing().cards().return_card("card_123", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().cards().return_card("card_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::Card>());
 }
 
@@ -3182,7 +3182,7 @@ async fn test_test_helpers_issuing_cards_shipping_ship_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/cards/card_123/shipping/ship");
-    let result = client.v1().test_helpers().issuing().cards().ship_card("card_123", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().cards().ship_card("card_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::Card>());
 }
 
@@ -3191,7 +3191,7 @@ async fn test_test_helpers_issuing_personalization_designs_activate_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/personalization_designs/pd_xyz/activate");
-    let result = client.v1().test_helpers().issuing().personalization_designs().activate("pd_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().personalization_designs().activate("pd_xyz", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::PersonalizationDesign>());
 }
 
@@ -3200,7 +3200,7 @@ async fn test_test_helpers_issuing_personalization_designs_deactivate_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/personalization_designs/pd_xyz/deactivate");
-    let result = client.v1().test_helpers().issuing().personalization_designs().deactivate("pd_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().personalization_designs().deactivate("pd_xyz", json!([])).await.unwrap();
     assert!(result.is::<stripe::issuing::PersonalizationDesign>());
 }
 
@@ -3209,7 +3209,7 @@ async fn test_test_helpers_issuing_personalization_designs_reject_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/personalization_designs/pd_xyz/reject");
-    let result = client.v1().test_helpers().issuing().personalization_designs().reject("pd_xyz", json!({"rejection_reasons": {"card_logo": ["geographic_location"]}}), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().personalization_designs().reject("pd_xyz", json!({"rejection_reasons": {"card_logo": ["geographic_location"]}})).await.unwrap();
     assert!(result.is::<stripe::issuing::PersonalizationDesign>());
 }
 
@@ -3218,7 +3218,7 @@ async fn test_test_helpers_issuing_transactions_create_force_capture_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/transactions/create_force_capture");
-    let result = client.v1().test_helpers().issuing().transactions().create_force_capture(json!({"amount": 100, "card": "foo", "currency": "usd", "merchant_data": {"category": "ac_refrigeration_repair", "city": "foo", "country": "US", "name": "foo", "network_id": "bar", "postal_code": "10001", "state": "NY", "terminal_id": "foo"}, "purchase_details": {"flight": {"departure_at": 1633651200, "passenger_name": "John Doe", "refundable": true, "segments": [{"arrival_airport_code": "SFO", "carrier": "Delta", "departure_airport_code": "LAX", "flight_number": "DL100", "service_class": "Economy", "stopover_allowed": true}], "travel_agency": "Orbitz"}, "fuel": {"type": "diesel", "unit": "liter", "unit_cost_decimal": "3.5", "quantity_decimal": "10"}, "lodging": {"check_in_at": 1533651200, "nights": 2}, "receipt": [{"description": "Room charge", "quantity": "1", "total": 200, "unit_cost": 200}], "reference": "foo"}}), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().transactions().create_force_capture(json!({"amount": 100, "card": "foo", "currency": "usd", "merchant_data": {"category": "ac_refrigeration_repair", "city": "foo", "country": "US", "name": "foo", "network_id": "bar", "postal_code": "10001", "state": "NY", "terminal_id": "foo"}, "purchase_details": {"flight": {"departure_at": 1633651200, "passenger_name": "John Doe", "refundable": true, "segments": [{"arrival_airport_code": "SFO", "carrier": "Delta", "departure_airport_code": "LAX", "flight_number": "DL100", "service_class": "Economy", "stopover_allowed": true}], "travel_agency": "Orbitz"}, "fuel": {"type": "diesel", "unit": "liter", "unit_cost_decimal": "3.5", "quantity_decimal": "10"}, "lodging": {"check_in_at": 1533651200, "nights": 2}, "receipt": [{"description": "Room charge", "quantity": "1", "total": 200, "unit_cost": 200}], "reference": "foo"}})).await.unwrap();
     assert!(result.is::<stripe::issuing::Transaction>());
 }
 
@@ -3227,7 +3227,7 @@ async fn test_test_helpers_issuing_transactions_create_unlinked_refund_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/transactions/create_unlinked_refund");
-    let result = client.v1().test_helpers().issuing().transactions().create_unlinked_refund(json!({"amount": 100, "card": "foo", "currency": "usd", "merchant_data": {"category": "ac_refrigeration_repair", "city": "foo", "country": "bar", "name": "foo", "network_id": "bar", "postal_code": "foo", "state": "bar", "terminal_id": "foo"}, "purchase_details": {"flight": {"departure_at": 1533651200, "passenger_name": "John Doe", "refundable": true, "segments": [{"arrival_airport_code": "SFO", "carrier": "Delta", "departure_airport_code": "LAX", "flight_number": "DL100", "service_class": "Economy", "stopover_allowed": true}], "travel_agency": "Orbitz"}, "fuel": {"type": "diesel", "unit": "liter", "unit_cost_decimal": "3.5", "quantity_decimal": "10"}, "lodging": {"check_in_at": 1533651200, "nights": 2}, "receipt": [{"description": "Room charge", "quantity": "1", "total": 200, "unit_cost": 200}], "reference": "foo"}}), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().transactions().create_unlinked_refund(json!({"amount": 100, "card": "foo", "currency": "usd", "merchant_data": {"category": "ac_refrigeration_repair", "city": "foo", "country": "bar", "name": "foo", "network_id": "bar", "postal_code": "foo", "state": "bar", "terminal_id": "foo"}, "purchase_details": {"flight": {"departure_at": 1533651200, "passenger_name": "John Doe", "refundable": true, "segments": [{"arrival_airport_code": "SFO", "carrier": "Delta", "departure_airport_code": "LAX", "flight_number": "DL100", "service_class": "Economy", "stopover_allowed": true}], "travel_agency": "Orbitz"}, "fuel": {"type": "diesel", "unit": "liter", "unit_cost_decimal": "3.5", "quantity_decimal": "10"}, "lodging": {"check_in_at": 1533651200, "nights": 2}, "receipt": [{"description": "Room charge", "quantity": "1", "total": 200, "unit_cost": 200}], "reference": "foo"}})).await.unwrap();
     assert!(result.is::<stripe::issuing::Transaction>());
 }
 
@@ -3236,7 +3236,7 @@ async fn test_test_helpers_issuing_transactions_refund_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/issuing/transactions/example_transaction/refund");
-    let result = client.v1().test_helpers().issuing().transactions().refund("example_transaction", json!({"refund_amount": 50}), ()).await.unwrap();
+    let result = client.v1().test_helpers().issuing().transactions().refund("example_transaction", json!({"refund_amount": 50})).await.unwrap();
     assert!(result.is::<stripe::issuing::Transaction>());
 }
 
@@ -3245,7 +3245,7 @@ async fn test_test_helpers_refunds_expire_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/refunds/re_123/expire");
-    let result = client.v1().test_helpers().refunds().expire("re_123", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().refunds().expire("re_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::Refund>());
 }
 
@@ -3254,7 +3254,7 @@ async fn test_test_helpers_test_clocks_advance_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/test_clocks/clock_xyz/advance");
-    let result = client.v1().test_helpers().test_clocks().advance("clock_xyz", json!({"frozen_time": 142}), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().advance("clock_xyz", json!({"frozen_time": 142})).await.unwrap();
     assert!(result.is::<stripe::test_helpers::TestClock>());
 }
 
@@ -3263,7 +3263,7 @@ async fn test_test_helpers_test_clocks_advance_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/test_clocks/clock_xxxxxxxxxxxxx/advance");
-    let result = client.v1().test_helpers().test_clocks().advance("clock_xxxxxxxxxxxxx", json!({"frozen_time": 1675552261}), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().advance("clock_xxxxxxxxxxxxx", json!({"frozen_time": 1675552261})).await.unwrap();
     assert!(result.is::<stripe::test_helpers::TestClock>());
 }
 
@@ -3272,7 +3272,7 @@ async fn test_test_helpers_test_clocks_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/test_helpers/test_clocks/clock_xyz");
-    let result = client.v1().test_helpers().test_clocks().delete("clock_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().delete("clock_xyz").await.unwrap();
     assert!(result.is::<stripe::test_helpers::TestClock>());
 }
 
@@ -3281,7 +3281,7 @@ async fn test_test_helpers_test_clocks_delete2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/test_helpers/test_clocks/clock_xxxxxxxxxxxxx");
-    let result = client.v1().test_helpers().test_clocks().delete("clock_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().delete("clock_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::test_helpers::TestClock>());
 }
 
@@ -3290,7 +3290,7 @@ async fn test_test_helpers_test_clocks_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/test_helpers/test_clocks");
-    let result = client.v1().test_helpers().test_clocks().all(json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::test_helpers::TestClock>());
 }
@@ -3300,7 +3300,7 @@ async fn test_test_helpers_test_clocks_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/test_helpers/test_clocks/clock_xyz");
-    let result = client.v1().test_helpers().test_clocks().retrieve("clock_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().retrieve("clock_xyz").await.unwrap();
     assert!(result.is::<stripe::test_helpers::TestClock>());
 }
 
@@ -3309,7 +3309,7 @@ async fn test_test_helpers_test_clocks_get3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/test_helpers/test_clocks");
-    let result = client.v1().test_helpers().test_clocks().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::test_helpers::TestClock>());
 }
@@ -3319,7 +3319,7 @@ async fn test_test_helpers_test_clocks_get4() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/test_helpers/test_clocks/clock_xxxxxxxxxxxxx");
-    let result = client.v1().test_helpers().test_clocks().retrieve("clock_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().retrieve("clock_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::test_helpers::TestClock>());
 }
 
@@ -3328,7 +3328,7 @@ async fn test_test_helpers_test_clocks_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/test_clocks");
-    let result = client.v1().test_helpers().test_clocks().create(json!({"frozen_time": 123, "name": "cogsworth"}), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().create(json!({"frozen_time": 123, "name": "cogsworth"})).await.unwrap();
     assert!(result.is::<stripe::test_helpers::TestClock>());
 }
 
@@ -3337,7 +3337,7 @@ async fn test_test_helpers_test_clocks_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/test_clocks");
-    let result = client.v1().test_helpers().test_clocks().create(json!({"frozen_time": 1577836800}), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().create(json!({"frozen_time": 1577836800})).await.unwrap();
     assert!(result.is::<stripe::test_helpers::TestClock>());
 }
 
@@ -3346,7 +3346,7 @@ async fn test_test_helpers_treasury_inbound_transfers_fail_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/treasury/inbound_transfers/ibt_123/fail");
-    let result = client.v1().test_helpers().treasury().inbound_transfers().fail("ibt_123", json!({"failure_details": {"code": "account_closed"}}), ()).await.unwrap();
+    let result = client.v1().test_helpers().treasury().inbound_transfers().fail("ibt_123", json!({"failure_details": {"code": "account_closed"}})).await.unwrap();
     assert!(result.is::<stripe::treasury::InboundTransfer>());
 }
 
@@ -3355,7 +3355,7 @@ async fn test_test_helpers_treasury_inbound_transfers_return_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/treasury/inbound_transfers/ibt_123/return");
-    let result = client.v1().test_helpers().treasury().inbound_transfers().return_inbound_transfer("ibt_123", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().treasury().inbound_transfers().return_inbound_transfer("ibt_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::treasury::InboundTransfer>());
 }
 
@@ -3364,7 +3364,7 @@ async fn test_test_helpers_treasury_inbound_transfers_succeed_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/treasury/inbound_transfers/ibt_123/succeed");
-    let result = client.v1().test_helpers().treasury().inbound_transfers().succeed("ibt_123", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().treasury().inbound_transfers().succeed("ibt_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::treasury::InboundTransfer>());
 }
 
@@ -3373,7 +3373,7 @@ async fn test_test_helpers_treasury_outbound_transfers_fail_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/treasury/outbound_transfers/obt_123/fail");
-    let result = client.v1().test_helpers().treasury().outbound_transfers().fail("obt_123", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().treasury().outbound_transfers().fail("obt_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::treasury::OutboundTransfer>());
 }
 
@@ -3382,7 +3382,7 @@ async fn test_test_helpers_treasury_outbound_transfers_post_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/treasury/outbound_transfers/obt_123/post");
-    let result = client.v1().test_helpers().treasury().outbound_transfers().post("obt_123", json!([]), ()).await.unwrap();
+    let result = client.v1().test_helpers().treasury().outbound_transfers().post("obt_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::treasury::OutboundTransfer>());
 }
 
@@ -3391,7 +3391,7 @@ async fn test_test_helpers_treasury_outbound_transfers_return_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/treasury/outbound_transfers/obt_123/return");
-    let result = client.v1().test_helpers().treasury().outbound_transfers().return_outbound_transfer("obt_123", json!({"returned_details": {"code": "account_closed"}}), ()).await.unwrap();
+    let result = client.v1().test_helpers().treasury().outbound_transfers().return_outbound_transfer("obt_123", json!({"returned_details": {"code": "account_closed"}})).await.unwrap();
     assert!(result.is::<stripe::treasury::OutboundTransfer>());
 }
 
@@ -3400,7 +3400,7 @@ async fn test_test_helpers_treasury_received_credits_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/treasury/received_credits");
-    let result = client.v1().test_helpers().treasury().received_credits().create(json!({"financial_account": "fa_123", "network": "ach", "amount": 1234, "currency": "usd"}), ()).await.unwrap();
+    let result = client.v1().test_helpers().treasury().received_credits().create(json!({"financial_account": "fa_123", "network": "ach", "amount": 1234, "currency": "usd"})).await.unwrap();
     assert!(result.is::<stripe::treasury::ReceivedCredit>());
 }
 
@@ -3409,7 +3409,7 @@ async fn test_test_helpers_treasury_received_debits_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/test_helpers/treasury/received_debits");
-    let result = client.v1().test_helpers().treasury().received_debits().create(json!({"financial_account": "fa_123", "network": "ach", "amount": 1234, "currency": "usd"}), ()).await.unwrap();
+    let result = client.v1().test_helpers().treasury().received_debits().create(json!({"financial_account": "fa_123", "network": "ach", "amount": 1234, "currency": "usd"})).await.unwrap();
     assert!(result.is::<stripe::treasury::ReceivedDebit>());
 }
 
@@ -3418,7 +3418,7 @@ async fn test_tokens_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/tokens/tok_xxxx");
-    let result = client.v1().tokens().retrieve("tok_xxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().tokens().retrieve("tok_xxxx").await.unwrap();
     assert!(result.is::<stripe::Token>());
 }
 
@@ -3427,7 +3427,7 @@ async fn test_tokens_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tokens");
-    let result = client.v1().tokens().create(json!({"card": {"number": "4242424242424242", "exp_month": "5", "exp_year": "2023", "cvc": "314"}}), ()).await.unwrap();
+    let result = client.v1().tokens().create(json!({"card": {"number": "4242424242424242", "exp_month": "5", "exp_year": "2023", "cvc": "314"}})).await.unwrap();
     assert!(result.is::<stripe::Token>());
 }
 
@@ -3436,7 +3436,7 @@ async fn test_tokens_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tokens");
-    let result = client.v1().tokens().create(json!({"bank_account": {"country": "US", "currency": "usd", "account_holder_name": "Jenny Rosen", "account_holder_type": "individual", "routing_number": "110000000", "account_number": "000123456789"}}), ()).await.unwrap();
+    let result = client.v1().tokens().create(json!({"bank_account": {"country": "US", "currency": "usd", "account_holder_name": "Jenny Rosen", "account_holder_type": "individual", "routing_number": "110000000", "account_number": "000123456789"}})).await.unwrap();
     assert!(result.is::<stripe::Token>());
 }
 
@@ -3445,7 +3445,7 @@ async fn test_tokens_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tokens");
-    let result = client.v1().tokens().create(json!({"pii": {"id_number": "000000000"}}), ()).await.unwrap();
+    let result = client.v1().tokens().create(json!({"pii": {"id_number": "000000000"}})).await.unwrap();
     assert!(result.is::<stripe::Token>());
 }
 
@@ -3454,7 +3454,7 @@ async fn test_tokens_post4() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tokens");
-    let result = client.v1().tokens().create(json!({"account": {"individual": {"first_name": "Jane", "last_name": "Doe"}, "tos_shown_and_accepted": true}}), ()).await.unwrap();
+    let result = client.v1().tokens().create(json!({"account": {"individual": {"first_name": "Jane", "last_name": "Doe"}, "tos_shown_and_accepted": true}})).await.unwrap();
     assert!(result.is::<stripe::Token>());
 }
 
@@ -3463,7 +3463,7 @@ async fn test_tokens_post5() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tokens");
-    let result = client.v1().tokens().create(json!({"person": {"first_name": "Jane", "last_name": "Doe", "relationship": {"owner": true}}}), ()).await.unwrap();
+    let result = client.v1().tokens().create(json!({"person": {"first_name": "Jane", "last_name": "Doe", "relationship": {"owner": true}}})).await.unwrap();
     assert!(result.is::<stripe::Token>());
 }
 
@@ -3472,7 +3472,7 @@ async fn test_tokens_post6() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/tokens");
-    let result = client.v1().tokens().create(json!({"cvc_update": {"cvc": "123"}}), ()).await.unwrap();
+    let result = client.v1().tokens().create(json!({"cvc_update": {"cvc": "123"}})).await.unwrap();
     assert!(result.is::<stripe::Token>());
 }
 
@@ -3481,7 +3481,7 @@ async fn test_topups_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/topups/tu_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().topups().cancel("tu_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().topups().cancel("tu_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::Topup>());
 }
 
@@ -3490,7 +3490,7 @@ async fn test_topups_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/topups");
-    let result = client.v1().topups().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().topups().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Topup>());
 }
@@ -3500,7 +3500,7 @@ async fn test_topups_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/topups/tu_xxxxxxxxxxxxx");
-    let result = client.v1().topups().retrieve("tu_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().topups().retrieve("tu_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Topup>());
 }
 
@@ -3509,7 +3509,7 @@ async fn test_topups_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/topups");
-    let result = client.v1().topups().create(json!({"amount": 2000, "currency": "usd", "description": "Top-up for Jenny Rosen", "statement_descriptor": "Top-up"}), ()).await.unwrap();
+    let result = client.v1().topups().create(json!({"amount": 2000, "currency": "usd", "description": "Top-up for Jenny Rosen", "statement_descriptor": "Top-up"})).await.unwrap();
     assert!(result.is::<stripe::Topup>());
 }
 
@@ -3518,7 +3518,7 @@ async fn test_topups_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/topups/tu_xxxxxxxxxxxxx");
-    let result = client.v1().topups().update("tu_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().topups().update("tu_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Topup>());
 }
 
@@ -3527,7 +3527,7 @@ async fn test_transfers_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/transfers");
-    let result = client.v1().transfers().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().transfers().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::Transfer>());
 }
@@ -3537,7 +3537,7 @@ async fn test_transfers_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/transfers/tr_xxxxxxxxxxxxx");
-    let result = client.v1().transfers().retrieve("tr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().transfers().retrieve("tr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::Transfer>());
 }
 
@@ -3546,7 +3546,7 @@ async fn test_transfers_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/transfers");
-    let result = client.v1().transfers().create(json!({"amount": 400, "currency": "usd", "destination": "acct_xxxxxxxxxxxxx", "transfer_group": "ORDER_95"}), ()).await.unwrap();
+    let result = client.v1().transfers().create(json!({"amount": 400, "currency": "usd", "destination": "acct_xxxxxxxxxxxxx", "transfer_group": "ORDER_95"})).await.unwrap();
     assert!(result.is::<stripe::Transfer>());
 }
 
@@ -3555,7 +3555,7 @@ async fn test_transfers_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/transfers/tr_xxxxxxxxxxxxx");
-    let result = client.v1().transfers().update("tr_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().transfers().update("tr_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::Transfer>());
 }
 
@@ -3564,7 +3564,7 @@ async fn test_transfers_reversals_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/transfers/tr_xxxxxxxxxxxxx/reversals");
-    let result = client.v1().transfers().all_reversals("tr_xxxxxxxxxxxxx", json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().transfers().list_reversals("tr_xxxxxxxxxxxxx", json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::TransferReversal>());
 }
@@ -3574,7 +3574,7 @@ async fn test_transfers_reversals_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/transfers/tr_xxxxxxxxxxxxx/reversals/trr_xxxxxxxxxxxxx");
-    let result = client.v1().transfers().retrieve_reversal("tr_xxxxxxxxxxxxx", "trr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().transfers().retrieve_reversal("tr_xxxxxxxxxxxxx", "trr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::TransferReversal>());
 }
 
@@ -3583,7 +3583,7 @@ async fn test_transfers_reversals_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/transfers/tr_xxxxxxxxxxxxx/reversals");
-    let result = client.v1().transfers().create_reversal("tr_xxxxxxxxxxxxx", json!({"amount": 100}), ()).await.unwrap();
+    let result = client.v1().transfers().create_reversal("tr_xxxxxxxxxxxxx", json!({"amount": 100})).await.unwrap();
     assert!(result.is::<stripe::TransferReversal>());
 }
 
@@ -3592,7 +3592,7 @@ async fn test_transfers_reversals_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/transfers/tr_xxxxxxxxxxxxx/reversals/trr_xxxxxxxxxxxxx");
-    let result = client.v1().transfers().update_reversal("tr_xxxxxxxxxxxxx", "trr_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().transfers().update_reversal("tr_xxxxxxxxxxxxx", "trr_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::TransferReversal>());
 }
 
@@ -3601,7 +3601,7 @@ async fn test_treasury_credit_reversals_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/credit_reversals");
-    let result = client.v1().treasury().credit_reversals().all(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().credit_reversals().list(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::CreditReversal>());
 }
@@ -3611,7 +3611,7 @@ async fn test_treasury_credit_reversals_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/credit_reversals/credrev_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().credit_reversals().retrieve("credrev_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().credit_reversals().retrieve("credrev_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::CreditReversal>());
 }
 
@@ -3620,7 +3620,7 @@ async fn test_treasury_credit_reversals_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/credit_reversals");
-    let result = client.v1().treasury().credit_reversals().create(json!({"received_credit": "rc_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().treasury().credit_reversals().create(json!({"received_credit": "rc_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::treasury::CreditReversal>());
 }
 
@@ -3629,7 +3629,7 @@ async fn test_treasury_debit_reversals_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/debit_reversals");
-    let result = client.v1().treasury().debit_reversals().all(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().debit_reversals().list(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::DebitReversal>());
 }
@@ -3639,7 +3639,7 @@ async fn test_treasury_debit_reversals_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/debit_reversals/debrev_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().debit_reversals().retrieve("debrev_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().debit_reversals().retrieve("debrev_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::DebitReversal>());
 }
 
@@ -3648,7 +3648,7 @@ async fn test_treasury_debit_reversals_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/debit_reversals");
-    let result = client.v1().treasury().debit_reversals().create(json!({"received_debit": "rd_xxxxxxxxxxxxx"}), ()).await.unwrap();
+    let result = client.v1().treasury().debit_reversals().create(json!({"received_debit": "rd_xxxxxxxxxxxxx"})).await.unwrap();
     assert!(result.is::<stripe::treasury::DebitReversal>());
 }
 
@@ -3657,7 +3657,7 @@ async fn test_treasury_financial_accounts_features_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/financial_accounts/fa_xxxxxxxxxxxxx/features");
-    let result = client.v1().treasury().financial_accounts().retrieve_features("fa_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().financial_accounts().retrieve_features("fa_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::FinancialAccountFeatures>());
 }
 
@@ -3666,7 +3666,7 @@ async fn test_treasury_financial_accounts_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/financial_accounts");
-    let result = client.v1().treasury().financial_accounts().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().financial_accounts().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::FinancialAccount>());
 }
@@ -3676,7 +3676,7 @@ async fn test_treasury_financial_accounts_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/financial_accounts/fa_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().financial_accounts().retrieve("fa_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().financial_accounts().retrieve("fa_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::FinancialAccount>());
 }
 
@@ -3685,7 +3685,7 @@ async fn test_treasury_financial_accounts_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/financial_accounts");
-    let result = client.v1().treasury().financial_accounts().create(json!({"supported_currencies": ["usd"], "features": []}), ()).await.unwrap();
+    let result = client.v1().treasury().financial_accounts().create(json!({"supported_currencies": ["usd"], "features": []})).await.unwrap();
     assert!(result.is::<stripe::treasury::FinancialAccount>());
 }
 
@@ -3694,7 +3694,7 @@ async fn test_treasury_financial_accounts_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/financial_accounts/fa_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().financial_accounts().update("fa_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().treasury().financial_accounts().update("fa_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<stripe::treasury::FinancialAccount>());
 }
 
@@ -3703,7 +3703,7 @@ async fn test_treasury_inbound_transfers_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/inbound_transfers/ibt_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().treasury().inbound_transfers().cancel("ibt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().inbound_transfers().cancel("ibt_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::treasury::InboundTransfer>());
 }
 
@@ -3712,7 +3712,7 @@ async fn test_treasury_inbound_transfers_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/inbound_transfers");
-    let result = client.v1().treasury().inbound_transfers().all(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().inbound_transfers().list(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::InboundTransfer>());
 }
@@ -3722,7 +3722,7 @@ async fn test_treasury_inbound_transfers_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/inbound_transfers/ibt_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().inbound_transfers().retrieve("ibt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().inbound_transfers().retrieve("ibt_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::InboundTransfer>());
 }
 
@@ -3731,7 +3731,7 @@ async fn test_treasury_inbound_transfers_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/inbound_transfers");
-    let result = client.v1().treasury().inbound_transfers().create(json!({"financial_account": "fa_xxxxxxxxxxxxx", "amount": 10000, "currency": "usd", "origin_payment_method": "pm_xxxxxxxxxxxxx", "description": "InboundTransfer from my bank account"}), ()).await.unwrap();
+    let result = client.v1().treasury().inbound_transfers().create(json!({"financial_account": "fa_xxxxxxxxxxxxx", "amount": 10000, "currency": "usd", "origin_payment_method": "pm_xxxxxxxxxxxxx", "description": "InboundTransfer from my bank account"})).await.unwrap();
     assert!(result.is::<stripe::treasury::InboundTransfer>());
 }
 
@@ -3740,7 +3740,7 @@ async fn test_treasury_outbound_payments_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/outbound_payments/bot_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().treasury().outbound_payments().cancel("bot_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().outbound_payments().cancel("bot_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::treasury::OutboundPayment>());
 }
 
@@ -3749,7 +3749,7 @@ async fn test_treasury_outbound_payments_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/outbound_payments");
-    let result = client.v1().treasury().outbound_payments().all(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().outbound_payments().list(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::OutboundPayment>());
 }
@@ -3759,7 +3759,7 @@ async fn test_treasury_outbound_payments_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/outbound_payments/bot_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().outbound_payments().retrieve("bot_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().outbound_payments().retrieve("bot_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::OutboundPayment>());
 }
 
@@ -3768,7 +3768,7 @@ async fn test_treasury_outbound_payments_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/outbound_payments");
-    let result = client.v1().treasury().outbound_payments().create(json!({"financial_account": "fa_xxxxxxxxxxxxx", "amount": 10000, "currency": "usd", "customer": "cus_xxxxxxxxxxxxx", "destination_payment_method": "pm_xxxxxxxxxxxxx", "description": "OutboundPayment to a 3rd party"}), ()).await.unwrap();
+    let result = client.v1().treasury().outbound_payments().create(json!({"financial_account": "fa_xxxxxxxxxxxxx", "amount": 10000, "currency": "usd", "customer": "cus_xxxxxxxxxxxxx", "destination_payment_method": "pm_xxxxxxxxxxxxx", "description": "OutboundPayment to a 3rd party"})).await.unwrap();
     assert!(result.is::<stripe::treasury::OutboundPayment>());
 }
 
@@ -3777,7 +3777,7 @@ async fn test_treasury_outbound_transfers_cancel_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/outbound_transfers/obt_xxxxxxxxxxxxx/cancel");
-    let result = client.v1().treasury().outbound_transfers().cancel("obt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().outbound_transfers().cancel("obt_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<stripe::treasury::OutboundTransfer>());
 }
 
@@ -3786,7 +3786,7 @@ async fn test_treasury_outbound_transfers_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/outbound_transfers");
-    let result = client.v1().treasury().outbound_transfers().all(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().outbound_transfers().list(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::OutboundTransfer>());
 }
@@ -3796,7 +3796,7 @@ async fn test_treasury_outbound_transfers_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/outbound_transfers/obt_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().outbound_transfers().retrieve("obt_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().outbound_transfers().retrieve("obt_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::OutboundTransfer>());
 }
 
@@ -3805,7 +3805,7 @@ async fn test_treasury_outbound_transfers_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/treasury/outbound_transfers");
-    let result = client.v1().treasury().outbound_transfers().create(json!({"financial_account": "fa_xxxxxxxxxxxxx", "destination_payment_method": "pm_xxxxxxxxxxxxx", "amount": 500, "currency": "usd", "description": "OutboundTransfer to my external bank account"}), ()).await.unwrap();
+    let result = client.v1().treasury().outbound_transfers().create(json!({"financial_account": "fa_xxxxxxxxxxxxx", "destination_payment_method": "pm_xxxxxxxxxxxxx", "amount": 500, "currency": "usd", "description": "OutboundTransfer to my external bank account"})).await.unwrap();
     assert!(result.is::<stripe::treasury::OutboundTransfer>());
 }
 
@@ -3814,7 +3814,7 @@ async fn test_treasury_received_credits_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/received_credits");
-    let result = client.v1().treasury().received_credits().all(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().received_credits().list(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::ReceivedCredit>());
 }
@@ -3824,7 +3824,7 @@ async fn test_treasury_received_credits_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/received_credits/rc_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().received_credits().retrieve("rc_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().received_credits().retrieve("rc_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::ReceivedCredit>());
 }
 
@@ -3833,7 +3833,7 @@ async fn test_treasury_received_debits_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/received_debits");
-    let result = client.v1().treasury().received_debits().all(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().received_debits().list(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::ReceivedDebit>());
 }
@@ -3843,7 +3843,7 @@ async fn test_treasury_received_debits_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/received_debits/rd_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().received_debits().retrieve("rd_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().received_debits().retrieve("rd_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::ReceivedDebit>());
 }
 
@@ -3852,7 +3852,7 @@ async fn test_treasury_transaction_entries_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/transaction_entries");
-    let result = client.v1().treasury().transaction_entries().all(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().transaction_entries().list(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::TransactionEntry>());
 }
@@ -3862,7 +3862,7 @@ async fn test_treasury_transaction_entries_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/transaction_entries/trxne_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().transaction_entries().retrieve("trxne_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().transaction_entries().retrieve("trxne_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::TransactionEntry>());
 }
 
@@ -3871,7 +3871,7 @@ async fn test_treasury_transactions_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/transactions");
-    let result = client.v1().treasury().transactions().all(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3}), ()).await.unwrap();
+    let result = client.v1().treasury().transactions().list(json!({"financial_account": "fa_xxxxxxxxxxxxx", "limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::treasury::Transaction>());
 }
@@ -3881,7 +3881,7 @@ async fn test_treasury_transactions_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/treasury/transactions/trxn_xxxxxxxxxxxxx");
-    let result = client.v1().treasury().transactions().retrieve("trxn_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().treasury().transactions().retrieve("trxn_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::treasury::Transaction>());
 }
 
@@ -3890,7 +3890,7 @@ async fn test_webhook_endpoints_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("delete", "/v1/webhook_endpoints/we_xxxxxxxxxxxxx");
-    let result = client.v1().webhook_endpoints().delete("we_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().webhook_endpoints().delete("we_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::WebhookEndpoint>());
 }
 
@@ -3899,7 +3899,7 @@ async fn test_webhook_endpoints_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/webhook_endpoints");
-    let result = client.v1().webhook_endpoints().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().webhook_endpoints().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<stripe::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::WebhookEndpoint>());
 }
@@ -3909,7 +3909,7 @@ async fn test_webhook_endpoints_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("get", "/v1/webhook_endpoints/we_xxxxxxxxxxxxx");
-    let result = client.v1().webhook_endpoints().retrieve("we_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().webhook_endpoints().retrieve("we_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<stripe::WebhookEndpoint>());
 }
 
@@ -3918,7 +3918,7 @@ async fn test_webhook_endpoints_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.expects_request("post", "/v1/webhook_endpoints/we_xxxxxxxxxxxxx");
-    let result = client.v1().webhook_endpoints().update("we_xxxxxxxxxxxxx", json!({"url": "https://example.com/new_endpoint"}), ()).await.unwrap();
+    let result = client.v1().webhook_endpoints().update("we_xxxxxxxxxxxxx", json!({"url": "https://example.com/new_endpoint"})).await.unwrap();
     assert!(result.is::<stripe::WebhookEndpoint>());
 }
 
@@ -3927,7 +3927,7 @@ async fn test_v2_billing_meter_event_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/billing/meter_events", Some(json!({"event_name": "event_name", "payload": {"key": "payload"}}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.billing.meter_event", "created": "1970-01-12T21:42:34.472Z", "event_name": "event_name", "identifier": "identifier", "livemode": [], "payload": {"key": "payload"}, "timestamp": "1970-01-01T15:18:46.294Z"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().billing().meter_events().create(json!({"event_name": "event_name", "payload": {"key": "payload"}}), ()).await.unwrap();
+    let result = v2_client.v2().billing().meter_events().create(json!({"event_name": "event_name", "payload": {"key": "payload"}})).await.unwrap();
     assert!(result.is::<stripe::v2::billing::MeterEvent>());
 }
 
@@ -3936,7 +3936,7 @@ async fn test_v2_billing_meter_event_adjustment_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/billing/meter_event_adjustments", Some(json!({"cancel": {"identifier": "identifier"}, "event_name": "event_name", "type": "cancel"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.billing.meter_event_adjustment", "cancel": {"identifier": "identifier"}, "created": "1970-01-12T21:42:34.472Z", "event_name": "event_name", "id": "obj_123", "livemode": [], "status": "complete", "type": "cancel"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().billing().meter_event_adjustments().create(json!({"cancel": {"identifier": "identifier"}, "event_name": "event_name", "type": "cancel"}), ()).await.unwrap();
+    let result = v2_client.v2().billing().meter_event_adjustments().create(json!({"cancel": {"identifier": "identifier"}, "event_name": "event_name", "type": "cancel"})).await.unwrap();
     assert!(result.is::<stripe::v2::billing::MeterEventAdjustment>());
 }
 
@@ -3945,7 +3945,7 @@ async fn test_v2_billing_meter_event_session_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/billing/meter_event_session", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.billing.meter_event_session", "authentication_token": "authentication_token", "created": "1970-01-12T21:42:34.472Z", "expires_at": "1970-01-10T15:36:51.170Z", "id": "obj_123", "livemode": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().billing().meter_event_session().create(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().billing().meter_event_session().create(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::billing::MeterEventSession>());
 }
 
@@ -3954,7 +3954,7 @@ async fn test_v2_billing_meter_event_stream_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/billing/meter_event_stream", Some(json!({"events": [{"event_name": "event_name", "identifier": "identifier", "payload": {"key": "payload"}, "timestamp": "1970-01-01T15:18:46.294Z"}]}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!([]), 200, Some(stripe::base_stripe_client::DEFAULT_METER_EVENTS_BASE));
-    v2_client.v2().billing().meter_event_stream().create(json!({"events": [{"event_name": "event_name", "identifier": "identifier", "payload": {"key": "payload"}, "timestamp": "1970-01-01T15:18:46.294Z"}]}), ()).await.unwrap();
+    v2_client.v2().billing().meter_event_stream().create(json!({"events": [{"event_name": "event_name", "identifier": "identifier", "payload": {"key": "payload"}, "timestamp": "1970-01-01T15:18:46.294Z"}]})).await.unwrap();
 }
 
 #[tokio::test]
@@ -3962,7 +3962,7 @@ async fn test_v2_commerce_product_catalog_import_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/commerce/product_catalog/imports", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.commerce.product_catalog_import", "created": "1970-01-12T21:42:34.472Z", "feed_type": "pricing", "id": "obj_123", "livemode": [], "metadata": {"key": "metadata"}, "mode": "upsert", "status": "awaiting_upload"}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().commerce().product_catalog().imports().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().commerce().product_catalog().imports().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::commerce::ProductCatalogImport>());
 }
@@ -3972,7 +3972,7 @@ async fn test_v2_commerce_product_catalog_import_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/commerce/product_catalog/imports", Some(json!({"feed_type": "pricing", "metadata": {"key": "metadata"}, "mode": "upsert"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.commerce.product_catalog_import", "created": "1970-01-12T21:42:34.472Z", "feed_type": "pricing", "id": "obj_123", "livemode": [], "metadata": {"key": "metadata"}, "mode": "upsert", "status": "awaiting_upload"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().commerce().product_catalog().imports().create(json!({"feed_type": "pricing", "metadata": {"key": "metadata"}, "mode": "upsert"}), ()).await.unwrap();
+    let result = v2_client.v2().commerce().product_catalog().imports().create(json!({"feed_type": "pricing", "metadata": {"key": "metadata"}, "mode": "upsert"})).await.unwrap();
     assert!(result.is::<stripe::v2::commerce::ProductCatalogImport>());
 }
 
@@ -3981,7 +3981,7 @@ async fn test_v2_commerce_product_catalog_import_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/commerce/product_catalog/imports/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.commerce.product_catalog_import", "created": "1970-01-12T21:42:34.472Z", "feed_type": "pricing", "id": "obj_123", "livemode": [], "metadata": {"key": "metadata"}, "mode": "upsert", "status": "awaiting_upload"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().commerce().product_catalog().imports().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().commerce().product_catalog().imports().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::commerce::ProductCatalogImport>());
 }
 
@@ -3990,7 +3990,7 @@ async fn test_v2_core_account_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/accounts", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.core.account", "applied_configurations": ["recipient"], "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": []}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::core::Account>());
 }
@@ -4000,7 +4000,7 @@ async fn test_v2_core_account_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/accounts", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account", "applied_configurations": ["recipient"], "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().create(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().create(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::Account>());
 }
 
@@ -4009,7 +4009,7 @@ async fn test_v2_core_account_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/accounts/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account", "applied_configurations": ["recipient"], "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::Account>());
 }
 
@@ -4018,7 +4018,7 @@ async fn test_v2_core_account_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/accounts/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account", "applied_configurations": ["recipient"], "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().update("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().update("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::Account>());
 }
 
@@ -4027,7 +4027,7 @@ async fn test_v2_core_account_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/accounts/id_123/close", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account", "applied_configurations": ["recipient"], "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().close("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().close("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::Account>());
 }
 
@@ -4036,7 +4036,7 @@ async fn test_v2_core_accounts_person_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/accounts/account_id_123/persons", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.core.account_person", "account": "account", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "updated": "1970-01-03T17:07:10.277Z"}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().persons().all("account_id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().persons().list("account_id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::core::AccountPerson>());
 }
@@ -4046,7 +4046,7 @@ async fn test_v2_core_accounts_person_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/accounts/account_id_123/persons", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account_person", "account": "account", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "updated": "1970-01-03T17:07:10.277Z"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().persons().create("account_id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().persons().create("account_id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::AccountPerson>());
 }
 
@@ -4055,7 +4055,7 @@ async fn test_v2_core_accounts_person_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("delete", "/v2/core/accounts/account_id_123/persons/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"id": "abc_123", "object": "some.object.tag"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().persons().delete("account_id_123", "id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().persons().delete("account_id_123", "id_123").await.unwrap();
     assert!(result.is::<stripe::v2::DeletedObject>());
 }
 
@@ -4064,7 +4064,7 @@ async fn test_v2_core_accounts_person_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/accounts/account_id_123/persons/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account_person", "account": "account", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "updated": "1970-01-03T17:07:10.277Z"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().persons().retrieve("account_id_123", "id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().persons().retrieve("account_id_123", "id_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::AccountPerson>());
 }
 
@@ -4073,7 +4073,7 @@ async fn test_v2_core_accounts_person_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/accounts/account_id_123/persons/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account_person", "account": "account", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "updated": "1970-01-03T17:07:10.277Z"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().persons().update("account_id_123", "id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().persons().update("account_id_123", "id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::AccountPerson>());
 }
 
@@ -4082,7 +4082,7 @@ async fn test_v2_core_accounts_person_token_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/accounts/account_id_123/person_tokens", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account_person_token", "created": "1970-01-12T21:42:34.472Z", "expires_at": "1970-01-10T15:36:51.170Z", "id": "obj_123", "livemode": [], "used": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().person_tokens().create("account_id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().person_tokens().create("account_id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::AccountPersonToken>());
 }
 
@@ -4091,7 +4091,7 @@ async fn test_v2_core_accounts_person_token_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/accounts/account_id_123/person_tokens/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account_person_token", "created": "1970-01-12T21:42:34.472Z", "expires_at": "1970-01-10T15:36:51.170Z", "id": "obj_123", "livemode": [], "used": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().accounts().person_tokens().retrieve("account_id_123", "id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().person_tokens().retrieve("account_id_123", "id_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::AccountPersonToken>());
 }
 
@@ -4100,7 +4100,7 @@ async fn test_v2_core_account_link_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/account_links", Some(json!({"account": "account", "use_case": {"account_dashboard": {"refresh_url": "refresh_url"}, "account_onboarding": {"collection_options": {"fields": "eventually_due", "future_requirements": "include"}, "refresh_url": "refresh_url", "return_url": "return_url"}, "account_update": {"collection_options": {"fields": "eventually_due", "future_requirements": "include"}, "refresh_url": "refresh_url", "return_url": "return_url"}, "type": "account_dashboard"}}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account_link", "account": "account", "created": "1970-01-12T21:42:34.472Z", "expires_at": "1970-01-10T15:36:51.170Z", "livemode": [], "url": "url", "use_case": {"type": "account_dashboard"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().account_links().create(json!({"account": "account", "use_case": {"account_dashboard": {"refresh_url": "refresh_url"}, "account_onboarding": {"collection_options": {"fields": "eventually_due", "future_requirements": "include"}, "refresh_url": "refresh_url", "return_url": "return_url"}, "account_update": {"collection_options": {"fields": "eventually_due", "future_requirements": "include"}, "refresh_url": "refresh_url", "return_url": "return_url"}, "type": "account_dashboard"}}), ()).await.unwrap();
+    let result = v2_client.v2().core().account_links().create(json!({"account": "account", "use_case": {"account_dashboard": {"refresh_url": "refresh_url"}, "account_onboarding": {"collection_options": {"fields": "eventually_due", "future_requirements": "include"}, "refresh_url": "refresh_url", "return_url": "return_url"}, "account_update": {"collection_options": {"fields": "eventually_due", "future_requirements": "include"}, "refresh_url": "refresh_url", "return_url": "return_url"}, "type": "account_dashboard"}})).await.unwrap();
     assert!(result.is::<stripe::v2::core::AccountLink>());
 }
 
@@ -4109,7 +4109,7 @@ async fn test_v2_core_account_token_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/account_tokens", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account_token", "created": "1970-01-12T21:42:34.472Z", "expires_at": "1970-01-10T15:36:51.170Z", "id": "obj_123", "livemode": [], "used": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().account_tokens().create(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().account_tokens().create(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::AccountToken>());
 }
 
@@ -4118,7 +4118,7 @@ async fn test_v2_core_account_token_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/account_tokens/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.account_token", "created": "1970-01-12T21:42:34.472Z", "expires_at": "1970-01-10T15:36:51.170Z", "id": "obj_123", "livemode": [], "used": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().account_tokens().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().account_tokens().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::AccountToken>());
 }
 
@@ -4127,7 +4127,7 @@ async fn test_v2_core_claimable_sandbox_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/claimable_sandboxes", Some(json!({"enable_mcp_access": true, "onboarding_link_details": {"refresh_url": "refresh_url", "return_url": "return_url"}, "prefill": {"country": "country", "email": "email", "name": "name"}}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.claimable_sandbox", "channel": "testing", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "prefill": {"country": "country", "email": "email", "name": "name"}, "sandbox_details": {"account": "account"}, "status": "live"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().claimable_sandboxes().create(json!({"enable_mcp_access": true, "onboarding_link_details": {"refresh_url": "refresh_url", "return_url": "return_url"}, "prefill": {"country": "country", "email": "email", "name": "name"}}), ()).await.unwrap();
+    let result = v2_client.v2().core().claimable_sandboxes().create(json!({"enable_mcp_access": true, "onboarding_link_details": {"refresh_url": "refresh_url", "return_url": "return_url"}, "prefill": {"country": "country", "email": "email", "name": "name"}})).await.unwrap();
     assert!(result.is::<stripe::v2::core::ClaimableSandbox>());
 }
 
@@ -4136,7 +4136,7 @@ async fn test_v2_core_claimable_sandbox_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/claimable_sandboxes/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.claimable_sandbox", "channel": "testing", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "prefill": {"country": "country", "email": "email", "name": "name"}, "sandbox_details": {"account": "account"}, "status": "live"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().claimable_sandboxes().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().claimable_sandboxes().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::ClaimableSandbox>());
 }
 
@@ -4145,7 +4145,7 @@ async fn test_v2_core_claimable_sandbox_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/claimable_sandboxes/id_123/renew_onboarding_link", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.claimable_sandbox", "channel": "testing", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "prefill": {"country": "country", "email": "email", "name": "name"}, "sandbox_details": {"account": "account"}, "status": "live"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().claimable_sandboxes().renew_onboarding_link("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().claimable_sandboxes().renew_onboarding_link("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::ClaimableSandbox>());
 }
 
@@ -4154,7 +4154,7 @@ async fn test_v2_core_event_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/events", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.core.event", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "type": "type"}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().events().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().events().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::core::Event>());
 }
@@ -4164,7 +4164,7 @@ async fn test_v2_core_event_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/events/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.event", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "type": "type"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().events().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().events().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::Event>());
 }
 
@@ -4173,7 +4173,7 @@ async fn test_v2_core_event_destination_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/event_destinations", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.core.event_destination", "created": "1970-01-12T21:42:34.472Z", "description": "description", "enabled_events": ["enabled_events"], "event_payload": "thin", "id": "obj_123", "livemode": [], "name": "name", "status": "disabled", "type": "amazon_eventbridge", "updated": "1970-01-03T17:07:10.277Z"}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().event_destinations().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().event_destinations().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::core::EventDestination>());
 }
@@ -4183,7 +4183,7 @@ async fn test_v2_core_event_destination_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/event_destinations", Some(json!({"enabled_events": ["enabled_events"], "event_payload": "thin", "name": "name", "type": "amazon_eventbridge"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.event_destination", "created": "1970-01-12T21:42:34.472Z", "description": "description", "enabled_events": ["enabled_events"], "event_payload": "thin", "id": "obj_123", "livemode": [], "name": "name", "status": "disabled", "type": "amazon_eventbridge", "updated": "1970-01-03T17:07:10.277Z"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().event_destinations().create(json!({"enabled_events": ["enabled_events"], "event_payload": "thin", "name": "name", "type": "amazon_eventbridge"}), ()).await.unwrap();
+    let result = v2_client.v2().core().event_destinations().create(json!({"enabled_events": ["enabled_events"], "event_payload": "thin", "name": "name", "type": "amazon_eventbridge"})).await.unwrap();
     assert!(result.is::<stripe::v2::core::EventDestination>());
 }
 
@@ -4192,7 +4192,7 @@ async fn test_v2_core_event_destination_delete() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("delete", "/v2/core/event_destinations/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"id": "abc_123", "object": "some.object.tag"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().event_destinations().delete("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().event_destinations().delete("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::DeletedObject>());
 }
 
@@ -4201,7 +4201,7 @@ async fn test_v2_core_event_destination_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/event_destinations/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.event_destination", "created": "1970-01-12T21:42:34.472Z", "description": "description", "enabled_events": ["enabled_events"], "event_payload": "thin", "id": "obj_123", "livemode": [], "name": "name", "status": "disabled", "type": "amazon_eventbridge", "updated": "1970-01-03T17:07:10.277Z"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().event_destinations().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().event_destinations().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::EventDestination>());
 }
 
@@ -4210,7 +4210,7 @@ async fn test_v2_core_event_destination_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/event_destinations/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.event_destination", "created": "1970-01-12T21:42:34.472Z", "description": "description", "enabled_events": ["enabled_events"], "event_payload": "thin", "id": "obj_123", "livemode": [], "name": "name", "status": "disabled", "type": "amazon_eventbridge", "updated": "1970-01-03T17:07:10.277Z"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().event_destinations().update("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().event_destinations().update("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::EventDestination>());
 }
 
@@ -4219,7 +4219,7 @@ async fn test_v2_core_event_destination_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/event_destinations/id_123/disable", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.event_destination", "created": "1970-01-12T21:42:34.472Z", "description": "description", "enabled_events": ["enabled_events"], "event_payload": "thin", "id": "obj_123", "livemode": [], "name": "name", "status": "disabled", "type": "amazon_eventbridge", "updated": "1970-01-03T17:07:10.277Z"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().event_destinations().disable("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().event_destinations().disable("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::EventDestination>());
 }
 
@@ -4228,7 +4228,7 @@ async fn test_v2_core_event_destination_post4() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/event_destinations/id_123/enable", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.event_destination", "created": "1970-01-12T21:42:34.472Z", "description": "description", "enabled_events": ["enabled_events"], "event_payload": "thin", "id": "obj_123", "livemode": [], "name": "name", "status": "disabled", "type": "amazon_eventbridge", "updated": "1970-01-03T17:07:10.277Z"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().event_destinations().enable("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().event_destinations().enable("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::EventDestination>());
 }
 
@@ -4237,7 +4237,7 @@ async fn test_v2_core_event_destination_post5() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/event_destinations/id_123/ping", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.event", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "type": "type"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().event_destinations().ping("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().event_destinations().ping("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::Event>());
 }
 
@@ -4246,7 +4246,7 @@ async fn test_v2_core_vault_gb_bank_account_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/vault/gb_bank_accounts", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.core.vault.gb_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"]}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().gb_bank_accounts().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().gb_bank_accounts().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::core::vault::GbBankAccount>());
 }
@@ -4256,7 +4256,7 @@ async fn test_v2_core_vault_gb_bank_account_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/gb_bank_accounts", Some(json!({"currency": "usd"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.gb_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"]}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"}), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"})).await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::GbBankAccount>());
 }
 
@@ -4265,7 +4265,7 @@ async fn test_v2_core_vault_gb_bank_account_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/vault/gb_bank_accounts/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.gb_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"]}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().gb_bank_accounts().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().gb_bank_accounts().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::GbBankAccount>());
 }
 
@@ -4274,7 +4274,7 @@ async fn test_v2_core_vault_gb_bank_account_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/gb_bank_accounts/id_123/archive", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.gb_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"]}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().gb_bank_accounts().archive("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().gb_bank_accounts().archive("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::GbBankAccount>());
 }
 
@@ -4283,7 +4283,7 @@ async fn test_v2_core_vault_gb_bank_account_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/gb_bank_accounts/id_123/unarchive", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.gb_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"]}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().gb_bank_accounts().unarchive("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().gb_bank_accounts().unarchive("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::GbBankAccount>());
 }
 
@@ -4292,7 +4292,7 @@ async fn test_v2_core_vault_us_bank_account_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/vault/us_bank_accounts", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.core.vault.us_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"], "verification": {"status": "verification_failed"}}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().us_bank_accounts().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().us_bank_accounts().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::core::vault::UsBankAccount>());
 }
@@ -4302,7 +4302,7 @@ async fn test_v2_core_vault_us_bank_account_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts", Some(json!({"account_number": "account_number", "currency": "usd"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.us_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"], "verification": {"status": "verification_failed"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().us_bank_accounts().create(json!({"account_number": "account_number", "currency": "usd"}), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().us_bank_accounts().create(json!({"account_number": "account_number", "currency": "usd"})).await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::UsBankAccount>());
 }
 
@@ -4311,7 +4311,7 @@ async fn test_v2_core_vault_us_bank_account_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/vault/us_bank_accounts/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.us_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"], "verification": {"status": "verification_failed"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().us_bank_accounts().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().us_bank_accounts().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::UsBankAccount>());
 }
 
@@ -4320,7 +4320,7 @@ async fn test_v2_core_vault_us_bank_account_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.us_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"], "verification": {"status": "verification_failed"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().us_bank_accounts().update("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().us_bank_accounts().update("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::UsBankAccount>());
 }
 
@@ -4329,7 +4329,7 @@ async fn test_v2_core_vault_us_bank_account_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts/id_123/archive", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.us_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"], "verification": {"status": "verification_failed"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().us_bank_accounts().archive("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().us_bank_accounts().archive("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::UsBankAccount>());
 }
 
@@ -4338,7 +4338,7 @@ async fn test_v2_core_vault_us_bank_account_post4() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts/id_123/confirm_microdeposits", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.us_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"], "verification": {"status": "verification_failed"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().us_bank_accounts().confirm_microdeposits("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().us_bank_accounts().confirm_microdeposits("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::UsBankAccount>());
 }
 
@@ -4347,7 +4347,7 @@ async fn test_v2_core_vault_us_bank_account_post5() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts/id_123/send_microdeposits", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.us_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"], "verification": {"status": "verification_failed"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().us_bank_accounts().send_microdeposits("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().us_bank_accounts().send_microdeposits("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::UsBankAccount>());
 }
 
@@ -4356,7 +4356,7 @@ async fn test_v2_core_vault_us_bank_account_post6() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts/id_123/unarchive", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.core.vault.us_bank_account", "archived": [], "bank_account_type": "savings", "bank_name": "bank_name", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "last4": "last4", "livemode": [], "restricted": [], "supported_currencies": ["supported_currencies"], "verification": {"status": "verification_failed"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().core().vault().us_bank_accounts().unarchive("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().vault().us_bank_accounts().unarchive("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::core::vault::UsBankAccount>());
 }
 
@@ -4365,7 +4365,7 @@ async fn test_v2_money_management_adjustment_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/adjustments", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.adjustment", "amount": {"currency": "USD", "value": []}, "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": []}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().adjustments().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().adjustments().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::Adjustment>());
 }
@@ -4375,7 +4375,7 @@ async fn test_v2_money_management_adjustment_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/adjustments/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.adjustment", "amount": {"currency": "USD", "value": []}, "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().adjustments().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().adjustments().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::Adjustment>());
 }
 
@@ -4384,7 +4384,7 @@ async fn test_v2_money_management_financial_account_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/financial_accounts", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.financial_account", "balance": {"available": {"key": {"currency": "USD", "value": []}}, "inbound_pending": {"key": {"currency": "USD", "value": []}}, "outbound_pending": {"key": {"currency": "USD", "value": []}}}, "country": "country", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "status": "closed", "type": "other"}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().financial_accounts().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().financial_accounts().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::FinancialAccount>());
 }
@@ -4394,7 +4394,7 @@ async fn test_v2_money_management_financial_account_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/financial_accounts/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.financial_account", "balance": {"available": {"key": {"currency": "USD", "value": []}}, "inbound_pending": {"key": {"currency": "USD", "value": []}}, "outbound_pending": {"key": {"currency": "USD", "value": []}}}, "country": "country", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "status": "closed", "type": "other"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().financial_accounts().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().financial_accounts().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::FinancialAccount>());
 }
 
@@ -4403,7 +4403,7 @@ async fn test_v2_money_management_financial_account_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/financial_accounts/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.financial_account", "balance": {"available": {"key": {"currency": "USD", "value": []}}, "inbound_pending": {"key": {"currency": "USD", "value": []}}, "outbound_pending": {"key": {"currency": "USD", "value": []}}}, "country": "country", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "status": "closed", "type": "other"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().financial_accounts().update("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().financial_accounts().update("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::FinancialAccount>());
 }
 
@@ -4412,7 +4412,7 @@ async fn test_v2_money_management_financial_address_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/financial_addresses", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.financial_address", "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": [], "settlement_currency": "usd", "status": "failed", "type": "bank_account"}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().financial_addresses().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().financial_addresses().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::FinancialAddress>());
 }
@@ -4422,7 +4422,7 @@ async fn test_v2_money_management_financial_address_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/financial_addresses", Some(json!({"financial_account": "financial_account", "type": "bank_account"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.financial_address", "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": [], "settlement_currency": "usd", "status": "failed", "type": "bank_account"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().financial_addresses().create(json!({"financial_account": "financial_account", "type": "bank_account"}), ()).await.unwrap();
+    let result = v2_client.v2().money_management().financial_addresses().create(json!({"financial_account": "financial_account", "type": "bank_account"})).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::FinancialAddress>());
 }
 
@@ -4431,7 +4431,7 @@ async fn test_v2_money_management_financial_address_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/financial_addresses/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.financial_address", "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": [], "settlement_currency": "usd", "status": "failed", "type": "bank_account"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().financial_addresses().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().financial_addresses().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::FinancialAddress>());
 }
 
@@ -4440,7 +4440,7 @@ async fn test_v2_money_management_inbound_transfer_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/inbound_transfers", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.inbound_transfer", "amount": {"currency": "USD", "value": []}, "created": "1970-01-12T21:42:34.472Z", "description": "description", "from": {"debited": {"currency": "USD", "value": []}, "payment_method": {"type": "type"}}, "id": "obj_123", "livemode": [], "to": {"credited": {"currency": "USD", "value": []}, "financial_account": "financial_account"}, "transfer_history": [{"created": "1970-01-12T21:42:34.472Z", "effective_at": "1970-01-03T20:38:28.043Z", "id": "obj_123", "type": "bank_debit_failed"}]}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().inbound_transfers().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().inbound_transfers().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::InboundTransfer>());
 }
@@ -4450,7 +4450,7 @@ async fn test_v2_money_management_inbound_transfer_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/inbound_transfers", Some(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "payment_method": "payment_method"}, "to": {"currency": "usd", "financial_account": "financial_account"}}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.inbound_transfer", "amount": {"currency": "USD", "value": []}, "created": "1970-01-12T21:42:34.472Z", "description": "description", "from": {"debited": {"currency": "USD", "value": []}, "payment_method": {"type": "type"}}, "id": "obj_123", "livemode": [], "to": {"credited": {"currency": "USD", "value": []}, "financial_account": "financial_account"}, "transfer_history": [{"created": "1970-01-12T21:42:34.472Z", "effective_at": "1970-01-03T20:38:28.043Z", "id": "obj_123", "type": "bank_debit_failed"}]}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().inbound_transfers().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "payment_method": "payment_method"}, "to": {"currency": "usd", "financial_account": "financial_account"}}), ()).await.unwrap();
+    let result = v2_client.v2().money_management().inbound_transfers().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "payment_method": "payment_method"}, "to": {"currency": "usd", "financial_account": "financial_account"}})).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::InboundTransfer>());
 }
 
@@ -4459,7 +4459,7 @@ async fn test_v2_money_management_inbound_transfer_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/inbound_transfers/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.inbound_transfer", "amount": {"currency": "USD", "value": []}, "created": "1970-01-12T21:42:34.472Z", "description": "description", "from": {"debited": {"currency": "USD", "value": []}, "payment_method": {"type": "type"}}, "id": "obj_123", "livemode": [], "to": {"credited": {"currency": "USD", "value": []}, "financial_account": "financial_account"}, "transfer_history": [{"created": "1970-01-12T21:42:34.472Z", "effective_at": "1970-01-03T20:38:28.043Z", "id": "obj_123", "type": "bank_debit_failed"}]}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().inbound_transfers().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().inbound_transfers().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::InboundTransfer>());
 }
 
@@ -4468,7 +4468,7 @@ async fn test_v2_money_management_outbound_payment_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/outbound_payments", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.outbound_payment", "amount": {"currency": "USD", "value": []}, "cancelable": [], "created": "1970-01-12T21:42:34.472Z", "from": {"debited": {"currency": "USD", "value": []}, "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "recipient_notification": {"setting": "configured"}, "statement_descriptor": "statement_descriptor", "status": "canceled", "to": {"credited": {"currency": "USD", "value": []}, "recipient": "recipient"}}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().outbound_payments().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().outbound_payments().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::OutboundPayment>());
 }
@@ -4478,7 +4478,7 @@ async fn test_v2_money_management_outbound_payment_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_payments", Some(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"currency": "usd", "payout_method": "payout_method", "payout_method_options": {"bank_account": {"preferred_network_options": {"ach": {"submission": "next_day", "transaction_purpose": "payroll"}}, "preferred_networks": ["rtp"]}}, "recipient": "recipient"}}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.outbound_payment", "amount": {"currency": "USD", "value": []}, "cancelable": [], "created": "1970-01-12T21:42:34.472Z", "from": {"debited": {"currency": "USD", "value": []}, "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "recipient_notification": {"setting": "configured"}, "statement_descriptor": "statement_descriptor", "status": "canceled", "to": {"credited": {"currency": "USD", "value": []}, "recipient": "recipient"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().outbound_payments().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"currency": "usd", "payout_method": "payout_method", "payout_method_options": {"bank_account": {"preferred_network_options": {"ach": {"submission": "next_day", "transaction_purpose": "payroll"}}, "preferred_networks": ["rtp"]}}, "recipient": "recipient"}}), ()).await.unwrap();
+    let result = v2_client.v2().money_management().outbound_payments().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"currency": "usd", "payout_method": "payout_method", "payout_method_options": {"bank_account": {"preferred_network_options": {"ach": {"submission": "next_day", "transaction_purpose": "payroll"}}, "preferred_networks": ["rtp"]}}, "recipient": "recipient"}})).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::OutboundPayment>());
 }
 
@@ -4487,7 +4487,7 @@ async fn test_v2_money_management_outbound_payment_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/outbound_payments/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.outbound_payment", "amount": {"currency": "USD", "value": []}, "cancelable": [], "created": "1970-01-12T21:42:34.472Z", "from": {"debited": {"currency": "USD", "value": []}, "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "recipient_notification": {"setting": "configured"}, "statement_descriptor": "statement_descriptor", "status": "canceled", "to": {"credited": {"currency": "USD", "value": []}, "recipient": "recipient"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().outbound_payments().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().outbound_payments().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::OutboundPayment>());
 }
 
@@ -4496,7 +4496,7 @@ async fn test_v2_money_management_outbound_payment_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_payments/id_123/cancel", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.outbound_payment", "amount": {"currency": "USD", "value": []}, "cancelable": [], "created": "1970-01-12T21:42:34.472Z", "from": {"debited": {"currency": "USD", "value": []}, "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "recipient_notification": {"setting": "configured"}, "statement_descriptor": "statement_descriptor", "status": "canceled", "to": {"credited": {"currency": "USD", "value": []}, "recipient": "recipient"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().outbound_payments().cancel("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().outbound_payments().cancel("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::OutboundPayment>());
 }
 
@@ -4505,7 +4505,7 @@ async fn test_v2_money_management_outbound_setup_intent_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/outbound_setup_intents", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.outbound_setup_intent", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "status": "requires_payout_method", "usage_intent": "payment"}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().outbound_setup_intents().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().outbound_setup_intents().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::OutboundSetupIntent>());
 }
@@ -4515,7 +4515,7 @@ async fn test_v2_money_management_outbound_setup_intent_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_setup_intents", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.outbound_setup_intent", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "status": "requires_payout_method", "usage_intent": "payment"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().outbound_setup_intents().create(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().outbound_setup_intents().create(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::OutboundSetupIntent>());
 }
 
@@ -4524,7 +4524,7 @@ async fn test_v2_money_management_outbound_setup_intent_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/outbound_setup_intents/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.outbound_setup_intent", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "status": "requires_payout_method", "usage_intent": "payment"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().outbound_setup_intents().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().outbound_setup_intents().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::OutboundSetupIntent>());
 }
 
@@ -4533,7 +4533,7 @@ async fn test_v2_money_management_outbound_setup_intent_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_setup_intents/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.outbound_setup_intent", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "status": "requires_payout_method", "usage_intent": "payment"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().outbound_setup_intents().update("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().outbound_setup_intents().update("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::OutboundSetupIntent>());
 }
 
@@ -4542,7 +4542,7 @@ async fn test_v2_money_management_outbound_setup_intent_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_setup_intents/id_123/cancel", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.outbound_setup_intent", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "status": "requires_payout_method", "usage_intent": "payment"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().outbound_setup_intents().cancel("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().outbound_setup_intents().cancel("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::OutboundSetupIntent>());
 }
 
@@ -4551,7 +4551,7 @@ async fn test_v2_money_management_payout_intent_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/payout_intents", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.payout_intent", "amount": {"currency": "USD", "value": []}, "confirmation_method": "manual", "created": "1970-01-12T21:42:34.472Z", "from": {"currency": "usd", "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "status": "canceled", "to": []}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_intents().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_intents().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::PayoutIntent>());
 }
@@ -4561,7 +4561,7 @@ async fn test_v2_money_management_payout_intent_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/payout_intents", Some(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"currency": "usd", "payout_method": "payout_method", "payout_method_options": {"bank_account": {"preferred_network_options": {"ach": {"submission": "next_day", "transaction_purpose": "payroll"}}, "preferred_networks": ["rtp"]}}, "recipient": "recipient"}}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_intent", "amount": {"currency": "USD", "value": []}, "confirmation_method": "manual", "created": "1970-01-12T21:42:34.472Z", "from": {"currency": "usd", "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "status": "canceled", "to": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_intents().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"currency": "usd", "payout_method": "payout_method", "payout_method_options": {"bank_account": {"preferred_network_options": {"ach": {"submission": "next_day", "transaction_purpose": "payroll"}}, "preferred_networks": ["rtp"]}}, "recipient": "recipient"}}), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_intents().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"currency": "usd", "payout_method": "payout_method", "payout_method_options": {"bank_account": {"preferred_network_options": {"ach": {"submission": "next_day", "transaction_purpose": "payroll"}}, "preferred_networks": ["rtp"]}}, "recipient": "recipient"}})).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutIntent>());
 }
 
@@ -4570,7 +4570,7 @@ async fn test_v2_money_management_payout_intent_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/payout_intents/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_intent", "amount": {"currency": "USD", "value": []}, "confirmation_method": "manual", "created": "1970-01-12T21:42:34.472Z", "from": {"currency": "usd", "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "status": "canceled", "to": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_intents().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_intents().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutIntent>());
 }
 
@@ -4579,7 +4579,7 @@ async fn test_v2_money_management_payout_intent_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/payout_intents/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_intent", "amount": {"currency": "USD", "value": []}, "confirmation_method": "manual", "created": "1970-01-12T21:42:34.472Z", "from": {"currency": "usd", "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "status": "canceled", "to": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_intents().update("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_intents().update("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutIntent>());
 }
 
@@ -4588,7 +4588,7 @@ async fn test_v2_money_management_payout_intent_post3() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/payout_intents/id_123/cancel", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_intent", "amount": {"currency": "USD", "value": []}, "confirmation_method": "manual", "created": "1970-01-12T21:42:34.472Z", "from": {"currency": "usd", "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "status": "canceled", "to": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_intents().cancel("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_intents().cancel("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutIntent>());
 }
 
@@ -4597,7 +4597,7 @@ async fn test_v2_money_management_payout_intent_post4() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/payout_intents/id_123/confirm", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_intent", "amount": {"currency": "USD", "value": []}, "confirmation_method": "manual", "created": "1970-01-12T21:42:34.472Z", "from": {"currency": "usd", "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "status": "canceled", "to": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_intents().confirm("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_intents().confirm("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutIntent>());
 }
 
@@ -4606,7 +4606,7 @@ async fn test_v2_money_management_payout_intent_post5() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/payout_intents/id_123/refresh_fx_quote", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_intent", "amount": {"currency": "USD", "value": []}, "confirmation_method": "manual", "created": "1970-01-12T21:42:34.472Z", "from": {"currency": "usd", "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "status": "canceled", "to": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_intents().refresh_fx_quote("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_intents().refresh_fx_quote("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutIntent>());
 }
 
@@ -4615,7 +4615,7 @@ async fn test_v2_money_management_payout_intent_post6() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/payout_intents/id_123/refresh_recipient_verification", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_intent", "amount": {"currency": "USD", "value": []}, "confirmation_method": "manual", "created": "1970-01-12T21:42:34.472Z", "from": {"currency": "usd", "financial_account": "financial_account"}, "id": "obj_123", "livemode": [], "status": "canceled", "to": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_intents().refresh_recipient_verification("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_intents().refresh_recipient_verification("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutIntent>());
 }
 
@@ -4624,7 +4624,7 @@ async fn test_v2_money_management_payout_method_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/payout_methods", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.payout_method", "archived": [], "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "restricted": [], "type": "bank_account", "usage_status": {"payments": "invalid", "transfers": "invalid"}}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_methods().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_methods().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::PayoutMethod>());
 }
@@ -4634,7 +4634,7 @@ async fn test_v2_money_management_payout_method_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/payout_methods/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_method", "archived": [], "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "restricted": [], "type": "bank_account", "usage_status": {"payments": "invalid", "transfers": "invalid"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_methods().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_methods().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutMethod>());
 }
 
@@ -4643,7 +4643,7 @@ async fn test_v2_money_management_payout_method_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/payout_methods/id_123/archive", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_method", "archived": [], "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "restricted": [], "type": "bank_account", "usage_status": {"payments": "invalid", "transfers": "invalid"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_methods().archive("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_methods().archive("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutMethod>());
 }
 
@@ -4652,7 +4652,7 @@ async fn test_v2_money_management_payout_method_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/payout_methods/id_123/unarchive", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_method", "archived": [], "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "restricted": [], "type": "bank_account", "usage_status": {"payments": "invalid", "transfers": "invalid"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_methods().unarchive("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_methods().unarchive("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutMethod>());
 }
 
@@ -4661,7 +4661,7 @@ async fn test_v2_money_management_payout_methods_bank_account_spec_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/payout_methods_bank_account_spec", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.payout_methods_bank_account_spec", "countries": {"key": {"fields": [{"local_name": "local_name", "local_name_human": {"content": "content", "localization_key": "localization_key"}, "max_length": [], "min_length": [], "placeholder": "placeholder", "stripe_name": "stripe_name", "validation_regex": "validation_regex"}]}}, "livemode": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().payout_methods_bank_account_spec().retrieve(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().payout_methods_bank_account_spec().retrieve().await.unwrap();
     assert!(result.is::<stripe::v2::money_management::PayoutMethodsBankAccountSpec>());
 }
 
@@ -4670,7 +4670,7 @@ async fn test_v2_money_management_received_credit_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/received_credits", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.received_credit", "amount": {"currency": "USD", "value": []}, "amount_received": {"currency": "USD", "value": []}, "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": [], "status": "returned", "type": "balance_transfer"}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().received_credits().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().received_credits().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::ReceivedCredit>());
 }
@@ -4680,7 +4680,7 @@ async fn test_v2_money_management_received_credit_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/received_credits/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.received_credit", "amount": {"currency": "USD", "value": []}, "amount_received": {"currency": "USD", "value": []}, "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": [], "status": "returned", "type": "balance_transfer"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().received_credits().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().received_credits().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::ReceivedCredit>());
 }
 
@@ -4689,7 +4689,7 @@ async fn test_v2_money_management_recipient_verification_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/recipient_verifications", Some(json!({"payout_method": "payout_method"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.recipient_verification", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "match_result": "unavailable", "match_result_details": {"message": "message", "provided_name": "provided_name"}, "payout_method": "payout_method", "status": "acknowledged", "verification_type": "confirmation_of_payee"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().recipient_verifications().create(json!({"payout_method": "payout_method"}), ()).await.unwrap();
+    let result = v2_client.v2().money_management().recipient_verifications().create(json!({"payout_method": "payout_method"})).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::RecipientVerification>());
 }
 
@@ -4698,7 +4698,7 @@ async fn test_v2_money_management_recipient_verification_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/recipient_verifications/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.recipient_verification", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "match_result": "unavailable", "match_result_details": {"message": "message", "provided_name": "provided_name"}, "payout_method": "payout_method", "status": "acknowledged", "verification_type": "confirmation_of_payee"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().recipient_verifications().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().recipient_verifications().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::RecipientVerification>());
 }
 
@@ -4707,7 +4707,7 @@ async fn test_v2_money_management_recipient_verification_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/recipient_verifications/id_123/acknowledge", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.recipient_verification", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "match_result": "unavailable", "match_result_details": {"message": "message", "provided_name": "provided_name"}, "payout_method": "payout_method", "status": "acknowledged", "verification_type": "confirmation_of_payee"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().recipient_verifications().acknowledge("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().recipient_verifications().acknowledge("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::RecipientVerification>());
 }
 
@@ -4716,7 +4716,7 @@ async fn test_v2_money_management_test_helpers_financial_address_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/test_helpers/financial_addresses/id_123/credit", Some(json!({"amount": {"currency": "USD", "value": 96}, "network": "fedwire"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.financial_address_credit_simulation", "livemode": [], "status": "status"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().test_helpers().financial_addresses().credit("id_123", json!({"amount": {"currency": "USD", "value": 96}, "network": "fedwire"}), ()).await.unwrap();
+    let result = v2_client.v2().money_management().test_helpers().financial_addresses().credit("id_123", json!({"amount": {"currency": "USD", "value": 96}, "network": "fedwire"})).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::FinancialAddressCreditSimulation>());
 }
 
@@ -4725,7 +4725,7 @@ async fn test_v2_money_management_transaction_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/transactions", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.transaction", "amount": {"currency": "USD", "value": []}, "balance_impact": {"available": {"currency": "USD", "value": []}, "inbound_pending": {"currency": "USD", "value": []}, "outbound_pending": {"currency": "USD", "value": []}}, "category": "stripe_fee", "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": [], "regulatory_receipt": {"status": "pending"}, "status": "pending", "status_transitions": []}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().transactions().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().transactions().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::Transaction>());
 }
@@ -4735,7 +4735,7 @@ async fn test_v2_money_management_transaction_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/transactions/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.transaction", "amount": {"currency": "USD", "value": []}, "balance_impact": {"available": {"currency": "USD", "value": []}, "inbound_pending": {"currency": "USD", "value": []}, "outbound_pending": {"currency": "USD", "value": []}}, "category": "stripe_fee", "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": [], "regulatory_receipt": {"status": "pending"}, "status": "pending", "status_transitions": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().transactions().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().transactions().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::Transaction>());
 }
 
@@ -4744,7 +4744,7 @@ async fn test_v2_money_management_transaction_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/transactions/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.transaction", "amount": {"currency": "USD", "value": []}, "balance_impact": {"available": {"currency": "USD", "value": []}, "inbound_pending": {"currency": "USD", "value": []}, "outbound_pending": {"currency": "USD", "value": []}}, "category": "stripe_fee", "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": [], "regulatory_receipt": {"status": "pending"}, "status": "pending", "status_transitions": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().transactions().update("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().transactions().update("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::Transaction>());
 }
 
@@ -4753,7 +4753,7 @@ async fn test_v2_money_management_transaction_post2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/transactions/id_123/refresh_regulatory_receipt", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.transaction", "amount": {"currency": "USD", "value": []}, "balance_impact": {"available": {"currency": "USD", "value": []}, "inbound_pending": {"currency": "USD", "value": []}, "outbound_pending": {"currency": "USD", "value": []}}, "category": "stripe_fee", "created": "1970-01-12T21:42:34.472Z", "financial_account": "financial_account", "id": "obj_123", "livemode": [], "regulatory_receipt": {"status": "pending"}, "status": "pending", "status_transitions": []}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().transactions().refresh_regulatory_receipt("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().transactions().refresh_regulatory_receipt("id_123", json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::Transaction>());
 }
 
@@ -4762,7 +4762,7 @@ async fn test_v2_money_management_transaction_entry_get() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/transaction_entries", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"data": [{"object": "v2.money_management.transaction_entry", "balance_impact": {"available": {"currency": "USD", "value": []}, "inbound_pending": {"currency": "USD", "value": []}, "outbound_pending": {"currency": "USD", "value": []}}, "created": "1970-01-12T21:42:34.472Z", "effective_at": "1970-01-03T20:38:28.043Z", "id": "obj_123", "livemode": [], "transaction": "transaction", "transaction_details": {"category": "stripe_fee", "financial_account": "financial_account"}}], "next_page_url": null, "previous_page_url": null}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().transaction_entries().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().transaction_entries().list(json!([])).await.unwrap();
     assert!(result.is::<stripe::v2::Collection>());
     assert!(result["data"][0].as_object().unwrap().is::<stripe::v2::money_management::TransactionEntry>());
 }
@@ -4772,7 +4772,7 @@ async fn test_v2_money_management_transaction_entry_get2() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/money_management/transaction_entries/id_123", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.transaction_entry", "balance_impact": {"available": {"currency": "USD", "value": []}, "inbound_pending": {"currency": "USD", "value": []}, "outbound_pending": {"currency": "USD", "value": []}}, "created": "1970-01-12T21:42:34.472Z", "effective_at": "1970-01-03T20:38:28.043Z", "id": "obj_123", "livemode": [], "transaction": "transaction", "transaction_details": {"category": "stripe_fee", "financial_account": "financial_account"}}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().money_management().transaction_entries().retrieve("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().money_management().transaction_entries().retrieve("id_123").await.unwrap();
     assert!(result.is::<stripe::v2::money_management::TransactionEntry>());
 }
 
@@ -4781,7 +4781,7 @@ async fn test_v2_test_helpers_money_management_post() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/test_helpers/money_management/recipient_verifications", Some(json!({"match_result": "unavailable", "payout_method": "payout_method"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"object": "v2.money_management.recipient_verification", "created": "1970-01-12T21:42:34.472Z", "id": "obj_123", "livemode": [], "match_result": "unavailable", "match_result_details": {"message": "message", "provided_name": "provided_name"}, "payout_method": "payout_method", "status": "acknowledged", "verification_type": "confirmation_of_payee"}), 200, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let result = v2_client.v2().test_helpers().money_management().recipient_verifications(json!({"match_result": "unavailable", "payout_method": "payout_method"}), ()).await.unwrap();
+    let result = v2_client.v2().test_helpers().money_management().recipient_verifications(json!({"match_result": "unavailable", "payout_method": "payout_method"})).await.unwrap();
     assert!(result.is::<stripe::v2::money_management::RecipientVerification>());
 }
 
@@ -4790,7 +4790,7 @@ async fn test_already_canceled_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_payments/id_123/cancel", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "already_canceled", "code": "outbound_payment_already_canceled"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().money_management().outbound_payments().cancel("id_123", json!([]), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().money_management().outbound_payments().cancel("id_123", json!([])).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::AlreadyCanceled), "unexpected error: {err:?}");
 }
 
@@ -4799,7 +4799,7 @@ async fn test_blocked_by_stripe_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/gb_bank_accounts", Some(json!({"currency": "usd"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "blocked_by_stripe", "code": "blocked_gb_bank_account"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::BlockedByStripe), "unexpected error: {err:?}");
 }
 
@@ -4808,7 +4808,7 @@ async fn test_cannot_proceed_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/gb_bank_accounts", Some(json!({"currency": "usd"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "cannot_proceed", "code": "default_gb_bank_account_cannot_be_archived"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::CannotProceed), "unexpected error: {err:?}");
 }
 
@@ -4817,7 +4817,7 @@ async fn test_capability_not_enabled_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_payments", Some(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"recipient": "recipient"}}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "capability_not_enabled", "code": "outbound_flow_from_closed_financial_account_not_supported"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().money_management().outbound_payments().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"recipient": "recipient"}}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().money_management().outbound_payments().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"recipient": "recipient"}})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::CapabilityNotEnabled), "unexpected error: {err:?}");
 }
 
@@ -4826,7 +4826,7 @@ async fn test_controlled_by_alternate_resource_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/gb_bank_accounts/id_123/archive", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "controlled_by_alternate_resource", "code": "gb_bank_account_cannot_be_archived"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().vault().gb_bank_accounts().archive("id_123", json!([]), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().vault().gb_bank_accounts().archive("id_123", json!([])).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::ControlledByAlternateResource), "unexpected error: {err:?}");
 }
 
@@ -4835,7 +4835,7 @@ async fn test_feature_not_enabled_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/financial_addresses", Some(json!({"financial_account": "financial_account", "type": "bank_account"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "feature_not_enabled", "code": "recipient_feature_not_active"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().money_management().financial_addresses().create(json!({"financial_account": "financial_account", "type": "bank_account"}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().money_management().financial_addresses().create(json!({"financial_account": "financial_account", "type": "bank_account"})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::FeatureNotEnabled), "unexpected error: {err:?}");
 }
 
@@ -4844,7 +4844,7 @@ async fn test_financial_account_not_open_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/financial_addresses", Some(json!({"financial_account": "financial_account", "type": "bank_account"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "financial_account_not_open", "code": "financial_account_not_in_open_status"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().money_management().financial_addresses().create(json!({"financial_account": "financial_account", "type": "bank_account"}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().money_management().financial_addresses().create(json!({"financial_account": "financial_account", "type": "bank_account"})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::FinancialAccountNotOpen), "unexpected error: {err:?}");
 }
 
@@ -4853,7 +4853,7 @@ async fn test_fx_quote_needs_refresh_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/payout_intents/id_123/confirm", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "fx_quote_needs_refresh", "code": "payout_intent_fx_quote_expired"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().money_management().payout_intents().confirm("id_123", json!([]), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().money_management().payout_intents().confirm("id_123", json!([])).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::FxQuoteNeedsRefresh), "unexpected error: {err:?}");
 }
 
@@ -4862,7 +4862,7 @@ async fn test_insufficient_funds_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_payments", Some(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"recipient": "recipient"}}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "insufficient_funds", "code": "insufficient_funds"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().money_management().outbound_payments().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"recipient": "recipient"}}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().money_management().outbound_payments().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"recipient": "recipient"}})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::InsufficientFunds), "unexpected error: {err:?}");
 }
 
@@ -4871,7 +4871,7 @@ async fn test_invalid_payment_method_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts", Some(json!({"account_number": "account_number", "currency": "usd"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "invalid_payment_method", "code": "invalid_us_bank_account"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().vault().us_bank_accounts().create(json!({"account_number": "account_number", "currency": "usd"}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().vault().us_bank_accounts().create(json!({"account_number": "account_number", "currency": "usd"})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::InvalidPaymentMethod), "unexpected error: {err:?}");
 }
 
@@ -4880,7 +4880,7 @@ async fn test_invalid_payout_method_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_setup_intents", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "invalid_payout_method", "code": "invalid_payout_method"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().money_management().outbound_setup_intents().create(json!([]), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().money_management().outbound_setup_intents().create(json!([])).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::InvalidPayoutMethod), "unexpected error: {err:?}");
 }
 
@@ -4889,7 +4889,7 @@ async fn test_invalid_vaulted_credential_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/gb_bank_accounts", Some(json!({"currency": "usd"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "invalid_vaulted_credential", "code": "invalid_gb_bank_account"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::InvalidVaultedCredential), "unexpected error: {err:?}");
 }
 
@@ -4898,7 +4898,7 @@ async fn test_not_cancelable_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_payments/id_123/cancel", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "not_cancelable", "code": "outbound_payment_not_cancelable"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().money_management().outbound_payments().cancel("id_123", json!([]), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().money_management().outbound_payments().cancel("id_123", json!([])).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::NotCancelable), "unexpected error: {err:?}");
 }
 
@@ -4907,7 +4907,7 @@ async fn test_quota_exceeded_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/gb_bank_accounts", Some(json!({"currency": "usd"}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "quota_exceeded", "code": "limit_gb_bank_account"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().vault().gb_bank_accounts().create(json!({"currency": "usd"})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::QuotaExceeded), "unexpected error: {err:?}");
 }
 
@@ -4916,7 +4916,7 @@ async fn test_rate_limit_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("get", "/v2/core/accounts", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "rate_limit", "code": "account_rate_limit_exceeded"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().accounts().all(json!([]), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().accounts().list(json!([])).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::RateLimit), "unexpected error: {err:?}");
 }
 
@@ -4925,7 +4925,7 @@ async fn test_recipient_not_notifiable_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/money_management/outbound_payments", Some(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"recipient": "recipient"}}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "recipient_not_notifiable", "code": "recipient_email_does_not_exist"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().money_management().outbound_payments().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"recipient": "recipient"}}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().money_management().outbound_payments().create(json!({"amount": {"currency": "USD", "value": 96}, "from": {"currency": "usd", "financial_account": "financial_account"}, "to": {"recipient": "recipient"}})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::RecipientNotNotifiable), "unexpected error: {err:?}");
 }
 
@@ -4934,7 +4934,7 @@ async fn test_temporary_session_expired_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/billing/meter_event_stream", Some(json!({"events": [{"event_name": "event_name", "payload": {"key": "payload"}}]}).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "temporary_session_expired", "code": "billing_meter_event_session_expired"}}), 400, Some(stripe::base_stripe_client::DEFAULT_METER_EVENTS_BASE));
-    let err = v2_client.v2().billing().meter_event_stream().create(json!({"events": [{"event_name": "event_name", "payload": {"key": "payload"}}]}), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().billing().meter_event_stream().create(json!({"events": [{"event_name": "event_name", "payload": {"key": "payload"}}]})).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::TemporarySessionExpired), "unexpected error: {err:?}");
 }
 
@@ -4943,7 +4943,7 @@ async fn test_verification_attempt_failed_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts/id_123/confirm_microdeposits", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "verification_attempt_failed", "code": "us_bank_account_confirm_microdeposits_failure"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().vault().us_bank_accounts().confirm_microdeposits("id_123", json!([]), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().vault().us_bank_accounts().confirm_microdeposits("id_123", json!([])).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::VerificationAttemptFailed), "unexpected error: {err:?}");
 }
 
@@ -4952,7 +4952,7 @@ async fn test_verification_expired_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts/id_123/confirm_microdeposits", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "verification_expired", "code": "us_bank_account_microdeposits_timed_out"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().vault().us_bank_accounts().confirm_microdeposits("id_123", json!([]), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().vault().us_bank_accounts().confirm_microdeposits("id_123", json!([])).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::VerificationExpired), "unexpected error: {err:?}");
 }
 
@@ -4961,6 +4961,6 @@ async fn test_verification_not_initiated_error() {
     let t = TestHelper::set_up();
     let (client, v2_client) = clients();
     t.stub_request("post", "/v2/core/vault/us_bank_accounts/id_123/confirm_microdeposits", Some(json!([]).into()), Some(HeaderMatcher::Contains(vec![])), false, json!({"error": {"type": "verification_not_initiated", "code": "us_bank_account_microdeposits_not_sent_before_confirming"}}), 400, Some(stripe::base_stripe_client::DEFAULT_API_BASE));
-    let err = v2_client.v2().core().vault().us_bank_accounts().confirm_microdeposits("id_123", json!([]), ()).await.expect_err("expected the request to fail");
+    let err = v2_client.v2().core().vault().us_bank_accounts().confirm_microdeposits("id_123", json!([])).await.expect_err("expected the request to fail");
     assert!(err.is_api(stripe::ApiErrorKind::VerificationNotInitiated), "unexpected error: {err:?}");
 }

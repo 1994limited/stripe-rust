@@ -41,9 +41,11 @@ impl AgentPluginHint {
 
     /// The counterpart of PHP's "is PHPUnit loaded" check. Rust has no
     /// runtime registry of loaded crates, so this recognises the binaries
-    /// cargo builds for `cargo test`/`cargo bench` by where cargo puts them
-    /// (`target/<profile>/deps/<name>-<16 hex digit hash>`), and nextest by
-    /// the environment variable it sets.
+    /// cargo builds for `cargo test`/`cargo bench` by where cargo puts them,
+    /// and nextest by the environment variable it sets. Cargo names such a
+    /// binary `<name>-<16 hex digit hash>` and keeps it in
+    /// `target/<profile>/deps/` or, with the newer build-directory layout,
+    /// in `<build dir>/<profile>/build/<package>/<the same hash>/out/`.
     fn under_test_harness() -> bool {
         if std::env::var_os("NEXTEST").is_some_and(|v| !v.is_empty()) {
             return true;
@@ -51,8 +53,15 @@ impl AgentPluginHint {
         let Ok(exe) = std::env::current_exe() else {
             return false;
         };
-        let in_deps = exe.parent().and_then(|p| p.file_name()).is_some_and(|d| d == "deps");
-        let hashed = exe.file_stem().and_then(|s| s.to_str()).and_then(|s| s.rsplit_once('-')).is_some_and(|(_, hash)| hash.len() == 16 && hash.bytes().all(|b| b.is_ascii_hexdigit()));
-        in_deps && hashed
+        let Some(hash) = exe.file_stem().and_then(|s| s.to_str()).and_then(|s| s.rsplit_once('-')).map(|(_, hash)| hash).filter(|hash| hash.len() == 16 && hash.bytes().all(|b| b.is_ascii_hexdigit())) else {
+            return false;
+        };
+        let dir_name = |path: Option<&std::path::Path>| path.and_then(|p| p.file_name()).and_then(|n| n.to_str()).map(str::to_owned);
+        let parent = exe.parent();
+        match dir_name(parent).as_deref() {
+            Some("deps") => true,
+            Some("out") => dir_name(parent.and_then(|p| p.parent())).as_deref() == Some(hash),
+            _ => false,
+        }
     }
 }

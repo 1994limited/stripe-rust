@@ -23,15 +23,149 @@ impl Request {
     pub const OBJECT_NAME: &'static str = "forwarding.request";
     crate::api_resource_methods!();
     /// Lists all ForwardingRequest objects.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a ForwardingRequest object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves a ForwardingRequest object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `request_context` object of `Request`.
+    RequestRequestContext
+);
+impl RequestRequestContext {
+    #[inline]
+    pub fn destination_duration(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "destination_duration")
+    }
+    #[inline]
+    pub fn destination_ip_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "destination_ip_address")
+    }
+}
+crate::typed_view!(
+    /// The `request_details.headers[]` object of `Request`.
+    RequestRequestDetailsHeaders
+);
+impl RequestRequestDetailsHeaders {
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `request_details` object of `Request`.
+    RequestRequestDetails
+);
+impl RequestRequestDetails {
+    #[inline]
+    pub fn body(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "body")
+    }
+    #[inline]
+    pub fn headers(&self) -> Vec<&crate::generated::resources::forwarding::RequestRequestDetailsHeaders> {
+        crate::typed::object_list(&self.0, "headers")
+    }
+    #[inline]
+    pub fn http_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "http_method")
+    }
+}
+crate::typed_view!(
+    /// The `response_details.headers[]` object of `Request`.
+    RequestResponseDetailsHeaders
+);
+impl RequestResponseDetailsHeaders {
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `response_details` object of `Request`.
+    RequestResponseDetails
+);
+impl RequestResponseDetails {
+    #[inline]
+    pub fn body(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "body")
+    }
+    #[inline]
+    pub fn headers(&self) -> Vec<&crate::generated::resources::forwarding::RequestResponseDetailsHeaders> {
+        crate::typed::object_list(&self.0, "headers")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "status")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Request {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The PaymentMethod to insert into the forwarded request. Forwarding previously consumed PaymentMethods is allowed.
+    #[inline]
+    pub fn payment_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_method")
+    }
+    /// The field kinds to be replaced in the forwarded request.
+    #[inline]
+    pub fn replacements(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "replacements")
+    }
+    /// Context about the request from Stripe's servers to the destination endpoint.
+    #[inline]
+    pub fn request_context(&self) -> Option<&crate::generated::resources::forwarding::RequestRequestContext> {
+        crate::typed::object(&self.0, "request_context")
+    }
+    /// The request that was sent to the destination endpoint. We redact any sensitive fields.
+    #[inline]
+    pub fn request_details(&self) -> Option<&crate::generated::resources::forwarding::RequestRequestDetails> {
+        crate::typed::object(&self.0, "request_details")
+    }
+    /// The response that the destination endpoint returned to us. We redact any sensitive fields.
+    #[inline]
+    pub fn response_details(&self) -> Option<&crate::generated::resources::forwarding::RequestResponseDetails> {
+        crate::typed::object(&self.0, "response_details")
+    }
+    /// The destination URL for the forwarded request. Must be supported by the config.
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
     }
 }

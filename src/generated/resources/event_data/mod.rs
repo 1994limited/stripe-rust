@@ -16,6 +16,85 @@ crate::stripe_class!(
     V1BillingMeterErrorReportTriggeredEventData,
     &V1_BILLING_METER_ERROR_REPORT_TRIGGERED_EVENT_DATA
 );
+crate::typed_view!(
+    /// The `reason.error_types[].sample_errors[].request` object of `V1BillingMeterErrorReportTriggeredEventData`.
+    V1BillingMeterErrorReportTriggeredEventDataReasonErrorTypesSampleErrorsRequest
+);
+impl V1BillingMeterErrorReportTriggeredEventDataReasonErrorTypesSampleErrorsRequest {
+    #[inline]
+    pub fn identifier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "identifier")
+    }
+}
+crate::typed_view!(
+    /// The `reason.error_types[].sample_errors[]` object of `V1BillingMeterErrorReportTriggeredEventData`.
+    V1BillingMeterErrorReportTriggeredEventDataReasonErrorTypesSampleErrors
+);
+impl V1BillingMeterErrorReportTriggeredEventDataReasonErrorTypesSampleErrors {
+    #[inline]
+    pub fn error_message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "error_message")
+    }
+    #[inline]
+    pub fn request(&self) -> Option<&crate::generated::resources::event_data::V1BillingMeterErrorReportTriggeredEventDataReasonErrorTypesSampleErrorsRequest> {
+        crate::typed::object(&self.0, "request")
+    }
+}
+crate::typed_view!(
+    /// The `reason.error_types[]` object of `V1BillingMeterErrorReportTriggeredEventData`.
+    V1BillingMeterErrorReportTriggeredEventDataReasonErrorTypes
+);
+impl V1BillingMeterErrorReportTriggeredEventDataReasonErrorTypes {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn error_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "error_count")
+    }
+    #[inline]
+    pub fn sample_errors(&self) -> Vec<&crate::generated::resources::event_data::V1BillingMeterErrorReportTriggeredEventDataReasonErrorTypesSampleErrors> {
+        crate::typed::object_list(&self.0, "sample_errors")
+    }
+}
+crate::typed_view!(
+    /// The `reason` object of `V1BillingMeterErrorReportTriggeredEventData`.
+    V1BillingMeterErrorReportTriggeredEventDataReason
+);
+impl V1BillingMeterErrorReportTriggeredEventDataReason {
+    #[inline]
+    pub fn error_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "error_count")
+    }
+    #[inline]
+    pub fn error_types(&self) -> Vec<&crate::generated::resources::event_data::V1BillingMeterErrorReportTriggeredEventDataReasonErrorTypes> {
+        crate::typed::object_list(&self.0, "error_types")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1BillingMeterErrorReportTriggeredEventData {
+    /// Extra field included in the event's `data` when fetched from /v2/events.
+    #[inline]
+    pub fn developer_message_summary(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "developer_message_summary")
+    }
+    /// This contains information about why meter error happens.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::generated::resources::event_data::V1BillingMeterErrorReportTriggeredEventDataReason> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The end of the window that is encapsulated by this summary.
+    #[inline]
+    pub fn validation_end(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "validation_end")
+    }
+    /// The start of the window that is encapsulated by this summary.
+    #[inline]
+    pub fn validation_start(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "validation_start")
+    }
+}
 
 /// Class of `Stripe\EventData\V1BillingMeterNoMeterFoundEventData`.
 pub static V1_BILLING_METER_NO_METER_FOUND_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V1BillingMeterNoMeterFoundEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -23,6 +102,85 @@ crate::stripe_class!(
     V1BillingMeterNoMeterFoundEventData,
     &V1_BILLING_METER_NO_METER_FOUND_EVENT_DATA
 );
+crate::typed_view!(
+    /// The `reason.error_types[].sample_errors[].request` object of `V1BillingMeterNoMeterFoundEventData`.
+    V1BillingMeterNoMeterFoundEventDataReasonErrorTypesSampleErrorsRequest
+);
+impl V1BillingMeterNoMeterFoundEventDataReasonErrorTypesSampleErrorsRequest {
+    #[inline]
+    pub fn identifier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "identifier")
+    }
+}
+crate::typed_view!(
+    /// The `reason.error_types[].sample_errors[]` object of `V1BillingMeterNoMeterFoundEventData`.
+    V1BillingMeterNoMeterFoundEventDataReasonErrorTypesSampleErrors
+);
+impl V1BillingMeterNoMeterFoundEventDataReasonErrorTypesSampleErrors {
+    #[inline]
+    pub fn error_message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "error_message")
+    }
+    #[inline]
+    pub fn request(&self) -> Option<&crate::generated::resources::event_data::V1BillingMeterNoMeterFoundEventDataReasonErrorTypesSampleErrorsRequest> {
+        crate::typed::object(&self.0, "request")
+    }
+}
+crate::typed_view!(
+    /// The `reason.error_types[]` object of `V1BillingMeterNoMeterFoundEventData`.
+    V1BillingMeterNoMeterFoundEventDataReasonErrorTypes
+);
+impl V1BillingMeterNoMeterFoundEventDataReasonErrorTypes {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn error_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "error_count")
+    }
+    #[inline]
+    pub fn sample_errors(&self) -> Vec<&crate::generated::resources::event_data::V1BillingMeterNoMeterFoundEventDataReasonErrorTypesSampleErrors> {
+        crate::typed::object_list(&self.0, "sample_errors")
+    }
+}
+crate::typed_view!(
+    /// The `reason` object of `V1BillingMeterNoMeterFoundEventData`.
+    V1BillingMeterNoMeterFoundEventDataReason
+);
+impl V1BillingMeterNoMeterFoundEventDataReason {
+    #[inline]
+    pub fn error_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "error_count")
+    }
+    #[inline]
+    pub fn error_types(&self) -> Vec<&crate::generated::resources::event_data::V1BillingMeterNoMeterFoundEventDataReasonErrorTypes> {
+        crate::typed::object_list(&self.0, "error_types")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1BillingMeterNoMeterFoundEventData {
+    /// Extra field included in the event's `data` when fetched from /v2/events.
+    #[inline]
+    pub fn developer_message_summary(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "developer_message_summary")
+    }
+    /// This contains information about why meter error happens.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::generated::resources::event_data::V1BillingMeterNoMeterFoundEventDataReason> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The end of the window that is encapsulated by this summary.
+    #[inline]
+    pub fn validation_end(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "validation_end")
+    }
+    /// The start of the window that is encapsulated by this summary.
+    #[inline]
+    pub fn validation_start(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "validation_start")
+    }
+}
 
 /// Class of `Stripe\EventData\V1InvoiceUpcomingEventData`.
 pub static V1_INVOICE_UPCOMING_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V1InvoiceUpcomingEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -30,6 +188,19 @@ crate::stripe_class!(
     V1InvoiceUpcomingEventData,
     &V1_INVOICE_UPCOMING_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceUpcomingEventData {
+    /// The ID of the customer this upcoming invoice is associated with.
+    #[inline]
+    pub fn customer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer")
+    }
+    /// The ID of the subscription, if any.
+    #[inline]
+    pub fn subscription(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "subscription")
+    }
+}
 
 /// Class of `Stripe\EventData\V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventData`.
 pub static V2_CORE_ACCOUNT_INCLUDING_CONFIGURATION_CUSTOMER_CAPABILITY_STATUS_UPDATED_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -37,6 +208,14 @@ crate::stripe_class!(
     V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventData,
     &V2_CORE_ACCOUNT_INCLUDING_CONFIGURATION_CUSTOMER_CAPABILITY_STATUS_UPDATED_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventData {
+    /// Open Enum. The capability which had its status updated.
+    #[inline]
+    pub fn updated_capability(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "updated_capability")
+    }
+}
 
 /// Class of `Stripe\EventData\V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventData`.
 pub static V2_CORE_ACCOUNT_INCLUDING_CONFIGURATION_MERCHANT_CAPABILITY_STATUS_UPDATED_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -44,6 +223,14 @@ crate::stripe_class!(
     V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventData,
     &V2_CORE_ACCOUNT_INCLUDING_CONFIGURATION_MERCHANT_CAPABILITY_STATUS_UPDATED_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventData {
+    /// Open Enum. The capability which had its status updated.
+    #[inline]
+    pub fn updated_capability(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "updated_capability")
+    }
+}
 
 /// Class of `Stripe\EventData\V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventData`.
 pub static V2_CORE_ACCOUNT_INCLUDING_CONFIGURATION_RECIPIENT_CAPABILITY_STATUS_UPDATED_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -51,6 +238,14 @@ crate::stripe_class!(
     V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventData,
     &V2_CORE_ACCOUNT_INCLUDING_CONFIGURATION_RECIPIENT_CAPABILITY_STATUS_UPDATED_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventData {
+    /// Open Enum. The capability which had its status updated.
+    #[inline]
+    pub fn updated_capability(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "updated_capability")
+    }
+}
 
 /// Class of `Stripe\EventData\V2CoreAccountLinkReturnedEventData`.
 pub static V2_CORE_ACCOUNT_LINK_RETURNED_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2CoreAccountLinkReturnedEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -58,6 +253,24 @@ crate::stripe_class!(
     V2CoreAccountLinkReturnedEventData,
     &V2_CORE_ACCOUNT_LINK_RETURNED_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountLinkReturnedEventData {
+    /// The ID of the v2 account.
+    #[inline]
+    pub fn account_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_id")
+    }
+    /// Configurations on the Account that was onboarded via the account link.
+    #[inline]
+    pub fn configurations(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "configurations")
+    }
+    /// Open Enum. The use case type of the account link that has been completed.
+    #[inline]
+    pub fn use_case(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "use_case")
+    }
+}
 
 /// Class of `Stripe\EventData\V2CoreAccountPersonCreatedEventData`.
 pub static V2_CORE_ACCOUNT_PERSON_CREATED_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2CoreAccountPersonCreatedEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -65,6 +278,14 @@ crate::stripe_class!(
     V2CoreAccountPersonCreatedEventData,
     &V2_CORE_ACCOUNT_PERSON_CREATED_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountPersonCreatedEventData {
+    /// The ID of the v2 account.
+    #[inline]
+    pub fn account_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_id")
+    }
+}
 
 /// Class of `Stripe\EventData\V2CoreAccountPersonDeletedEventData`.
 pub static V2_CORE_ACCOUNT_PERSON_DELETED_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2CoreAccountPersonDeletedEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -72,6 +293,14 @@ crate::stripe_class!(
     V2CoreAccountPersonDeletedEventData,
     &V2_CORE_ACCOUNT_PERSON_DELETED_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountPersonDeletedEventData {
+    /// The ID of the v2 account.
+    #[inline]
+    pub fn account_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_id")
+    }
+}
 
 /// Class of `Stripe\EventData\V2CoreAccountPersonUpdatedEventData`.
 pub static V2_CORE_ACCOUNT_PERSON_UPDATED_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2CoreAccountPersonUpdatedEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -79,6 +308,14 @@ crate::stripe_class!(
     V2CoreAccountPersonUpdatedEventData,
     &V2_CORE_ACCOUNT_PERSON_UPDATED_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountPersonUpdatedEventData {
+    /// The ID of the v2 account.
+    #[inline]
+    pub fn account_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_id")
+    }
+}
 
 /// Class of `Stripe\EventData\V2MoneyManagementInboundTransferAvailableEventData`.
 pub static V2_MONEY_MANAGEMENT_INBOUND_TRANSFER_AVAILABLE_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2MoneyManagementInboundTransferAvailableEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -86,6 +323,14 @@ crate::stripe_class!(
     V2MoneyManagementInboundTransferAvailableEventData,
     &V2_MONEY_MANAGEMENT_INBOUND_TRANSFER_AVAILABLE_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementInboundTransferAvailableEventData {
+    /// The transaction ID of the received credit.
+    #[inline]
+    pub fn transaction_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction_id")
+    }
+}
 
 /// Class of `Stripe\EventData\V2MoneyManagementReceivedCreditAvailableEventData`.
 pub static V2_MONEY_MANAGEMENT_RECEIVED_CREDIT_AVAILABLE_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2MoneyManagementReceivedCreditAvailableEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -93,6 +338,14 @@ crate::stripe_class!(
     V2MoneyManagementReceivedCreditAvailableEventData,
     &V2_MONEY_MANAGEMENT_RECEIVED_CREDIT_AVAILABLE_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementReceivedCreditAvailableEventData {
+    /// The transaction ID of the received credit.
+    #[inline]
+    pub fn transaction_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction_id")
+    }
+}
 
 /// Class of `Stripe\EventData\V2MoneyManagementTransactionCreatedEventData`.
 pub static V2_MONEY_MANAGEMENT_TRANSACTION_CREATED_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2MoneyManagementTransactionCreatedEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -100,6 +353,19 @@ crate::stripe_class!(
     V2MoneyManagementTransactionCreatedEventData,
     &V2_MONEY_MANAGEMENT_TRANSACTION_CREATED_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementTransactionCreatedEventData {
+    /// Id of the v1 Treasury Transaction corresponding to this Transaction.
+    #[inline]
+    pub fn treasury_transaction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "treasury_transaction")
+    }
+    /// Id of the v1 Transaction corresponding to this Transaction.
+    #[inline]
+    pub fn v1_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "v1_id")
+    }
+}
 
 /// Class of `Stripe\EventData\V2MoneyManagementTransactionUpdatedEventData`.
 pub static V2_MONEY_MANAGEMENT_TRANSACTION_UPDATED_EVENT_DATA: ClassMeta = ClassMeta { name: "stripe::event_data::V2MoneyManagementTransactionUpdatedEventData", parents: &["stripe::StripeObject"], ..ClassMeta::DEFAULT };
@@ -107,3 +373,11 @@ crate::stripe_class!(
     V2MoneyManagementTransactionUpdatedEventData,
     &V2_MONEY_MANAGEMENT_TRANSACTION_UPDATED_EVENT_DATA
 );
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementTransactionUpdatedEventData {
+    /// Id of the v1 Treasury Transaction corresponding to this Transaction.
+    #[inline]
+    pub fn treasury_transaction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "treasury_transaction")
+    }
+}

@@ -16,17 +16,31 @@ const FAKE_VALID_RESPONSE: &str = r#"{
       "url": "/v1/accounts"
     }"#;
 
+/// What the stub answers to `customers.create`: service methods check the
+/// class of what they return, so the list of [`FAKE_VALID_RESPONSE`] would be
+/// an error there (see `tests/porting_notes/StripeTelemetryTest.md`).
+const FAKE_VALID_CUSTOMER_RESPONSE: &str = r#"{
+      "id": "cus_123",
+      "object": "customer"
+    }"#;
+
 /// The PHPUnit stub of `ClientInterface`: answers every request with
-/// [`FAKE_VALID_RESPONSE`] and the given `request-id`, and captures the
-/// request headers, formatted back into an associative array.
+/// [`FAKE_VALID_RESPONSE`] (or the given body) and the given `request-id`,
+/// and captures the request headers, formatted back into an associative
+/// array.
 struct HeaderCapturingClient {
     request_id: &'static str,
+    body: &'static str,
     request_headers: Mutex<Option<IndexMap<String, String>>>,
 }
 
 impl HeaderCapturingClient {
     fn new(request_id: &'static str) -> Arc<Self> {
-        Arc::new(HeaderCapturingClient { request_id, request_headers: Mutex::new(None) })
+        Self::answering(request_id, FAKE_VALID_RESPONSE)
+    }
+
+    fn answering(request_id: &'static str, body: &'static str) -> Arc<Self> {
+        Arc::new(HeaderCapturingClient { request_id, body, request_headers: Mutex::new(None) })
     }
 
     /// `$requestheaders`. Like the PHP variable, it accumulates over requests.
@@ -44,7 +58,7 @@ impl ClientInterface for HeaderCapturingClient {
             let (name, value) = header.split_once(": ").unwrap();
             request_headers.insert(name.to_string(), value.to_string());
         }
-        Ok((FAKE_VALID_RESPONSE.to_string(), 200, CaseInsensitiveArray::from_pairs([("request-id", self.request_id)])))
+        Ok((self.body.to_string(), 200, CaseInsensitiveArray::from_pairs([("request-id", self.request_id)])))
     }
 }
 
@@ -107,13 +121,13 @@ async fn test_telemetry_set_if_enabled_stripe_client() {
     let _t = set_up();
     Stripe::set_enable_telemetry(true);
 
-    let stub = HeaderCapturingClient::new("req_123");
+    let stub = HeaderCapturingClient::answering("req_123", FAKE_VALID_CUSTOMER_RESPONSE);
     ApiRequestor::set_http_client(stub.clone());
 
     let client = StripeClient::new("sk_test_123").unwrap();
-    client.v1().customers().create(json!({"description": "test"}), ()).await.unwrap();
+    client.v1().customers().create(json!({"description": "test"})).await.unwrap();
     assert!(!stub.request_headers().contains_key("X-Stripe-Client-Telemetry"));
-    client.v1().customers().create(json!({"description": "test2"}), ()).await.unwrap();
+    client.v1().customers().create(json!({"description": "test2"})).await.unwrap();
     let request_headers = stub.request_headers();
     assert!(request_headers.contains_key("X-Stripe-Client-Telemetry"));
     let data: serde_json::Value = serde_json::from_str(&request_headers["X-Stripe-Client-Telemetry"]).unwrap();
@@ -130,13 +144,13 @@ async fn test_telemetry_set_if_enabled_stripe_client_via_root_accessors_via_root
     let _t = set_up();
     Stripe::set_enable_telemetry(true);
 
-    let stub = HeaderCapturingClient::new("req_123");
+    let stub = HeaderCapturingClient::answering("req_123", FAKE_VALID_CUSTOMER_RESPONSE);
     ApiRequestor::set_http_client(stub.clone());
 
     let client = StripeClient::new("sk_test_123").unwrap();
-    client.customers().create(json!({"description": "test"}), ()).await.unwrap();
+    client.customers().create(json!({"description": "test"})).await.unwrap();
     assert!(!stub.request_headers().contains_key("X-Stripe-Client-Telemetry"));
-    client.customers().create(json!({"description": "test2"}), ()).await.unwrap();
+    client.customers().create(json!({"description": "test2"})).await.unwrap();
     let request_headers = stub.request_headers();
     assert!(request_headers.contains_key("X-Stripe-Client-Telemetry"));
     let data: serde_json::Value = serde_json::from_str(&request_headers["X-Stripe-Client-Telemetry"]).unwrap();

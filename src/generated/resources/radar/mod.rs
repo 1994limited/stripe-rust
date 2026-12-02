@@ -29,13 +29,65 @@ impl EarlyFraudWarning {
     pub const FRAUD_TYPE_UNAUTHORIZED_USE_OF_CARD: &'static str = "unauthorized_use_of_card";
     crate::api_resource_methods!();
     /// Returns a list of early fraud warnings.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves the details of an early fraud warning that has previously been
     /// created.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `fraud_type` field of `EarlyFraudWarning` (the `EarlyFraudWarning::FRAUD_TYPE_*` constants).
+    EarlyFraudWarningFraudType {
+        CardNeverReceived = "card_never_received",
+        FraudulentCardApplication = "fraudulent_card_application",
+        MadeWithCounterfeitCard = "made_with_counterfeit_card",
+        MadeWithLostCard = "made_with_lost_card",
+        MadeWithStolenCard = "made_with_stolen_card",
+        Misc = "misc",
+        UnauthorizedUseOfCard = "unauthorized_use_of_card",
+    }
+);
+/// Typed, read-only access to the fields of the object.
+impl EarlyFraudWarning {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// An EFW is actionable if it has not received a dispute and has not been fully refunded. You may wish to proactively refund a charge that receives an EFW, in order to avoid receiving a dispute later.
+    #[inline]
+    pub fn actionable(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "actionable")
+    }
+    /// ID of the charge this early fraud warning is for, optionally expanded.
+    #[inline]
+    pub fn charge(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Charge>> {
+        crate::typed::expandable(&self.0, "charge")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The type of fraud labelled by the issuer. One of `card_never_received`, `fraudulent_card_application`, `made_with_counterfeit_card`, `made_with_lost_card`, `made_with_stolen_card`, `misc`, `unauthorized_use_of_card`.
+    #[inline]
+    pub fn fraud_type(&self) -> Option<crate::generated::resources::radar::EarlyFraudWarningFraudType> {
+        crate::typed::enumeration(&self.0, "fraud_type")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// ID of the Payment Intent this early fraud warning is for, optionally expanded.
+    #[inline]
+    pub fn payment_intent(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PaymentIntent>> {
+        crate::typed::expandable(&self.0, "payment_intent")
     }
 }
 
@@ -53,8 +105,576 @@ impl PaymentEvaluation {
     crate::api_resource_methods!();
     /// Request a Radar API fraud risk score from Stripe for a payment before sending it
     /// for external processor authorization.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `recommended_action` field of `PaymentEvaluation` (the `PaymentEvaluation::RECOMMENDED_ACTION_*` constants).
+    PaymentEvaluationRecommendedAction {
+        Block = "block",
+        Continue = "continue",
+    }
+);
+crate::typed_view!(
+    /// The `client_device_metadata_details` object of `PaymentEvaluation`.
+    PaymentEvaluationClientDeviceMetadataDetails
+);
+impl PaymentEvaluationClientDeviceMetadataDetails {
+    #[inline]
+    pub fn radar_session(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "radar_session")
+    }
+}
+crate::typed_view!(
+    /// The `customer_details` object of `PaymentEvaluation`.
+    PaymentEvaluationCustomerDetails
+);
+impl PaymentEvaluationCustomerDetails {
+    #[inline]
+    pub fn customer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer")
+    }
+    #[inline]
+    pub fn customer_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer_account")
+    }
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+}
+crate::typed_view!(
+    /// The `events[].dispute_opened` object of `PaymentEvaluation`.
+    PaymentEvaluationEventsDisputeOpened
+);
+impl PaymentEvaluationEventsDisputeOpened {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `events[].early_fraud_warning_received` object of `PaymentEvaluation`.
+    PaymentEvaluationEventsEarlyFraudWarningReceived
+);
+impl PaymentEvaluationEventsEarlyFraudWarningReceived {
+    #[inline]
+    pub fn fraud_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fraud_type")
+    }
+}
+crate::typed_view!(
+    /// The `events[].refunded` object of `PaymentEvaluation`.
+    PaymentEvaluationEventsRefunded
+);
+impl PaymentEvaluationEventsRefunded {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `events[].user_intervention_raised.custom` object of `PaymentEvaluation`.
+    PaymentEvaluationEventsUserInterventionRaisedCustom
+);
+impl PaymentEvaluationEventsUserInterventionRaisedCustom {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `events[].user_intervention_raised` object of `PaymentEvaluation`.
+    PaymentEvaluationEventsUserInterventionRaised
+);
+impl PaymentEvaluationEventsUserInterventionRaised {
+    #[inline]
+    pub fn custom(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationEventsUserInterventionRaisedCustom> {
+        crate::typed::object(&self.0, "custom")
+    }
+    #[inline]
+    pub fn key(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "key")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `events[].user_intervention_resolved` object of `PaymentEvaluation`.
+    PaymentEvaluationEventsUserInterventionResolved
+);
+impl PaymentEvaluationEventsUserInterventionResolved {
+    #[inline]
+    pub fn key(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "key")
+    }
+    #[inline]
+    pub fn outcome(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outcome")
+    }
+}
+crate::typed_view!(
+    /// The `events[]` object of `PaymentEvaluation`.
+    PaymentEvaluationEvents
+);
+impl PaymentEvaluationEvents {
+    #[inline]
+    pub fn dispute_opened(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationEventsDisputeOpened> {
+        crate::typed::object(&self.0, "dispute_opened")
+    }
+    #[inline]
+    pub fn early_fraud_warning_received(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationEventsEarlyFraudWarningReceived> {
+        crate::typed::object(&self.0, "early_fraud_warning_received")
+    }
+    #[inline]
+    pub fn occurred_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "occurred_at")
+    }
+    #[inline]
+    pub fn refunded(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationEventsRefunded> {
+        crate::typed::object(&self.0, "refunded")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn user_intervention_raised(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationEventsUserInterventionRaised> {
+        crate::typed::object(&self.0, "user_intervention_raised")
+    }
+    #[inline]
+    pub fn user_intervention_resolved(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationEventsUserInterventionResolved> {
+        crate::typed::object(&self.0, "user_intervention_resolved")
+    }
+}
+crate::typed_view!(
+    /// The `outcome.merchant_blocked` object of `PaymentEvaluation`.
+    PaymentEvaluationOutcomeMerchantBlocked
+);
+impl PaymentEvaluationOutcomeMerchantBlocked {
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `outcome.rejected.card` object of `PaymentEvaluation`.
+    PaymentEvaluationOutcomeRejectedCard
+);
+impl PaymentEvaluationOutcomeRejectedCard {
+    #[inline]
+    pub fn address_line1_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "address_line1_check")
+    }
+    #[inline]
+    pub fn address_postal_code_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "address_postal_code_check")
+    }
+    #[inline]
+    pub fn cvc_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cvc_check")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `outcome.rejected` object of `PaymentEvaluation`.
+    PaymentEvaluationOutcomeRejected
+);
+impl PaymentEvaluationOutcomeRejected {
+    #[inline]
+    pub fn card(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationOutcomeRejectedCard> {
+        crate::typed::object(&self.0, "card")
+    }
+}
+crate::typed_view!(
+    /// The `outcome.succeeded.card` object of `PaymentEvaluation`.
+    PaymentEvaluationOutcomeSucceededCard
+);
+impl PaymentEvaluationOutcomeSucceededCard {
+    #[inline]
+    pub fn address_line1_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "address_line1_check")
+    }
+    #[inline]
+    pub fn address_postal_code_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "address_postal_code_check")
+    }
+    #[inline]
+    pub fn cvc_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cvc_check")
+    }
+}
+crate::typed_view!(
+    /// The `outcome.succeeded` object of `PaymentEvaluation`.
+    PaymentEvaluationOutcomeSucceeded
+);
+impl PaymentEvaluationOutcomeSucceeded {
+    #[inline]
+    pub fn card(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationOutcomeSucceededCard> {
+        crate::typed::object(&self.0, "card")
+    }
+}
+crate::typed_view!(
+    /// The `outcome` object of `PaymentEvaluation`.
+    PaymentEvaluationOutcome
+);
+impl PaymentEvaluationOutcome {
+    #[inline]
+    pub fn merchant_blocked(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationOutcomeMerchantBlocked> {
+        crate::typed::object(&self.0, "merchant_blocked")
+    }
+    #[inline]
+    pub fn payment_intent_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_intent_id")
+    }
+    #[inline]
+    pub fn rejected(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationOutcomeRejected> {
+        crate::typed::object(&self.0, "rejected")
+    }
+    #[inline]
+    pub fn succeeded(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationOutcomeSucceeded> {
+        crate::typed::object(&self.0, "succeeded")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `payment_details.money_movement_details.card` object of `PaymentEvaluation`.
+    PaymentEvaluationPaymentDetailsMoneyMovementDetailsCard
+);
+impl PaymentEvaluationPaymentDetailsMoneyMovementDetailsCard {
+    #[inline]
+    pub fn customer_presence(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer_presence")
+    }
+    #[inline]
+    pub fn payment_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_type")
+    }
+}
+crate::typed_view!(
+    /// The `payment_details.money_movement_details` object of `PaymentEvaluation`.
+    PaymentEvaluationPaymentDetailsMoneyMovementDetails
+);
+impl PaymentEvaluationPaymentDetailsMoneyMovementDetails {
+    #[inline]
+    pub fn card(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationPaymentDetailsMoneyMovementDetailsCard> {
+        crate::typed::object(&self.0, "card")
+    }
+    #[inline]
+    pub fn money_movement_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "money_movement_type")
+    }
+}
+crate::typed_view!(
+    /// The `payment_details.payment_method_details.billing_details.address` object of `PaymentEvaluation`.
+    PaymentEvaluationPaymentDetailsPaymentMethodDetailsBillingDetailsAddress
+);
+impl PaymentEvaluationPaymentDetailsPaymentMethodDetailsBillingDetailsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `payment_details.payment_method_details.billing_details` object of `PaymentEvaluation`.
+    PaymentEvaluationPaymentDetailsPaymentMethodDetailsBillingDetails
+);
+impl PaymentEvaluationPaymentDetailsPaymentMethodDetailsBillingDetails {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationPaymentDetailsPaymentMethodDetailsBillingDetailsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+}
+crate::typed_view!(
+    /// The `payment_details.payment_method_details` object of `PaymentEvaluation`.
+    PaymentEvaluationPaymentDetailsPaymentMethodDetails
+);
+impl PaymentEvaluationPaymentDetailsPaymentMethodDetails {
+    #[inline]
+    pub fn billing_details(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationPaymentDetailsPaymentMethodDetailsBillingDetails> {
+        crate::typed::object(&self.0, "billing_details")
+    }
+    #[inline]
+    pub fn payment_method(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PaymentMethod>> {
+        crate::typed::expandable(&self.0, "payment_method")
+    }
+}
+crate::typed_view!(
+    /// The `payment_details.shipping_details.address` object of `PaymentEvaluation`.
+    PaymentEvaluationPaymentDetailsShippingDetailsAddress
+);
+impl PaymentEvaluationPaymentDetailsShippingDetailsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `payment_details.shipping_details` object of `PaymentEvaluation`.
+    PaymentEvaluationPaymentDetailsShippingDetails
+);
+impl PaymentEvaluationPaymentDetailsShippingDetails {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationPaymentDetailsShippingDetailsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+}
+crate::typed_view!(
+    /// The `payment_details` object of `PaymentEvaluation`.
+    PaymentEvaluationPaymentDetails
+);
+impl PaymentEvaluationPaymentDetails {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn money_movement_details(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationPaymentDetailsMoneyMovementDetails> {
+        crate::typed::object(&self.0, "money_movement_details")
+    }
+    #[inline]
+    pub fn payment_method_details(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationPaymentDetailsPaymentMethodDetails> {
+        crate::typed::object(&self.0, "payment_method_details")
+    }
+    #[inline]
+    pub fn shipping_details(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationPaymentDetailsShippingDetails> {
+        crate::typed::object(&self.0, "shipping_details")
+    }
+    #[inline]
+    pub fn statement_descriptor(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "statement_descriptor")
+    }
+}
+crate::typed_view!(
+    /// The `signals.early_fraud_warning` object of `PaymentEvaluation`.
+    PaymentEvaluationSignalsEarlyFraudWarning
+);
+impl PaymentEvaluationSignalsEarlyFraudWarning {
+    #[inline]
+    pub fn evaluated_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "evaluated_at")
+    }
+    #[inline]
+    pub fn risk_level(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "risk_level")
+    }
+    #[inline]
+    pub fn score(&self) -> Option<f64> {
+        crate::typed::float(&self.0, "score")
+    }
+}
+crate::typed_view!(
+    /// The `signals.fraudulent_dispute` object of `PaymentEvaluation`.
+    PaymentEvaluationSignalsFraudulentDispute
+);
+impl PaymentEvaluationSignalsFraudulentDispute {
+    #[inline]
+    pub fn evaluated_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "evaluated_at")
+    }
+    #[inline]
+    pub fn risk_level(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "risk_level")
+    }
+    #[inline]
+    pub fn score(&self) -> Option<f64> {
+        crate::typed::float(&self.0, "score")
+    }
+}
+crate::typed_view!(
+    /// The `signals.fraudulent_payment` object of `PaymentEvaluation`.
+    PaymentEvaluationSignalsFraudulentPayment
+);
+impl PaymentEvaluationSignalsFraudulentPayment {
+    #[inline]
+    pub fn evaluated_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "evaluated_at")
+    }
+    #[inline]
+    pub fn risk_level(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "risk_level")
+    }
+    #[inline]
+    pub fn score(&self) -> Option<f64> {
+        crate::typed::float(&self.0, "score")
+    }
+}
+crate::typed_view!(
+    /// The `signals` object of `PaymentEvaluation`.
+    PaymentEvaluationSignals
+);
+impl PaymentEvaluationSignals {
+    #[inline]
+    pub fn early_fraud_warning(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationSignalsEarlyFraudWarning> {
+        crate::typed::object(&self.0, "early_fraud_warning")
+    }
+    #[inline]
+    pub fn fraudulent_dispute(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationSignalsFraudulentDispute> {
+        crate::typed::object(&self.0, "fraudulent_dispute")
+    }
+    #[inline]
+    pub fn fraudulent_payment(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationSignalsFraudulentPayment> {
+        crate::typed::object(&self.0, "fraudulent_payment")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl PaymentEvaluation {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Client device metadata attached to this payment evaluation.
+    #[inline]
+    pub fn client_device_metadata_details(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationClientDeviceMetadataDetails> {
+        crate::typed::object(&self.0, "client_device_metadata_details")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created_at")
+    }
+    /// Customer details attached to this payment evaluation.
+    #[inline]
+    pub fn customer_details(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationCustomerDetails> {
+        crate::typed::object(&self.0, "customer_details")
+    }
+    /// Event information associated with the payment evaluation, such as refunds, dispute, early fraud warnings, or user interventions.
+    #[inline]
+    pub fn events(&self) -> Vec<&crate::generated::resources::radar::PaymentEvaluationEvents> {
+        crate::typed::object_list(&self.0, "events")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Indicates the final outcome for the payment evaluation.
+    #[inline]
+    pub fn outcome(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationOutcome> {
+        crate::typed::object(&self.0, "outcome")
+    }
+    /// Payment details attached to this payment evaluation.
+    #[inline]
+    pub fn payment_details(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationPaymentDetails> {
+        crate::typed::object(&self.0, "payment_details")
+    }
+    /// Recommended action for this payment based on its evaluated signals and rules.
+    #[inline]
+    pub fn recommended_action(&self) -> Option<crate::generated::resources::radar::PaymentEvaluationRecommendedAction> {
+        crate::typed::enumeration(&self.0, "recommended_action")
+    }
+    /// Collection of signals for this payment evaluation.
+    #[inline]
+    pub fn signals(&self) -> Option<&crate::generated::resources::radar::PaymentEvaluationSignals> {
+        crate::typed::object(&self.0, "signals")
     }
 }
 
@@ -83,11 +703,13 @@ impl ValueList {
     /// Returns a list of ValueList objects. The objects are sorted in
     /// descending order by creation date, with the most recently created object
     /// appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a new ValueList object, which can then be referenced in
     /// rules.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -99,6 +721,7 @@ impl ValueList {
         Ok(self)
     }
     /// Retrieves a ValueList object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -109,8 +732,74 @@ impl ValueList {
     /// Updates a ValueList object by setting the values of the parameters
     /// passed. Any parameters not provided will be left unchanged. Note that
     /// item_type is immutable.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `item_type` field of `ValueList` (the `ValueList::ITEM_TYPE_*` constants).
+    ValueListItemType {
+        Account = "account",
+        CardBin = "card_bin",
+        CardFingerprint = "card_fingerprint",
+        CaseSensitiveString = "case_sensitive_string",
+        Country = "country",
+        CryptoFingerprint = "crypto_fingerprint",
+        CustomerId = "customer_id",
+        Email = "email",
+        IpAddress = "ip_address",
+        SepaDebitFingerprint = "sepa_debit_fingerprint",
+        String = "string",
+        UsBankAccountFingerprint = "us_bank_account_fingerprint",
+    }
+);
+/// Typed, read-only access to the fields of the object.
+impl ValueList {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The name of the value list for use in rules.
+    #[inline]
+    pub fn alias(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "alias")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The name or email address of the user who created this value list.
+    #[inline]
+    pub fn created_by(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created_by")
+    }
+    /// The type of items in the value list. One of `card_fingerprint`, `card_bin`, `crypto_fingerprint`, `email`, `ip_address`, `country`, `string`, `case_sensitive_string`, `customer_id`, `account`, `sepa_debit_fingerprint`, or `us_bank_account_fingerprint`.
+    #[inline]
+    pub fn item_type(&self) -> Option<crate::generated::resources::radar::ValueListItemType> {
+        crate::typed::enumeration(&self.0, "item_type")
+    }
+    /// List of items contained within this value list.
+    #[inline]
+    pub fn list_items(&self) -> Option<&crate::collection::Collection<crate::generated::resources::radar::ValueListItem>> {
+        crate::typed::object(&self.0, "list_items")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The name of the value list.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
     }
 }
 
@@ -127,11 +816,13 @@ impl ValueListItem {
     /// Returns a list of ValueListItem objects. The objects are sorted in
     /// descending order by creation date, with the most recently created object
     /// appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a new ValueListItem object, which is added to the specified
     /// parent value list.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -142,7 +833,41 @@ impl ValueListItem {
         Ok(self)
     }
     /// Retrieves a ValueListItem object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl ValueListItem {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The name or email address of the user who added this item to the value list.
+    #[inline]
+    pub fn created_by(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created_by")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The value of the item.
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+    /// The identifier of the value list this item belongs to.
+    #[inline]
+    pub fn value_list(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value_list")
     }
 }

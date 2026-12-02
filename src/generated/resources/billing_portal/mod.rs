@@ -22,16 +22,19 @@ impl Configuration {
     crate::api_resource_methods!();
     /// Returns a list of configurations that describe the functionality of the customer
     /// portal.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a configuration that describes the functionality and behavior of a
     /// PortalSession.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves a configuration that describes the functionality of the customer
     /// portal.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -40,8 +43,346 @@ impl Configuration {
         Ok(self)
     }
     /// Updates a configuration that describes the functionality of the customer portal.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `business_profile` object of `Configuration`.
+    ConfigurationBusinessProfile
+);
+impl ConfigurationBusinessProfile {
+    #[inline]
+    pub fn headline(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "headline")
+    }
+    #[inline]
+    pub fn privacy_policy_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "privacy_policy_url")
+    }
+    #[inline]
+    pub fn terms_of_service_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "terms_of_service_url")
+    }
+}
+crate::typed_view!(
+    /// The `features.customer_update` object of `Configuration`.
+    ConfigurationFeaturesCustomerUpdate
+);
+impl ConfigurationFeaturesCustomerUpdate {
+    #[inline]
+    pub fn allowed_updates(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_updates")
+    }
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+}
+crate::typed_view!(
+    /// The `features.invoice_history` object of `Configuration`.
+    ConfigurationFeaturesInvoiceHistory
+);
+impl ConfigurationFeaturesInvoiceHistory {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+}
+crate::typed_view!(
+    /// The `features.payment_method_update` object of `Configuration`.
+    ConfigurationFeaturesPaymentMethodUpdate
+);
+impl ConfigurationFeaturesPaymentMethodUpdate {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn payment_method_configuration(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_method_configuration")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_cancel.cancellation_reason` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionCancelCancellationReason
+);
+impl ConfigurationFeaturesSubscriptionCancelCancellationReason {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn feedback_options(&self) -> Vec<crate::expandable::Expandable<'_, crate::generated::resources::billing::FeedbackOption>> {
+        crate::typed::expandable_list(&self.0, "feedback_options")
+    }
+    #[inline]
+    pub fn options(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "options")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_cancel` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionCancel
+);
+impl ConfigurationFeaturesSubscriptionCancel {
+    #[inline]
+    pub fn cancellation_reason(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionCancelCancellationReason> {
+        crate::typed::object(&self.0, "cancellation_reason")
+    }
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn mode(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "mode")
+    }
+    #[inline]
+    pub fn proration_behavior(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "proration_behavior")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_pause.duration.interval_options[]` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionPauseDurationIntervalOptions
+);
+impl ConfigurationFeaturesSubscriptionPauseDurationIntervalOptions {
+    #[inline]
+    pub fn interval(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "interval")
+    }
+    #[inline]
+    pub fn interval_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "interval_count")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_pause.duration` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionPauseDuration
+);
+impl ConfigurationFeaturesSubscriptionPauseDuration {
+    #[inline]
+    pub fn interval_options(&self) -> Vec<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionPauseDurationIntervalOptions> {
+        crate::typed::object_list(&self.0, "interval_options")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_pause` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionPause
+);
+impl ConfigurationFeaturesSubscriptionPause {
+    #[inline]
+    pub fn duration(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionPauseDuration> {
+        crate::typed::object(&self.0, "duration")
+    }
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_update.products[].adjustable_quantity` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionUpdateProductsAdjustableQuantity
+);
+impl ConfigurationFeaturesSubscriptionUpdateProductsAdjustableQuantity {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn maximum(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "maximum")
+    }
+    #[inline]
+    pub fn minimum(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "minimum")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_update.products[]` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionUpdateProducts
+);
+impl ConfigurationFeaturesSubscriptionUpdateProducts {
+    #[inline]
+    pub fn adjustable_quantity(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionUpdateProductsAdjustableQuantity> {
+        crate::typed::object(&self.0, "adjustable_quantity")
+    }
+    #[inline]
+    pub fn prices(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "prices")
+    }
+    #[inline]
+    pub fn product(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_update.schedule_at_period_end.conditions[]` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionUpdateScheduleAtPeriodEndConditions
+);
+impl ConfigurationFeaturesSubscriptionUpdateScheduleAtPeriodEndConditions {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_update.schedule_at_period_end` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionUpdateScheduleAtPeriodEnd
+);
+impl ConfigurationFeaturesSubscriptionUpdateScheduleAtPeriodEnd {
+    #[inline]
+    pub fn conditions(&self) -> Vec<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionUpdateScheduleAtPeriodEndConditions> {
+        crate::typed::object_list(&self.0, "conditions")
+    }
+}
+crate::typed_view!(
+    /// The `features.subscription_update` object of `Configuration`.
+    ConfigurationFeaturesSubscriptionUpdate
+);
+impl ConfigurationFeaturesSubscriptionUpdate {
+    #[inline]
+    pub fn billing_cycle_anchor(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "billing_cycle_anchor")
+    }
+    #[inline]
+    pub fn default_allowed_updates(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "default_allowed_updates")
+    }
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn products(&self) -> Vec<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionUpdateProducts> {
+        crate::typed::object_list(&self.0, "products")
+    }
+    #[inline]
+    pub fn proration_behavior(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "proration_behavior")
+    }
+    #[inline]
+    pub fn schedule_at_period_end(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionUpdateScheduleAtPeriodEnd> {
+        crate::typed::object(&self.0, "schedule_at_period_end")
+    }
+    #[inline]
+    pub fn trial_update_behavior(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "trial_update_behavior")
+    }
+}
+crate::typed_view!(
+    /// The `features` object of `Configuration`.
+    ConfigurationFeatures
+);
+impl ConfigurationFeatures {
+    #[inline]
+    pub fn customer_update(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesCustomerUpdate> {
+        crate::typed::object(&self.0, "customer_update")
+    }
+    #[inline]
+    pub fn invoice_history(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesInvoiceHistory> {
+        crate::typed::object(&self.0, "invoice_history")
+    }
+    #[inline]
+    pub fn payment_method_update(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesPaymentMethodUpdate> {
+        crate::typed::object(&self.0, "payment_method_update")
+    }
+    #[inline]
+    pub fn subscription_cancel(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionCancel> {
+        crate::typed::object(&self.0, "subscription_cancel")
+    }
+    #[inline]
+    pub fn subscription_pause(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionPause> {
+        crate::typed::object(&self.0, "subscription_pause")
+    }
+    #[inline]
+    pub fn subscription_update(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeaturesSubscriptionUpdate> {
+        crate::typed::object(&self.0, "subscription_update")
+    }
+}
+crate::typed_view!(
+    /// The `login_page` object of `Configuration`.
+    ConfigurationLoginPage
+);
+impl ConfigurationLoginPage {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Configuration {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Whether the configuration is active and can be used to create portal sessions.
+    #[inline]
+    pub fn active(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "active")
+    }
+    /// ID of the Connect Application that created the configuration.
+    #[inline]
+    pub fn application(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Application>> {
+        crate::typed::expandable(&self.0, "application")
+    }
+    #[inline]
+    pub fn business_profile(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationBusinessProfile> {
+        crate::typed::object(&self.0, "business_profile")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The default URL to redirect customers to when they click on the portal's link to return to your website. This can be [overridden](https://docs.stripe.com/api/customer_portal/sessions/create#create_portal_session-return_url) when creating the session.
+    #[inline]
+    pub fn default_return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "default_return_url")
+    }
+    #[inline]
+    pub fn features(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationFeatures> {
+        crate::typed::object(&self.0, "features")
+    }
+    /// Whether the configuration is the default. If `true`, this configuration can be managed in the Dashboard and portal sessions will use this configuration unless it is overriden when creating the session.
+    #[inline]
+    pub fn is_default(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "is_default")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    #[inline]
+    pub fn login_page(&self) -> Option<&crate::generated::resources::billing_portal::ConfigurationLoginPage> {
+        crate::typed::object(&self.0, "login_page")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The name of the configuration.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// Time at which the object was last updated. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn updated(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "updated")
     }
 }
 
@@ -57,7 +398,275 @@ impl Session {
     pub const OBJECT_NAME: &'static str = "billing_portal.session";
     crate::api_resource_methods!();
     /// Creates a session of the customer portal.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `after_expiration.customer_login` object of `Session`.
+    SessionAfterExpirationCustomerLogin
+);
+impl SessionAfterExpirationCustomerLogin {
+    #[inline]
+    pub fn expires_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_at")
+    }
+}
+crate::typed_view!(
+    /// The `after_expiration` object of `Session`.
+    SessionAfterExpiration
+);
+impl SessionAfterExpiration {
+    #[inline]
+    pub fn customer_login(&self) -> Option<&crate::generated::resources::billing_portal::SessionAfterExpirationCustomerLogin> {
+        crate::typed::object(&self.0, "customer_login")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `flow.after_completion.hosted_confirmation` object of `Session`.
+    SessionFlowAfterCompletionHostedConfirmation
+);
+impl SessionFlowAfterCompletionHostedConfirmation {
+    #[inline]
+    pub fn custom_message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "custom_message")
+    }
+}
+crate::typed_view!(
+    /// The `flow.after_completion.redirect` object of `Session`.
+    SessionFlowAfterCompletionRedirect
+);
+impl SessionFlowAfterCompletionRedirect {
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
+    }
+}
+crate::typed_view!(
+    /// The `flow.after_completion` object of `Session`.
+    SessionFlowAfterCompletion
+);
+impl SessionFlowAfterCompletion {
+    #[inline]
+    pub fn hosted_confirmation(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowAfterCompletionHostedConfirmation> {
+        crate::typed::object(&self.0, "hosted_confirmation")
+    }
+    #[inline]
+    pub fn redirect(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowAfterCompletionRedirect> {
+        crate::typed::object(&self.0, "redirect")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `flow.customer_update` object of `Session`.
+    SessionFlowCustomerUpdate
+);
+crate::typed_view!(
+    /// The `flow.subscription_cancel.retention.coupon_offer` object of `Session`.
+    SessionFlowSubscriptionCancelRetentionCouponOffer
+);
+impl SessionFlowSubscriptionCancelRetentionCouponOffer {
+    #[inline]
+    pub fn coupon(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "coupon")
+    }
+}
+crate::typed_view!(
+    /// The `flow.subscription_cancel.retention` object of `Session`.
+    SessionFlowSubscriptionCancelRetention
+);
+impl SessionFlowSubscriptionCancelRetention {
+    #[inline]
+    pub fn coupon_offer(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowSubscriptionCancelRetentionCouponOffer> {
+        crate::typed::object(&self.0, "coupon_offer")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `flow.subscription_cancel` object of `Session`.
+    SessionFlowSubscriptionCancel
+);
+impl SessionFlowSubscriptionCancel {
+    #[inline]
+    pub fn retention(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowSubscriptionCancelRetention> {
+        crate::typed::object(&self.0, "retention")
+    }
+    #[inline]
+    pub fn subscription(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "subscription")
+    }
+}
+crate::typed_view!(
+    /// The `flow.subscription_pause` object of `Session`.
+    SessionFlowSubscriptionPause
+);
+impl SessionFlowSubscriptionPause {
+    #[inline]
+    pub fn subscription(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "subscription")
+    }
+}
+crate::typed_view!(
+    /// The `flow.subscription_update` object of `Session`.
+    SessionFlowSubscriptionUpdate
+);
+impl SessionFlowSubscriptionUpdate {
+    #[inline]
+    pub fn subscription(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "subscription")
+    }
+}
+crate::typed_view!(
+    /// The `flow.subscription_update_confirm.discounts[]` object of `Session`.
+    SessionFlowSubscriptionUpdateConfirmDiscounts
+);
+impl SessionFlowSubscriptionUpdateConfirmDiscounts {
+    #[inline]
+    pub fn coupon(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "coupon")
+    }
+    #[inline]
+    pub fn promotion_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "promotion_code")
+    }
+}
+crate::typed_view!(
+    /// The `flow.subscription_update_confirm.items[]` object of `Session`.
+    SessionFlowSubscriptionUpdateConfirmItems
+);
+impl SessionFlowSubscriptionUpdateConfirmItems {
+    #[inline]
+    pub fn price(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "price")
+    }
+    #[inline]
+    pub fn quantity(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "quantity")
+    }
+}
+crate::typed_view!(
+    /// The `flow.subscription_update_confirm` object of `Session`.
+    SessionFlowSubscriptionUpdateConfirm
+);
+impl SessionFlowSubscriptionUpdateConfirm {
+    #[inline]
+    pub fn discounts(&self) -> Vec<&crate::generated::resources::billing_portal::SessionFlowSubscriptionUpdateConfirmDiscounts> {
+        crate::typed::object_list(&self.0, "discounts")
+    }
+    #[inline]
+    pub fn items(&self) -> Vec<&crate::generated::resources::billing_portal::SessionFlowSubscriptionUpdateConfirmItems> {
+        crate::typed::object_list(&self.0, "items")
+    }
+    #[inline]
+    pub fn subscription(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "subscription")
+    }
+}
+crate::typed_view!(
+    /// The `flow` object of `Session`.
+    SessionFlow
+);
+impl SessionFlow {
+    #[inline]
+    pub fn after_completion(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowAfterCompletion> {
+        crate::typed::object(&self.0, "after_completion")
+    }
+    #[inline]
+    pub fn customer_update(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowCustomerUpdate> {
+        crate::typed::object(&self.0, "customer_update")
+    }
+    #[inline]
+    pub fn subscription_cancel(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowSubscriptionCancel> {
+        crate::typed::object(&self.0, "subscription_cancel")
+    }
+    #[inline]
+    pub fn subscription_pause(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowSubscriptionPause> {
+        crate::typed::object(&self.0, "subscription_pause")
+    }
+    #[inline]
+    pub fn subscription_update(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowSubscriptionUpdate> {
+        crate::typed::object(&self.0, "subscription_update")
+    }
+    #[inline]
+    pub fn subscription_update_confirm(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlowSubscriptionUpdateConfirm> {
+        crate::typed::object(&self.0, "subscription_update_confirm")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Session {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Behavior after the portal session expires.
+    #[inline]
+    pub fn after_expiration(&self) -> Option<&crate::generated::resources::billing_portal::SessionAfterExpiration> {
+        crate::typed::object(&self.0, "after_expiration")
+    }
+    /// The configuration used by this session, describing the features available.
+    #[inline]
+    pub fn configuration(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::billing_portal::Configuration>> {
+        crate::typed::expandable(&self.0, "configuration")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The ID of the customer for this session.
+    #[inline]
+    pub fn customer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer")
+    }
+    /// The ID of the account for this session.
+    #[inline]
+    pub fn customer_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer_account")
+    }
+    /// Information about a specific flow for the customer to go through. See the [docs](https://docs.stripe.com/customer-management/portal-deep-links) to learn more about using customer portal deep links and flows.
+    #[inline]
+    pub fn flow(&self) -> Option<&crate::generated::resources::billing_portal::SessionFlow> {
+        crate::typed::object(&self.0, "flow")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The IETF language tag of the locale Customer Portal is displayed in. If blank or auto, the customer’s `preferred_locales` or browser’s locale is used.
+    #[inline]
+    pub fn locale(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "locale")
+    }
+    /// The account for which the session was created on behalf of. When specified, only subscriptions and invoices with this `on_behalf_of` account appear in the portal. For more information, see the [docs](https://docs.stripe.com/connect/separate-charges-and-transfers#settlement-merchant). Use the [Accounts API](https://docs.stripe.com/api/accounts/object#account_object-settings-branding) to modify the `on_behalf_of` account's branding settings, which the portal displays.
+    #[inline]
+    pub fn on_behalf_of(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "on_behalf_of")
+    }
+    /// The URL to redirect customers to when they click on the portal's link to return to your website.
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
+    }
+    /// The short-lived URL of the session that gives customers access to the customer portal.
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
     }
 }

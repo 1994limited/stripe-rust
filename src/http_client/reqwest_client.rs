@@ -918,7 +918,8 @@ impl ReqwestClient {
             msg.push_str(&format!("\n\nRequest was retried {num_retries} times."));
         }
 
-        Error::api(ApiErrorKind::ApiConnection, msg)
+        // The transport's own account of the failure is the error's `source()`.
+        crate::error::ApiError::new(ApiErrorKind::ApiConnection, msg).with_source(crate::error::NetworkError::new(errno, message)).into()
     }
 
     /// Checks if an error is a problem that we should retry on. This includes both

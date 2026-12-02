@@ -139,7 +139,12 @@ pub async fn instance_fetch(obj: &mut StripeObject, method: &str, suffix: &str, 
 pub async fn instance_stream_upload(obj: &mut StripeObject, method: &str, suffix: &str, read_body_chunk: ReadBodyChunk<'_>, params: Value, opts: Opts) -> Result<()> {
     let mut opts = RequestOptions::parse(opts, false)?;
     if opts.api_base.is_none() {
-        opts.api_base = Some(Stripe::api_upload_base());
+        // An object fetched through a client streams from that client's
+        // files base, not the process-wide one.
+        opts.api_base = Some(match &obj.opts.client {
+            Some(client) => client.files_base.clone(),
+            None => Stripe::api_upload_base(),
+        });
     }
     let url = format!("{}{}", api_resource::instance_url(obj)?, suffix);
     api_resource::instance_request_stream(obj, method, &url, read_body_chunk, params, opts, &[]).await

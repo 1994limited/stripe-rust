@@ -105,7 +105,7 @@ async fn test_list_method_returns_pageable_collection() {
     }))
     .unwrap();
 
-    let events = client.v2().core().events().all(json!({"limit": 2}), ()).await.unwrap();
+    let events = client.v2().core().events().list(json!({"limit": 2})).await.unwrap();
     assert!(events.is::<v2::Collection>());
     assert!(events.data()[0].as_object().unwrap().is::<V1BillingMeterNoMeterFoundEvent>());
 
@@ -141,7 +141,7 @@ async fn test_list_method_uses_client_api_base_for_pagination() {
     }))
     .unwrap();
 
-    let payment_intents = client.v1().payment_intents().all(json!({"limit": 1}), ()).await.unwrap();
+    let payment_intents = client.v1().payment_intents().list(json!({"limit": 1})).await.unwrap();
     let mut seen = vec![];
     let mut pager = payment_intents.auto_paging_iterator();
     while let Some(payment_intent) = pager.next().await.unwrap() {
@@ -171,7 +171,7 @@ async fn test_list_method_uses_client_api_base_for_pagination_via_root_accessors
     }))
     .unwrap();
 
-    let payment_intents = client.payment_intents().all(json!({"limit": 1}), ()).await.unwrap();
+    let payment_intents = client.payment_intents().list(json!({"limit": 1})).await.unwrap();
     let mut seen = vec![];
     let mut pager = payment_intents.auto_paging_iterator();
     while let Some(payment_intent) = pager.next().await.unwrap() {

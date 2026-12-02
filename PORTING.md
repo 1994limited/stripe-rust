@@ -12,6 +12,7 @@ by porting stripe-php's own PHPUnit suite. Read this before touching code.
 | `StripeObject` and every subclass | one concrete `stripe::StripeObject` (`src/stripe_object.rs`) carrying a `&'static ClassMeta` (its "class"). `obj.is::<Customer>()` is `instanceof`; `obj.class_name()` is `static::class` and reads like `stripe::Customer` / `stripe::checkout::Session`. |
 | `class Customer extends ApiResource` | `stripe::Customer`, a `#[repr(transparent)]` newtype over `StripeObject` declared with `stripe_class!`, `Deref`s to `StripeObject`. Implements `StripeClass`. |
 | `$obj->foo`, `$obj['foo']` | `obj["foo"]` (missing key gives `Value::Null`), `obj.get("foo")` (`Option`), `obj.prop("foo")` (the magic `__get`, logs on undefined). |
+| `@property` docblocks, `STATUS_*`-style constants | generated typed read-only accessors: `customer.email()`, `sub.status()` (`Option<SubscriptionStatus>`), `sub.customer()` (`Option<Expandable<'_, Customer>>`), nested views (`customer.address()`), `metadata()`. Never panic; `None` is absent, null or wrong-typed. Support code in `src/typed.rs` and `src/expandable.rs`, rules in README "Typed fields" and `tools/resource_accessors.php`, renames in `src/generated/MANIFEST.txt`. |
 | `$obj->foo = $v` | `obj.set("foo", v)?` (returns `Result`: it can throw in PHP). |
 | `isset($obj->foo)` / `unset($obj->foo)` | `obj.isset("foo")` / `obj.unset("foo")`. |
 | `$obj->metadata->x = 1` | `obj.object_mut("metadata").unwrap().set("x", 1)?` |
@@ -41,10 +42,36 @@ tenant, so requests made through a `StripeClient` are scoped to that client:
   TLS settings, proxy or timeouts; without one it uses the process-wide
   client set by `ApiRequestor::set_http_client`.
 
+Objects returned by a client belong to it: their `RequestOptions` carry the
+client (not part of equality or `Debug`, dropped by `to_serialized_form()`),
+and `save()`, `refresh()`, `delete()`, instance methods, `Collection::all` /
+`next_page` / auto-paging and `fetch_related_object` use that client's HTTP
+client, API base (files base for streamed downloads), app info, retry count
+and telemetry. Objects built without a client (`construct_from`, the static
+API, a reattached key) behave as in stripe-php.
+
 The static resource API (`Customer::retrieve`, `Stripe::set_api_key`) keeps
-stripe-php's global behaviour. The `global-credentials` cargo feature (on by
-default) provides the global key, client ID and account ID setters; a
-multi-tenant server should turn it off. The ported tests need it on.
+stripe-php's global behaviour and is behind the `legacy-static-api` cargo
+feature, which is off by default: it provides the global key, client ID and
+account ID setters and getters, `OAuth`, and the hand-written static entry
+points. The ported tests need it on; `cargo test` turns it on (together with
+`testing`) through the crate's dev-dependency on itself.
+
+## Errors
+
+`Display` of an error is the message on one line, not stripe-php's
+`__toString()`; that format is `ApiError::to_php_string()`. `message()` is
+the message without the `[request id]` prefix `getMessage()` has (that is
+`get_message()`). Errors capture no backtrace. The `get_*` accessors remain
+as hidden aliases of `status()`, `code()`, `request_id()`, `param()`,
+`decline_code()`, `error_object()`.
+
+## Test support
+
+stripe-php's `TestHelper` mock (`expectsRequest`, `stubRequest`) is
+`stripe::testing::MockClient` (cargo feature `testing`), with
+`tests/common/mod.rs` as the `TestHelper` on top of it. `stripe::testing::fake()`
+is new: a pattern-matching, recording fake for application tests.
 
 ## Naming
 
@@ -53,17 +80,37 @@ multi-tenant server should turn it off. The ported tests need it on.
   `Stripe\Service\Checkout\SessionService` is
   `stripe::service::checkout::SessionService`.
 - Methods and properties become snake case: `allCapabilities` is
-  `all_capabilities`, `$client->accountLinks` is `client.account_links()`,
+  `all_capabilities` (on a resource; `list_capabilities` on a service, see
+  below), `$client->accountLinks` is `client.account_links()`,
   `$client->v1->checkout->sessions` is `client.v1().checkout().sessions()`.
   A name that is a Rust keyword gets a trailing underscore.
 - Class constants become associated consts: `Customer::TAX_EXEMPT_NONE`.
-- PHP optional arguments are always spelled out, in PHP order. Pass `()` for
-  an omitted/`null` `$params` or `$opts`:
-  `client.customers().create(json!({"email": "a@b.c"}), ()).await?`.
+- Service methods return a `stripe::Request<T>` builder (`src/request.rs`)
+  that is sent when awaited. The signature follows mechanically from the PHP
+  method: path IDs first (`&str`), then `params: impl IntoParams` only for
+  POST methods and for list/search methods (`requestCollection` /
+  `requestSearchResult`). GET-one and DELETE methods take no parameters
+  argument (use `.params(...)` / `.expand([...])`). There is no `$opts`
+  argument: use `.idempotency_key()`, `.stripe_account()`,
+  `.stripe_context()`, `.stripe_version()`, `.api_key()`, `.api_base()`,
+  `.max_network_retries()`, `.header()`, or `.options(json!({...}))` for the
+  PHP array as it is.
+  `client.customers().create(json!({"email": "a@b.c"})).await?`,
+  `client.customers().retrieve("cus_1").expand(["subscriptions"]).await?`.
+- `all` is `list` and `allFoo` is `list_foo` on services.
+  `$client->accounts->retrieve()` (no ID) is `accounts().retrieve_current()`.
+- Parameters are anything `Serialize` (`IntoParams`, `src/params.rs`):
+  `json!`, `()`, a `Value`, a `#[derive(Serialize)]` struct. The conversion
+  to `Value` is lossless (`src/serde_impls.rs`).
+- `T` is taken from the PHP `@return` type: `Customer`,
+  `Collection<Customer>`, `SearchResult<Customer>`, `v2::Collection<…>`,
+  `v2::DeletedObject`; a union is `StripeObject`. The response's runtime
+  class is checked against `T` (`request::into_class`): `T` or a subclass is
+  wrapped, a plain `StripeObject` is re-classed as `T`, any other class is
+  `Error::UnexpectedValue`.
+- The static resource API keeps PHP's shape: optional arguments are spelled
+  out, in PHP order, with `()` for an omitted/`null` `$params` or `$opts`.
   IDs are `&str`.
-- Service methods return typed wrappers taken from the PHP `@return` type:
-  `Customer`, `Collection<Customer>`, `SearchResult<Customer>`,
-  `v2::Collection<…>`, `v2::DeletedObject`.
 
 ## Tests
 

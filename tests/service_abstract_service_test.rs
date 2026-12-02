@@ -96,7 +96,7 @@ impl ConcreteTestService<'_> {
 
 #[tokio::test]
 async fn test_null_gets_empty_stringified() {
-    let err = service().update("id", json!({"doesnotexist": null}), ()).await.unwrap_err();
+    let err = service().update("id", json!({"doesnotexist": null})).await.unwrap_err();
     assert!(err.is_api(ApiErrorKind::InvalidRequest), "{err:?}");
 }
 
@@ -104,21 +104,21 @@ async fn test_null_gets_empty_stringified() {
 async fn test_retrieve_throws_if_id_null_is_null() {
     // An ID is a `&str` and cannot be null; an absent ID is the empty string.
     let id: Option<&str> = None;
-    let err = service().retrieve(id.unwrap_or_default(), (), ()).await.unwrap_err();
+    let err = service().retrieve(id.unwrap_or_default()).await.unwrap_err();
     assert!(err.is_invalid_argument());
     assert_eq!("The resource ID cannot be null or whitespace.", err.message());
 }
 
 #[tokio::test]
 async fn test_retrieve_throws_if_id_null_is_empty() {
-    let err = service().retrieve("", (), ()).await.unwrap_err();
+    let err = service().retrieve("").await.unwrap_err();
     assert!(err.is_invalid_argument());
     assert_eq!("The resource ID cannot be null or whitespace.", err.message());
 }
 
 #[tokio::test]
 async fn test_retrieve_throws_if_id_null_is_whitespace() {
-    let err = service().retrieve(" ", (), ()).await.unwrap_err();
+    let err = service().retrieve(" ").await.unwrap_err();
     assert!(err.is_invalid_argument());
     assert_eq!("The resource ID cannot be null or whitespace.", err.message());
 }

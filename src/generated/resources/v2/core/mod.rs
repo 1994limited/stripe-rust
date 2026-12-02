@@ -30,6 +30,4622 @@ impl Account {
     pub const DASHBOARD_NONE: &'static str = "none";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `dashboard` field of `Account` (the `Account::DASHBOARD_*` constants).
+    AccountDashboard {
+        Express = "express",
+        Full = "full",
+        None = "none",
+    }
+);
+crate::typed_view!(
+    /// The `configuration.customer.automatic_indirect_tax.location` object of `Account`.
+    AccountConfigurationCustomerAutomaticIndirectTaxLocation
+);
+impl AccountConfigurationCustomerAutomaticIndirectTaxLocation {
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.automatic_indirect_tax` object of `Account`.
+    AccountConfigurationCustomerAutomaticIndirectTax
+);
+impl AccountConfigurationCustomerAutomaticIndirectTax {
+    #[inline]
+    pub fn exempt(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "exempt")
+    }
+    #[inline]
+    pub fn ip_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip_address")
+    }
+    #[inline]
+    pub fn location(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomerAutomaticIndirectTaxLocation> {
+        crate::typed::object(&self.0, "location")
+    }
+    #[inline]
+    pub fn location_source(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "location_source")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.billing.invoice.custom_fields[]` object of `Account`.
+    AccountConfigurationCustomerBillingInvoiceCustomFields
+);
+impl AccountConfigurationCustomerBillingInvoiceCustomFields {
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.billing.invoice.rendering` object of `Account`.
+    AccountConfigurationCustomerBillingInvoiceRendering
+);
+impl AccountConfigurationCustomerBillingInvoiceRendering {
+    #[inline]
+    pub fn amount_tax_display(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "amount_tax_display")
+    }
+    #[inline]
+    pub fn template(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "template")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.billing.invoice` object of `Account`.
+    AccountConfigurationCustomerBillingInvoice
+);
+impl AccountConfigurationCustomerBillingInvoice {
+    #[inline]
+    pub fn custom_fields(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationCustomerBillingInvoiceCustomFields> {
+        crate::typed::object_list(&self.0, "custom_fields")
+    }
+    #[inline]
+    pub fn footer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "footer")
+    }
+    #[inline]
+    pub fn next_sequence(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "next_sequence")
+    }
+    #[inline]
+    pub fn prefix(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "prefix")
+    }
+    #[inline]
+    pub fn rendering(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomerBillingInvoiceRendering> {
+        crate::typed::object(&self.0, "rendering")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.billing` object of `Account`.
+    AccountConfigurationCustomerBilling
+);
+impl AccountConfigurationCustomerBilling {
+    #[inline]
+    pub fn default_payment_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "default_payment_method")
+    }
+    #[inline]
+    pub fn invoice(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomerBillingInvoice> {
+        crate::typed::object(&self.0, "invoice")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.capabilities.automatic_indirect_tax.status_details[]` object of `Account`.
+    AccountConfigurationCustomerCapabilitiesAutomaticIndirectTaxStatusDetails
+);
+impl AccountConfigurationCustomerCapabilitiesAutomaticIndirectTaxStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.capabilities.automatic_indirect_tax` object of `Account`.
+    AccountConfigurationCustomerCapabilitiesAutomaticIndirectTax
+);
+impl AccountConfigurationCustomerCapabilitiesAutomaticIndirectTax {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationCustomerCapabilitiesAutomaticIndirectTaxStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.capabilities` object of `Account`.
+    AccountConfigurationCustomerCapabilities
+);
+impl AccountConfigurationCustomerCapabilities {
+    #[inline]
+    pub fn automatic_indirect_tax(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomerCapabilitiesAutomaticIndirectTax> {
+        crate::typed::object(&self.0, "automatic_indirect_tax")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.shipping.address` object of `Account`.
+    AccountConfigurationCustomerShippingAddress
+);
+impl AccountConfigurationCustomerShippingAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer.shipping` object of `Account`.
+    AccountConfigurationCustomerShipping
+);
+impl AccountConfigurationCustomerShipping {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomerShippingAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.customer` object of `Account`.
+    AccountConfigurationCustomer
+);
+impl AccountConfigurationCustomer {
+    #[inline]
+    pub fn applied(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "applied")
+    }
+    #[inline]
+    pub fn automatic_indirect_tax(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomerAutomaticIndirectTax> {
+        crate::typed::object(&self.0, "automatic_indirect_tax")
+    }
+    #[inline]
+    pub fn billing(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomerBilling> {
+        crate::typed::object(&self.0, "billing")
+    }
+    #[inline]
+    pub fn capabilities(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomerCapabilities> {
+        crate::typed::object(&self.0, "capabilities")
+    }
+    #[inline]
+    pub fn shipping(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomerShipping> {
+        crate::typed::object(&self.0, "shipping")
+    }
+    #[inline]
+    pub fn test_clock(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "test_clock")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.bacs_debit_payments` object of `Account`.
+    AccountConfigurationMerchantBacsDebitPayments
+);
+impl AccountConfigurationMerchantBacsDebitPayments {
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    #[inline]
+    pub fn service_user_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "service_user_number")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.branding` object of `Account`.
+    AccountConfigurationMerchantBranding
+);
+impl AccountConfigurationMerchantBranding {
+    #[inline]
+    pub fn icon(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "icon")
+    }
+    #[inline]
+    pub fn logo(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "logo")
+    }
+    #[inline]
+    pub fn primary_color(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "primary_color")
+    }
+    #[inline]
+    pub fn secondary_color(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "secondary_color")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.ach_debit_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAchDebitPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesAchDebitPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.ach_debit_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAchDebitPayments
+);
+impl AccountConfigurationMerchantCapabilitiesAchDebitPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAchDebitPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.acss_debit_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAcssDebitPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesAcssDebitPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.acss_debit_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAcssDebitPayments
+);
+impl AccountConfigurationMerchantCapabilitiesAcssDebitPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAcssDebitPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.affirm_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAffirmPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesAffirmPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.affirm_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAffirmPayments
+);
+impl AccountConfigurationMerchantCapabilitiesAffirmPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAffirmPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.afterpay_clearpay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAfterpayClearpayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesAfterpayClearpayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.afterpay_clearpay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAfterpayClearpayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesAfterpayClearpayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAfterpayClearpayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.alma_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAlmaPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesAlmaPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.alma_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAlmaPayments
+);
+impl AccountConfigurationMerchantCapabilitiesAlmaPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAlmaPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.amazon_pay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAmazonPayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesAmazonPayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.amazon_pay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAmazonPayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesAmazonPayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAmazonPayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.au_becs_debit_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAuBecsDebitPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesAuBecsDebitPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.au_becs_debit_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesAuBecsDebitPayments
+);
+impl AccountConfigurationMerchantCapabilitiesAuBecsDebitPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAuBecsDebitPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.bacs_debit_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBacsDebitPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesBacsDebitPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.bacs_debit_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBacsDebitPayments
+);
+impl AccountConfigurationMerchantCapabilitiesBacsDebitPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBacsDebitPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.bancontact_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBancontactPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesBancontactPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.bancontact_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBancontactPayments
+);
+impl AccountConfigurationMerchantCapabilitiesBancontactPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBancontactPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.billie_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBilliePaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesBilliePaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.billie_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBilliePayments
+);
+impl AccountConfigurationMerchantCapabilitiesBilliePayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBilliePaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.blik_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBlikPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesBlikPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.blik_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBlikPayments
+);
+impl AccountConfigurationMerchantCapabilitiesBlikPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBlikPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.blik_recurring_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBlikRecurringPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesBlikRecurringPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.blik_recurring_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBlikRecurringPayments
+);
+impl AccountConfigurationMerchantCapabilitiesBlikRecurringPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBlikRecurringPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.boleto_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBoletoPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesBoletoPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.boleto_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesBoletoPayments
+);
+impl AccountConfigurationMerchantCapabilitiesBoletoPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBoletoPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.card_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesCardPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesCardPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.card_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesCardPayments
+);
+impl AccountConfigurationMerchantCapabilitiesCardPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesCardPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.cartes_bancaires_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesCartesBancairesPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesCartesBancairesPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.cartes_bancaires_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesCartesBancairesPayments
+);
+impl AccountConfigurationMerchantCapabilitiesCartesBancairesPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesCartesBancairesPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.cashapp_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesCashappPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesCashappPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.cashapp_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesCashappPayments
+);
+impl AccountConfigurationMerchantCapabilitiesCashappPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesCashappPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.eps_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesEpsPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesEpsPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.eps_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesEpsPayments
+);
+impl AccountConfigurationMerchantCapabilitiesEpsPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesEpsPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.fpx_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesFpxPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesFpxPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.fpx_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesFpxPayments
+);
+impl AccountConfigurationMerchantCapabilitiesFpxPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesFpxPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.gb_bank_transfer_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesGbBankTransferPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesGbBankTransferPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.gb_bank_transfer_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesGbBankTransferPayments
+);
+impl AccountConfigurationMerchantCapabilitiesGbBankTransferPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesGbBankTransferPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.grabpay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesGrabpayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesGrabpayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.grabpay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesGrabpayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesGrabpayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesGrabpayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.ideal_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesIdealPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesIdealPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.ideal_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesIdealPayments
+);
+impl AccountConfigurationMerchantCapabilitiesIdealPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesIdealPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.jcb_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesJcbPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesJcbPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.jcb_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesJcbPayments
+);
+impl AccountConfigurationMerchantCapabilitiesJcbPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesJcbPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.jp_bank_transfer_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesJpBankTransferPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesJpBankTransferPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.jp_bank_transfer_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesJpBankTransferPayments
+);
+impl AccountConfigurationMerchantCapabilitiesJpBankTransferPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesJpBankTransferPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.kakao_pay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesKakaoPayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesKakaoPayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.kakao_pay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesKakaoPayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesKakaoPayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesKakaoPayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.klarna_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesKlarnaPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesKlarnaPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.klarna_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesKlarnaPayments
+);
+impl AccountConfigurationMerchantCapabilitiesKlarnaPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesKlarnaPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.konbini_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesKonbiniPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesKonbiniPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.konbini_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesKonbiniPayments
+);
+impl AccountConfigurationMerchantCapabilitiesKonbiniPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesKonbiniPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.kr_card_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesKrCardPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesKrCardPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.kr_card_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesKrCardPayments
+);
+impl AccountConfigurationMerchantCapabilitiesKrCardPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesKrCardPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.link_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesLinkPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesLinkPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.link_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesLinkPayments
+);
+impl AccountConfigurationMerchantCapabilitiesLinkPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesLinkPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.mb_way_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesMbWayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesMbWayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.mb_way_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesMbWayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesMbWayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesMbWayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.mobilepay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesMobilepayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesMobilepayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.mobilepay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesMobilepayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesMobilepayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesMobilepayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.multibanco_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesMultibancoPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesMultibancoPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.multibanco_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesMultibancoPayments
+);
+impl AccountConfigurationMerchantCapabilitiesMultibancoPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesMultibancoPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.mx_bank_transfer_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesMxBankTransferPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesMxBankTransferPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.mx_bank_transfer_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesMxBankTransferPayments
+);
+impl AccountConfigurationMerchantCapabilitiesMxBankTransferPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesMxBankTransferPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.naver_pay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesNaverPayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesNaverPayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.naver_pay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesNaverPayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesNaverPayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesNaverPayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.nz_bank_account_becs_debit_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesNzBankAccountBecsDebitPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesNzBankAccountBecsDebitPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.nz_bank_account_becs_debit_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesNzBankAccountBecsDebitPayments
+);
+impl AccountConfigurationMerchantCapabilitiesNzBankAccountBecsDebitPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesNzBankAccountBecsDebitPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.oxxo_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesOxxoPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesOxxoPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.oxxo_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesOxxoPayments
+);
+impl AccountConfigurationMerchantCapabilitiesOxxoPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesOxxoPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.p24_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesP24PaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesP24PaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.p24_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesP24Payments
+);
+impl AccountConfigurationMerchantCapabilitiesP24Payments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesP24PaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.pay_by_bank_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPayByBankPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesPayByBankPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.pay_by_bank_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPayByBankPayments
+);
+impl AccountConfigurationMerchantCapabilitiesPayByBankPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPayByBankPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.payco_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPaycoPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesPaycoPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.payco_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPaycoPayments
+);
+impl AccountConfigurationMerchantCapabilitiesPaycoPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPaycoPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.paynow_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPaynowPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesPaynowPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.paynow_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPaynowPayments
+);
+impl AccountConfigurationMerchantCapabilitiesPaynowPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPaynowPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.paypay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPaypayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesPaypayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.paypay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPaypayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesPaypayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPaypayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.pix_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPixPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesPixPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.pix_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPixPayments
+);
+impl AccountConfigurationMerchantCapabilitiesPixPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPixPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.promptpay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPromptpayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesPromptpayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.promptpay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesPromptpayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesPromptpayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPromptpayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.revolut_pay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesRevolutPayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesRevolutPayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.revolut_pay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesRevolutPayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesRevolutPayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesRevolutPayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.samsung_pay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSamsungPayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesSamsungPayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.samsung_pay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSamsungPayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesSamsungPayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSamsungPayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.satispay_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSatispayPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesSatispayPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.satispay_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSatispayPayments
+);
+impl AccountConfigurationMerchantCapabilitiesSatispayPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSatispayPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.sepa_bank_transfer_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSepaBankTransferPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesSepaBankTransferPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.sepa_bank_transfer_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSepaBankTransferPayments
+);
+impl AccountConfigurationMerchantCapabilitiesSepaBankTransferPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSepaBankTransferPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.sepa_debit_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSepaDebitPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesSepaDebitPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.sepa_debit_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSepaDebitPayments
+);
+impl AccountConfigurationMerchantCapabilitiesSepaDebitPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSepaDebitPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.sequra_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSequraPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesSequraPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.sequra_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSequraPayments
+);
+impl AccountConfigurationMerchantCapabilitiesSequraPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSequraPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.stripe_balance.payouts.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesStripeBalancePayoutsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesStripeBalancePayoutsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.stripe_balance.payouts` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesStripeBalancePayouts
+);
+impl AccountConfigurationMerchantCapabilitiesStripeBalancePayouts {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesStripeBalancePayoutsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.stripe_balance` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesStripeBalance
+);
+impl AccountConfigurationMerchantCapabilitiesStripeBalance {
+    #[inline]
+    pub fn payouts(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesStripeBalancePayouts> {
+        crate::typed::object(&self.0, "payouts")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.sunbit_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSunbitPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesSunbitPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.sunbit_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSunbitPayments
+);
+impl AccountConfigurationMerchantCapabilitiesSunbitPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSunbitPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.swish_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSwishPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesSwishPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.swish_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesSwishPayments
+);
+impl AccountConfigurationMerchantCapabilitiesSwishPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSwishPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.twint_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesTwintPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesTwintPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.twint_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesTwintPayments
+);
+impl AccountConfigurationMerchantCapabilitiesTwintPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesTwintPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.us_bank_transfer_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesUsBankTransferPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesUsBankTransferPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.us_bank_transfer_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesUsBankTransferPayments
+);
+impl AccountConfigurationMerchantCapabilitiesUsBankTransferPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesUsBankTransferPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.zip_payments.status_details[]` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesZipPaymentsStatusDetails
+);
+impl AccountConfigurationMerchantCapabilitiesZipPaymentsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities.zip_payments` object of `Account`.
+    AccountConfigurationMerchantCapabilitiesZipPayments
+);
+impl AccountConfigurationMerchantCapabilitiesZipPayments {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesZipPaymentsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.capabilities` object of `Account`.
+    AccountConfigurationMerchantCapabilities
+);
+impl AccountConfigurationMerchantCapabilities {
+    #[inline]
+    pub fn ach_debit_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAchDebitPayments> {
+        crate::typed::object(&self.0, "ach_debit_payments")
+    }
+    #[inline]
+    pub fn acss_debit_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAcssDebitPayments> {
+        crate::typed::object(&self.0, "acss_debit_payments")
+    }
+    #[inline]
+    pub fn affirm_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAffirmPayments> {
+        crate::typed::object(&self.0, "affirm_payments")
+    }
+    #[inline]
+    pub fn afterpay_clearpay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAfterpayClearpayPayments> {
+        crate::typed::object(&self.0, "afterpay_clearpay_payments")
+    }
+    #[inline]
+    pub fn alma_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAlmaPayments> {
+        crate::typed::object(&self.0, "alma_payments")
+    }
+    #[inline]
+    pub fn amazon_pay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAmazonPayPayments> {
+        crate::typed::object(&self.0, "amazon_pay_payments")
+    }
+    #[inline]
+    pub fn au_becs_debit_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesAuBecsDebitPayments> {
+        crate::typed::object(&self.0, "au_becs_debit_payments")
+    }
+    #[inline]
+    pub fn bacs_debit_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBacsDebitPayments> {
+        crate::typed::object(&self.0, "bacs_debit_payments")
+    }
+    #[inline]
+    pub fn bancontact_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBancontactPayments> {
+        crate::typed::object(&self.0, "bancontact_payments")
+    }
+    #[inline]
+    pub fn billie_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBilliePayments> {
+        crate::typed::object(&self.0, "billie_payments")
+    }
+    #[inline]
+    pub fn blik_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBlikPayments> {
+        crate::typed::object(&self.0, "blik_payments")
+    }
+    #[inline]
+    pub fn blik_recurring_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBlikRecurringPayments> {
+        crate::typed::object(&self.0, "blik_recurring_payments")
+    }
+    #[inline]
+    pub fn boleto_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesBoletoPayments> {
+        crate::typed::object(&self.0, "boleto_payments")
+    }
+    #[inline]
+    pub fn card_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesCardPayments> {
+        crate::typed::object(&self.0, "card_payments")
+    }
+    #[inline]
+    pub fn cartes_bancaires_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesCartesBancairesPayments> {
+        crate::typed::object(&self.0, "cartes_bancaires_payments")
+    }
+    #[inline]
+    pub fn cashapp_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesCashappPayments> {
+        crate::typed::object(&self.0, "cashapp_payments")
+    }
+    #[inline]
+    pub fn eps_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesEpsPayments> {
+        crate::typed::object(&self.0, "eps_payments")
+    }
+    #[inline]
+    pub fn fpx_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesFpxPayments> {
+        crate::typed::object(&self.0, "fpx_payments")
+    }
+    #[inline]
+    pub fn gb_bank_transfer_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesGbBankTransferPayments> {
+        crate::typed::object(&self.0, "gb_bank_transfer_payments")
+    }
+    #[inline]
+    pub fn grabpay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesGrabpayPayments> {
+        crate::typed::object(&self.0, "grabpay_payments")
+    }
+    #[inline]
+    pub fn ideal_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesIdealPayments> {
+        crate::typed::object(&self.0, "ideal_payments")
+    }
+    #[inline]
+    pub fn jcb_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesJcbPayments> {
+        crate::typed::object(&self.0, "jcb_payments")
+    }
+    #[inline]
+    pub fn jp_bank_transfer_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesJpBankTransferPayments> {
+        crate::typed::object(&self.0, "jp_bank_transfer_payments")
+    }
+    #[inline]
+    pub fn kakao_pay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesKakaoPayPayments> {
+        crate::typed::object(&self.0, "kakao_pay_payments")
+    }
+    #[inline]
+    pub fn klarna_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesKlarnaPayments> {
+        crate::typed::object(&self.0, "klarna_payments")
+    }
+    #[inline]
+    pub fn konbini_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesKonbiniPayments> {
+        crate::typed::object(&self.0, "konbini_payments")
+    }
+    #[inline]
+    pub fn kr_card_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesKrCardPayments> {
+        crate::typed::object(&self.0, "kr_card_payments")
+    }
+    #[inline]
+    pub fn link_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesLinkPayments> {
+        crate::typed::object(&self.0, "link_payments")
+    }
+    #[inline]
+    pub fn mb_way_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesMbWayPayments> {
+        crate::typed::object(&self.0, "mb_way_payments")
+    }
+    #[inline]
+    pub fn mobilepay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesMobilepayPayments> {
+        crate::typed::object(&self.0, "mobilepay_payments")
+    }
+    #[inline]
+    pub fn multibanco_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesMultibancoPayments> {
+        crate::typed::object(&self.0, "multibanco_payments")
+    }
+    #[inline]
+    pub fn mx_bank_transfer_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesMxBankTransferPayments> {
+        crate::typed::object(&self.0, "mx_bank_transfer_payments")
+    }
+    #[inline]
+    pub fn naver_pay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesNaverPayPayments> {
+        crate::typed::object(&self.0, "naver_pay_payments")
+    }
+    #[inline]
+    pub fn nz_bank_account_becs_debit_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesNzBankAccountBecsDebitPayments> {
+        crate::typed::object(&self.0, "nz_bank_account_becs_debit_payments")
+    }
+    #[inline]
+    pub fn oxxo_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesOxxoPayments> {
+        crate::typed::object(&self.0, "oxxo_payments")
+    }
+    #[inline]
+    pub fn p24_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesP24Payments> {
+        crate::typed::object(&self.0, "p24_payments")
+    }
+    #[inline]
+    pub fn pay_by_bank_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPayByBankPayments> {
+        crate::typed::object(&self.0, "pay_by_bank_payments")
+    }
+    #[inline]
+    pub fn payco_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPaycoPayments> {
+        crate::typed::object(&self.0, "payco_payments")
+    }
+    #[inline]
+    pub fn paynow_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPaynowPayments> {
+        crate::typed::object(&self.0, "paynow_payments")
+    }
+    #[inline]
+    pub fn paypay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPaypayPayments> {
+        crate::typed::object(&self.0, "paypay_payments")
+    }
+    #[inline]
+    pub fn pix_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPixPayments> {
+        crate::typed::object(&self.0, "pix_payments")
+    }
+    #[inline]
+    pub fn promptpay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesPromptpayPayments> {
+        crate::typed::object(&self.0, "promptpay_payments")
+    }
+    #[inline]
+    pub fn revolut_pay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesRevolutPayPayments> {
+        crate::typed::object(&self.0, "revolut_pay_payments")
+    }
+    #[inline]
+    pub fn samsung_pay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSamsungPayPayments> {
+        crate::typed::object(&self.0, "samsung_pay_payments")
+    }
+    #[inline]
+    pub fn satispay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSatispayPayments> {
+        crate::typed::object(&self.0, "satispay_payments")
+    }
+    #[inline]
+    pub fn sepa_bank_transfer_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSepaBankTransferPayments> {
+        crate::typed::object(&self.0, "sepa_bank_transfer_payments")
+    }
+    #[inline]
+    pub fn sepa_debit_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSepaDebitPayments> {
+        crate::typed::object(&self.0, "sepa_debit_payments")
+    }
+    #[inline]
+    pub fn sequra_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSequraPayments> {
+        crate::typed::object(&self.0, "sequra_payments")
+    }
+    #[inline]
+    pub fn stripe_balance(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesStripeBalance> {
+        crate::typed::object(&self.0, "stripe_balance")
+    }
+    #[inline]
+    pub fn sunbit_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSunbitPayments> {
+        crate::typed::object(&self.0, "sunbit_payments")
+    }
+    #[inline]
+    pub fn swish_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesSwishPayments> {
+        crate::typed::object(&self.0, "swish_payments")
+    }
+    #[inline]
+    pub fn twint_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesTwintPayments> {
+        crate::typed::object(&self.0, "twint_payments")
+    }
+    #[inline]
+    pub fn us_bank_transfer_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesUsBankTransferPayments> {
+        crate::typed::object(&self.0, "us_bank_transfer_payments")
+    }
+    #[inline]
+    pub fn zip_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilitiesZipPayments> {
+        crate::typed::object(&self.0, "zip_payments")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.card_payments.decline_on` object of `Account`.
+    AccountConfigurationMerchantCardPaymentsDeclineOn
+);
+impl AccountConfigurationMerchantCardPaymentsDeclineOn {
+    #[inline]
+    pub fn avs_failure(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "avs_failure")
+    }
+    #[inline]
+    pub fn cvc_failure(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "cvc_failure")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.card_payments` object of `Account`.
+    AccountConfigurationMerchantCardPayments
+);
+impl AccountConfigurationMerchantCardPayments {
+    #[inline]
+    pub fn decline_on(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCardPaymentsDeclineOn> {
+        crate::typed::object(&self.0, "decline_on")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.konbini_payments.support.hours` object of `Account`.
+    AccountConfigurationMerchantKonbiniPaymentsSupportHours
+);
+impl AccountConfigurationMerchantKonbiniPaymentsSupportHours {
+    #[inline]
+    pub fn end_time(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "end_time")
+    }
+    #[inline]
+    pub fn start_time(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "start_time")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.konbini_payments.support` object of `Account`.
+    AccountConfigurationMerchantKonbiniPaymentsSupport
+);
+impl AccountConfigurationMerchantKonbiniPaymentsSupport {
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn hours(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantKonbiniPaymentsSupportHours> {
+        crate::typed::object(&self.0, "hours")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.konbini_payments` object of `Account`.
+    AccountConfigurationMerchantKonbiniPayments
+);
+impl AccountConfigurationMerchantKonbiniPayments {
+    #[inline]
+    pub fn additional_material(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "additional_material")
+    }
+    #[inline]
+    pub fn support(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantKonbiniPaymentsSupport> {
+        crate::typed::object(&self.0, "support")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.paypay_payments.site.accessible` object of `Account`.
+    AccountConfigurationMerchantPaypayPaymentsSiteAccessible
+);
+crate::typed_view!(
+    /// The `configuration.merchant.paypay_payments.site.in_development` object of `Account`.
+    AccountConfigurationMerchantPaypayPaymentsSiteInDevelopment
+);
+impl AccountConfigurationMerchantPaypayPaymentsSiteInDevelopment {
+    #[inline]
+    pub fn password_provided(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "password_provided")
+    }
+    #[inline]
+    pub fn username(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "username")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.paypay_payments.site.restricted` object of `Account`.
+    AccountConfigurationMerchantPaypayPaymentsSiteRestricted
+);
+impl AccountConfigurationMerchantPaypayPaymentsSiteRestricted {
+    #[inline]
+    pub fn payment_flow_file(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_flow_file")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.paypay_payments.site` object of `Account`.
+    AccountConfigurationMerchantPaypayPaymentsSite
+);
+impl AccountConfigurationMerchantPaypayPaymentsSite {
+    #[inline]
+    pub fn accessible(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantPaypayPaymentsSiteAccessible> {
+        crate::typed::object(&self.0, "accessible")
+    }
+    #[inline]
+    pub fn in_development(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantPaypayPaymentsSiteInDevelopment> {
+        crate::typed::object(&self.0, "in_development")
+    }
+    #[inline]
+    pub fn restricted(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantPaypayPaymentsSiteRestricted> {
+        crate::typed::object(&self.0, "restricted")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.paypay_payments` object of `Account`.
+    AccountConfigurationMerchantPaypayPayments
+);
+impl AccountConfigurationMerchantPaypayPayments {
+    #[inline]
+    pub fn additional_files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "additional_files")
+    }
+    #[inline]
+    pub fn goods_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "goods_type")
+    }
+    #[inline]
+    pub fn site(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantPaypayPaymentsSite> {
+        crate::typed::object(&self.0, "site")
+    }
+    #[inline]
+    pub fn specified_commercial_transactions_act_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "specified_commercial_transactions_act_url")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.script_statement_descriptor.kana` object of `Account`.
+    AccountConfigurationMerchantScriptStatementDescriptorKana
+);
+impl AccountConfigurationMerchantScriptStatementDescriptorKana {
+    #[inline]
+    pub fn descriptor(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "descriptor")
+    }
+    #[inline]
+    pub fn prefix(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "prefix")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.script_statement_descriptor.kanji` object of `Account`.
+    AccountConfigurationMerchantScriptStatementDescriptorKanji
+);
+impl AccountConfigurationMerchantScriptStatementDescriptorKanji {
+    #[inline]
+    pub fn descriptor(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "descriptor")
+    }
+    #[inline]
+    pub fn prefix(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "prefix")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.script_statement_descriptor` object of `Account`.
+    AccountConfigurationMerchantScriptStatementDescriptor
+);
+impl AccountConfigurationMerchantScriptStatementDescriptor {
+    #[inline]
+    pub fn kana(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantScriptStatementDescriptorKana> {
+        crate::typed::object(&self.0, "kana")
+    }
+    #[inline]
+    pub fn kanji(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantScriptStatementDescriptorKanji> {
+        crate::typed::object(&self.0, "kanji")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.sepa_debit_payments` object of `Account`.
+    AccountConfigurationMerchantSepaDebitPayments
+);
+impl AccountConfigurationMerchantSepaDebitPayments {
+    #[inline]
+    pub fn creditor_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "creditor_id")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.statement_descriptor` object of `Account`.
+    AccountConfigurationMerchantStatementDescriptor
+);
+impl AccountConfigurationMerchantStatementDescriptor {
+    #[inline]
+    pub fn descriptor(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "descriptor")
+    }
+    #[inline]
+    pub fn prefix(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "prefix")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.support.address` object of `Account`.
+    AccountConfigurationMerchantSupportAddress
+);
+impl AccountConfigurationMerchantSupportAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant.support` object of `Account`.
+    AccountConfigurationMerchantSupport
+);
+impl AccountConfigurationMerchantSupport {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantSupportAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.merchant` object of `Account`.
+    AccountConfigurationMerchant
+);
+impl AccountConfigurationMerchant {
+    #[inline]
+    pub fn applied(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "applied")
+    }
+    #[inline]
+    pub fn bacs_debit_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantBacsDebitPayments> {
+        crate::typed::object(&self.0, "bacs_debit_payments")
+    }
+    #[inline]
+    pub fn branding(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantBranding> {
+        crate::typed::object(&self.0, "branding")
+    }
+    #[inline]
+    pub fn capabilities(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCapabilities> {
+        crate::typed::object(&self.0, "capabilities")
+    }
+    #[inline]
+    pub fn card_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantCardPayments> {
+        crate::typed::object(&self.0, "card_payments")
+    }
+    #[inline]
+    pub fn konbini_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantKonbiniPayments> {
+        crate::typed::object(&self.0, "konbini_payments")
+    }
+    #[inline]
+    pub fn mcc(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "mcc")
+    }
+    #[inline]
+    pub fn paypay_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantPaypayPayments> {
+        crate::typed::object(&self.0, "paypay_payments")
+    }
+    #[inline]
+    pub fn script_statement_descriptor(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantScriptStatementDescriptor> {
+        crate::typed::object(&self.0, "script_statement_descriptor")
+    }
+    #[inline]
+    pub fn sepa_debit_payments(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantSepaDebitPayments> {
+        crate::typed::object(&self.0, "sepa_debit_payments")
+    }
+    #[inline]
+    pub fn statement_descriptor(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantStatementDescriptor> {
+        crate::typed::object(&self.0, "statement_descriptor")
+    }
+    #[inline]
+    pub fn support(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchantSupport> {
+        crate::typed::object(&self.0, "support")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.ach.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsAchStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsAchStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.ach` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsAch
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsAch {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsAchStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.fedwire.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsFedwireStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsFedwireStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.fedwire` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsFedwire
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsFedwire {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsFedwireStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.fps.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsFpsStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsFpsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.fps` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsFps
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsFps {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsFpsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.local.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsLocalStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsLocalStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.local` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsLocal
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsLocal {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsLocalStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.rtp.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsRtpStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsRtpStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.rtp` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsRtp
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsRtp {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsRtpStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.sepa.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsSepaStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsSepaStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.sepa` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsSepa
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsSepa {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsSepaStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.swift.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsSwiftStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsSwiftStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts.swift` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccountsSwift
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccountsSwift {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsSwiftStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.bank_accounts` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesBankAccounts
+);
+impl AccountConfigurationRecipientCapabilitiesBankAccounts {
+    #[inline]
+    pub fn ach(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsAch> {
+        crate::typed::object(&self.0, "ach")
+    }
+    #[inline]
+    pub fn fedwire(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsFedwire> {
+        crate::typed::object(&self.0, "fedwire")
+    }
+    #[inline]
+    pub fn fps(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsFps> {
+        crate::typed::object(&self.0, "fps")
+    }
+    #[inline]
+    pub fn local(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsLocal> {
+        crate::typed::object(&self.0, "local")
+    }
+    #[inline]
+    pub fn rtp(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsRtp> {
+        crate::typed::object(&self.0, "rtp")
+    }
+    #[inline]
+    pub fn sepa(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsSepa> {
+        crate::typed::object(&self.0, "sepa")
+    }
+    #[inline]
+    pub fn swift(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccountsSwift> {
+        crate::typed::object(&self.0, "swift")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.cards.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesCardsStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesCardsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.cards` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesCards
+);
+impl AccountConfigurationRecipientCapabilitiesCards {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesCardsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.stripe_balance.payouts.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesStripeBalancePayoutsStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesStripeBalancePayoutsStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.stripe_balance.payouts` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesStripeBalancePayouts
+);
+impl AccountConfigurationRecipientCapabilitiesStripeBalancePayouts {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesStripeBalancePayoutsStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.stripe_balance.stripe_transfers.status_details[]` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesStripeBalanceStripeTransfersStatusDetails
+);
+impl AccountConfigurationRecipientCapabilitiesStripeBalanceStripeTransfersStatusDetails {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn resolution(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resolution")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.stripe_balance.stripe_transfers` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesStripeBalanceStripeTransfers
+);
+impl AccountConfigurationRecipientCapabilitiesStripeBalanceStripeTransfers {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Vec<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesStripeBalanceStripeTransfersStatusDetails> {
+        crate::typed::object_list(&self.0, "status_details")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities.stripe_balance` object of `Account`.
+    AccountConfigurationRecipientCapabilitiesStripeBalance
+);
+impl AccountConfigurationRecipientCapabilitiesStripeBalance {
+    #[inline]
+    pub fn payouts(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesStripeBalancePayouts> {
+        crate::typed::object(&self.0, "payouts")
+    }
+    #[inline]
+    pub fn stripe_transfers(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesStripeBalanceStripeTransfers> {
+        crate::typed::object(&self.0, "stripe_transfers")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient.capabilities` object of `Account`.
+    AccountConfigurationRecipientCapabilities
+);
+impl AccountConfigurationRecipientCapabilities {
+    #[inline]
+    pub fn bank_accounts(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesBankAccounts> {
+        crate::typed::object(&self.0, "bank_accounts")
+    }
+    #[inline]
+    pub fn cards(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesCards> {
+        crate::typed::object(&self.0, "cards")
+    }
+    #[inline]
+    pub fn stripe_balance(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilitiesStripeBalance> {
+        crate::typed::object(&self.0, "stripe_balance")
+    }
+}
+crate::typed_view!(
+    /// The `configuration.recipient` object of `Account`.
+    AccountConfigurationRecipient
+);
+impl AccountConfigurationRecipient {
+    #[inline]
+    pub fn applied(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "applied")
+    }
+    #[inline]
+    pub fn capabilities(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipientCapabilities> {
+        crate::typed::object(&self.0, "capabilities")
+    }
+}
+crate::typed_view!(
+    /// The `configuration` object of `Account`.
+    AccountConfiguration
+);
+impl AccountConfiguration {
+    #[inline]
+    pub fn customer(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationCustomer> {
+        crate::typed::object(&self.0, "customer")
+    }
+    #[inline]
+    pub fn merchant(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationMerchant> {
+        crate::typed::object(&self.0, "merchant")
+    }
+    #[inline]
+    pub fn recipient(&self) -> Option<&crate::generated::resources::v2::core::AccountConfigurationRecipient> {
+        crate::typed::object(&self.0, "recipient")
+    }
+}
+crate::typed_view!(
+    /// The `defaults.profile` object of `Account`.
+    AccountDefaultsProfile
+);
+impl AccountDefaultsProfile {
+    #[inline]
+    pub fn business_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "business_url")
+    }
+    #[inline]
+    pub fn doing_business_as(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "doing_business_as")
+    }
+    #[inline]
+    pub fn product_description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product_description")
+    }
+}
+crate::typed_view!(
+    /// The `defaults.responsibilities` object of `Account`.
+    AccountDefaultsResponsibilities
+);
+impl AccountDefaultsResponsibilities {
+    #[inline]
+    pub fn fees_collector(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fees_collector")
+    }
+    #[inline]
+    pub fn losses_collector(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "losses_collector")
+    }
+    #[inline]
+    pub fn requirements_collector(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "requirements_collector")
+    }
+}
+crate::typed_view!(
+    /// The `defaults` object of `Account`.
+    AccountDefaults
+);
+impl AccountDefaults {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn locales(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "locales")
+    }
+    #[inline]
+    pub fn payout_methods(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "payout_methods")
+    }
+    #[inline]
+    pub fn profile(&self) -> Option<&crate::generated::resources::v2::core::AccountDefaultsProfile> {
+        crate::typed::object(&self.0, "profile")
+    }
+    #[inline]
+    pub fn responsibilities(&self) -> Option<&crate::generated::resources::v2::core::AccountDefaultsResponsibilities> {
+        crate::typed::object(&self.0, "responsibilities")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.alternatives[].options[].entries[].errors[]` object of `Account`.
+    AccountFutureRequirementsAlternativesOptionsEntriesErrors
+);
+impl AccountFutureRequirementsAlternativesOptionsEntriesErrors {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.alternatives[].options[].entries[].reference` object of `Account`.
+    AccountFutureRequirementsAlternativesOptionsEntriesReference
+);
+impl AccountFutureRequirementsAlternativesOptionsEntriesReference {
+    #[inline]
+    pub fn inquiry(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "inquiry")
+    }
+    #[inline]
+    pub fn resource(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resource")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.alternatives[].options[].entries[]` object of `Account`.
+    AccountFutureRequirementsAlternativesOptionsEntries
+);
+impl AccountFutureRequirementsAlternativesOptionsEntries {
+    #[inline]
+    pub fn awaiting_action_from(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "awaiting_action_from")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn errors(&self) -> Vec<&crate::generated::resources::v2::core::AccountFutureRequirementsAlternativesOptionsEntriesErrors> {
+        crate::typed::object_list(&self.0, "errors")
+    }
+    #[inline]
+    pub fn reference(&self) -> Option<&crate::generated::resources::v2::core::AccountFutureRequirementsAlternativesOptionsEntriesReference> {
+        crate::typed::object(&self.0, "reference")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.alternatives[].options[]` object of `Account`.
+    AccountFutureRequirementsAlternativesOptions
+);
+impl AccountFutureRequirementsAlternativesOptions {
+    #[inline]
+    pub fn entries(&self) -> Vec<&crate::generated::resources::v2::core::AccountFutureRequirementsAlternativesOptionsEntries> {
+        crate::typed::object_list(&self.0, "entries")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.alternatives[].original_entries[].reference` object of `Account`.
+    AccountFutureRequirementsAlternativesOriginalEntriesReference
+);
+impl AccountFutureRequirementsAlternativesOriginalEntriesReference {
+    #[inline]
+    pub fn inquiry(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "inquiry")
+    }
+    #[inline]
+    pub fn resource(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resource")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.alternatives[].original_entries[]` object of `Account`.
+    AccountFutureRequirementsAlternativesOriginalEntries
+);
+impl AccountFutureRequirementsAlternativesOriginalEntries {
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn reference(&self) -> Option<&crate::generated::resources::v2::core::AccountFutureRequirementsAlternativesOriginalEntriesReference> {
+        crate::typed::object(&self.0, "reference")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.alternatives[]` object of `Account`.
+    AccountFutureRequirementsAlternatives
+);
+impl AccountFutureRequirementsAlternatives {
+    #[inline]
+    pub fn options(&self) -> Vec<&crate::generated::resources::v2::core::AccountFutureRequirementsAlternativesOptions> {
+        crate::typed::object_list(&self.0, "options")
+    }
+    #[inline]
+    pub fn original_entries(&self) -> Vec<&crate::generated::resources::v2::core::AccountFutureRequirementsAlternativesOriginalEntries> {
+        crate::typed::object_list(&self.0, "original_entries")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.entries[].errors[]` object of `Account`.
+    AccountFutureRequirementsEntriesErrors
+);
+impl AccountFutureRequirementsEntriesErrors {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.entries[].impact.restricts_capabilities[].deadline` object of `Account`.
+    AccountFutureRequirementsEntriesImpactRestrictsCapabilitiesDeadline
+);
+impl AccountFutureRequirementsEntriesImpactRestrictsCapabilitiesDeadline {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.entries[].impact.restricts_capabilities[]` object of `Account`.
+    AccountFutureRequirementsEntriesImpactRestrictsCapabilities
+);
+impl AccountFutureRequirementsEntriesImpactRestrictsCapabilities {
+    #[inline]
+    pub fn capability(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capability")
+    }
+    #[inline]
+    pub fn configuration(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "configuration")
+    }
+    #[inline]
+    pub fn deadline(&self) -> Option<&crate::generated::resources::v2::core::AccountFutureRequirementsEntriesImpactRestrictsCapabilitiesDeadline> {
+        crate::typed::object(&self.0, "deadline")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.entries[].impact` object of `Account`.
+    AccountFutureRequirementsEntriesImpact
+);
+impl AccountFutureRequirementsEntriesImpact {
+    #[inline]
+    pub fn restricts_capabilities(&self) -> Vec<&crate::generated::resources::v2::core::AccountFutureRequirementsEntriesImpactRestrictsCapabilities> {
+        crate::typed::object_list(&self.0, "restricts_capabilities")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.entries[].minimum_deadline` object of `Account`.
+    AccountFutureRequirementsEntriesMinimumDeadline
+);
+impl AccountFutureRequirementsEntriesMinimumDeadline {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.entries[].reference` object of `Account`.
+    AccountFutureRequirementsEntriesReference
+);
+impl AccountFutureRequirementsEntriesReference {
+    #[inline]
+    pub fn inquiry(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "inquiry")
+    }
+    #[inline]
+    pub fn resource(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resource")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.entries[].requested_reasons[]` object of `Account`.
+    AccountFutureRequirementsEntriesRequestedReasons
+);
+impl AccountFutureRequirementsEntriesRequestedReasons {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.entries[]` object of `Account`.
+    AccountFutureRequirementsEntries
+);
+impl AccountFutureRequirementsEntries {
+    #[inline]
+    pub fn awaiting_action_from(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "awaiting_action_from")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn errors(&self) -> Vec<&crate::generated::resources::v2::core::AccountFutureRequirementsEntriesErrors> {
+        crate::typed::object_list(&self.0, "errors")
+    }
+    #[inline]
+    pub fn impact(&self) -> Option<&crate::generated::resources::v2::core::AccountFutureRequirementsEntriesImpact> {
+        crate::typed::object(&self.0, "impact")
+    }
+    #[inline]
+    pub fn minimum_deadline(&self) -> Option<&crate::generated::resources::v2::core::AccountFutureRequirementsEntriesMinimumDeadline> {
+        crate::typed::object(&self.0, "minimum_deadline")
+    }
+    #[inline]
+    pub fn reference(&self) -> Option<&crate::generated::resources::v2::core::AccountFutureRequirementsEntriesReference> {
+        crate::typed::object(&self.0, "reference")
+    }
+    #[inline]
+    pub fn requested_reasons(&self) -> Vec<&crate::generated::resources::v2::core::AccountFutureRequirementsEntriesRequestedReasons> {
+        crate::typed::object_list(&self.0, "requested_reasons")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.summary.minimum_deadline` object of `Account`.
+    AccountFutureRequirementsSummaryMinimumDeadline
+);
+impl AccountFutureRequirementsSummaryMinimumDeadline {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn time(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "time")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements.summary` object of `Account`.
+    AccountFutureRequirementsSummary
+);
+impl AccountFutureRequirementsSummary {
+    #[inline]
+    pub fn minimum_deadline(&self) -> Option<&crate::generated::resources::v2::core::AccountFutureRequirementsSummaryMinimumDeadline> {
+        crate::typed::object(&self.0, "minimum_deadline")
+    }
+}
+crate::typed_view!(
+    /// The `future_requirements` object of `Account`.
+    AccountFutureRequirements
+);
+impl AccountFutureRequirements {
+    #[inline]
+    pub fn alternatives(&self) -> Vec<&crate::generated::resources::v2::core::AccountFutureRequirementsAlternatives> {
+        crate::typed::object_list(&self.0, "alternatives")
+    }
+    #[inline]
+    pub fn entries(&self) -> Vec<&crate::generated::resources::v2::core::AccountFutureRequirementsEntries> {
+        crate::typed::object_list(&self.0, "entries")
+    }
+    #[inline]
+    pub fn minimum_transition_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "minimum_transition_date")
+    }
+    #[inline]
+    pub fn summary(&self) -> Option<&crate::generated::resources::v2::core::AccountFutureRequirementsSummary> {
+        crate::typed::object(&self.0, "summary")
+    }
+}
+crate::typed_view!(
+    /// The `identity.attestations.directorship_declaration` object of `Account`.
+    AccountIdentityAttestationsDirectorshipDeclaration
+);
+impl AccountIdentityAttestationsDirectorshipDeclaration {
+    #[inline]
+    pub fn date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "date")
+    }
+    #[inline]
+    pub fn ip(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip")
+    }
+    #[inline]
+    pub fn user_agent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_agent")
+    }
+}
+crate::typed_view!(
+    /// The `identity.attestations.ownership_declaration` object of `Account`.
+    AccountIdentityAttestationsOwnershipDeclaration
+);
+impl AccountIdentityAttestationsOwnershipDeclaration {
+    #[inline]
+    pub fn date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "date")
+    }
+    #[inline]
+    pub fn ip(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip")
+    }
+    #[inline]
+    pub fn user_agent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_agent")
+    }
+}
+crate::typed_view!(
+    /// The `identity.attestations.persons_provided` object of `Account`.
+    AccountIdentityAttestationsPersonsProvided
+);
+impl AccountIdentityAttestationsPersonsProvided {
+    #[inline]
+    pub fn directors(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "directors")
+    }
+    #[inline]
+    pub fn executives(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "executives")
+    }
+    #[inline]
+    pub fn owners(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "owners")
+    }
+    #[inline]
+    pub fn ownership_exemption_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ownership_exemption_reason")
+    }
+}
+crate::typed_view!(
+    /// The `identity.attestations.representative_declaration` object of `Account`.
+    AccountIdentityAttestationsRepresentativeDeclaration
+);
+impl AccountIdentityAttestationsRepresentativeDeclaration {
+    #[inline]
+    pub fn date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "date")
+    }
+    #[inline]
+    pub fn ip(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip")
+    }
+    #[inline]
+    pub fn user_agent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_agent")
+    }
+}
+crate::typed_view!(
+    /// The `identity.attestations.terms_of_service.account` object of `Account`.
+    AccountIdentityAttestationsTermsOfServiceAccount
+);
+impl AccountIdentityAttestationsTermsOfServiceAccount {
+    #[inline]
+    pub fn date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "date")
+    }
+    #[inline]
+    pub fn ip(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip")
+    }
+    #[inline]
+    pub fn user_agent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_agent")
+    }
+}
+crate::typed_view!(
+    /// The `identity.attestations.terms_of_service` object of `Account`.
+    AccountIdentityAttestationsTermsOfService
+);
+impl AccountIdentityAttestationsTermsOfService {
+    #[inline]
+    pub fn account(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityAttestationsTermsOfServiceAccount> {
+        crate::typed::object(&self.0, "account")
+    }
+}
+crate::typed_view!(
+    /// The `identity.attestations` object of `Account`.
+    AccountIdentityAttestations
+);
+impl AccountIdentityAttestations {
+    #[inline]
+    pub fn directorship_declaration(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityAttestationsDirectorshipDeclaration> {
+        crate::typed::object(&self.0, "directorship_declaration")
+    }
+    #[inline]
+    pub fn ownership_declaration(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityAttestationsOwnershipDeclaration> {
+        crate::typed::object(&self.0, "ownership_declaration")
+    }
+    #[inline]
+    pub fn persons_provided(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityAttestationsPersonsProvided> {
+        crate::typed::object(&self.0, "persons_provided")
+    }
+    #[inline]
+    pub fn representative_declaration(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityAttestationsRepresentativeDeclaration> {
+        crate::typed::object(&self.0, "representative_declaration")
+    }
+    #[inline]
+    pub fn terms_of_service(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityAttestationsTermsOfService> {
+        crate::typed::object(&self.0, "terms_of_service")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.additional_addresses[]` object of `Account`.
+    AccountIdentityBusinessDetailsAdditionalAddresses
+);
+impl AccountIdentityBusinessDetailsAdditionalAddresses {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn purpose(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "purpose")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.address` object of `Account`.
+    AccountIdentityBusinessDetailsAddress
+);
+impl AccountIdentityBusinessDetailsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.annual_revenue` object of `Account`.
+    AccountIdentityBusinessDetailsAnnualRevenue
+);
+impl AccountIdentityBusinessDetailsAnnualRevenue {
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount")
+    }
+    #[inline]
+    pub fn fiscal_year_end(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fiscal_year_end")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.bank_account_ownership_verification` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsBankAccountOwnershipVerification
+);
+impl AccountIdentityBusinessDetailsDocumentsBankAccountOwnershipVerification {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.company_license` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsCompanyLicense
+);
+impl AccountIdentityBusinessDetailsDocumentsCompanyLicense {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.company_memorandum_of_association` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsCompanyMemorandumOfAssociation
+);
+impl AccountIdentityBusinessDetailsDocumentsCompanyMemorandumOfAssociation {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.company_ministerial_decree` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsCompanyMinisterialDecree
+);
+impl AccountIdentityBusinessDetailsDocumentsCompanyMinisterialDecree {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.company_registration_verification` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsCompanyRegistrationVerification
+);
+impl AccountIdentityBusinessDetailsDocumentsCompanyRegistrationVerification {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.company_tax_id_verification` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsCompanyTaxIdVerification
+);
+impl AccountIdentityBusinessDetailsDocumentsCompanyTaxIdVerification {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.primary_verification.front_back` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsPrimaryVerificationFrontBack
+);
+impl AccountIdentityBusinessDetailsDocumentsPrimaryVerificationFrontBack {
+    #[inline]
+    pub fn back(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "back")
+    }
+    #[inline]
+    pub fn front(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "front")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.primary_verification` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsPrimaryVerification
+);
+impl AccountIdentityBusinessDetailsDocumentsPrimaryVerification {
+    #[inline]
+    pub fn front_back(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsPrimaryVerificationFrontBack> {
+        crate::typed::object(&self.0, "front_back")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.proof_of_address` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsProofOfAddress
+);
+impl AccountIdentityBusinessDetailsDocumentsProofOfAddress {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.proof_of_registration.signer` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsProofOfRegistrationSigner
+);
+impl AccountIdentityBusinessDetailsDocumentsProofOfRegistrationSigner {
+    #[inline]
+    pub fn person(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "person")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.proof_of_registration` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsProofOfRegistration
+);
+impl AccountIdentityBusinessDetailsDocumentsProofOfRegistration {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn signer(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsProofOfRegistrationSigner> {
+        crate::typed::object(&self.0, "signer")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.proof_of_ultimate_beneficial_ownership.signer` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsProofOfUltimateBeneficialOwnershipSigner
+);
+impl AccountIdentityBusinessDetailsDocumentsProofOfUltimateBeneficialOwnershipSigner {
+    #[inline]
+    pub fn person(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "person")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents.proof_of_ultimate_beneficial_ownership` object of `Account`.
+    AccountIdentityBusinessDetailsDocumentsProofOfUltimateBeneficialOwnership
+);
+impl AccountIdentityBusinessDetailsDocumentsProofOfUltimateBeneficialOwnership {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn signer(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsProofOfUltimateBeneficialOwnershipSigner> {
+        crate::typed::object(&self.0, "signer")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.documents` object of `Account`.
+    AccountIdentityBusinessDetailsDocuments
+);
+impl AccountIdentityBusinessDetailsDocuments {
+    #[inline]
+    pub fn bank_account_ownership_verification(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsBankAccountOwnershipVerification> {
+        crate::typed::object(&self.0, "bank_account_ownership_verification")
+    }
+    #[inline]
+    pub fn company_license(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsCompanyLicense> {
+        crate::typed::object(&self.0, "company_license")
+    }
+    #[inline]
+    pub fn company_memorandum_of_association(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsCompanyMemorandumOfAssociation> {
+        crate::typed::object(&self.0, "company_memorandum_of_association")
+    }
+    #[inline]
+    pub fn company_ministerial_decree(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsCompanyMinisterialDecree> {
+        crate::typed::object(&self.0, "company_ministerial_decree")
+    }
+    #[inline]
+    pub fn company_registration_verification(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsCompanyRegistrationVerification> {
+        crate::typed::object(&self.0, "company_registration_verification")
+    }
+    #[inline]
+    pub fn company_tax_id_verification(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsCompanyTaxIdVerification> {
+        crate::typed::object(&self.0, "company_tax_id_verification")
+    }
+    #[inline]
+    pub fn primary_verification(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsPrimaryVerification> {
+        crate::typed::object(&self.0, "primary_verification")
+    }
+    #[inline]
+    pub fn proof_of_address(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsProofOfAddress> {
+        crate::typed::object(&self.0, "proof_of_address")
+    }
+    #[inline]
+    pub fn proof_of_registration(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsProofOfRegistration> {
+        crate::typed::object(&self.0, "proof_of_registration")
+    }
+    #[inline]
+    pub fn proof_of_ultimate_beneficial_ownership(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocumentsProofOfUltimateBeneficialOwnership> {
+        crate::typed::object(&self.0, "proof_of_ultimate_beneficial_ownership")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.id_numbers[]` object of `Account`.
+    AccountIdentityBusinessDetailsIdNumbers
+);
+impl AccountIdentityBusinessDetailsIdNumbers {
+    #[inline]
+    pub fn registrar(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "registrar")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.monthly_estimated_revenue` object of `Account`.
+    AccountIdentityBusinessDetailsMonthlyEstimatedRevenue
+);
+impl AccountIdentityBusinessDetailsMonthlyEstimatedRevenue {
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.registration_date` object of `Account`.
+    AccountIdentityBusinessDetailsRegistrationDate
+);
+impl AccountIdentityBusinessDetailsRegistrationDate {
+    #[inline]
+    pub fn day(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "day")
+    }
+    #[inline]
+    pub fn month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "month")
+    }
+    #[inline]
+    pub fn year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "year")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.script_addresses.kana` object of `Account`.
+    AccountIdentityBusinessDetailsScriptAddressesKana
+);
+impl AccountIdentityBusinessDetailsScriptAddressesKana {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.script_addresses.kanji` object of `Account`.
+    AccountIdentityBusinessDetailsScriptAddressesKanji
+);
+impl AccountIdentityBusinessDetailsScriptAddressesKanji {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.script_addresses` object of `Account`.
+    AccountIdentityBusinessDetailsScriptAddresses
+);
+impl AccountIdentityBusinessDetailsScriptAddresses {
+    #[inline]
+    pub fn kana(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsScriptAddressesKana> {
+        crate::typed::object(&self.0, "kana")
+    }
+    #[inline]
+    pub fn kanji(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsScriptAddressesKanji> {
+        crate::typed::object(&self.0, "kanji")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.script_names.kana` object of `Account`.
+    AccountIdentityBusinessDetailsScriptNamesKana
+);
+impl AccountIdentityBusinessDetailsScriptNamesKana {
+    #[inline]
+    pub fn registered_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "registered_name")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.script_names.kanji` object of `Account`.
+    AccountIdentityBusinessDetailsScriptNamesKanji
+);
+impl AccountIdentityBusinessDetailsScriptNamesKanji {
+    #[inline]
+    pub fn registered_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "registered_name")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details.script_names` object of `Account`.
+    AccountIdentityBusinessDetailsScriptNames
+);
+impl AccountIdentityBusinessDetailsScriptNames {
+    #[inline]
+    pub fn kana(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsScriptNamesKana> {
+        crate::typed::object(&self.0, "kana")
+    }
+    #[inline]
+    pub fn kanji(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsScriptNamesKanji> {
+        crate::typed::object(&self.0, "kanji")
+    }
+}
+crate::typed_view!(
+    /// The `identity.business_details` object of `Account`.
+    AccountIdentityBusinessDetails
+);
+impl AccountIdentityBusinessDetails {
+    #[inline]
+    pub fn additional_addresses(&self) -> Vec<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsAdditionalAddresses> {
+        crate::typed::object_list(&self.0, "additional_addresses")
+    }
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn annual_revenue(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsAnnualRevenue> {
+        crate::typed::object(&self.0, "annual_revenue")
+    }
+    #[inline]
+    pub fn documents(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsDocuments> {
+        crate::typed::object(&self.0, "documents")
+    }
+    #[inline]
+    pub fn estimated_worker_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "estimated_worker_count")
+    }
+    #[inline]
+    pub fn id_numbers(&self) -> Vec<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsIdNumbers> {
+        crate::typed::object_list(&self.0, "id_numbers")
+    }
+    #[inline]
+    pub fn monthly_estimated_revenue(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsMonthlyEstimatedRevenue> {
+        crate::typed::object(&self.0, "monthly_estimated_revenue")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+    #[inline]
+    pub fn registered_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "registered_name")
+    }
+    #[inline]
+    pub fn registration_date(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsRegistrationDate> {
+        crate::typed::object(&self.0, "registration_date")
+    }
+    #[inline]
+    pub fn script_addresses(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsScriptAddresses> {
+        crate::typed::object(&self.0, "script_addresses")
+    }
+    #[inline]
+    pub fn script_names(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetailsScriptNames> {
+        crate::typed::object(&self.0, "script_names")
+    }
+    #[inline]
+    pub fn structure(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "structure")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.additional_addresses[]` object of `Account`.
+    AccountIdentityIndividualAdditionalAddresses
+);
+impl AccountIdentityIndividualAdditionalAddresses {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn purpose(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "purpose")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.additional_names[]` object of `Account`.
+    AccountIdentityIndividualAdditionalNames
+);
+impl AccountIdentityIndividualAdditionalNames {
+    #[inline]
+    pub fn full_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "full_name")
+    }
+    #[inline]
+    pub fn given_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "given_name")
+    }
+    #[inline]
+    pub fn purpose(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "purpose")
+    }
+    #[inline]
+    pub fn surname(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "surname")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.additional_terms_of_service.account` object of `Account`.
+    AccountIdentityIndividualAdditionalTermsOfServiceAccount
+);
+impl AccountIdentityIndividualAdditionalTermsOfServiceAccount {
+    #[inline]
+    pub fn date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "date")
+    }
+    #[inline]
+    pub fn ip(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip")
+    }
+    #[inline]
+    pub fn user_agent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_agent")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.additional_terms_of_service` object of `Account`.
+    AccountIdentityIndividualAdditionalTermsOfService
+);
+impl AccountIdentityIndividualAdditionalTermsOfService {
+    #[inline]
+    pub fn account(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualAdditionalTermsOfServiceAccount> {
+        crate::typed::object(&self.0, "account")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.address` object of `Account`.
+    AccountIdentityIndividualAddress
+);
+impl AccountIdentityIndividualAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.date_of_birth` object of `Account`.
+    AccountIdentityIndividualDateOfBirth
+);
+impl AccountIdentityIndividualDateOfBirth {
+    #[inline]
+    pub fn day(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "day")
+    }
+    #[inline]
+    pub fn month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "month")
+    }
+    #[inline]
+    pub fn year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "year")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.documents.company_authorization` object of `Account`.
+    AccountIdentityIndividualDocumentsCompanyAuthorization
+);
+impl AccountIdentityIndividualDocumentsCompanyAuthorization {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.documents.passport` object of `Account`.
+    AccountIdentityIndividualDocumentsPassport
+);
+impl AccountIdentityIndividualDocumentsPassport {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.documents.primary_verification.front_back` object of `Account`.
+    AccountIdentityIndividualDocumentsPrimaryVerificationFrontBack
+);
+impl AccountIdentityIndividualDocumentsPrimaryVerificationFrontBack {
+    #[inline]
+    pub fn back(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "back")
+    }
+    #[inline]
+    pub fn front(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "front")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.documents.primary_verification` object of `Account`.
+    AccountIdentityIndividualDocumentsPrimaryVerification
+);
+impl AccountIdentityIndividualDocumentsPrimaryVerification {
+    #[inline]
+    pub fn front_back(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualDocumentsPrimaryVerificationFrontBack> {
+        crate::typed::object(&self.0, "front_back")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.documents.secondary_verification.front_back` object of `Account`.
+    AccountIdentityIndividualDocumentsSecondaryVerificationFrontBack
+);
+impl AccountIdentityIndividualDocumentsSecondaryVerificationFrontBack {
+    #[inline]
+    pub fn back(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "back")
+    }
+    #[inline]
+    pub fn front(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "front")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.documents.secondary_verification` object of `Account`.
+    AccountIdentityIndividualDocumentsSecondaryVerification
+);
+impl AccountIdentityIndividualDocumentsSecondaryVerification {
+    #[inline]
+    pub fn front_back(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualDocumentsSecondaryVerificationFrontBack> {
+        crate::typed::object(&self.0, "front_back")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.documents.visa` object of `Account`.
+    AccountIdentityIndividualDocumentsVisa
+);
+impl AccountIdentityIndividualDocumentsVisa {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.documents` object of `Account`.
+    AccountIdentityIndividualDocuments
+);
+impl AccountIdentityIndividualDocuments {
+    #[inline]
+    pub fn company_authorization(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualDocumentsCompanyAuthorization> {
+        crate::typed::object(&self.0, "company_authorization")
+    }
+    #[inline]
+    pub fn passport(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualDocumentsPassport> {
+        crate::typed::object(&self.0, "passport")
+    }
+    #[inline]
+    pub fn primary_verification(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualDocumentsPrimaryVerification> {
+        crate::typed::object(&self.0, "primary_verification")
+    }
+    #[inline]
+    pub fn secondary_verification(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualDocumentsSecondaryVerification> {
+        crate::typed::object(&self.0, "secondary_verification")
+    }
+    #[inline]
+    pub fn visa(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualDocumentsVisa> {
+        crate::typed::object(&self.0, "visa")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.id_numbers[]` object of `Account`.
+    AccountIdentityIndividualIdNumbers
+);
+impl AccountIdentityIndividualIdNumbers {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.relationship` object of `Account`.
+    AccountIdentityIndividualRelationship
+);
+impl AccountIdentityIndividualRelationship {
+    #[inline]
+    pub fn authorizer(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "authorizer")
+    }
+    #[inline]
+    pub fn director(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "director")
+    }
+    #[inline]
+    pub fn executive(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "executive")
+    }
+    #[inline]
+    pub fn legal_guardian(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "legal_guardian")
+    }
+    #[inline]
+    pub fn owner(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "owner")
+    }
+    #[inline]
+    pub fn percent_ownership(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "percent_ownership")
+    }
+    #[inline]
+    pub fn representative(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "representative")
+    }
+    #[inline]
+    pub fn title(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "title")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.script_addresses.kana` object of `Account`.
+    AccountIdentityIndividualScriptAddressesKana
+);
+impl AccountIdentityIndividualScriptAddressesKana {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.script_addresses.kanji` object of `Account`.
+    AccountIdentityIndividualScriptAddressesKanji
+);
+impl AccountIdentityIndividualScriptAddressesKanji {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.script_addresses` object of `Account`.
+    AccountIdentityIndividualScriptAddresses
+);
+impl AccountIdentityIndividualScriptAddresses {
+    #[inline]
+    pub fn kana(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualScriptAddressesKana> {
+        crate::typed::object(&self.0, "kana")
+    }
+    #[inline]
+    pub fn kanji(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualScriptAddressesKanji> {
+        crate::typed::object(&self.0, "kanji")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.script_names.kana` object of `Account`.
+    AccountIdentityIndividualScriptNamesKana
+);
+impl AccountIdentityIndividualScriptNamesKana {
+    #[inline]
+    pub fn given_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "given_name")
+    }
+    #[inline]
+    pub fn surname(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "surname")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.script_names.kanji` object of `Account`.
+    AccountIdentityIndividualScriptNamesKanji
+);
+impl AccountIdentityIndividualScriptNamesKanji {
+    #[inline]
+    pub fn given_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "given_name")
+    }
+    #[inline]
+    pub fn surname(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "surname")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual.script_names` object of `Account`.
+    AccountIdentityIndividualScriptNames
+);
+impl AccountIdentityIndividualScriptNames {
+    #[inline]
+    pub fn kana(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualScriptNamesKana> {
+        crate::typed::object(&self.0, "kana")
+    }
+    #[inline]
+    pub fn kanji(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualScriptNamesKanji> {
+        crate::typed::object(&self.0, "kanji")
+    }
+}
+crate::typed_view!(
+    /// The `identity.individual` object of `Account`.
+    AccountIdentityIndividual
+);
+impl AccountIdentityIndividual {
+    #[inline]
+    pub fn account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account")
+    }
+    #[inline]
+    pub fn additional_addresses(&self) -> Vec<&crate::generated::resources::v2::core::AccountIdentityIndividualAdditionalAddresses> {
+        crate::typed::object_list(&self.0, "additional_addresses")
+    }
+    #[inline]
+    pub fn additional_names(&self) -> Vec<&crate::generated::resources::v2::core::AccountIdentityIndividualAdditionalNames> {
+        crate::typed::object_list(&self.0, "additional_names")
+    }
+    #[inline]
+    pub fn additional_terms_of_service(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualAdditionalTermsOfService> {
+        crate::typed::object(&self.0, "additional_terms_of_service")
+    }
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    #[inline]
+    pub fn date_of_birth(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualDateOfBirth> {
+        crate::typed::object(&self.0, "date_of_birth")
+    }
+    #[inline]
+    pub fn documents(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualDocuments> {
+        crate::typed::object(&self.0, "documents")
+    }
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn given_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "given_name")
+    }
+    #[inline]
+    pub fn id_numbers(&self) -> Vec<&crate::generated::resources::v2::core::AccountIdentityIndividualIdNumbers> {
+        crate::typed::object_list(&self.0, "id_numbers")
+    }
+    #[inline]
+    pub fn legal_gender(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "legal_gender")
+    }
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    #[inline]
+    pub fn nationalities(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "nationalities")
+    }
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+    #[inline]
+    pub fn political_exposure(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "political_exposure")
+    }
+    #[inline]
+    pub fn relationship(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualRelationship> {
+        crate::typed::object(&self.0, "relationship")
+    }
+    #[inline]
+    pub fn script_addresses(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualScriptAddresses> {
+        crate::typed::object(&self.0, "script_addresses")
+    }
+    #[inline]
+    pub fn script_names(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividualScriptNames> {
+        crate::typed::object(&self.0, "script_names")
+    }
+    #[inline]
+    pub fn surname(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "surname")
+    }
+    #[inline]
+    pub fn updated(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "updated")
+    }
+}
+crate::typed_view!(
+    /// The `identity` object of `Account`.
+    AccountIdentity
+);
+impl AccountIdentity {
+    #[inline]
+    pub fn attestations(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityAttestations> {
+        crate::typed::object(&self.0, "attestations")
+    }
+    #[inline]
+    pub fn business_details(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityBusinessDetails> {
+        crate::typed::object(&self.0, "business_details")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn entity_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "entity_type")
+    }
+    #[inline]
+    pub fn individual(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentityIndividual> {
+        crate::typed::object(&self.0, "individual")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.alternatives[].options[].entries[].errors[]` object of `Account`.
+    AccountRequirementsAlternativesOptionsEntriesErrors
+);
+impl AccountRequirementsAlternativesOptionsEntriesErrors {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.alternatives[].options[].entries[].reference` object of `Account`.
+    AccountRequirementsAlternativesOptionsEntriesReference
+);
+impl AccountRequirementsAlternativesOptionsEntriesReference {
+    #[inline]
+    pub fn inquiry(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "inquiry")
+    }
+    #[inline]
+    pub fn resource(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resource")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.alternatives[].options[].entries[]` object of `Account`.
+    AccountRequirementsAlternativesOptionsEntries
+);
+impl AccountRequirementsAlternativesOptionsEntries {
+    #[inline]
+    pub fn awaiting_action_from(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "awaiting_action_from")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn errors(&self) -> Vec<&crate::generated::resources::v2::core::AccountRequirementsAlternativesOptionsEntriesErrors> {
+        crate::typed::object_list(&self.0, "errors")
+    }
+    #[inline]
+    pub fn reference(&self) -> Option<&crate::generated::resources::v2::core::AccountRequirementsAlternativesOptionsEntriesReference> {
+        crate::typed::object(&self.0, "reference")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.alternatives[].options[]` object of `Account`.
+    AccountRequirementsAlternativesOptions
+);
+impl AccountRequirementsAlternativesOptions {
+    #[inline]
+    pub fn entries(&self) -> Vec<&crate::generated::resources::v2::core::AccountRequirementsAlternativesOptionsEntries> {
+        crate::typed::object_list(&self.0, "entries")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.alternatives[].original_entries[].reference` object of `Account`.
+    AccountRequirementsAlternativesOriginalEntriesReference
+);
+impl AccountRequirementsAlternativesOriginalEntriesReference {
+    #[inline]
+    pub fn inquiry(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "inquiry")
+    }
+    #[inline]
+    pub fn resource(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resource")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.alternatives[].original_entries[]` object of `Account`.
+    AccountRequirementsAlternativesOriginalEntries
+);
+impl AccountRequirementsAlternativesOriginalEntries {
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn reference(&self) -> Option<&crate::generated::resources::v2::core::AccountRequirementsAlternativesOriginalEntriesReference> {
+        crate::typed::object(&self.0, "reference")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.alternatives[]` object of `Account`.
+    AccountRequirementsAlternatives
+);
+impl AccountRequirementsAlternatives {
+    #[inline]
+    pub fn options(&self) -> Vec<&crate::generated::resources::v2::core::AccountRequirementsAlternativesOptions> {
+        crate::typed::object_list(&self.0, "options")
+    }
+    #[inline]
+    pub fn original_entries(&self) -> Vec<&crate::generated::resources::v2::core::AccountRequirementsAlternativesOriginalEntries> {
+        crate::typed::object_list(&self.0, "original_entries")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.entries[].errors[]` object of `Account`.
+    AccountRequirementsEntriesErrors
+);
+impl AccountRequirementsEntriesErrors {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.entries[].impact.restricts_capabilities[].deadline` object of `Account`.
+    AccountRequirementsEntriesImpactRestrictsCapabilitiesDeadline
+);
+impl AccountRequirementsEntriesImpactRestrictsCapabilitiesDeadline {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.entries[].impact.restricts_capabilities[]` object of `Account`.
+    AccountRequirementsEntriesImpactRestrictsCapabilities
+);
+impl AccountRequirementsEntriesImpactRestrictsCapabilities {
+    #[inline]
+    pub fn capability(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capability")
+    }
+    #[inline]
+    pub fn configuration(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "configuration")
+    }
+    #[inline]
+    pub fn deadline(&self) -> Option<&crate::generated::resources::v2::core::AccountRequirementsEntriesImpactRestrictsCapabilitiesDeadline> {
+        crate::typed::object(&self.0, "deadline")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.entries[].impact` object of `Account`.
+    AccountRequirementsEntriesImpact
+);
+impl AccountRequirementsEntriesImpact {
+    #[inline]
+    pub fn restricts_capabilities(&self) -> Vec<&crate::generated::resources::v2::core::AccountRequirementsEntriesImpactRestrictsCapabilities> {
+        crate::typed::object_list(&self.0, "restricts_capabilities")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.entries[].minimum_deadline` object of `Account`.
+    AccountRequirementsEntriesMinimumDeadline
+);
+impl AccountRequirementsEntriesMinimumDeadline {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.entries[].reference` object of `Account`.
+    AccountRequirementsEntriesReference
+);
+impl AccountRequirementsEntriesReference {
+    #[inline]
+    pub fn inquiry(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "inquiry")
+    }
+    #[inline]
+    pub fn resource(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "resource")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.entries[].requested_reasons[]` object of `Account`.
+    AccountRequirementsEntriesRequestedReasons
+);
+impl AccountRequirementsEntriesRequestedReasons {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.entries[]` object of `Account`.
+    AccountRequirementsEntries
+);
+impl AccountRequirementsEntries {
+    #[inline]
+    pub fn awaiting_action_from(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "awaiting_action_from")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn errors(&self) -> Vec<&crate::generated::resources::v2::core::AccountRequirementsEntriesErrors> {
+        crate::typed::object_list(&self.0, "errors")
+    }
+    #[inline]
+    pub fn impact(&self) -> Option<&crate::generated::resources::v2::core::AccountRequirementsEntriesImpact> {
+        crate::typed::object(&self.0, "impact")
+    }
+    #[inline]
+    pub fn minimum_deadline(&self) -> Option<&crate::generated::resources::v2::core::AccountRequirementsEntriesMinimumDeadline> {
+        crate::typed::object(&self.0, "minimum_deadline")
+    }
+    #[inline]
+    pub fn reference(&self) -> Option<&crate::generated::resources::v2::core::AccountRequirementsEntriesReference> {
+        crate::typed::object(&self.0, "reference")
+    }
+    #[inline]
+    pub fn requested_reasons(&self) -> Vec<&crate::generated::resources::v2::core::AccountRequirementsEntriesRequestedReasons> {
+        crate::typed::object_list(&self.0, "requested_reasons")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.summary.minimum_deadline` object of `Account`.
+    AccountRequirementsSummaryMinimumDeadline
+);
+impl AccountRequirementsSummaryMinimumDeadline {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn time(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "time")
+    }
+}
+crate::typed_view!(
+    /// The `requirements.summary` object of `Account`.
+    AccountRequirementsSummary
+);
+impl AccountRequirementsSummary {
+    #[inline]
+    pub fn minimum_deadline(&self) -> Option<&crate::generated::resources::v2::core::AccountRequirementsSummaryMinimumDeadline> {
+        crate::typed::object(&self.0, "minimum_deadline")
+    }
+}
+crate::typed_view!(
+    /// The `requirements` object of `Account`.
+    AccountRequirements
+);
+impl AccountRequirements {
+    #[inline]
+    pub fn alternatives(&self) -> Vec<&crate::generated::resources::v2::core::AccountRequirementsAlternatives> {
+        crate::typed::object_list(&self.0, "alternatives")
+    }
+    #[inline]
+    pub fn entries(&self) -> Vec<&crate::generated::resources::v2::core::AccountRequirementsEntries> {
+        crate::typed::object_list(&self.0, "entries")
+    }
+    #[inline]
+    pub fn summary(&self) -> Option<&crate::generated::resources::v2::core::AccountRequirementsSummary> {
+        crate::typed::object(&self.0, "summary")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Account {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The configurations that have been applied to this account.
+    #[inline]
+    pub fn applied_configurations(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "applied_configurations")
+    }
+    /// Indicates whether the account has been closed.
+    #[inline]
+    pub fn closed(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "closed")
+    }
+    /// An Account represents a company, individual, or other entity that a user interacts with. Accounts store identity information and one or more configurations that enable product-specific capabilities. You can assign configurations at creation or add them later.
+    #[inline]
+    pub fn configuration(&self) -> Option<&crate::generated::resources::v2::core::AccountConfiguration> {
+        crate::typed::object(&self.0, "configuration")
+    }
+    /// The primary contact email address for the Account.
+    #[inline]
+    pub fn contact_email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "contact_email")
+    }
+    /// The default contact phone for the Account.
+    #[inline]
+    pub fn contact_phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "contact_phone")
+    }
+    /// Time at which the object was created. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Specifies the account's Stripe-hosted Dashboard access. Available values depend on the configurations enabled for the account. Learn more about [configuring Dashboard access](https://docs.stripe.com/connect/accounts-v2/connected-account-configuration#set-dashboard-access).
+    #[inline]
+    pub fn dashboard(&self) -> Option<crate::generated::resources::v2::core::AccountDashboard> {
+        crate::typed::enumeration(&self.0, "dashboard")
+    }
+    /// Default values for settings shared across Account configurations.
+    #[inline]
+    pub fn defaults(&self) -> Option<&crate::generated::resources::v2::core::AccountDefaults> {
+        crate::typed::object(&self.0, "defaults")
+    }
+    /// A descriptive name for the Account. This name will be surfaced in the Stripe Dashboard and on any invoices sent to the Account.
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    /// Information about the future requirements for the Account that will eventually come into effect, including what information needs to be collected, and by when.
+    #[inline]
+    pub fn future_requirements(&self) -> Option<&crate::generated::resources::v2::core::AccountFutureRequirements> {
+        crate::typed::object(&self.0, "future_requirements")
+    }
+    /// Information about the company, individual, and business represented by the Account.
+    #[inline]
+    pub fn identity(&self) -> Option<&crate::generated::resources::v2::core::AccountIdentity> {
+        crate::typed::object(&self.0, "identity")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Information about the active requirements for the Account, including what information needs to be collected, and by when.
+    #[inline]
+    pub fn requirements(&self) -> Option<&crate::generated::resources::v2::core::AccountRequirements> {
+        crate::typed::object(&self.0, "requirements")
+    }
+}
 
 /// Class of `Stripe\V2\Core\AccountLink`.
 pub static ACCOUNT_LINK: ClassMeta = ClassMeta { name: "stripe::v2::core::AccountLink", object_name: Some("v2.core.account_link"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -41,6 +4657,140 @@ crate::stripe_class!(
 impl AccountLink {
     pub const OBJECT_NAME: &'static str = "v2.core.account_link";
     crate::api_resource_methods!();
+}
+crate::typed_view!(
+    /// The `use_case.account_dashboard` object of `AccountLink`.
+    AccountLinkUseCaseAccountDashboard
+);
+impl AccountLinkUseCaseAccountDashboard {
+    #[inline]
+    pub fn refresh_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "refresh_url")
+    }
+}
+crate::typed_view!(
+    /// The `use_case.account_onboarding.collection_options` object of `AccountLink`.
+    AccountLinkUseCaseAccountOnboardingCollectionOptions
+);
+impl AccountLinkUseCaseAccountOnboardingCollectionOptions {
+    #[inline]
+    pub fn fields(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fields")
+    }
+    #[inline]
+    pub fn future_requirements(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "future_requirements")
+    }
+}
+crate::typed_view!(
+    /// The `use_case.account_onboarding` object of `AccountLink`.
+    AccountLinkUseCaseAccountOnboarding
+);
+impl AccountLinkUseCaseAccountOnboarding {
+    #[inline]
+    pub fn collection_options(&self) -> Option<&crate::generated::resources::v2::core::AccountLinkUseCaseAccountOnboardingCollectionOptions> {
+        crate::typed::object(&self.0, "collection_options")
+    }
+    #[inline]
+    pub fn refresh_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "refresh_url")
+    }
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
+    }
+}
+crate::typed_view!(
+    /// The `use_case.account_update.collection_options` object of `AccountLink`.
+    AccountLinkUseCaseAccountUpdateCollectionOptions
+);
+impl AccountLinkUseCaseAccountUpdateCollectionOptions {
+    #[inline]
+    pub fn fields(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fields")
+    }
+    #[inline]
+    pub fn future_requirements(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "future_requirements")
+    }
+}
+crate::typed_view!(
+    /// The `use_case.account_update` object of `AccountLink`.
+    AccountLinkUseCaseAccountUpdate
+);
+impl AccountLinkUseCaseAccountUpdate {
+    #[inline]
+    pub fn collection_options(&self) -> Option<&crate::generated::resources::v2::core::AccountLinkUseCaseAccountUpdateCollectionOptions> {
+        crate::typed::object(&self.0, "collection_options")
+    }
+    #[inline]
+    pub fn refresh_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "refresh_url")
+    }
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
+    }
+}
+crate::typed_view!(
+    /// The `use_case` object of `AccountLink`.
+    AccountLinkUseCase
+);
+impl AccountLinkUseCase {
+    #[inline]
+    pub fn account_dashboard(&self) -> Option<&crate::generated::resources::v2::core::AccountLinkUseCaseAccountDashboard> {
+        crate::typed::object(&self.0, "account_dashboard")
+    }
+    #[inline]
+    pub fn account_onboarding(&self) -> Option<&crate::generated::resources::v2::core::AccountLinkUseCaseAccountOnboarding> {
+        crate::typed::object(&self.0, "account_onboarding")
+    }
+    #[inline]
+    pub fn account_update(&self) -> Option<&crate::generated::resources::v2::core::AccountLinkUseCaseAccountUpdate> {
+        crate::typed::object(&self.0, "account_update")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl AccountLink {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The ID of the connected account this Account Link applies to.
+    #[inline]
+    pub fn account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account")
+    }
+    /// The timestamp at which this Account Link was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// The timestamp at which this Account Link will expire.
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The URL at which the account can access the Stripe-hosted flow.
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+    /// Describes the Stripe-hosted flow for this Account Link, including its type and flow-specific configuration.
+    #[inline]
+    pub fn use_case(&self) -> Option<&crate::generated::resources::v2::core::AccountLinkUseCase> {
+        crate::typed::object(&self.0, "use_case")
+    }
 }
 
 fn account_person_field_encodings() -> Value {
@@ -61,6 +4811,574 @@ impl AccountPerson {
     pub const POLITICAL_EXPOSURE_NONE: &'static str = "none";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `legal_gender` field of `AccountPerson` (the `AccountPerson::LEGAL_GENDER_*` constants).
+    AccountPersonLegalGender {
+        Female = "female",
+        Male = "male",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `political_exposure` field of `AccountPerson` (the `AccountPerson::POLITICAL_EXPOSURE_*` constants).
+    AccountPersonPoliticalExposure {
+        Existing = "existing",
+        None = "none",
+    }
+);
+crate::typed_view!(
+    /// The `additional_addresses[]` object of `AccountPerson`.
+    AccountPersonAdditionalAddresses
+);
+impl AccountPersonAdditionalAddresses {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn purpose(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "purpose")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `additional_names[]` object of `AccountPerson`.
+    AccountPersonAdditionalNames
+);
+impl AccountPersonAdditionalNames {
+    #[inline]
+    pub fn full_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "full_name")
+    }
+    #[inline]
+    pub fn given_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "given_name")
+    }
+    #[inline]
+    pub fn purpose(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "purpose")
+    }
+    #[inline]
+    pub fn surname(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "surname")
+    }
+}
+crate::typed_view!(
+    /// The `additional_terms_of_service.account` object of `AccountPerson`.
+    AccountPersonAdditionalTermsOfServiceAccount
+);
+impl AccountPersonAdditionalTermsOfServiceAccount {
+    #[inline]
+    pub fn date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "date")
+    }
+    #[inline]
+    pub fn ip(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip")
+    }
+    #[inline]
+    pub fn user_agent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_agent")
+    }
+}
+crate::typed_view!(
+    /// The `additional_terms_of_service` object of `AccountPerson`.
+    AccountPersonAdditionalTermsOfService
+);
+impl AccountPersonAdditionalTermsOfService {
+    #[inline]
+    pub fn account(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonAdditionalTermsOfServiceAccount> {
+        crate::typed::object(&self.0, "account")
+    }
+}
+crate::typed_view!(
+    /// The `address` object of `AccountPerson`.
+    AccountPersonAddress
+);
+impl AccountPersonAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `date_of_birth` object of `AccountPerson`.
+    AccountPersonDateOfBirth
+);
+impl AccountPersonDateOfBirth {
+    #[inline]
+    pub fn day(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "day")
+    }
+    #[inline]
+    pub fn month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "month")
+    }
+    #[inline]
+    pub fn year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "year")
+    }
+}
+crate::typed_view!(
+    /// The `documents.company_authorization` object of `AccountPerson`.
+    AccountPersonDocumentsCompanyAuthorization
+);
+impl AccountPersonDocumentsCompanyAuthorization {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `documents.passport` object of `AccountPerson`.
+    AccountPersonDocumentsPassport
+);
+impl AccountPersonDocumentsPassport {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `documents.primary_verification.front_back` object of `AccountPerson`.
+    AccountPersonDocumentsPrimaryVerificationFrontBack
+);
+impl AccountPersonDocumentsPrimaryVerificationFrontBack {
+    #[inline]
+    pub fn back(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "back")
+    }
+    #[inline]
+    pub fn front(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "front")
+    }
+}
+crate::typed_view!(
+    /// The `documents.primary_verification` object of `AccountPerson`.
+    AccountPersonDocumentsPrimaryVerification
+);
+impl AccountPersonDocumentsPrimaryVerification {
+    #[inline]
+    pub fn front_back(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonDocumentsPrimaryVerificationFrontBack> {
+        crate::typed::object(&self.0, "front_back")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `documents.secondary_verification.front_back` object of `AccountPerson`.
+    AccountPersonDocumentsSecondaryVerificationFrontBack
+);
+impl AccountPersonDocumentsSecondaryVerificationFrontBack {
+    #[inline]
+    pub fn back(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "back")
+    }
+    #[inline]
+    pub fn front(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "front")
+    }
+}
+crate::typed_view!(
+    /// The `documents.secondary_verification` object of `AccountPerson`.
+    AccountPersonDocumentsSecondaryVerification
+);
+impl AccountPersonDocumentsSecondaryVerification {
+    #[inline]
+    pub fn front_back(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonDocumentsSecondaryVerificationFrontBack> {
+        crate::typed::object(&self.0, "front_back")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `documents.visa` object of `AccountPerson`.
+    AccountPersonDocumentsVisa
+);
+impl AccountPersonDocumentsVisa {
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `documents` object of `AccountPerson`.
+    AccountPersonDocuments
+);
+impl AccountPersonDocuments {
+    #[inline]
+    pub fn company_authorization(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonDocumentsCompanyAuthorization> {
+        crate::typed::object(&self.0, "company_authorization")
+    }
+    #[inline]
+    pub fn passport(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonDocumentsPassport> {
+        crate::typed::object(&self.0, "passport")
+    }
+    #[inline]
+    pub fn primary_verification(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonDocumentsPrimaryVerification> {
+        crate::typed::object(&self.0, "primary_verification")
+    }
+    #[inline]
+    pub fn secondary_verification(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonDocumentsSecondaryVerification> {
+        crate::typed::object(&self.0, "secondary_verification")
+    }
+    #[inline]
+    pub fn visa(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonDocumentsVisa> {
+        crate::typed::object(&self.0, "visa")
+    }
+}
+crate::typed_view!(
+    /// The `id_numbers[]` object of `AccountPerson`.
+    AccountPersonIdNumbers
+);
+impl AccountPersonIdNumbers {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `relationship` object of `AccountPerson`.
+    AccountPersonRelationship
+);
+impl AccountPersonRelationship {
+    #[inline]
+    pub fn authorizer(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "authorizer")
+    }
+    #[inline]
+    pub fn director(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "director")
+    }
+    #[inline]
+    pub fn executive(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "executive")
+    }
+    #[inline]
+    pub fn legal_guardian(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "legal_guardian")
+    }
+    #[inline]
+    pub fn owner(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "owner")
+    }
+    #[inline]
+    pub fn percent_ownership(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "percent_ownership")
+    }
+    #[inline]
+    pub fn representative(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "representative")
+    }
+    #[inline]
+    pub fn title(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "title")
+    }
+}
+crate::typed_view!(
+    /// The `script_addresses.kana` object of `AccountPerson`.
+    AccountPersonScriptAddressesKana
+);
+impl AccountPersonScriptAddressesKana {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `script_addresses.kanji` object of `AccountPerson`.
+    AccountPersonScriptAddressesKanji
+);
+impl AccountPersonScriptAddressesKanji {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `script_addresses` object of `AccountPerson`.
+    AccountPersonScriptAddresses
+);
+impl AccountPersonScriptAddresses {
+    #[inline]
+    pub fn kana(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonScriptAddressesKana> {
+        crate::typed::object(&self.0, "kana")
+    }
+    #[inline]
+    pub fn kanji(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonScriptAddressesKanji> {
+        crate::typed::object(&self.0, "kanji")
+    }
+}
+crate::typed_view!(
+    /// The `script_names.kana` object of `AccountPerson`.
+    AccountPersonScriptNamesKana
+);
+impl AccountPersonScriptNamesKana {
+    #[inline]
+    pub fn given_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "given_name")
+    }
+    #[inline]
+    pub fn surname(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "surname")
+    }
+}
+crate::typed_view!(
+    /// The `script_names.kanji` object of `AccountPerson`.
+    AccountPersonScriptNamesKanji
+);
+impl AccountPersonScriptNamesKanji {
+    #[inline]
+    pub fn given_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "given_name")
+    }
+    #[inline]
+    pub fn surname(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "surname")
+    }
+}
+crate::typed_view!(
+    /// The `script_names` object of `AccountPerson`.
+    AccountPersonScriptNames
+);
+impl AccountPersonScriptNames {
+    #[inline]
+    pub fn kana(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonScriptNamesKana> {
+        crate::typed::object(&self.0, "kana")
+    }
+    #[inline]
+    pub fn kanji(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonScriptNamesKanji> {
+        crate::typed::object(&self.0, "kanji")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl AccountPerson {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The account ID which the individual belongs to.
+    #[inline]
+    pub fn account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account")
+    }
+    /// Additional addresses associated with the person.
+    #[inline]
+    pub fn additional_addresses(&self) -> Vec<&crate::generated::resources::v2::core::AccountPersonAdditionalAddresses> {
+        crate::typed::object_list(&self.0, "additional_addresses")
+    }
+    /// Additional names (e.g. aliases) associated with the person.
+    #[inline]
+    pub fn additional_names(&self) -> Vec<&crate::generated::resources::v2::core::AccountPersonAdditionalNames> {
+        crate::typed::object_list(&self.0, "additional_names")
+    }
+    /// Attestations of accepted terms of service agreements.
+    #[inline]
+    pub fn additional_terms_of_service(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonAdditionalTermsOfService> {
+        crate::typed::object(&self.0, "additional_terms_of_service")
+    }
+    /// The person's residential address.
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    /// Time at which the object was created. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// The person's date of birth.
+    #[inline]
+    pub fn date_of_birth(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonDateOfBirth> {
+        crate::typed::object(&self.0, "date_of_birth")
+    }
+    /// Documents that may be submitted to satisfy various informational requests.
+    #[inline]
+    pub fn documents(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonDocuments> {
+        crate::typed::object(&self.0, "documents")
+    }
+    /// The person's email address.
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    /// The person's first name.
+    #[inline]
+    pub fn given_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "given_name")
+    }
+    /// The identification numbers (e.g., SSN) associated with the person.
+    #[inline]
+    pub fn id_numbers(&self) -> Vec<&crate::generated::resources::v2::core::AccountPersonIdNumbers> {
+        crate::typed::object_list(&self.0, "id_numbers")
+    }
+    /// The person's gender (International regulations require either "male" or "female").
+    #[inline]
+    pub fn legal_gender(&self) -> Option<crate::generated::resources::v2::core::AccountPersonLegalGender> {
+        crate::typed::enumeration(&self.0, "legal_gender")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The countries where the person is a national. Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+    #[inline]
+    pub fn nationalities(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "nationalities")
+    }
+    /// The person's phone number.
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+    /// The person's political exposure.
+    #[inline]
+    pub fn political_exposure(&self) -> Option<crate::generated::resources::v2::core::AccountPersonPoliticalExposure> {
+        crate::typed::enumeration(&self.0, "political_exposure")
+    }
+    /// The relationship that this person has with the Account's business or legal entity.
+    #[inline]
+    pub fn relationship(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonRelationship> {
+        crate::typed::object(&self.0, "relationship")
+    }
+    /// The script addresses (e.g., non-Latin characters) associated with the person.
+    #[inline]
+    pub fn script_addresses(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonScriptAddresses> {
+        crate::typed::object(&self.0, "script_addresses")
+    }
+    /// The script names (e.g. non-Latin characters) associated with the person.
+    #[inline]
+    pub fn script_names(&self) -> Option<&crate::generated::resources::v2::core::AccountPersonScriptNames> {
+        crate::typed::object(&self.0, "script_names")
+    }
+    /// The person's last name.
+    #[inline]
+    pub fn surname(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "surname")
+    }
+    /// Time at which the object was last updated. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn updated(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "updated")
+    }
+}
 
 /// Class of `Stripe\V2\Core\AccountPersonToken`.
 pub static ACCOUNT_PERSON_TOKEN: ClassMeta = ClassMeta { name: "stripe::v2::core::AccountPersonToken", object_name: Some("v2.core.account_person_token"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -75,6 +5393,34 @@ impl AccountPersonToken {
     pub const OBJECT_NAME: &'static str = "v2.core.account_person_token";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl AccountPersonToken {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the token was created. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Time at which the token will expire.
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    /// Has the value `true` if the token exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Determines if the token has already been used (tokens can only be used once).
+    #[inline]
+    pub fn used(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "used")
+    }
+}
 
 /// Class of `Stripe\V2\Core\AccountToken`.
 pub static ACCOUNT_TOKEN: ClassMeta = ClassMeta { name: "stripe::v2::core::AccountToken", object_name: Some("v2.core.account_token"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -88,6 +5434,34 @@ crate::stripe_class!(
 impl AccountToken {
     pub const OBJECT_NAME: &'static str = "v2.core.account_token";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl AccountToken {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the token was created. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Time at which the token will expire.
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    /// Has the value `true` if the token exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Determines if the token has already been used (tokens can only be used once).
+    #[inline]
+    pub fn used(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "used")
+    }
 }
 
 /// Class of `Stripe\V2\Core\ClaimableSandbox`.
@@ -110,6 +5484,274 @@ impl ClaimableSandbox {
     pub const STATUS_UNCLAIMED: &'static str = "unclaimed";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `channel` field of `ClaimableSandbox` (the `ClaimableSandbox::CHANNEL_*` constants).
+    ClaimableSandboxChannel {
+        Public = "public",
+        Testing = "testing",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `ClaimableSandbox` (the `ClaimableSandbox::STATUS_*` constants).
+    ClaimableSandboxStatus {
+        Claimed = "claimed",
+        Expired = "expired",
+        Live = "live",
+        Unclaimed = "unclaimed",
+    }
+);
+crate::typed_view!(
+    /// The `onboarding_link_details` object of `ClaimableSandbox`.
+    ClaimableSandboxOnboardingLinkDetails
+);
+impl ClaimableSandboxOnboardingLinkDetails {
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    #[inline]
+    pub fn refresh_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "refresh_url")
+    }
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+crate::typed_view!(
+    /// The `owner_details` object of `ClaimableSandbox`.
+    ClaimableSandboxOwnerDetails
+);
+impl ClaimableSandboxOwnerDetails {
+    #[inline]
+    pub fn account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account")
+    }
+    #[inline]
+    pub fn app_install_status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "app_install_status")
+    }
+}
+crate::typed_view!(
+    /// The `prefill` object of `ClaimableSandbox`.
+    ClaimableSandboxPrefill
+);
+impl ClaimableSandboxPrefill {
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+}
+crate::typed_view!(
+    /// The `sandbox_details.api_keys.mcp.secret_key` object of `ClaimableSandbox`.
+    ClaimableSandboxSandboxDetailsApiKeysMcpSecretKey
+);
+impl ClaimableSandboxSandboxDetailsApiKeysMcpSecretKey {
+    #[inline]
+    pub fn token(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "token")
+    }
+}
+crate::typed_view!(
+    /// The `sandbox_details.api_keys.mcp` object of `ClaimableSandbox`.
+    ClaimableSandboxSandboxDetailsApiKeysMcp
+);
+impl ClaimableSandboxSandboxDetailsApiKeysMcp {
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    #[inline]
+    pub fn secret_key(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxSandboxDetailsApiKeysMcpSecretKey> {
+        crate::typed::object(&self.0, "secret_key")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `sandbox_details.api_keys.publishable.publishable_key` object of `ClaimableSandbox`.
+    ClaimableSandboxSandboxDetailsApiKeysPublishablePublishableKey
+);
+impl ClaimableSandboxSandboxDetailsApiKeysPublishablePublishableKey {
+    #[inline]
+    pub fn token(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "token")
+    }
+}
+crate::typed_view!(
+    /// The `sandbox_details.api_keys.publishable` object of `ClaimableSandbox`.
+    ClaimableSandboxSandboxDetailsApiKeysPublishable
+);
+impl ClaimableSandboxSandboxDetailsApiKeysPublishable {
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    #[inline]
+    pub fn publishable_key(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxSandboxDetailsApiKeysPublishablePublishableKey> {
+        crate::typed::object(&self.0, "publishable_key")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `sandbox_details.api_keys.secret.secret_key` object of `ClaimableSandbox`.
+    ClaimableSandboxSandboxDetailsApiKeysSecretSecretKey
+);
+impl ClaimableSandboxSandboxDetailsApiKeysSecretSecretKey {
+    #[inline]
+    pub fn token(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "token")
+    }
+}
+crate::typed_view!(
+    /// The `sandbox_details.api_keys.secret` object of `ClaimableSandbox`.
+    ClaimableSandboxSandboxDetailsApiKeysSecret
+);
+impl ClaimableSandboxSandboxDetailsApiKeysSecret {
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    #[inline]
+    pub fn secret_key(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxSandboxDetailsApiKeysSecretSecretKey> {
+        crate::typed::object(&self.0, "secret_key")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `sandbox_details.api_keys` object of `ClaimableSandbox`.
+    ClaimableSandboxSandboxDetailsApiKeys
+);
+impl ClaimableSandboxSandboxDetailsApiKeys {
+    #[inline]
+    pub fn mcp(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxSandboxDetailsApiKeysMcp> {
+        crate::typed::object(&self.0, "mcp")
+    }
+    #[inline]
+    pub fn publishable(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxSandboxDetailsApiKeysPublishable> {
+        crate::typed::object(&self.0, "publishable")
+    }
+    #[inline]
+    pub fn secret(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxSandboxDetailsApiKeysSecret> {
+        crate::typed::object(&self.0, "secret")
+    }
+}
+crate::typed_view!(
+    /// The `sandbox_details` object of `ClaimableSandbox`.
+    ClaimableSandboxSandboxDetails
+);
+impl ClaimableSandboxSandboxDetails {
+    #[inline]
+    pub fn account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account")
+    }
+    #[inline]
+    pub fn api_keys(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxSandboxDetailsApiKeys> {
+        crate::typed::object(&self.0, "api_keys")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl ClaimableSandbox {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The distribution channel used to pre-install your Stripe App on the claimable sandbox. Use `testing` to install your app's external test version or `public` to install its published version.
+    #[inline]
+    pub fn channel(&self) -> Option<crate::generated::resources::v2::core::ClaimableSandboxChannel> {
+        crate::typed::enumeration(&self.0, "channel")
+    }
+    /// Time at which the sandbox was claimed. Set when the status is `claimed` or `live`. Represented as an RFC 3339 timestamp in UTC with millisecond precision, for example `2022-09-18T13:22:18.123Z`.
+    #[inline]
+    pub fn claimed_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "claimed_at")
+    }
+    /// Time at which the sandbox was created. Represented as an RFC 3339 timestamp in UTC with millisecond precision, for example `2022-09-18T13:22:18.123Z`.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Time at which the unclaimed sandbox expires. Null when the status is `claimed` or `live`. Represented as an RFC 3339 timestamp in UTC with millisecond precision, for example `2022-09-18T13:22:18.123Z`.
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Details about the onboarding link. Null when the sandbox status is `live` or `expired`.
+    #[inline]
+    pub fn onboarding_link_details(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxOnboardingLinkDetails> {
+        crate::typed::object(&self.0, "onboarding_link_details")
+    }
+    /// Details about the live mode owner account of the sandbox. This will be null until the sandbox is claimed.
+    #[inline]
+    pub fn owner_details(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxOwnerDetails> {
+        crate::typed::object(&self.0, "owner_details")
+    }
+    /// Values prefilled during the creation of the sandbox. When a user claims the sandbox, they will be able to update these values.
+    #[inline]
+    pub fn prefill(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxPrefill> {
+        crate::typed::object(&self.0, "prefill")
+    }
+    /// Data about the Stripe sandbox object.
+    #[inline]
+    pub fn sandbox_details(&self) -> Option<&crate::generated::resources::v2::core::ClaimableSandboxSandboxDetails> {
+        crate::typed::object(&self.0, "sandbox_details")
+    }
+    /// Status of the sandbox.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::core::ClaimableSandboxStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+}
 
 /// Class of `Stripe\V2\Core\Event`.
 pub static EVENT: ClassMeta = ClassMeta { name: "stripe::v2::core::Event", object_name: Some("v2.core.event"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -121,6 +5763,34 @@ crate::stripe_class!(
 impl Event {
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl Event {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
 }
 
 /// Class of `Stripe\V2\Core\EventDestination`.
@@ -140,6 +5810,194 @@ impl EventDestination {
     pub const TYPE_AZURE_EVENT_GRID: &'static str = "azure_event_grid";
     pub const TYPE_WEBHOOK_ENDPOINT: &'static str = "webhook_endpoint";
     crate::api_resource_methods!();
+}
+crate::typed_enum!(
+    /// Values of the `event_payload` field of `EventDestination` (the `EventDestination::EVENT_PAYLOAD_*` constants).
+    EventDestinationEventPayload {
+        Snapshot = "snapshot",
+        Thin = "thin",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `EventDestination` (the `EventDestination::STATUS_*` constants).
+    EventDestinationStatus {
+        Disabled = "disabled",
+        Enabled = "enabled",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `EventDestination` (the `EventDestination::TYPE_*` constants).
+    EventDestinationType {
+        AmazonEventbridge = "amazon_eventbridge",
+        AzureEventGrid = "azure_event_grid",
+        WebhookEndpoint = "webhook_endpoint",
+    }
+);
+crate::typed_view!(
+    /// The `amazon_eventbridge` object of `EventDestination`.
+    EventDestinationAmazonEventbridge
+);
+impl EventDestinationAmazonEventbridge {
+    #[inline]
+    pub fn aws_account_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "aws_account_id")
+    }
+    #[inline]
+    pub fn aws_event_source_arn(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "aws_event_source_arn")
+    }
+    #[inline]
+    pub fn aws_event_source_status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "aws_event_source_status")
+    }
+}
+crate::typed_view!(
+    /// The `azure_event_grid` object of `EventDestination`.
+    EventDestinationAzureEventGrid
+);
+impl EventDestinationAzureEventGrid {
+    #[inline]
+    pub fn azure_partner_topic_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "azure_partner_topic_name")
+    }
+    #[inline]
+    pub fn azure_partner_topic_status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "azure_partner_topic_status")
+    }
+    #[inline]
+    pub fn azure_region(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "azure_region")
+    }
+    #[inline]
+    pub fn azure_resource_group_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "azure_resource_group_name")
+    }
+    #[inline]
+    pub fn azure_subscription_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "azure_subscription_id")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.disabled` object of `EventDestination`.
+    EventDestinationStatusDetailsDisabled
+);
+impl EventDestinationStatusDetailsDisabled {
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `status_details` object of `EventDestination`.
+    EventDestinationStatusDetails
+);
+impl EventDestinationStatusDetails {
+    #[inline]
+    pub fn disabled(&self) -> Option<&crate::generated::resources::v2::core::EventDestinationStatusDetailsDisabled> {
+        crate::typed::object(&self.0, "disabled")
+    }
+}
+crate::typed_view!(
+    /// The `webhook_endpoint` object of `EventDestination`.
+    EventDestinationWebhookEndpoint
+);
+impl EventDestinationWebhookEndpoint {
+    #[inline]
+    pub fn signing_secret(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "signing_secret")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl EventDestination {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Configuration for delivering events through an Amazon EventBridge partner event source.
+    #[inline]
+    pub fn amazon_eventbridge(&self) -> Option<&crate::generated::resources::v2::core::EventDestinationAmazonEventbridge> {
+        crate::typed::object(&self.0, "amazon_eventbridge")
+    }
+    /// Configuration for delivering events through an Azure Event Grid partner topic.
+    #[inline]
+    pub fn azure_event_grid(&self) -> Option<&crate::generated::resources::v2::core::EventDestinationAzureEventGrid> {
+        crate::typed::object(&self.0, "azure_event_grid")
+    }
+    /// The time when the destination was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// An optional user-defined description of the destination's purpose.
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// The list of event types enabled for delivery to this destination.
+    #[inline]
+    pub fn enabled_events(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "enabled_events")
+    }
+    /// Whether to deliver as snapshot or thin events.
+    #[inline]
+    pub fn event_payload(&self) -> Option<crate::generated::resources::v2::core::EventDestinationEventPayload> {
+        crate::typed::enumeration(&self.0, "event_payload")
+    }
+    /// Specifies which accounts' events route to this destination. `@self`: Receive events from the account that owns the event destination. `@accounts`: Receive events emitted from other accounts you manage which includes your v1 and v2 accounts. `@organization_members`: Receive events from accounts directly linked to the organization. `@organization_members/@accounts`: Receive events from all accounts connected to any platform accounts in the organization.
+    #[inline]
+    pub fn events_from(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "events_from")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// User-defined key/value data for the destination; it has no effect on event matching or delivery.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// A user-defined label for identifying the destination in Stripe.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// For snapshot events only, the Stripe API version used to render event objects. You can't change this value after you create the event destination. Thin events are not pinned to an API version.
+    #[inline]
+    pub fn snapshot_api_version(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "snapshot_api_version")
+    }
+    /// Whether Stripe currently attempts delivery. Stripe attempts delivery to enabled destinations when their provider configuration is active; disabled destinations do not receive delivery attempts.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::core::EventDestinationStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Additional lifecycle context for the destination status, when available.
+    #[inline]
+    pub fn status_details(&self) -> Option<&crate::generated::resources::v2::core::EventDestinationStatusDetails> {
+        crate::typed::object(&self.0, "status_details")
+    }
+    /// The delivery transport. Chosen when the destination is created and cannot be changed by update.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::v2::core::EventDestinationType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
+    /// The time when the destination object was last updated.
+    #[inline]
+    pub fn updated(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "updated")
+    }
+    /// Configuration for delivering events to a webhook endpoint. Live mode requires HTTPS; sandbox mode also supports HTTP.
+    #[inline]
+    pub fn webhook_endpoint(&self) -> Option<&crate::generated::resources::v2::core::EventDestinationWebhookEndpoint> {
+        crate::typed::object(&self.0, "webhook_endpoint")
+    }
 }
 
 pub use crate::v2::event_notification::EventNotification;

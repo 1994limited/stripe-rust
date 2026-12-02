@@ -25,14 +25,17 @@ impl TrialOffer {
     pub const OBJECT_NAME: &'static str = "product_catalog.trial_offer";
     crate::api_resource_methods!();
     /// Returns a list of trial offers.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a trial offer.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves the trial offer with the given ID.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -42,7 +45,92 @@ impl TrialOffer {
     }
     /// Updates the specified trial offer by setting the values of the parameters
     /// passed. Any parameters not provided are left unchanged.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `duration.relative` object of `TrialOffer`.
+    TrialOfferDurationRelative
+);
+impl TrialOfferDurationRelative {
+    #[inline]
+    pub fn iterations(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "iterations")
+    }
+}
+crate::typed_view!(
+    /// The `duration` object of `TrialOffer`.
+    TrialOfferDuration
+);
+impl TrialOfferDuration {
+    #[inline]
+    pub fn relative(&self) -> Option<&crate::generated::resources::product_catalog::TrialOfferDurationRelative> {
+        crate::typed::object(&self.0, "relative")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `end_behavior.transition` object of `TrialOffer`.
+    TrialOfferEndBehaviorTransition
+);
+impl TrialOfferEndBehaviorTransition {
+    #[inline]
+    pub fn price(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Price>> {
+        crate::typed::expandable(&self.0, "price")
+    }
+}
+crate::typed_view!(
+    /// The `end_behavior` object of `TrialOffer`.
+    TrialOfferEndBehavior
+);
+impl TrialOfferEndBehavior {
+    #[inline]
+    pub fn transition(&self) -> Option<&crate::generated::resources::product_catalog::TrialOfferEndBehaviorTransition> {
+        crate::typed::object(&self.0, "transition")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl TrialOffer {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Whether the trial offer is active. Set to false to archive the trial offer.
+    #[inline]
+    pub fn active(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "active")
+    }
+    #[inline]
+    pub fn duration(&self) -> Option<&crate::generated::resources::product_catalog::TrialOfferDuration> {
+        crate::typed::object(&self.0, "duration")
+    }
+    #[inline]
+    pub fn end_behavior(&self) -> Option<&crate::generated::resources::product_catalog::TrialOfferEndBehavior> {
+        crate::typed::object(&self.0, "end_behavior")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// A brief description of the trial offer, hidden from customers.
+    #[inline]
+    pub fn nickname(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "nickname")
+    }
+    /// The price during the trial offer.
+    #[inline]
+    pub fn price(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Price>> {
+        crate::typed::expandable(&self.0, "price")
     }
 }

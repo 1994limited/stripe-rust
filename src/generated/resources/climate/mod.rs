@@ -31,6 +31,7 @@ impl Order {
     crate::api_resource_methods!();
     /// Lists all Climate order objects. The orders are returned sorted by creation
     /// date, with the most recently created orders appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -41,10 +42,12 @@ impl Order {
     /// Creates a Climate order object for a given Climate product. The order will be
     /// processed immediately after creation and payment will be deducted your Stripe
     /// balance.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves the details of a Climate order object with the given ID.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -53,8 +56,196 @@ impl Order {
         Ok(self)
     }
     /// Updates the specified order by setting the values of the parameters passed.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `cancellation_reason` field of `Order` (the `Order::CANCELLATION_REASON_*` constants).
+    OrderCancellationReason {
+        Expired = "expired",
+        ProductUnavailable = "product_unavailable",
+        Requested = "requested",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Order` (the `Order::STATUS_*` constants).
+    OrderStatus {
+        AwaitingFunds = "awaiting_funds",
+        Canceled = "canceled",
+        Confirmed = "confirmed",
+        Delivered = "delivered",
+        Open = "open",
+    }
+);
+crate::typed_view!(
+    /// The `beneficiary` object of `Order`.
+    OrderBeneficiary
+);
+impl OrderBeneficiary {
+    #[inline]
+    pub fn public_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "public_name")
+    }
+}
+crate::typed_view!(
+    /// The `delivery_details[].location` object of `Order`.
+    OrderDeliveryDetailsLocation
+);
+impl OrderDeliveryDetailsLocation {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn latitude(&self) -> Option<f64> {
+        crate::typed::float(&self.0, "latitude")
+    }
+    #[inline]
+    pub fn longitude(&self) -> Option<f64> {
+        crate::typed::float(&self.0, "longitude")
+    }
+    #[inline]
+    pub fn region(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "region")
+    }
+}
+crate::typed_view!(
+    /// The `delivery_details[]` object of `Order`.
+    OrderDeliveryDetails
+);
+impl OrderDeliveryDetails {
+    #[inline]
+    pub fn delivered_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "delivered_at")
+    }
+    #[inline]
+    pub fn location(&self) -> Option<&crate::generated::resources::climate::OrderDeliveryDetailsLocation> {
+        crate::typed::object(&self.0, "location")
+    }
+    #[inline]
+    pub fn metric_tons(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "metric_tons")
+    }
+    #[inline]
+    pub fn registry_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "registry_url")
+    }
+    #[inline]
+    pub fn supplier(&self) -> Option<&crate::generated::resources::climate::Supplier> {
+        crate::typed::object(&self.0, "supplier")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Order {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Total amount of [Frontier](https://frontierclimate.com/)'s service fees in the currency's smallest unit.
+    #[inline]
+    pub fn amount_fees(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_fees")
+    }
+    /// Total amount of the carbon removal in the currency's smallest unit.
+    #[inline]
+    pub fn amount_subtotal(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_subtotal")
+    }
+    /// Total amount of the order including fees in the currency's smallest unit.
+    #[inline]
+    pub fn amount_total(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_total")
+    }
+    #[inline]
+    pub fn beneficiary(&self) -> Option<&crate::generated::resources::climate::OrderBeneficiary> {
+        crate::typed::object(&self.0, "beneficiary")
+    }
+    /// Time at which the order was canceled. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn canceled_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "canceled_at")
+    }
+    /// Reason for the cancellation of this order.
+    #[inline]
+    pub fn cancellation_reason(&self) -> Option<crate::generated::resources::climate::OrderCancellationReason> {
+        crate::typed::enumeration(&self.0, "cancellation_reason")
+    }
+    /// For delivered orders, a URL to a delivery certificate for the order.
+    #[inline]
+    pub fn certificate(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "certificate")
+    }
+    /// Time at which the order was confirmed. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn confirmed_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "confirmed_at")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase, representing the currency for this order.
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// Time at which the order's expected_delivery_year was delayed. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn delayed_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "delayed_at")
+    }
+    /// Time at which the order was delivered. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn delivered_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "delivered_at")
+    }
+    /// Details about the delivery of carbon removal for this order.
+    #[inline]
+    pub fn delivery_details(&self) -> Vec<&crate::generated::resources::climate::OrderDeliveryDetails> {
+        crate::typed::object_list(&self.0, "delivery_details")
+    }
+    /// The year this order is expected to be delivered. If the year is in the past, the order is a spot purchase and will be delivered within 30 days of purchase.
+    #[inline]
+    pub fn expected_delivery_year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expected_delivery_year")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Quantity of carbon removal that is included in this order.
+    #[inline]
+    pub fn metric_tons(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "metric_tons")
+    }
+    /// Unique ID for the Climate `Product` this order is purchasing.
+    #[inline]
+    pub fn product(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::climate::Product>> {
+        crate::typed::expandable(&self.0, "product")
+    }
+    /// Time at which the order's product was substituted for a different product. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn product_substituted_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "product_substituted_at")
+    }
+    /// The current status of this order.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::climate::OrderStatus> {
+        crate::typed::enumeration(&self.0, "status")
     }
 }
 
@@ -70,12 +261,57 @@ impl Product {
     pub const OBJECT_NAME: &'static str = "climate.product";
     crate::api_resource_methods!();
     /// Lists all available Climate product objects.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves the details of a Climate product with the given ID.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Product {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Current prices for a metric ton of carbon removal in a currency's smallest unit.
+    #[inline]
+    pub fn current_prices_per_metric_ton(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "current_prices_per_metric_ton")
+    }
+    /// The year in which the carbon removal is expected to be delivered. If the year is in the past, this represents spot inventory with guaranteed delivery.
+    #[inline]
+    pub fn delivery_year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "delivery_year")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The quantity of metric tons available for reservation.
+    #[inline]
+    pub fn metric_tons_available(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "metric_tons_available")
+    }
+    /// The Climate product's name.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// The carbon removal suppliers that fulfill orders for this Climate product.
+    #[inline]
+    pub fn suppliers(&self) -> Vec<&crate::generated::resources::climate::Supplier> {
+        crate::typed::object_list(&self.0, "suppliers")
     }
 }
 
@@ -94,11 +330,81 @@ impl Supplier {
     pub const REMOVAL_PATHWAY_MARINE_CARBON_REMOVAL: &'static str = "marine_carbon_removal";
     crate::api_resource_methods!();
     /// Lists all available Climate supplier objects.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves a Climate supplier object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `removal_pathway` field of `Supplier` (the `Supplier::REMOVAL_PATHWAY_*` constants).
+    SupplierRemovalPathway {
+        BiomassCarbonRemovalAndStorage = "biomass_carbon_removal_and_storage",
+        DirectAirCapture = "direct_air_capture",
+        EnhancedWeathering = "enhanced_weathering",
+        MarineCarbonRemoval = "marine_carbon_removal",
+    }
+);
+crate::typed_view!(
+    /// The `locations[]` object of `Supplier`.
+    SupplierLocations
+);
+impl SupplierLocations {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn latitude(&self) -> Option<f64> {
+        crate::typed::float(&self.0, "latitude")
+    }
+    #[inline]
+    pub fn longitude(&self) -> Option<f64> {
+        crate::typed::float(&self.0, "longitude")
+    }
+    #[inline]
+    pub fn region(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "region")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Supplier {
+    /// String representing the object’s type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Link to a webpage to learn more about the supplier.
+    #[inline]
+    pub fn info_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "info_url")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The locations in which this supplier operates.
+    #[inline]
+    pub fn locations(&self) -> Vec<&crate::generated::resources::climate::SupplierLocations> {
+        crate::typed::object_list(&self.0, "locations")
+    }
+    /// Name of this carbon removal supplier.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// The scientific pathway used for carbon removal.
+    #[inline]
+    pub fn removal_pathway(&self) -> Option<crate::generated::resources::climate::SupplierRemovalPathway> {
+        crate::typed::enumeration(&self.0, "removal_pathway")
     }
 }

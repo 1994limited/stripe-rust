@@ -36,6 +36,7 @@ impl Authorization {
     /// Returns a list of Issuing Authorization objects. The objects are
     /// sorted in descending order by creation date, with the most recently created
     /// object appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -48,6 +49,7 @@ impl Authorization {
         Ok(self)
     }
     /// Retrieves an Issuing Authorization object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -58,8 +60,603 @@ impl Authorization {
     /// Updates the specified Issuing Authorization object by setting the
     /// values of the parameters passed. Any parameters not provided will be left
     /// unchanged.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `authorization_method` field of `Authorization` (the `Authorization::AUTHORIZATION_METHOD_*` constants).
+    AuthorizationAuthorizationMethod {
+        Chip = "chip",
+        Contactless = "contactless",
+        KeyedIn = "keyed_in",
+        Online = "online",
+        Swipe = "swipe",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `card_presence` field of `Authorization` (the `Authorization::CARD_PRESENCE_*` constants).
+    AuthorizationCardPresence {
+        NotPresent = "not_present",
+        Present = "present",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Authorization` (the `Authorization::STATUS_*` constants).
+    AuthorizationStatus {
+        Closed = "closed",
+        Expired = "expired",
+        Pending = "pending",
+        Reversed = "reversed",
+    }
+);
+crate::typed_view!(
+    /// The `amount_details` object of `Authorization`.
+    AuthorizationAmountDetails
+);
+impl AuthorizationAmountDetails {
+    #[inline]
+    pub fn atm_fee(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "atm_fee")
+    }
+    #[inline]
+    pub fn cashback_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "cashback_amount")
+    }
+}
+crate::typed_view!(
+    /// The `fleet.cardholder_prompt_data` object of `Authorization`.
+    AuthorizationFleetCardholderPromptData
+);
+impl AuthorizationFleetCardholderPromptData {
+    #[inline]
+    pub fn alphanumeric_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "alphanumeric_id")
+    }
+    #[inline]
+    pub fn driver_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "driver_id")
+    }
+    #[inline]
+    pub fn odometer(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "odometer")
+    }
+    #[inline]
+    pub fn unspecified_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unspecified_id")
+    }
+    #[inline]
+    pub fn user_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_id")
+    }
+    #[inline]
+    pub fn vehicle_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "vehicle_number")
+    }
+}
+crate::typed_view!(
+    /// The `fleet.reported_breakdown.fuel` object of `Authorization`.
+    AuthorizationFleetReportedBreakdownFuel
+);
+impl AuthorizationFleetReportedBreakdownFuel {
+    #[inline]
+    pub fn gross_amount_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "gross_amount_decimal")
+    }
+}
+crate::typed_view!(
+    /// The `fleet.reported_breakdown.non_fuel` object of `Authorization`.
+    AuthorizationFleetReportedBreakdownNonFuel
+);
+impl AuthorizationFleetReportedBreakdownNonFuel {
+    #[inline]
+    pub fn gross_amount_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "gross_amount_decimal")
+    }
+}
+crate::typed_view!(
+    /// The `fleet.reported_breakdown.tax` object of `Authorization`.
+    AuthorizationFleetReportedBreakdownTax
+);
+impl AuthorizationFleetReportedBreakdownTax {
+    #[inline]
+    pub fn local_amount_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "local_amount_decimal")
+    }
+    #[inline]
+    pub fn national_amount_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "national_amount_decimal")
+    }
+}
+crate::typed_view!(
+    /// The `fleet.reported_breakdown` object of `Authorization`.
+    AuthorizationFleetReportedBreakdown
+);
+impl AuthorizationFleetReportedBreakdown {
+    #[inline]
+    pub fn fuel(&self) -> Option<&crate::generated::resources::issuing::AuthorizationFleetReportedBreakdownFuel> {
+        crate::typed::object(&self.0, "fuel")
+    }
+    #[inline]
+    pub fn non_fuel(&self) -> Option<&crate::generated::resources::issuing::AuthorizationFleetReportedBreakdownNonFuel> {
+        crate::typed::object(&self.0, "non_fuel")
+    }
+    #[inline]
+    pub fn tax(&self) -> Option<&crate::generated::resources::issuing::AuthorizationFleetReportedBreakdownTax> {
+        crate::typed::object(&self.0, "tax")
+    }
+}
+crate::typed_view!(
+    /// The `fleet` object of `Authorization`.
+    AuthorizationFleet
+);
+impl AuthorizationFleet {
+    #[inline]
+    pub fn cardholder_prompt_data(&self) -> Option<&crate::generated::resources::issuing::AuthorizationFleetCardholderPromptData> {
+        crate::typed::object(&self.0, "cardholder_prompt_data")
+    }
+    #[inline]
+    pub fn purchase_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "purchase_type")
+    }
+    #[inline]
+    pub fn reported_breakdown(&self) -> Option<&crate::generated::resources::issuing::AuthorizationFleetReportedBreakdown> {
+        crate::typed::object(&self.0, "reported_breakdown")
+    }
+    #[inline]
+    pub fn service_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "service_type")
+    }
+}
+crate::typed_view!(
+    /// The `fraud_challenges[]` object of `Authorization`.
+    AuthorizationFraudChallenges
+);
+impl AuthorizationFraudChallenges {
+    #[inline]
+    pub fn channel(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "channel")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn undeliverable_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "undeliverable_reason")
+    }
+}
+crate::typed_view!(
+    /// The `fuel` object of `Authorization`.
+    AuthorizationFuel
+);
+impl AuthorizationFuel {
+    #[inline]
+    pub fn industry_product_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "industry_product_code")
+    }
+    #[inline]
+    pub fn quantity_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "quantity_decimal")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn unit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unit")
+    }
+    #[inline]
+    pub fn unit_cost_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unit_cost_decimal")
+    }
+}
+crate::typed_view!(
+    /// The `merchant_data` object of `Authorization`.
+    AuthorizationMerchantData
+);
+impl AuthorizationMerchantData {
+    #[inline]
+    pub fn category(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "category")
+    }
+    #[inline]
+    pub fn category_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "category_code")
+    }
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn network_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "network_id")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn tax_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_id")
+    }
+    #[inline]
+    pub fn terminal_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "terminal_id")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+crate::typed_view!(
+    /// The `network_data` object of `Authorization`.
+    AuthorizationNetworkData
+);
+impl AuthorizationNetworkData {
+    #[inline]
+    pub fn acquiring_institution_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "acquiring_institution_id")
+    }
+    #[inline]
+    pub fn system_trace_audit_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "system_trace_audit_number")
+    }
+    #[inline]
+    pub fn transaction_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction_id")
+    }
+}
+crate::typed_view!(
+    /// The `pending_request.amount_details` object of `Authorization`.
+    AuthorizationPendingRequestAmountDetails
+);
+impl AuthorizationPendingRequestAmountDetails {
+    #[inline]
+    pub fn atm_fee(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "atm_fee")
+    }
+    #[inline]
+    pub fn cashback_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "cashback_amount")
+    }
+}
+crate::typed_view!(
+    /// The `pending_request` object of `Authorization`.
+    AuthorizationPendingRequest
+);
+impl AuthorizationPendingRequest {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn amount_details(&self) -> Option<&crate::generated::resources::issuing::AuthorizationPendingRequestAmountDetails> {
+        crate::typed::object(&self.0, "amount_details")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn is_amount_controllable(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "is_amount_controllable")
+    }
+    #[inline]
+    pub fn merchant_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "merchant_amount")
+    }
+    #[inline]
+    pub fn merchant_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "merchant_currency")
+    }
+    #[inline]
+    pub fn network_risk_score(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "network_risk_score")
+    }
+}
+crate::typed_view!(
+    /// The `request_history[].amount_details` object of `Authorization`.
+    AuthorizationRequestHistoryAmountDetails
+);
+impl AuthorizationRequestHistoryAmountDetails {
+    #[inline]
+    pub fn atm_fee(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "atm_fee")
+    }
+    #[inline]
+    pub fn cashback_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "cashback_amount")
+    }
+}
+crate::typed_view!(
+    /// The `request_history[]` object of `Authorization`.
+    AuthorizationRequestHistory
+);
+impl AuthorizationRequestHistory {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn amount_details(&self) -> Option<&crate::generated::resources::issuing::AuthorizationRequestHistoryAmountDetails> {
+        crate::typed::object(&self.0, "amount_details")
+    }
+    #[inline]
+    pub fn approved(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "approved")
+    }
+    #[inline]
+    pub fn authorization_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "authorization_code")
+    }
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn merchant_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "merchant_amount")
+    }
+    #[inline]
+    pub fn merchant_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "merchant_currency")
+    }
+    #[inline]
+    pub fn network_risk_score(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "network_risk_score")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+    #[inline]
+    pub fn reason_message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason_message")
+    }
+    #[inline]
+    pub fn requested_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "requested_at")
+    }
+}
+crate::typed_view!(
+    /// The `treasury` object of `Authorization`.
+    AuthorizationTreasury
+);
+impl AuthorizationTreasury {
+    #[inline]
+    pub fn received_credits(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "received_credits")
+    }
+    #[inline]
+    pub fn received_debits(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "received_debits")
+    }
+    #[inline]
+    pub fn transaction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction")
+    }
+}
+crate::typed_view!(
+    /// The `verification_data.authentication_exemption` object of `Authorization`.
+    AuthorizationVerificationDataAuthenticationExemption
+);
+impl AuthorizationVerificationDataAuthenticationExemption {
+    #[inline]
+    pub fn claimed_by(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "claimed_by")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `verification_data.three_d_secure` object of `Authorization`.
+    AuthorizationVerificationDataThreeDSecure
+);
+impl AuthorizationVerificationDataThreeDSecure {
+    #[inline]
+    pub fn result(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "result")
+    }
+}
+crate::typed_view!(
+    /// The `verification_data` object of `Authorization`.
+    AuthorizationVerificationData
+);
+impl AuthorizationVerificationData {
+    #[inline]
+    pub fn address_line1_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "address_line1_check")
+    }
+    #[inline]
+    pub fn address_postal_code_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "address_postal_code_check")
+    }
+    #[inline]
+    pub fn authentication_exemption(&self) -> Option<&crate::generated::resources::issuing::AuthorizationVerificationDataAuthenticationExemption> {
+        crate::typed::object(&self.0, "authentication_exemption")
+    }
+    #[inline]
+    pub fn cvc_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cvc_check")
+    }
+    #[inline]
+    pub fn expiry_check(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expiry_check")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn three_d_secure(&self) -> Option<&crate::generated::resources::issuing::AuthorizationVerificationDataThreeDSecure> {
+        crate::typed::object(&self.0, "three_d_secure")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Authorization {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The total amount that was authorized or rejected. This amount is in `currency` and in the [smallest currency unit](https://stripe.com/docs/currencies#zero-decimal). `amount` should be the same as `merchant_amount`, unless `currency` and `merchant_currency` are different.
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    /// Detailed breakdown of amount components. These amounts are denominated in `currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
+    #[inline]
+    pub fn amount_details(&self) -> Option<&crate::generated::resources::issuing::AuthorizationAmountDetails> {
+        crate::typed::object(&self.0, "amount_details")
+    }
+    /// Whether the authorization has been approved.
+    #[inline]
+    pub fn approved(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "approved")
+    }
+    /// How the card details were provided.
+    #[inline]
+    pub fn authorization_method(&self) -> Option<crate::generated::resources::issuing::AuthorizationAuthorizationMethod> {
+        crate::typed::enumeration(&self.0, "authorization_method")
+    }
+    /// List of balance transactions associated with this authorization.
+    #[inline]
+    pub fn balance_transactions(&self) -> Vec<&crate::generated::resources::BalanceTransaction> {
+        crate::typed::object_list(&self.0, "balance_transactions")
+    }
+    /// You can [create physical or virtual cards](https://docs.stripe.com/issuing) that are issued to cardholders.
+    #[inline]
+    pub fn card(&self) -> Option<&crate::generated::resources::issuing::Card> {
+        crate::typed::object(&self.0, "card")
+    }
+    /// Whether the card was present at the point of sale for the authorization.
+    #[inline]
+    pub fn card_presence(&self) -> Option<crate::generated::resources::issuing::AuthorizationCardPresence> {
+        crate::typed::enumeration(&self.0, "card_presence")
+    }
+    /// The cardholder to whom this authorization belongs.
+    #[inline]
+    pub fn cardholder(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Cardholder>> {
+        crate::typed::expandable(&self.0, "cardholder")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The currency of the cardholder. This currency can be different from the currency presented at authorization and the `merchant_currency` field on this authorization. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// Fleet-specific information for authorizations using Fleet cards.
+    #[inline]
+    pub fn fleet(&self) -> Option<&crate::generated::resources::issuing::AuthorizationFleet> {
+        crate::typed::object(&self.0, "fleet")
+    }
+    /// Fraud challenges sent to the cardholder, if this authorization was declined for fraud risk reasons.
+    #[inline]
+    pub fn fraud_challenges(&self) -> Vec<&crate::generated::resources::issuing::AuthorizationFraudChallenges> {
+        crate::typed::object_list(&self.0, "fraud_challenges")
+    }
+    /// Information about fuel that was purchased with this transaction. Typically this information is received from the merchant after the authorization has been approved and the fuel dispensed.
+    #[inline]
+    pub fn fuel(&self) -> Option<&crate::generated::resources::issuing::AuthorizationFuel> {
+        crate::typed::object(&self.0, "fuel")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The total amount that was authorized or rejected. This amount is in the `merchant_currency` and in the [smallest currency unit](https://stripe.com/docs/currencies#zero-decimal). `merchant_amount` should be the same as `amount`, unless `merchant_currency` and `currency` are different.
+    #[inline]
+    pub fn merchant_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "merchant_amount")
+    }
+    /// The local currency that was presented to the cardholder for the authorization. This currency can be different from the cardholder currency and the `currency` field on this authorization. Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn merchant_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "merchant_currency")
+    }
+    #[inline]
+    pub fn merchant_data(&self) -> Option<&crate::generated::resources::issuing::AuthorizationMerchantData> {
+        crate::typed::object(&self.0, "merchant_data")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Details about the authorization, such as identifiers, set by the card network.
+    #[inline]
+    pub fn network_data(&self) -> Option<&crate::generated::resources::issuing::AuthorizationNetworkData> {
+        crate::typed::object(&self.0, "network_data")
+    }
+    /// The pending authorization request. This field will only be non-null during an `issuing_authorization.request` webhook.
+    #[inline]
+    pub fn pending_request(&self) -> Option<&crate::generated::resources::issuing::AuthorizationPendingRequest> {
+        crate::typed::object(&self.0, "pending_request")
+    }
+    /// History of every time a `pending_request` authorization was approved/declined, either by you directly or by Stripe (e.g. based on your spending_controls). If the merchant changes the authorization by performing an incremental authorization, you can look at this field to see the previous requests for the authorization. This field can be helpful in determining why a given authorization was approved/declined.
+    #[inline]
+    pub fn request_history(&self) -> Vec<&crate::generated::resources::issuing::AuthorizationRequestHistory> {
+        crate::typed::object_list(&self.0, "request_history")
+    }
+    /// The current status of the authorization in its lifecycle.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::issuing::AuthorizationStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// [Token](https://docs.stripe.com/api/issuing/tokens/object) object used for this authorization. If a network token was not used for this authorization, this field will be null.
+    #[inline]
+    pub fn token(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Token>> {
+        crate::typed::expandable(&self.0, "token")
+    }
+    /// List of [transactions](https://docs.stripe.com/api/issuing/transactions) associated with this authorization.
+    #[inline]
+    pub fn transactions(&self) -> Vec<&crate::generated::resources::issuing::Transaction> {
+        crate::typed::object_list(&self.0, "transactions")
+    }
+    /// [Treasury](https://docs.stripe.com/api/treasury) details related to this authorization if it was created on a [FinancialAccount](https://docs.stripe.com/api/treasury/financial_accounts).
+    #[inline]
+    pub fn treasury(&self) -> Option<&crate::generated::resources::issuing::AuthorizationTreasury> {
+        crate::typed::object(&self.0, "treasury")
+    }
+    #[inline]
+    pub fn verification_data(&self) -> Option<&crate::generated::resources::issuing::AuthorizationVerificationData> {
+        crate::typed::object(&self.0, "verification_data")
+    }
+    /// Whether the authorization bypassed fraud risk checks because the cardholder has previously completed a fraud challenge on a similar high-risk authorization from the same merchant.
+    #[inline]
+    pub fn verified_by_fraud_challenge(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "verified_by_fraud_challenge")
+    }
+    /// The digital wallet used for this transaction. One of `apple_pay`, `google_pay`, or `samsung_pay`. Will populate as `null` when no digital wallet was utilized.
+    #[inline]
+    pub fn wallet(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "wallet")
     }
 }
 
@@ -90,14 +687,17 @@ impl Card {
     /// Returns a list of Issuing Card objects. The objects are sorted in
     /// descending order by creation date, with the most recently created object
     /// appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates an Issuing Card object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves an Issuing Card object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -107,8 +707,471 @@ impl Card {
     }
     /// Updates the specified Issuing Card object by setting the values of
     /// the parameters passed. Any parameters not provided will be left unchanged.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `cancellation_reason` field of `Card` (the `Card::CANCELLATION_REASON_*` constants).
+    CardCancellationReason {
+        DesignRejected = "design_rejected",
+        FulfillmentError = "fulfillment_error",
+        Lost = "lost",
+        Stolen = "stolen",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `replacement_reason` field of `Card` (the `Card::REPLACEMENT_REASON_*` constants).
+    CardReplacementReason {
+        Damaged = "damaged",
+        Expired = "expired",
+        FulfillmentError = "fulfillment_error",
+        Lost = "lost",
+        Stolen = "stolen",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Card` (the `Card::STATUS_*` constants).
+    CardStatus {
+        Active = "active",
+        Canceled = "canceled",
+        Inactive = "inactive",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `Card` (the `Card::TYPE_*` constants).
+    CardType {
+        Physical = "physical",
+        Virtual = "virtual",
+    }
+);
+crate::typed_view!(
+    /// The `latest_fraud_warning` object of `Card`.
+    CardLatestFraudWarning
+);
+impl CardLatestFraudWarning {
+    #[inline]
+    pub fn started_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "started_at")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `lifecycle_controls.cancel_after` object of `Card`.
+    CardLifecycleControlsCancelAfter
+);
+impl CardLifecycleControlsCancelAfter {
+    #[inline]
+    pub fn payment_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "payment_count")
+    }
+}
+crate::typed_view!(
+    /// The `lifecycle_controls` object of `Card`.
+    CardLifecycleControls
+);
+impl CardLifecycleControls {
+    #[inline]
+    pub fn cancel_after(&self) -> Option<&crate::generated::resources::issuing::CardLifecycleControlsCancelAfter> {
+        crate::typed::object(&self.0, "cancel_after")
+    }
+}
+crate::typed_view!(
+    /// The `shipping.address` object of `Card`.
+    CardShippingAddress
+);
+impl CardShippingAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `shipping.address_validation.normalized_address` object of `Card`.
+    CardShippingAddressValidationNormalizedAddress
+);
+impl CardShippingAddressValidationNormalizedAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `shipping.address_validation` object of `Card`.
+    CardShippingAddressValidation
+);
+impl CardShippingAddressValidation {
+    #[inline]
+    pub fn mode(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "mode")
+    }
+    #[inline]
+    pub fn normalized_address(&self) -> Option<&crate::generated::resources::issuing::CardShippingAddressValidationNormalizedAddress> {
+        crate::typed::object(&self.0, "normalized_address")
+    }
+    #[inline]
+    pub fn result(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "result")
+    }
+}
+crate::typed_view!(
+    /// The `shipping.customs` object of `Card`.
+    CardShippingCustoms
+);
+impl CardShippingCustoms {
+    #[inline]
+    pub fn eori_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "eori_number")
+    }
+}
+crate::typed_view!(
+    /// The `shipping` object of `Card`.
+    CardShipping
+);
+impl CardShipping {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::issuing::CardShippingAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn address_validation(&self) -> Option<&crate::generated::resources::issuing::CardShippingAddressValidation> {
+        crate::typed::object(&self.0, "address_validation")
+    }
+    #[inline]
+    pub fn business_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "business_name")
+    }
+    #[inline]
+    pub fn carrier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "carrier")
+    }
+    #[inline]
+    pub fn customs(&self) -> Option<&crate::generated::resources::issuing::CardShippingCustoms> {
+        crate::typed::object(&self.0, "customs")
+    }
+    #[inline]
+    pub fn delivered_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "delivered_at")
+    }
+    #[inline]
+    pub fn eta(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "eta")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn phone_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone_number")
+    }
+    #[inline]
+    pub fn require_signature(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "require_signature")
+    }
+    #[inline]
+    pub fn service(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "service")
+    }
+    #[inline]
+    pub fn shipped_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "shipped_at")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn tracking_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tracking_number")
+    }
+    #[inline]
+    pub fn tracking_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tracking_url")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `spending_controls.spending_limits[]` object of `Card`.
+    CardSpendingControlsSpendingLimits
+);
+impl CardSpendingControlsSpendingLimits {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn categories(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "categories")
+    }
+    #[inline]
+    pub fn interval(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "interval")
+    }
+}
+crate::typed_view!(
+    /// The `spending_controls` object of `Card`.
+    CardSpendingControls
+);
+impl CardSpendingControls {
+    #[inline]
+    pub fn allowed_card_presences(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_card_presences")
+    }
+    #[inline]
+    pub fn allowed_categories(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_categories")
+    }
+    #[inline]
+    pub fn allowed_merchant_countries(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_merchant_countries")
+    }
+    #[inline]
+    pub fn blocked_card_presences(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "blocked_card_presences")
+    }
+    #[inline]
+    pub fn blocked_categories(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "blocked_categories")
+    }
+    #[inline]
+    pub fn blocked_merchant_countries(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "blocked_merchant_countries")
+    }
+    #[inline]
+    pub fn spending_limits(&self) -> Vec<&crate::generated::resources::issuing::CardSpendingControlsSpendingLimits> {
+        crate::typed::object_list(&self.0, "spending_limits")
+    }
+    #[inline]
+    pub fn spending_limits_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "spending_limits_currency")
+    }
+}
+crate::typed_view!(
+    /// The `wallets.apple_pay` object of `Card`.
+    CardWalletsApplePay
+);
+impl CardWalletsApplePay {
+    #[inline]
+    pub fn eligible(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "eligible")
+    }
+    #[inline]
+    pub fn ineligible_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ineligible_reason")
+    }
+}
+crate::typed_view!(
+    /// The `wallets.google_pay` object of `Card`.
+    CardWalletsGooglePay
+);
+impl CardWalletsGooglePay {
+    #[inline]
+    pub fn eligible(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "eligible")
+    }
+    #[inline]
+    pub fn ineligible_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ineligible_reason")
+    }
+}
+crate::typed_view!(
+    /// The `wallets` object of `Card`.
+    CardWallets
+);
+impl CardWallets {
+    #[inline]
+    pub fn apple_pay(&self) -> Option<&crate::generated::resources::issuing::CardWalletsApplePay> {
+        crate::typed::object(&self.0, "apple_pay")
+    }
+    #[inline]
+    pub fn google_pay(&self) -> Option<&crate::generated::resources::issuing::CardWalletsGooglePay> {
+        crate::typed::object(&self.0, "google_pay")
+    }
+    #[inline]
+    pub fn primary_account_identifier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "primary_account_identifier")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Card {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The brand of the card.
+    #[inline]
+    pub fn brand(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "brand")
+    }
+    /// The reason why the card was canceled.
+    #[inline]
+    pub fn cancellation_reason(&self) -> Option<crate::generated::resources::issuing::CardCancellationReason> {
+        crate::typed::enumeration(&self.0, "cancellation_reason")
+    }
+    /// An Issuing `Cardholder` object represents an individual or business entity who is [issued](https://docs.stripe.com/issuing) cards.
+    ///
+    /// Related guide: [How to create a cardholder](https://docs.stripe.com/issuing/cards/virtual/issue-cards#create-cardholder)
+    #[inline]
+    pub fn cardholder(&self) -> Option<&crate::generated::resources::issuing::Cardholder> {
+        crate::typed::object(&self.0, "cardholder")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Supported currencies are `usd` in the US, `eur` in the EU, and `gbp` in the UK.
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// The card's CVC. For security reasons, this is only available for virtual cards, and will be omitted unless you explicitly request it with [the `expand` parameter](https://docs.stripe.com/api/expanding_objects). Additionally, it's only available via the ["Retrieve a card" endpoint](https://docs.stripe.com/api/issuing/cards/retrieve), not via "List all cards" or any other endpoint.
+    #[inline]
+    pub fn cvc(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cvc")
+    }
+    /// The expiration month of the card.
+    #[inline]
+    pub fn exp_month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "exp_month")
+    }
+    /// The expiration year of the card.
+    #[inline]
+    pub fn exp_year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "exp_year")
+    }
+    /// The financial account this card is attached to.
+    #[inline]
+    pub fn financial_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_account")
+    }
+    /// The last 4 digits of the card number.
+    #[inline]
+    pub fn last4(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last4")
+    }
+    /// Stripe’s assessment of whether this card’s details have been compromised. If this property isn’t null, cancel and reissue the card to reduce the risk of fraudulent activity. Stripe may remove a fraud warning if the cardholder confirms that the activity on the card is legitimate.
+    #[inline]
+    pub fn latest_fraud_warning(&self) -> Option<&crate::generated::resources::issuing::CardLatestFraudWarning> {
+        crate::typed::object(&self.0, "latest_fraud_warning")
+    }
+    /// Rules that control the lifecycle of this card, such as automatic cancellation. Refer to our [documentation](/issuing/controls/lifecycle-controls) for more details.
+    #[inline]
+    pub fn lifecycle_controls(&self) -> Option<&crate::generated::resources::issuing::CardLifecycleControls> {
+        crate::typed::object(&self.0, "lifecycle_controls")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The full unredacted card number. For security reasons, this is only available for virtual cards, and will be omitted unless you explicitly request it with [the `expand` parameter](https://docs.stripe.com/api/expanding_objects). Additionally, it's only available via the ["Retrieve a card" endpoint](https://docs.stripe.com/api/issuing/cards/retrieve), not via "List all cards" or any other endpoint.
+    #[inline]
+    pub fn number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "number")
+    }
+    /// The personalization design object belonging to this card.
+    #[inline]
+    pub fn personalization_design(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::PersonalizationDesign>> {
+        crate::typed::expandable(&self.0, "personalization_design")
+    }
+    /// The latest card that replaces this card, if any.
+    #[inline]
+    pub fn replaced_by(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Card>> {
+        crate::typed::expandable(&self.0, "replaced_by")
+    }
+    /// The card this card replaces, if any.
+    #[inline]
+    pub fn replacement_for(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Card>> {
+        crate::typed::expandable(&self.0, "replacement_for")
+    }
+    /// The reason why the previous card needed to be replaced.
+    #[inline]
+    pub fn replacement_reason(&self) -> Option<crate::generated::resources::issuing::CardReplacementReason> {
+        crate::typed::enumeration(&self.0, "replacement_reason")
+    }
+    /// Text separate from cardholder name, printed on the card.
+    #[inline]
+    pub fn second_line(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "second_line")
+    }
+    /// Where and how the card will be shipped.
+    #[inline]
+    pub fn shipping(&self) -> Option<&crate::generated::resources::issuing::CardShipping> {
+        crate::typed::object(&self.0, "shipping")
+    }
+    #[inline]
+    pub fn spending_controls(&self) -> Option<&crate::generated::resources::issuing::CardSpendingControls> {
+        crate::typed::object(&self.0, "spending_controls")
+    }
+    /// Whether authorizations can be approved on this card. May be blocked from activating cards depending on past-due Cardholder requirements. Defaults to `inactive`.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::issuing::CardStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// The type of the card.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::issuing::CardType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
+    /// Information relating to digital wallets (like Apple Pay and Google Pay).
+    #[inline]
+    pub fn wallets(&self) -> Option<&crate::generated::resources::issuing::CardWallets> {
+        crate::typed::object(&self.0, "wallets")
     }
 }
 
@@ -122,6 +1185,33 @@ crate::stripe_class!(
 impl CardDetails {
     pub const OBJECT_NAME: &'static str = "issuing.card_details";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl CardDetails {
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    #[inline]
+    pub fn card(&self) -> Option<&crate::generated::resources::issuing::Card> {
+        crate::typed::object(&self.0, "card")
+    }
+    #[inline]
+    pub fn cvc(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cvc")
+    }
+    #[inline]
+    pub fn exp_month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "exp_month")
+    }
+    #[inline]
+    pub fn exp_year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "exp_year")
+    }
+    #[inline]
+    pub fn number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "number")
+    }
 }
 
 /// Class of `Stripe\Issuing\Cardholder`.
@@ -142,14 +1232,17 @@ impl Cardholder {
     /// Returns a list of Issuing Cardholder objects. The objects are
     /// sorted in descending order by creation date, with the most recently created
     /// object appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a new Issuing Cardholder object that can be issued cards.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves an Issuing Cardholder object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -160,8 +1253,316 @@ impl Cardholder {
     /// Updates the specified Issuing Cardholder object by setting the
     /// values of the parameters passed. Any parameters not provided will be left
     /// unchanged.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `Cardholder` (the `Cardholder::STATUS_*` constants).
+    CardholderStatus {
+        Active = "active",
+        Blocked = "blocked",
+        Inactive = "inactive",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `Cardholder` (the `Cardholder::TYPE_*` constants).
+    CardholderType {
+        Company = "company",
+        Individual = "individual",
+    }
+);
+crate::typed_view!(
+    /// The `billing.address` object of `Cardholder`.
+    CardholderBillingAddress
+);
+impl CardholderBillingAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `billing` object of `Cardholder`.
+    CardholderBilling
+);
+impl CardholderBilling {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::issuing::CardholderBillingAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+}
+crate::typed_view!(
+    /// The `company` object of `Cardholder`.
+    CardholderCompany
+);
+impl CardholderCompany {
+    #[inline]
+    pub fn tax_id_provided(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "tax_id_provided")
+    }
+}
+crate::typed_view!(
+    /// The `individual.card_issuing.user_terms_acceptance` object of `Cardholder`.
+    CardholderIndividualCardIssuingUserTermsAcceptance
+);
+impl CardholderIndividualCardIssuingUserTermsAcceptance {
+    #[inline]
+    pub fn date(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "date")
+    }
+    #[inline]
+    pub fn ip(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip")
+    }
+    #[inline]
+    pub fn user_agent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_agent")
+    }
+}
+crate::typed_view!(
+    /// The `individual.card_issuing` object of `Cardholder`.
+    CardholderIndividualCardIssuing
+);
+impl CardholderIndividualCardIssuing {
+    #[inline]
+    pub fn user_terms_acceptance(&self) -> Option<&crate::generated::resources::issuing::CardholderIndividualCardIssuingUserTermsAcceptance> {
+        crate::typed::object(&self.0, "user_terms_acceptance")
+    }
+}
+crate::typed_view!(
+    /// The `individual.dob` object of `Cardholder`.
+    CardholderIndividualDob
+);
+impl CardholderIndividualDob {
+    #[inline]
+    pub fn day(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "day")
+    }
+    #[inline]
+    pub fn month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "month")
+    }
+    #[inline]
+    pub fn year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "year")
+    }
+}
+crate::typed_view!(
+    /// The `individual.verification.document` object of `Cardholder`.
+    CardholderIndividualVerificationDocument
+);
+impl CardholderIndividualVerificationDocument {
+    #[inline]
+    pub fn back(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "back")
+    }
+    #[inline]
+    pub fn front(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "front")
+    }
+}
+crate::typed_view!(
+    /// The `individual.verification` object of `Cardholder`.
+    CardholderIndividualVerification
+);
+impl CardholderIndividualVerification {
+    #[inline]
+    pub fn document(&self) -> Option<&crate::generated::resources::issuing::CardholderIndividualVerificationDocument> {
+        crate::typed::object(&self.0, "document")
+    }
+}
+crate::typed_view!(
+    /// The `individual` object of `Cardholder`.
+    CardholderIndividual
+);
+impl CardholderIndividual {
+    #[inline]
+    pub fn card_issuing(&self) -> Option<&crate::generated::resources::issuing::CardholderIndividualCardIssuing> {
+        crate::typed::object(&self.0, "card_issuing")
+    }
+    #[inline]
+    pub fn dob(&self) -> Option<&crate::generated::resources::issuing::CardholderIndividualDob> {
+        crate::typed::object(&self.0, "dob")
+    }
+    #[inline]
+    pub fn first_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "first_name")
+    }
+    #[inline]
+    pub fn last_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last_name")
+    }
+    #[inline]
+    pub fn verification(&self) -> Option<&crate::generated::resources::issuing::CardholderIndividualVerification> {
+        crate::typed::object(&self.0, "verification")
+    }
+}
+crate::typed_view!(
+    /// The `requirements` object of `Cardholder`.
+    CardholderRequirements
+);
+impl CardholderRequirements {
+    #[inline]
+    pub fn disabled_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "disabled_reason")
+    }
+    #[inline]
+    pub fn past_due(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "past_due")
+    }
+}
+crate::typed_view!(
+    /// The `spending_controls.spending_limits[]` object of `Cardholder`.
+    CardholderSpendingControlsSpendingLimits
+);
+impl CardholderSpendingControlsSpendingLimits {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn categories(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "categories")
+    }
+    #[inline]
+    pub fn interval(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "interval")
+    }
+}
+crate::typed_view!(
+    /// The `spending_controls` object of `Cardholder`.
+    CardholderSpendingControls
+);
+impl CardholderSpendingControls {
+    #[inline]
+    pub fn allowed_card_presences(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_card_presences")
+    }
+    #[inline]
+    pub fn allowed_categories(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_categories")
+    }
+    #[inline]
+    pub fn allowed_merchant_countries(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_merchant_countries")
+    }
+    #[inline]
+    pub fn blocked_card_presences(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "blocked_card_presences")
+    }
+    #[inline]
+    pub fn blocked_categories(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "blocked_categories")
+    }
+    #[inline]
+    pub fn blocked_merchant_countries(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "blocked_merchant_countries")
+    }
+    #[inline]
+    pub fn spending_limits(&self) -> Vec<&crate::generated::resources::issuing::CardholderSpendingControlsSpendingLimits> {
+        crate::typed::object_list(&self.0, "spending_limits")
+    }
+    #[inline]
+    pub fn spending_limits_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "spending_limits_currency")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Cardholder {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    #[inline]
+    pub fn billing(&self) -> Option<&crate::generated::resources::issuing::CardholderBilling> {
+        crate::typed::object(&self.0, "billing")
+    }
+    /// Additional information about a `company` cardholder.
+    #[inline]
+    pub fn company(&self) -> Option<&crate::generated::resources::issuing::CardholderCompany> {
+        crate::typed::object(&self.0, "company")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The cardholder's email address.
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    /// Additional information about an `individual` cardholder.
+    #[inline]
+    pub fn individual(&self) -> Option<&crate::generated::resources::issuing::CardholderIndividual> {
+        crate::typed::object(&self.0, "individual")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The cardholder's name. This will be printed on cards issued to them.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// The cardholder's phone number. This is required for all cardholders who will be creating EU cards. See the [3D Secure documentation](https://docs.stripe.com/issuing/3d-secure#when-is-3d-secure-applied) for more details.
+    #[inline]
+    pub fn phone_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone_number")
+    }
+    /// The cardholder’s preferred locales (languages), ordered by preference. Locales can be `de`, `en`, `es`, `fr`, or `it`. This changes the language of the [3D Secure flow](https://docs.stripe.com/issuing/3d-secure) and one-time password messages sent to the cardholder.
+    #[inline]
+    pub fn preferred_locales(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "preferred_locales")
+    }
+    #[inline]
+    pub fn requirements(&self) -> Option<&crate::generated::resources::issuing::CardholderRequirements> {
+        crate::typed::object(&self.0, "requirements")
+    }
+    /// Rules that control spending across this cardholder's cards. Refer to our [documentation](https://docs.stripe.com/issuing/controls/spending-controls) for more details.
+    #[inline]
+    pub fn spending_controls(&self) -> Option<&crate::generated::resources::issuing::CardholderSpendingControls> {
+        crate::typed::object(&self.0, "spending_controls")
+    }
+    /// Specifies whether to permit authorizations on this cardholder's cards.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::issuing::CardholderStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// One of `individual` or `company`. See [Choose a cardholder type](https://docs.stripe.com/issuing/other/choose-cardholder) for more details.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::issuing::CardholderType> {
+        crate::typed::enumeration(&self.0, "type")
     }
 }
 
@@ -203,6 +1604,7 @@ impl Dispute {
     /// Returns a list of Issuing Dispute objects. The objects are sorted
     /// in descending order by creation date, with the most recently created object
     /// appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -210,10 +1612,12 @@ impl Dispute {
     /// within the evidence object are optional at this point. Stripe only
     /// validates that required evidence is present during submission. Refer to Dispute
     /// reasons and evidence for more details about evidence requirements.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves an Issuing Dispute object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -229,8 +1633,370 @@ impl Dispute {
     /// of the parameters passed. Any parameters not provided will be left unchanged.
     /// Properties on the evidence object can be unset by passing in an
     /// empty string.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `loss_reason` field of `Dispute` (the `Dispute::LOSS_REASON_*` constants).
+    DisputeLossReason {
+        CardholderAuthenticationIssuerLiability = "cardholder_authentication_issuer_liability",
+        Eci5TokenTransactionWithTavv = "eci5_token_transaction_with_tavv",
+        ExcessDisputesInTimeframe = "excess_disputes_in_timeframe",
+        HasNotMetTheMinimumDisputeAmountRequirements = "has_not_met_the_minimum_dispute_amount_requirements",
+        InvalidDuplicateDispute = "invalid_duplicate_dispute",
+        InvalidIncorrectAmountDispute = "invalid_incorrect_amount_dispute",
+        InvalidNoAuthorization = "invalid_no_authorization",
+        InvalidUseOfDisputes = "invalid_use_of_disputes",
+        MerchandiseDeliveredOrShipped = "merchandise_delivered_or_shipped",
+        MerchandiseOrServiceAsDescribed = "merchandise_or_service_as_described",
+        NotCancelled = "not_cancelled",
+        Other = "other",
+        RefundIssued = "refund_issued",
+        SubmittedBeyondAllowableTimeLimit = "submitted_beyond_allowable_time_limit",
+        Transaction3dsRequired = "transaction_3ds_required",
+        TransactionApprovedAfterPriorFraudDispute = "transaction_approved_after_prior_fraud_dispute",
+        TransactionAuthorized = "transaction_authorized",
+        TransactionElectronicallyRead = "transaction_electronically_read",
+        TransactionQualifiesForVisaEasyPaymentService = "transaction_qualifies_for_visa_easy_payment_service",
+        TransactionUnattended = "transaction_unattended",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Dispute` (the `Dispute::STATUS_*` constants).
+    DisputeStatus {
+        Expired = "expired",
+        Lost = "lost",
+        Submitted = "submitted",
+        Unsubmitted = "unsubmitted",
+        Won = "won",
+    }
+);
+crate::typed_view!(
+    /// The `evidence.canceled` object of `Dispute`.
+    DisputeEvidenceCanceled
+);
+impl DisputeEvidenceCanceled {
+    #[inline]
+    pub fn additional_documentation(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "additional_documentation")
+    }
+    #[inline]
+    pub fn canceled_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "canceled_at")
+    }
+    #[inline]
+    pub fn cancellation_policy_provided(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "cancellation_policy_provided")
+    }
+    #[inline]
+    pub fn cancellation_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cancellation_reason")
+    }
+    #[inline]
+    pub fn expected_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expected_at")
+    }
+    #[inline]
+    pub fn explanation(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "explanation")
+    }
+    #[inline]
+    pub fn product_description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product_description")
+    }
+    #[inline]
+    pub fn product_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product_type")
+    }
+    #[inline]
+    pub fn return_status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_status")
+    }
+    #[inline]
+    pub fn returned_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "returned_at")
+    }
+}
+crate::typed_view!(
+    /// The `evidence.duplicate` object of `Dispute`.
+    DisputeEvidenceDuplicate
+);
+impl DisputeEvidenceDuplicate {
+    #[inline]
+    pub fn additional_documentation(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "additional_documentation")
+    }
+    #[inline]
+    pub fn card_statement(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "card_statement")
+    }
+    #[inline]
+    pub fn cash_receipt(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "cash_receipt")
+    }
+    #[inline]
+    pub fn check_image(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "check_image")
+    }
+    #[inline]
+    pub fn explanation(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "explanation")
+    }
+    #[inline]
+    pub fn original_transaction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "original_transaction")
+    }
+}
+crate::typed_view!(
+    /// The `evidence.fraudulent` object of `Dispute`.
+    DisputeEvidenceFraudulent
+);
+impl DisputeEvidenceFraudulent {
+    #[inline]
+    pub fn additional_documentation(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "additional_documentation")
+    }
+    #[inline]
+    pub fn explanation(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "explanation")
+    }
+}
+crate::typed_view!(
+    /// The `evidence.merchandise_not_as_described` object of `Dispute`.
+    DisputeEvidenceMerchandiseNotAsDescribed
+);
+impl DisputeEvidenceMerchandiseNotAsDescribed {
+    #[inline]
+    pub fn additional_documentation(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "additional_documentation")
+    }
+    #[inline]
+    pub fn explanation(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "explanation")
+    }
+    #[inline]
+    pub fn received_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "received_at")
+    }
+    #[inline]
+    pub fn return_description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_description")
+    }
+    #[inline]
+    pub fn return_status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_status")
+    }
+    #[inline]
+    pub fn returned_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "returned_at")
+    }
+}
+crate::typed_view!(
+    /// The `evidence.no_valid_authorization` object of `Dispute`.
+    DisputeEvidenceNoValidAuthorization
+);
+impl DisputeEvidenceNoValidAuthorization {
+    #[inline]
+    pub fn additional_documentation(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "additional_documentation")
+    }
+    #[inline]
+    pub fn explanation(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "explanation")
+    }
+}
+crate::typed_view!(
+    /// The `evidence.not_received` object of `Dispute`.
+    DisputeEvidenceNotReceived
+);
+impl DisputeEvidenceNotReceived {
+    #[inline]
+    pub fn additional_documentation(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "additional_documentation")
+    }
+    #[inline]
+    pub fn expected_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expected_at")
+    }
+    #[inline]
+    pub fn explanation(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "explanation")
+    }
+    #[inline]
+    pub fn product_description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product_description")
+    }
+    #[inline]
+    pub fn product_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product_type")
+    }
+}
+crate::typed_view!(
+    /// The `evidence.other` object of `Dispute`.
+    DisputeEvidenceOther
+);
+impl DisputeEvidenceOther {
+    #[inline]
+    pub fn additional_documentation(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "additional_documentation")
+    }
+    #[inline]
+    pub fn explanation(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "explanation")
+    }
+    #[inline]
+    pub fn product_description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product_description")
+    }
+    #[inline]
+    pub fn product_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product_type")
+    }
+}
+crate::typed_view!(
+    /// The `evidence.service_not_as_described` object of `Dispute`.
+    DisputeEvidenceServiceNotAsDescribed
+);
+impl DisputeEvidenceServiceNotAsDescribed {
+    #[inline]
+    pub fn additional_documentation(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "additional_documentation")
+    }
+    #[inline]
+    pub fn canceled_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "canceled_at")
+    }
+    #[inline]
+    pub fn cancellation_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cancellation_reason")
+    }
+    #[inline]
+    pub fn explanation(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "explanation")
+    }
+    #[inline]
+    pub fn received_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "received_at")
+    }
+}
+crate::typed_view!(
+    /// The `evidence` object of `Dispute`.
+    DisputeEvidence
+);
+impl DisputeEvidence {
+    #[inline]
+    pub fn canceled(&self) -> Option<&crate::generated::resources::issuing::DisputeEvidenceCanceled> {
+        crate::typed::object(&self.0, "canceled")
+    }
+    #[inline]
+    pub fn duplicate(&self) -> Option<&crate::generated::resources::issuing::DisputeEvidenceDuplicate> {
+        crate::typed::object(&self.0, "duplicate")
+    }
+    #[inline]
+    pub fn fraudulent(&self) -> Option<&crate::generated::resources::issuing::DisputeEvidenceFraudulent> {
+        crate::typed::object(&self.0, "fraudulent")
+    }
+    #[inline]
+    pub fn merchandise_not_as_described(&self) -> Option<&crate::generated::resources::issuing::DisputeEvidenceMerchandiseNotAsDescribed> {
+        crate::typed::object(&self.0, "merchandise_not_as_described")
+    }
+    #[inline]
+    pub fn no_valid_authorization(&self) -> Option<&crate::generated::resources::issuing::DisputeEvidenceNoValidAuthorization> {
+        crate::typed::object(&self.0, "no_valid_authorization")
+    }
+    #[inline]
+    pub fn not_received(&self) -> Option<&crate::generated::resources::issuing::DisputeEvidenceNotReceived> {
+        crate::typed::object(&self.0, "not_received")
+    }
+    #[inline]
+    pub fn other(&self) -> Option<&crate::generated::resources::issuing::DisputeEvidenceOther> {
+        crate::typed::object(&self.0, "other")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+    #[inline]
+    pub fn service_not_as_described(&self) -> Option<&crate::generated::resources::issuing::DisputeEvidenceServiceNotAsDescribed> {
+        crate::typed::object(&self.0, "service_not_as_described")
+    }
+}
+crate::typed_view!(
+    /// The `treasury` object of `Dispute`.
+    DisputeTreasury
+);
+impl DisputeTreasury {
+    #[inline]
+    pub fn debit_reversal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "debit_reversal")
+    }
+    #[inline]
+    pub fn received_debit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "received_debit")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Dispute {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Disputed amount in the card's currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). Usually the amount of the `transaction`, but can differ (usually because of currency fluctuation).
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    /// List of balance transactions associated with the dispute.
+    #[inline]
+    pub fn balance_transactions(&self) -> Vec<&crate::generated::resources::BalanceTransaction> {
+        crate::typed::object_list(&self.0, "balance_transactions")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The currency the `transaction` was made in.
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn evidence(&self) -> Option<&crate::generated::resources::issuing::DisputeEvidence> {
+        crate::typed::object(&self.0, "evidence")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The enum that describes the dispute loss outcome. If the dispute is not lost, this field will be absent. New enum values may be added in the future, so be sure to handle unknown values.
+    #[inline]
+    pub fn loss_reason(&self) -> Option<crate::generated::resources::issuing::DisputeLossReason> {
+        crate::typed::enumeration(&self.0, "loss_reason")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Current status of the dispute.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::issuing::DisputeStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// The transaction being disputed.
+    #[inline]
+    pub fn transaction(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Transaction>> {
+        crate::typed::expandable(&self.0, "transaction")
+    }
+    /// [Treasury](https://docs.stripe.com/api/treasury) details related to this dispute if it was created on a [FinancialAccount](https://docs.stripe.com/api/treasury/financial_accounts)
+    #[inline]
+    pub fn treasury(&self) -> Option<&crate::generated::resources::issuing::DisputeTreasury> {
+        crate::typed::object(&self.0, "treasury")
     }
 }
 
@@ -251,14 +2017,17 @@ impl PersonalizationDesign {
     /// Returns a list of personalization design objects. The objects are sorted in
     /// descending order by creation date, with the most recently created object
     /// appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a personalization design object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves a personalization design object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -267,8 +2036,129 @@ impl PersonalizationDesign {
         Ok(self)
     }
     /// Updates a card personalization object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `PersonalizationDesign` (the `PersonalizationDesign::STATUS_*` constants).
+    PersonalizationDesignStatus {
+        Active = "active",
+        Inactive = "inactive",
+        Rejected = "rejected",
+        Review = "review",
+    }
+);
+crate::typed_view!(
+    /// The `carrier_text` object of `PersonalizationDesign`.
+    PersonalizationDesignCarrierText
+);
+impl PersonalizationDesignCarrierText {
+    #[inline]
+    pub fn footer_body(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "footer_body")
+    }
+    #[inline]
+    pub fn footer_title(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "footer_title")
+    }
+    #[inline]
+    pub fn header_body(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "header_body")
+    }
+    #[inline]
+    pub fn header_title(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "header_title")
+    }
+}
+crate::typed_view!(
+    /// The `preferences` object of `PersonalizationDesign`.
+    PersonalizationDesignPreferences
+);
+impl PersonalizationDesignPreferences {
+    #[inline]
+    pub fn is_default(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "is_default")
+    }
+    #[inline]
+    pub fn is_platform_default(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "is_platform_default")
+    }
+}
+crate::typed_view!(
+    /// The `rejection_reasons` object of `PersonalizationDesign`.
+    PersonalizationDesignRejectionReasons
+);
+impl PersonalizationDesignRejectionReasons {
+    #[inline]
+    pub fn card_logo(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "card_logo")
+    }
+    #[inline]
+    pub fn carrier_text(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "carrier_text")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl PersonalizationDesign {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The file for the card logo to use with physical bundles that support card logos. Must have a `purpose` value of `issuing_logo`. Image must be in PNG format with dimensions of 1000px by 200px. It must be a binary (black and white) image containing a black logo on a white background. We don't accept grayscale.
+    #[inline]
+    pub fn card_logo(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "card_logo")
+    }
+    /// Hash containing carrier text, for use with physical bundles that support carrier text.
+    #[inline]
+    pub fn carrier_text(&self) -> Option<&crate::generated::resources::issuing::PersonalizationDesignCarrierText> {
+        crate::typed::object(&self.0, "carrier_text")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// A lookup key used to retrieve personalization designs dynamically from a static string. This may be up to 200 characters.
+    #[inline]
+    pub fn lookup_key(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "lookup_key")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Friendly display name.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// The physical bundle object belonging to this personalization design.
+    #[inline]
+    pub fn physical_bundle(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::PhysicalBundle>> {
+        crate::typed::expandable(&self.0, "physical_bundle")
+    }
+    #[inline]
+    pub fn preferences(&self) -> Option<&crate::generated::resources::issuing::PersonalizationDesignPreferences> {
+        crate::typed::object(&self.0, "preferences")
+    }
+    #[inline]
+    pub fn rejection_reasons(&self) -> Option<&crate::generated::resources::issuing::PersonalizationDesignRejectionReasons> {
+        crate::typed::object(&self.0, "rejection_reasons")
+    }
+    /// Whether this personalization design can be used to create cards.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::issuing::PersonalizationDesignStatus> {
+        crate::typed::enumeration(&self.0, "status")
     }
 }
 
@@ -289,12 +2179,79 @@ impl PhysicalBundle {
     crate::api_resource_methods!();
     /// Returns a list of physical bundle objects. The objects are sorted in descending
     /// order by creation date, with the most recently created object appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves a physical bundle object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `PhysicalBundle` (the `PhysicalBundle::STATUS_*` constants).
+    PhysicalBundleStatus {
+        Active = "active",
+        Inactive = "inactive",
+        Review = "review",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `PhysicalBundle` (the `PhysicalBundle::TYPE_*` constants).
+    PhysicalBundleType {
+        Custom = "custom",
+        Standard = "standard",
+    }
+);
+crate::typed_view!(
+    /// The `features` object of `PhysicalBundle`.
+    PhysicalBundleFeatures
+);
+impl PhysicalBundleFeatures {
+    #[inline]
+    pub fn card_logo(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "card_logo")
+    }
+    #[inline]
+    pub fn carrier_text(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "carrier_text")
+    }
+    #[inline]
+    pub fn second_line(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "second_line")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl PhysicalBundle {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    #[inline]
+    pub fn features(&self) -> Option<&crate::generated::resources::issuing::PhysicalBundleFeatures> {
+        crate::typed::object(&self.0, "features")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Friendly display name.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// Whether this physical bundle can be used to create cards.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::issuing::PhysicalBundleStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Whether this physical bundle is a standard Stripe offering or custom-made for you.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::issuing::PhysicalBundleType> {
+        crate::typed::enumeration(&self.0, "type")
     }
 }
 
@@ -318,10 +2275,12 @@ impl Token {
     pub const WALLET_PROVIDER_SAMSUNG_PAY: &'static str = "samsung_pay";
     crate::api_resource_methods!();
     /// Lists all Issuing Token objects for a given card.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves an Issuing Token object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -331,8 +2290,250 @@ impl Token {
     }
     /// Attempts to update the specified Issuing Token object to the status
     /// specified.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `network` field of `Token` (the `Token::NETWORK_*` constants).
+    TokenNetwork {
+        Mastercard = "mastercard",
+        Visa = "visa",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Token` (the `Token::STATUS_*` constants).
+    TokenStatus {
+        Active = "active",
+        Deleted = "deleted",
+        Requested = "requested",
+        Suspended = "suspended",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `wallet_provider` field of `Token` (the `Token::WALLET_PROVIDER_*` constants).
+    TokenWalletProvider {
+        ApplePay = "apple_pay",
+        GooglePay = "google_pay",
+        SamsungPay = "samsung_pay",
+    }
+);
+crate::typed_view!(
+    /// The `network_data.device` object of `Token`.
+    TokenNetworkDataDevice
+);
+impl TokenNetworkDataDevice {
+    #[inline]
+    pub fn device_fingerprint(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "device_fingerprint")
+    }
+    #[inline]
+    pub fn ip_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip_address")
+    }
+    #[inline]
+    pub fn location(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "location")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn phone_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone_number")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `network_data.mastercard` object of `Token`.
+    TokenNetworkDataMastercard
+);
+impl TokenNetworkDataMastercard {
+    #[inline]
+    pub fn card_reference_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "card_reference_id")
+    }
+    #[inline]
+    pub fn token_reference_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "token_reference_id")
+    }
+    #[inline]
+    pub fn token_requestor_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "token_requestor_id")
+    }
+    #[inline]
+    pub fn token_requestor_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "token_requestor_name")
+    }
+}
+crate::typed_view!(
+    /// The `network_data.visa` object of `Token`.
+    TokenNetworkDataVisa
+);
+impl TokenNetworkDataVisa {
+    #[inline]
+    pub fn card_reference_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "card_reference_id")
+    }
+    #[inline]
+    pub fn token_reference_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "token_reference_id")
+    }
+    #[inline]
+    pub fn token_requestor_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "token_requestor_id")
+    }
+    #[inline]
+    pub fn token_risk_score(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "token_risk_score")
+    }
+}
+crate::typed_view!(
+    /// The `network_data.wallet_provider.cardholder_address` object of `Token`.
+    TokenNetworkDataWalletProviderCardholderAddress
+);
+impl TokenNetworkDataWalletProviderCardholderAddress {
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+}
+crate::typed_view!(
+    /// The `network_data.wallet_provider` object of `Token`.
+    TokenNetworkDataWalletProvider
+);
+impl TokenNetworkDataWalletProvider {
+    #[inline]
+    pub fn account_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_id")
+    }
+    #[inline]
+    pub fn account_trust_score(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "account_trust_score")
+    }
+    #[inline]
+    pub fn card_number_source(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "card_number_source")
+    }
+    #[inline]
+    pub fn cardholder_address(&self) -> Option<&crate::generated::resources::issuing::TokenNetworkDataWalletProviderCardholderAddress> {
+        crate::typed::object(&self.0, "cardholder_address")
+    }
+    #[inline]
+    pub fn cardholder_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cardholder_name")
+    }
+    #[inline]
+    pub fn device_trust_score(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "device_trust_score")
+    }
+    #[inline]
+    pub fn hashed_account_email_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "hashed_account_email_address")
+    }
+    #[inline]
+    pub fn reason_codes(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "reason_codes")
+    }
+    #[inline]
+    pub fn suggested_decision(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "suggested_decision")
+    }
+    #[inline]
+    pub fn suggested_decision_version(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "suggested_decision_version")
+    }
+}
+crate::typed_view!(
+    /// The `network_data` object of `Token`.
+    TokenNetworkData
+);
+impl TokenNetworkData {
+    #[inline]
+    pub fn device(&self) -> Option<&crate::generated::resources::issuing::TokenNetworkDataDevice> {
+        crate::typed::object(&self.0, "device")
+    }
+    #[inline]
+    pub fn mastercard(&self) -> Option<&crate::generated::resources::issuing::TokenNetworkDataMastercard> {
+        crate::typed::object(&self.0, "mastercard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn visa(&self) -> Option<&crate::generated::resources::issuing::TokenNetworkDataVisa> {
+        crate::typed::object(&self.0, "visa")
+    }
+    #[inline]
+    pub fn wallet_provider(&self) -> Option<&crate::generated::resources::issuing::TokenNetworkDataWalletProvider> {
+        crate::typed::object(&self.0, "wallet_provider")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Token {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Card associated with this token.
+    #[inline]
+    pub fn card(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Card>> {
+        crate::typed::expandable(&self.0, "card")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The hashed ID derived from the device ID from the card network associated with the token.
+    #[inline]
+    pub fn device_fingerprint(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "device_fingerprint")
+    }
+    /// The last four digits of the token.
+    #[inline]
+    pub fn last4(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last4")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The token service provider / card network associated with the token.
+    #[inline]
+    pub fn network(&self) -> Option<crate::generated::resources::issuing::TokenNetwork> {
+        crate::typed::enumeration(&self.0, "network")
+    }
+    #[inline]
+    pub fn network_data(&self) -> Option<&crate::generated::resources::issuing::TokenNetworkData> {
+        crate::typed::object(&self.0, "network_data")
+    }
+    /// Time at which the token was last updated by the card network. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn network_updated_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "network_updated_at")
+    }
+    /// The usage state of the token.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::issuing::TokenStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// The digital wallet for this token, if one was used.
+    #[inline]
+    pub fn wallet_provider(&self) -> Option<crate::generated::resources::issuing::TokenWalletProvider> {
+        crate::typed::enumeration(&self.0, "wallet_provider")
     }
 }
 
@@ -356,10 +2557,12 @@ impl Transaction {
     /// Returns a list of Issuing Transaction objects. The objects are
     /// sorted in descending order by creation date, with the most recently created
     /// object appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves an Issuing Transaction object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -370,7 +2573,474 @@ impl Transaction {
     /// Updates the specified Issuing Transaction object by setting the
     /// values of the parameters passed. Any parameters not provided will be left
     /// unchanged.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `type` field of `Transaction` (the `Transaction::TYPE_*` constants).
+    TransactionType {
+        Capture = "capture",
+        Refund = "refund",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `wallet` field of `Transaction` (the `Transaction::WALLET_*` constants).
+    TransactionWallet {
+        ApplePay = "apple_pay",
+        GooglePay = "google_pay",
+        SamsungPay = "samsung_pay",
+    }
+);
+crate::typed_view!(
+    /// The `amount_details` object of `Transaction`.
+    TransactionAmountDetails
+);
+impl TransactionAmountDetails {
+    #[inline]
+    pub fn atm_fee(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "atm_fee")
+    }
+    #[inline]
+    pub fn cashback_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "cashback_amount")
+    }
+}
+crate::typed_view!(
+    /// The `merchant_data` object of `Transaction`.
+    TransactionMerchantData
+);
+impl TransactionMerchantData {
+    #[inline]
+    pub fn category(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "category")
+    }
+    #[inline]
+    pub fn category_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "category_code")
+    }
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn network_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "network_id")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn tax_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_id")
+    }
+    #[inline]
+    pub fn terminal_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "terminal_id")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+crate::typed_view!(
+    /// The `network_data` object of `Transaction`.
+    TransactionNetworkData
+);
+impl TransactionNetworkData {
+    #[inline]
+    pub fn authorization_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "authorization_code")
+    }
+    #[inline]
+    pub fn processing_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "processing_date")
+    }
+    #[inline]
+    pub fn transaction_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction_id")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.fleet.cardholder_prompt_data` object of `Transaction`.
+    TransactionPurchaseDetailsFleetCardholderPromptData
+);
+impl TransactionPurchaseDetailsFleetCardholderPromptData {
+    #[inline]
+    pub fn driver_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "driver_id")
+    }
+    #[inline]
+    pub fn odometer(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "odometer")
+    }
+    #[inline]
+    pub fn unspecified_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unspecified_id")
+    }
+    #[inline]
+    pub fn user_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_id")
+    }
+    #[inline]
+    pub fn vehicle_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "vehicle_number")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.fleet.reported_breakdown.fuel` object of `Transaction`.
+    TransactionPurchaseDetailsFleetReportedBreakdownFuel
+);
+impl TransactionPurchaseDetailsFleetReportedBreakdownFuel {
+    #[inline]
+    pub fn gross_amount_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "gross_amount_decimal")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.fleet.reported_breakdown.non_fuel` object of `Transaction`.
+    TransactionPurchaseDetailsFleetReportedBreakdownNonFuel
+);
+impl TransactionPurchaseDetailsFleetReportedBreakdownNonFuel {
+    #[inline]
+    pub fn gross_amount_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "gross_amount_decimal")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.fleet.reported_breakdown.tax` object of `Transaction`.
+    TransactionPurchaseDetailsFleetReportedBreakdownTax
+);
+impl TransactionPurchaseDetailsFleetReportedBreakdownTax {
+    #[inline]
+    pub fn local_amount_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "local_amount_decimal")
+    }
+    #[inline]
+    pub fn national_amount_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "national_amount_decimal")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.fleet.reported_breakdown` object of `Transaction`.
+    TransactionPurchaseDetailsFleetReportedBreakdown
+);
+impl TransactionPurchaseDetailsFleetReportedBreakdown {
+    #[inline]
+    pub fn fuel(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetailsFleetReportedBreakdownFuel> {
+        crate::typed::object(&self.0, "fuel")
+    }
+    #[inline]
+    pub fn non_fuel(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetailsFleetReportedBreakdownNonFuel> {
+        crate::typed::object(&self.0, "non_fuel")
+    }
+    #[inline]
+    pub fn tax(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetailsFleetReportedBreakdownTax> {
+        crate::typed::object(&self.0, "tax")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.fleet` object of `Transaction`.
+    TransactionPurchaseDetailsFleet
+);
+impl TransactionPurchaseDetailsFleet {
+    #[inline]
+    pub fn cardholder_prompt_data(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetailsFleetCardholderPromptData> {
+        crate::typed::object(&self.0, "cardholder_prompt_data")
+    }
+    #[inline]
+    pub fn purchase_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "purchase_type")
+    }
+    #[inline]
+    pub fn reported_breakdown(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetailsFleetReportedBreakdown> {
+        crate::typed::object(&self.0, "reported_breakdown")
+    }
+    #[inline]
+    pub fn service_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "service_type")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.flight.segments[]` object of `Transaction`.
+    TransactionPurchaseDetailsFlightSegments
+);
+impl TransactionPurchaseDetailsFlightSegments {
+    #[inline]
+    pub fn arrival_airport_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "arrival_airport_code")
+    }
+    #[inline]
+    pub fn carrier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "carrier")
+    }
+    #[inline]
+    pub fn departure_airport_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "departure_airport_code")
+    }
+    #[inline]
+    pub fn flight_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "flight_number")
+    }
+    #[inline]
+    pub fn service_class(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "service_class")
+    }
+    #[inline]
+    pub fn stopover_allowed(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "stopover_allowed")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.flight` object of `Transaction`.
+    TransactionPurchaseDetailsFlight
+);
+impl TransactionPurchaseDetailsFlight {
+    #[inline]
+    pub fn departure_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "departure_at")
+    }
+    #[inline]
+    pub fn passenger_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "passenger_name")
+    }
+    #[inline]
+    pub fn refundable(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "refundable")
+    }
+    #[inline]
+    pub fn segments(&self) -> Vec<&crate::generated::resources::issuing::TransactionPurchaseDetailsFlightSegments> {
+        crate::typed::object_list(&self.0, "segments")
+    }
+    #[inline]
+    pub fn travel_agency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "travel_agency")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.fuel` object of `Transaction`.
+    TransactionPurchaseDetailsFuel
+);
+impl TransactionPurchaseDetailsFuel {
+    #[inline]
+    pub fn industry_product_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "industry_product_code")
+    }
+    #[inline]
+    pub fn quantity_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "quantity_decimal")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn unit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unit")
+    }
+    #[inline]
+    pub fn unit_cost_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unit_cost_decimal")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.lodging` object of `Transaction`.
+    TransactionPurchaseDetailsLodging
+);
+impl TransactionPurchaseDetailsLodging {
+    #[inline]
+    pub fn check_in_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "check_in_at")
+    }
+    #[inline]
+    pub fn nights(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "nights")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details.receipt[]` object of `Transaction`.
+    TransactionPurchaseDetailsReceipt
+);
+impl TransactionPurchaseDetailsReceipt {
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn quantity(&self) -> Option<f64> {
+        crate::typed::float(&self.0, "quantity")
+    }
+    #[inline]
+    pub fn total(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "total")
+    }
+    #[inline]
+    pub fn unit_cost(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "unit_cost")
+    }
+}
+crate::typed_view!(
+    /// The `purchase_details` object of `Transaction`.
+    TransactionPurchaseDetails
+);
+impl TransactionPurchaseDetails {
+    #[inline]
+    pub fn fleet(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetailsFleet> {
+        crate::typed::object(&self.0, "fleet")
+    }
+    #[inline]
+    pub fn flight(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetailsFlight> {
+        crate::typed::object(&self.0, "flight")
+    }
+    #[inline]
+    pub fn fuel(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetailsFuel> {
+        crate::typed::object(&self.0, "fuel")
+    }
+    #[inline]
+    pub fn lodging(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetailsLodging> {
+        crate::typed::object(&self.0, "lodging")
+    }
+    #[inline]
+    pub fn receipt(&self) -> Vec<&crate::generated::resources::issuing::TransactionPurchaseDetailsReceipt> {
+        crate::typed::object_list(&self.0, "receipt")
+    }
+    #[inline]
+    pub fn reference(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reference")
+    }
+}
+crate::typed_view!(
+    /// The `treasury` object of `Transaction`.
+    TransactionTreasury
+);
+impl TransactionTreasury {
+    #[inline]
+    pub fn received_credit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "received_credit")
+    }
+    #[inline]
+    pub fn received_debit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "received_debit")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Transaction {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The transaction amount, which will be reflected in your balance. This amount is in your currency and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    /// Detailed breakdown of amount components. These amounts are denominated in `currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
+    #[inline]
+    pub fn amount_details(&self) -> Option<&crate::generated::resources::issuing::TransactionAmountDetails> {
+        crate::typed::object(&self.0, "amount_details")
+    }
+    /// The `Authorization` object that led to this transaction.
+    #[inline]
+    pub fn authorization(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Authorization>> {
+        crate::typed::expandable(&self.0, "authorization")
+    }
+    /// ID of the [balance transaction](https://docs.stripe.com/api/balance_transactions) associated with this transaction.
+    #[inline]
+    pub fn balance_transaction(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::BalanceTransaction>> {
+        crate::typed::expandable(&self.0, "balance_transaction")
+    }
+    /// The card used to make this transaction.
+    #[inline]
+    pub fn card(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Card>> {
+        crate::typed::expandable(&self.0, "card")
+    }
+    /// The cardholder to whom this transaction belongs.
+    #[inline]
+    pub fn cardholder(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Cardholder>> {
+        crate::typed::expandable(&self.0, "cardholder")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// If you've disputed the transaction, the ID of the dispute.
+    #[inline]
+    pub fn dispute(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Dispute>> {
+        crate::typed::expandable(&self.0, "dispute")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The amount that the merchant will receive, denominated in `merchant_currency` and in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal). It will be different from `amount` if the merchant is taking payment in a different currency.
+    #[inline]
+    pub fn merchant_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "merchant_amount")
+    }
+    /// The currency with which the merchant is taking payment.
+    #[inline]
+    pub fn merchant_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "merchant_currency")
+    }
+    #[inline]
+    pub fn merchant_data(&self) -> Option<&crate::generated::resources::issuing::TransactionMerchantData> {
+        crate::typed::object(&self.0, "merchant_data")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Details about the transaction, such as processing dates, set by the card network.
+    #[inline]
+    pub fn network_data(&self) -> Option<&crate::generated::resources::issuing::TransactionNetworkData> {
+        crate::typed::object(&self.0, "network_data")
+    }
+    /// Additional purchase information that is optionally provided by the merchant.
+    #[inline]
+    pub fn purchase_details(&self) -> Option<&crate::generated::resources::issuing::TransactionPurchaseDetails> {
+        crate::typed::object(&self.0, "purchase_details")
+    }
+    /// [Token](https://docs.stripe.com/api/issuing/tokens/object) object used for this transaction. If a network token was not used for this transaction, this field will be null.
+    #[inline]
+    pub fn token(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::issuing::Token>> {
+        crate::typed::expandable(&self.0, "token")
+    }
+    /// [Treasury](https://docs.stripe.com/api/treasury) details related to this transaction if it was created on a [FinancialAccount](/docs/api/treasury/financial_accounts
+    #[inline]
+    pub fn treasury(&self) -> Option<&crate::generated::resources::issuing::TransactionTreasury> {
+        crate::typed::object(&self.0, "treasury")
+    }
+    /// The nature of the transaction.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::issuing::TransactionType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
+    /// The digital wallet used for this transaction. One of `apple_pay`, `google_pay`, or `samsung_pay`.
+    #[inline]
+    pub fn wallet(&self) -> Option<crate::generated::resources::issuing::TransactionWallet> {
+        crate::typed::enumeration(&self.0, "wallet")
     }
 }

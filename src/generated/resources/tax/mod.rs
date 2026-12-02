@@ -21,6 +21,71 @@ impl Association {
     pub const OBJECT_NAME: &'static str = "tax.association";
     crate::api_resource_methods!();
 }
+crate::typed_view!(
+    /// The `tax_transaction_attempts[].committed` object of `Association`.
+    AssociationTaxTransactionAttemptsCommitted
+);
+impl AssociationTaxTransactionAttemptsCommitted {
+    #[inline]
+    pub fn transaction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction")
+    }
+}
+crate::typed_view!(
+    /// The `tax_transaction_attempts[].errored` object of `Association`.
+    AssociationTaxTransactionAttemptsErrored
+);
+impl AssociationTaxTransactionAttemptsErrored {
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `tax_transaction_attempts[]` object of `Association`.
+    AssociationTaxTransactionAttempts
+);
+impl AssociationTaxTransactionAttempts {
+    #[inline]
+    pub fn committed(&self) -> Option<&crate::generated::resources::tax::AssociationTaxTransactionAttemptsCommitted> {
+        crate::typed::object(&self.0, "committed")
+    }
+    #[inline]
+    pub fn errored(&self) -> Option<&crate::generated::resources::tax::AssociationTaxTransactionAttemptsErrored> {
+        crate::typed::object(&self.0, "errored")
+    }
+    #[inline]
+    pub fn source(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "source")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Association {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The [Tax Calculation](https://docs.stripe.com/api/tax/calculations/object) that was included in PaymentIntent.
+    #[inline]
+    pub fn calculation(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "calculation")
+    }
+    /// The [PaymentIntent](https://docs.stripe.com/api/payment_intents/object) that this Tax Association is tracking.
+    #[inline]
+    pub fn payment_intent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_intent")
+    }
+    /// Information about the tax transactions linked to this payment intent
+    #[inline]
+    pub fn tax_transaction_attempts(&self) -> Vec<&crate::generated::resources::tax::AssociationTaxTransactionAttempts> {
+        crate::typed::object_list(&self.0, "tax_transaction_attempts")
+    }
+}
 
 /// Class of `Stripe\Tax\Calculation`.
 pub static CALCULATION: ClassMeta = ClassMeta { name: "stripe::tax::Calculation", object_name: Some("tax.calculation"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -32,18 +97,373 @@ crate::stripe_class!(
 impl Calculation {
     pub const OBJECT_NAME: &'static str = "tax.calculation";
     crate::api_resource_methods!();
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all_line_items(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<crate::generated::resources::tax::CalculationLineItem>> {
         h::static_op(Self::CLASS, false, "get", h::Url::Resource(&id.into()), "/line_items", params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Calculates tax based on the input and returns a Tax Calculation
     /// object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves a Tax Calculation object, if the calculation hasn’t
     /// expired.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `customer_details.address` object of `Calculation`.
+    CalculationCustomerDetailsAddress
+);
+impl CalculationCustomerDetailsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `customer_details.tax_ids[]` object of `Calculation`.
+    CalculationCustomerDetailsTaxIds
+);
+impl CalculationCustomerDetailsTaxIds {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `customer_details` object of `Calculation`.
+    CalculationCustomerDetails
+);
+impl CalculationCustomerDetails {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::tax::CalculationCustomerDetailsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn address_source(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "address_source")
+    }
+    #[inline]
+    pub fn ip_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip_address")
+    }
+    #[inline]
+    pub fn tax_ids(&self) -> Vec<&crate::generated::resources::tax::CalculationCustomerDetailsTaxIds> {
+        crate::typed::object_list(&self.0, "tax_ids")
+    }
+    #[inline]
+    pub fn taxability_override(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "taxability_override")
+    }
+}
+crate::typed_view!(
+    /// The `ship_from_details.address` object of `Calculation`.
+    CalculationShipFromDetailsAddress
+);
+impl CalculationShipFromDetailsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `ship_from_details` object of `Calculation`.
+    CalculationShipFromDetails
+);
+impl CalculationShipFromDetails {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::tax::CalculationShipFromDetailsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost.tax_breakdown[].jurisdiction` object of `Calculation`.
+    CalculationShippingCostTaxBreakdownJurisdiction
+);
+impl CalculationShippingCostTaxBreakdownJurisdiction {
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    #[inline]
+    pub fn level(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "level")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost.tax_breakdown[].tax_rate_details` object of `Calculation`.
+    CalculationShippingCostTaxBreakdownTaxRateDetails
+);
+impl CalculationShippingCostTaxBreakdownTaxRateDetails {
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    #[inline]
+    pub fn percentage_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "percentage_decimal")
+    }
+    #[inline]
+    pub fn tax_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_type")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost.tax_breakdown[]` object of `Calculation`.
+    CalculationShippingCostTaxBreakdown
+);
+impl CalculationShippingCostTaxBreakdown {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&crate::generated::resources::tax::CalculationShippingCostTaxBreakdownJurisdiction> {
+        crate::typed::object(&self.0, "jurisdiction")
+    }
+    #[inline]
+    pub fn sourcing(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sourcing")
+    }
+    #[inline]
+    pub fn tax_rate_details(&self) -> Option<&crate::generated::resources::tax::CalculationShippingCostTaxBreakdownTaxRateDetails> {
+        crate::typed::object(&self.0, "tax_rate_details")
+    }
+    #[inline]
+    pub fn taxability_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "taxability_reason")
+    }
+    #[inline]
+    pub fn taxable_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "taxable_amount")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost` object of `Calculation`.
+    CalculationShippingCost
+);
+impl CalculationShippingCost {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn amount_tax(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_tax")
+    }
+    #[inline]
+    pub fn shipping_rate(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "shipping_rate")
+    }
+    #[inline]
+    pub fn tax_behavior(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_behavior")
+    }
+    #[inline]
+    pub fn tax_breakdown(&self) -> Vec<&crate::generated::resources::tax::CalculationShippingCostTaxBreakdown> {
+        crate::typed::object_list(&self.0, "tax_breakdown")
+    }
+    #[inline]
+    pub fn tax_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_code")
+    }
+}
+crate::typed_view!(
+    /// The `tax_breakdown[].tax_rate_details.flat_amount` object of `Calculation`.
+    CalculationTaxBreakdownTaxRateDetailsFlatAmount
+);
+impl CalculationTaxBreakdownTaxRateDetailsFlatAmount {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+}
+crate::typed_view!(
+    /// The `tax_breakdown[].tax_rate_details` object of `Calculation`.
+    CalculationTaxBreakdownTaxRateDetails
+);
+impl CalculationTaxBreakdownTaxRateDetails {
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn flat_amount(&self) -> Option<&crate::generated::resources::tax::CalculationTaxBreakdownTaxRateDetailsFlatAmount> {
+        crate::typed::object(&self.0, "flat_amount")
+    }
+    #[inline]
+    pub fn percentage_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "percentage_decimal")
+    }
+    #[inline]
+    pub fn rate_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "rate_type")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn tax_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_type")
+    }
+}
+crate::typed_view!(
+    /// The `tax_breakdown[]` object of `Calculation`.
+    CalculationTaxBreakdown
+);
+impl CalculationTaxBreakdown {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn inclusive(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "inclusive")
+    }
+    #[inline]
+    pub fn tax_rate_details(&self) -> Option<&crate::generated::resources::tax::CalculationTaxBreakdownTaxRateDetails> {
+        crate::typed::object(&self.0, "tax_rate_details")
+    }
+    #[inline]
+    pub fn taxability_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "taxability_reason")
+    }
+    #[inline]
+    pub fn taxable_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "taxable_amount")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Calculation {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Total amount after taxes in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
+    #[inline]
+    pub fn amount_total(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_total")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// The ID of an existing [Customer](https://docs.stripe.com/api/customers/object) used for the resource.
+    #[inline]
+    pub fn customer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer")
+    }
+    #[inline]
+    pub fn customer_details(&self) -> Option<&crate::generated::resources::tax::CalculationCustomerDetails> {
+        crate::typed::object(&self.0, "customer_details")
+    }
+    /// Timestamp of date at which the tax calculation will expire.
+    #[inline]
+    pub fn expires_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_at")
+    }
+    /// The list of items the customer is purchasing.
+    #[inline]
+    pub fn line_items(&self) -> Option<&crate::collection::Collection<crate::generated::resources::tax::CalculationLineItem>> {
+        crate::typed::object(&self.0, "line_items")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The details of the ship from location, such as the address.
+    #[inline]
+    pub fn ship_from_details(&self) -> Option<&crate::generated::resources::tax::CalculationShipFromDetails> {
+        crate::typed::object(&self.0, "ship_from_details")
+    }
+    /// The shipping cost details for the calculation.
+    #[inline]
+    pub fn shipping_cost(&self) -> Option<&crate::generated::resources::tax::CalculationShippingCost> {
+        crate::typed::object(&self.0, "shipping_cost")
+    }
+    /// The amount of tax to be collected on top of the line item prices.
+    #[inline]
+    pub fn tax_amount_exclusive(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "tax_amount_exclusive")
+    }
+    /// The amount of tax already included in the line item prices.
+    #[inline]
+    pub fn tax_amount_inclusive(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "tax_amount_inclusive")
+    }
+    /// Breakdown of individual tax amounts that add up to the total.
+    #[inline]
+    pub fn tax_breakdown(&self) -> Vec<&crate::generated::resources::tax::CalculationTaxBreakdown> {
+        crate::typed::object_list(&self.0, "tax_breakdown")
+    }
+    /// The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
+    #[inline]
+    pub fn tax_date(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "tax_date")
     }
 }
 
@@ -60,6 +480,146 @@ impl CalculationLineItem {
     pub const TAX_BEHAVIOR_INCLUSIVE: &'static str = "inclusive";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `tax_behavior` field of `CalculationLineItem` (the `CalculationLineItem::TAX_BEHAVIOR_*` constants).
+    CalculationLineItemTaxBehavior {
+        Exclusive = "exclusive",
+        Inclusive = "inclusive",
+    }
+);
+crate::typed_view!(
+    /// The `tax_breakdown[].jurisdiction` object of `CalculationLineItem`.
+    CalculationLineItemTaxBreakdownJurisdiction
+);
+impl CalculationLineItemTaxBreakdownJurisdiction {
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    #[inline]
+    pub fn level(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "level")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `tax_breakdown[].tax_rate_details` object of `CalculationLineItem`.
+    CalculationLineItemTaxBreakdownTaxRateDetails
+);
+impl CalculationLineItemTaxBreakdownTaxRateDetails {
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    #[inline]
+    pub fn percentage_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "percentage_decimal")
+    }
+    #[inline]
+    pub fn tax_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_type")
+    }
+}
+crate::typed_view!(
+    /// The `tax_breakdown[]` object of `CalculationLineItem`.
+    CalculationLineItemTaxBreakdown
+);
+impl CalculationLineItemTaxBreakdown {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&crate::generated::resources::tax::CalculationLineItemTaxBreakdownJurisdiction> {
+        crate::typed::object(&self.0, "jurisdiction")
+    }
+    #[inline]
+    pub fn sourcing(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sourcing")
+    }
+    #[inline]
+    pub fn tax_rate_details(&self) -> Option<&crate::generated::resources::tax::CalculationLineItemTaxBreakdownTaxRateDetails> {
+        crate::typed::object(&self.0, "tax_rate_details")
+    }
+    #[inline]
+    pub fn taxability_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "taxability_reason")
+    }
+    #[inline]
+    pub fn taxable_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "taxable_amount")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl CalculationLineItem {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The line item amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units). If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes were calculated on top of this amount.
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    /// The amount of tax calculated for this line item, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
+    #[inline]
+    pub fn amount_tax(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_tax")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Indicates the line item represents a performance where the venue location might determine the tax, not the customer address. Leave empty if the tax code doesn't require a tax location. If you provide this value for tax codes with an `optional` location requirement, it overrides the customer address.
+    #[inline]
+    pub fn performance_location(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "performance_location")
+    }
+    /// The ID of an existing [Product](https://docs.stripe.com/api/products/object).
+    #[inline]
+    pub fn product(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product")
+    }
+    /// The number of units of the item being purchased. For reversals, this is the quantity reversed.
+    #[inline]
+    pub fn quantity(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "quantity")
+    }
+    /// A custom identifier for this line item.
+    #[inline]
+    pub fn reference(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reference")
+    }
+    /// Specifies whether the `amount` includes taxes. If `tax_behavior=inclusive`, then the amount includes taxes.
+    #[inline]
+    pub fn tax_behavior(&self) -> Option<crate::generated::resources::tax::CalculationLineItemTaxBehavior> {
+        crate::typed::enumeration(&self.0, "tax_behavior")
+    }
+    /// Detailed account of taxes relevant to this line item.
+    #[inline]
+    pub fn tax_breakdown(&self) -> Vec<&crate::generated::resources::tax::CalculationLineItemTaxBreakdown> {
+        crate::typed::object_list(&self.0, "tax_breakdown")
+    }
+    /// The [tax code](https://docs.stripe.com/tax/tax-categories) ID used for this resource.
+    #[inline]
+    pub fn tax_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_code")
+    }
+}
 
 /// Class of `Stripe\Tax\Location`.
 pub static LOCATION: ClassMeta = ClassMeta { name: "stripe::tax::Location", object_name: Some("tax.location"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -73,12 +633,14 @@ impl Location {
     crate::api_resource_methods!();
     /// Retrieve a list of all tax locations. Tax locations can represent the venues for
     /// services, tickets, or other product types.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Create a tax location to use in calculating taxes for a service, ticket, or
     /// other type of product. The resulting object contains the ID, address, type, and
     /// description of the tax location.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -87,8 +649,66 @@ impl Location {
     /// as a performance, instead of the customer address. For more details, check the
     /// integration
     /// guide.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `address` object of `Location`.
+    LocationAddress
+);
+impl LocationAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Location {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::tax::LocationAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    /// A descriptive text providing additional context about the tax location. This can include information about the venue, types of events held, services available, or any relevant details for better identification (for example, "A spacious auditorium suitable for large concerts and events.").
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The type of tax location to be defined. Currently the only option is `performance`.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
     }
 }
 
@@ -106,14 +726,17 @@ impl Registration {
     pub const STATUS_SCHEDULED: &'static str = "scheduled";
     crate::api_resource_methods!();
     /// Returns a list of Tax Registration objects.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a new Tax Registration object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Returns a Tax Registration object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -122,8 +745,2267 @@ impl Registration {
         Ok(self)
     }
     /// Updates an existing Tax Registration object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `Registration` (the `Registration::STATUS_*` constants).
+    RegistrationStatus {
+        Active = "active",
+        Expired = "expired",
+        Scheduled = "scheduled",
+    }
+);
+crate::typed_view!(
+    /// The `country_options.ae.standard` object of `Registration`.
+    RegistrationCountryOptionsAeStandard
+);
+impl RegistrationCountryOptionsAeStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ae` object of `Registration`.
+    RegistrationCountryOptionsAe
+);
+impl RegistrationCountryOptionsAe {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAeStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.al` object of `Registration`.
+    RegistrationCountryOptionsAl
+);
+impl RegistrationCountryOptionsAl {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.am` object of `Registration`.
+    RegistrationCountryOptionsAm
+);
+impl RegistrationCountryOptionsAm {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ao` object of `Registration`.
+    RegistrationCountryOptionsAo
+);
+impl RegistrationCountryOptionsAo {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.at.standard` object of `Registration`.
+    RegistrationCountryOptionsAtStandard
+);
+impl RegistrationCountryOptionsAtStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.at` object of `Registration`.
+    RegistrationCountryOptionsAt
+);
+impl RegistrationCountryOptionsAt {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAtStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.au.standard` object of `Registration`.
+    RegistrationCountryOptionsAuStandard
+);
+impl RegistrationCountryOptionsAuStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.au` object of `Registration`.
+    RegistrationCountryOptionsAu
+);
+impl RegistrationCountryOptionsAu {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAuStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.aw` object of `Registration`.
+    RegistrationCountryOptionsAw
+);
+impl RegistrationCountryOptionsAw {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.az` object of `Registration`.
+    RegistrationCountryOptionsAz
+);
+impl RegistrationCountryOptionsAz {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ba` object of `Registration`.
+    RegistrationCountryOptionsBa
+);
+impl RegistrationCountryOptionsBa {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.bb` object of `Registration`.
+    RegistrationCountryOptionsBb
+);
+impl RegistrationCountryOptionsBb {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.bd` object of `Registration`.
+    RegistrationCountryOptionsBd
+);
+impl RegistrationCountryOptionsBd {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.be.standard` object of `Registration`.
+    RegistrationCountryOptionsBeStandard
+);
+impl RegistrationCountryOptionsBeStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.be` object of `Registration`.
+    RegistrationCountryOptionsBe
+);
+impl RegistrationCountryOptionsBe {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBeStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.bf` object of `Registration`.
+    RegistrationCountryOptionsBf
+);
+impl RegistrationCountryOptionsBf {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.bg.standard` object of `Registration`.
+    RegistrationCountryOptionsBgStandard
+);
+impl RegistrationCountryOptionsBgStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.bg` object of `Registration`.
+    RegistrationCountryOptionsBg
+);
+impl RegistrationCountryOptionsBg {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBgStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.bh` object of `Registration`.
+    RegistrationCountryOptionsBh
+);
+impl RegistrationCountryOptionsBh {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.bj` object of `Registration`.
+    RegistrationCountryOptionsBj
+);
+impl RegistrationCountryOptionsBj {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.bs` object of `Registration`.
+    RegistrationCountryOptionsBs
+);
+impl RegistrationCountryOptionsBs {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.bw` object of `Registration`.
+    RegistrationCountryOptionsBw
+);
+impl RegistrationCountryOptionsBw {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.by` object of `Registration`.
+    RegistrationCountryOptionsBy
+);
+impl RegistrationCountryOptionsBy {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ca.province_standard` object of `Registration`.
+    RegistrationCountryOptionsCaProvinceStandard
+);
+impl RegistrationCountryOptionsCaProvinceStandard {
+    #[inline]
+    pub fn province(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "province")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ca` object of `Registration`.
+    RegistrationCountryOptionsCa
+);
+impl RegistrationCountryOptionsCa {
+    #[inline]
+    pub fn province_standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCaProvinceStandard> {
+        crate::typed::object(&self.0, "province_standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.cd` object of `Registration`.
+    RegistrationCountryOptionsCd
+);
+impl RegistrationCountryOptionsCd {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ch.standard` object of `Registration`.
+    RegistrationCountryOptionsChStandard
+);
+impl RegistrationCountryOptionsChStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ch` object of `Registration`.
+    RegistrationCountryOptionsCh
+);
+impl RegistrationCountryOptionsCh {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsChStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ci` object of `Registration`.
+    RegistrationCountryOptionsCi
+);
+impl RegistrationCountryOptionsCi {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.cl` object of `Registration`.
+    RegistrationCountryOptionsCl
+);
+impl RegistrationCountryOptionsCl {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.cm` object of `Registration`.
+    RegistrationCountryOptionsCm
+);
+impl RegistrationCountryOptionsCm {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.co` object of `Registration`.
+    RegistrationCountryOptionsCo
+);
+impl RegistrationCountryOptionsCo {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.cr` object of `Registration`.
+    RegistrationCountryOptionsCr
+);
+impl RegistrationCountryOptionsCr {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.cv` object of `Registration`.
+    RegistrationCountryOptionsCv
+);
+impl RegistrationCountryOptionsCv {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.cy.standard` object of `Registration`.
+    RegistrationCountryOptionsCyStandard
+);
+impl RegistrationCountryOptionsCyStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.cy` object of `Registration`.
+    RegistrationCountryOptionsCy
+);
+impl RegistrationCountryOptionsCy {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCyStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.cz.standard` object of `Registration`.
+    RegistrationCountryOptionsCzStandard
+);
+impl RegistrationCountryOptionsCzStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.cz` object of `Registration`.
+    RegistrationCountryOptionsCz
+);
+impl RegistrationCountryOptionsCz {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCzStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.de.standard` object of `Registration`.
+    RegistrationCountryOptionsDeStandard
+);
+impl RegistrationCountryOptionsDeStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.de` object of `Registration`.
+    RegistrationCountryOptionsDe
+);
+impl RegistrationCountryOptionsDe {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsDeStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.dk.standard` object of `Registration`.
+    RegistrationCountryOptionsDkStandard
+);
+impl RegistrationCountryOptionsDkStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.dk` object of `Registration`.
+    RegistrationCountryOptionsDk
+);
+impl RegistrationCountryOptionsDk {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsDkStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ec` object of `Registration`.
+    RegistrationCountryOptionsEc
+);
+impl RegistrationCountryOptionsEc {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ee.standard` object of `Registration`.
+    RegistrationCountryOptionsEeStandard
+);
+impl RegistrationCountryOptionsEeStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ee` object of `Registration`.
+    RegistrationCountryOptionsEe
+);
+impl RegistrationCountryOptionsEe {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsEeStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.eg` object of `Registration`.
+    RegistrationCountryOptionsEg
+);
+impl RegistrationCountryOptionsEg {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.es.igic` object of `Registration`.
+    RegistrationCountryOptionsEsIgic
+);
+impl RegistrationCountryOptionsEsIgic {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.es.standard` object of `Registration`.
+    RegistrationCountryOptionsEsStandard
+);
+impl RegistrationCountryOptionsEsStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.es` object of `Registration`.
+    RegistrationCountryOptionsEs
+);
+impl RegistrationCountryOptionsEs {
+    #[inline]
+    pub fn igic(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsEsIgic> {
+        crate::typed::object(&self.0, "igic")
+    }
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsEsStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.et` object of `Registration`.
+    RegistrationCountryOptionsEt
+);
+impl RegistrationCountryOptionsEt {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.fi.standard` object of `Registration`.
+    RegistrationCountryOptionsFiStandard
+);
+impl RegistrationCountryOptionsFiStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.fi` object of `Registration`.
+    RegistrationCountryOptionsFi
+);
+impl RegistrationCountryOptionsFi {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsFiStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.fr.standard` object of `Registration`.
+    RegistrationCountryOptionsFrStandard
+);
+impl RegistrationCountryOptionsFrStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.fr` object of `Registration`.
+    RegistrationCountryOptionsFr
+);
+impl RegistrationCountryOptionsFr {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsFrStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.gb.standard` object of `Registration`.
+    RegistrationCountryOptionsGbStandard
+);
+impl RegistrationCountryOptionsGbStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.gb` object of `Registration`.
+    RegistrationCountryOptionsGb
+);
+impl RegistrationCountryOptionsGb {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsGbStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ge` object of `Registration`.
+    RegistrationCountryOptionsGe
+);
+impl RegistrationCountryOptionsGe {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.gh` object of `Registration`.
+    RegistrationCountryOptionsGh
+);
+impl RegistrationCountryOptionsGh {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.gn` object of `Registration`.
+    RegistrationCountryOptionsGn
+);
+impl RegistrationCountryOptionsGn {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.gr.standard` object of `Registration`.
+    RegistrationCountryOptionsGrStandard
+);
+impl RegistrationCountryOptionsGrStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.gr` object of `Registration`.
+    RegistrationCountryOptionsGr
+);
+impl RegistrationCountryOptionsGr {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsGrStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.hr.standard` object of `Registration`.
+    RegistrationCountryOptionsHrStandard
+);
+impl RegistrationCountryOptionsHrStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.hr` object of `Registration`.
+    RegistrationCountryOptionsHr
+);
+impl RegistrationCountryOptionsHr {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsHrStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.hu.standard` object of `Registration`.
+    RegistrationCountryOptionsHuStandard
+);
+impl RegistrationCountryOptionsHuStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.hu` object of `Registration`.
+    RegistrationCountryOptionsHu
+);
+impl RegistrationCountryOptionsHu {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsHuStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.id` object of `Registration`.
+    RegistrationCountryOptionsId
+);
+impl RegistrationCountryOptionsId {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ie.standard` object of `Registration`.
+    RegistrationCountryOptionsIeStandard
+);
+impl RegistrationCountryOptionsIeStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ie` object of `Registration`.
+    RegistrationCountryOptionsIe
+);
+impl RegistrationCountryOptionsIe {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsIeStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.in` object of `Registration`.
+    RegistrationCountryOptionsIn
+);
+impl RegistrationCountryOptionsIn {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.is` object of `Registration`.
+    RegistrationCountryOptionsIs
+);
+impl RegistrationCountryOptionsIs {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.it.standard` object of `Registration`.
+    RegistrationCountryOptionsItStandard
+);
+impl RegistrationCountryOptionsItStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.it` object of `Registration`.
+    RegistrationCountryOptionsIt
+);
+impl RegistrationCountryOptionsIt {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsItStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.jp.standard` object of `Registration`.
+    RegistrationCountryOptionsJpStandard
+);
+impl RegistrationCountryOptionsJpStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.jp` object of `Registration`.
+    RegistrationCountryOptionsJp
+);
+impl RegistrationCountryOptionsJp {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsJpStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ke` object of `Registration`.
+    RegistrationCountryOptionsKe
+);
+impl RegistrationCountryOptionsKe {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.kg` object of `Registration`.
+    RegistrationCountryOptionsKg
+);
+impl RegistrationCountryOptionsKg {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.kh` object of `Registration`.
+    RegistrationCountryOptionsKh
+);
+impl RegistrationCountryOptionsKh {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.kr` object of `Registration`.
+    RegistrationCountryOptionsKr
+);
+impl RegistrationCountryOptionsKr {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.kz` object of `Registration`.
+    RegistrationCountryOptionsKz
+);
+impl RegistrationCountryOptionsKz {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.la` object of `Registration`.
+    RegistrationCountryOptionsLa
+);
+impl RegistrationCountryOptionsLa {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.lk` object of `Registration`.
+    RegistrationCountryOptionsLk
+);
+impl RegistrationCountryOptionsLk {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.lt.standard` object of `Registration`.
+    RegistrationCountryOptionsLtStandard
+);
+impl RegistrationCountryOptionsLtStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.lt` object of `Registration`.
+    RegistrationCountryOptionsLt
+);
+impl RegistrationCountryOptionsLt {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsLtStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.lu.standard` object of `Registration`.
+    RegistrationCountryOptionsLuStandard
+);
+impl RegistrationCountryOptionsLuStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.lu` object of `Registration`.
+    RegistrationCountryOptionsLu
+);
+impl RegistrationCountryOptionsLu {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsLuStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.lv.standard` object of `Registration`.
+    RegistrationCountryOptionsLvStandard
+);
+impl RegistrationCountryOptionsLvStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.lv` object of `Registration`.
+    RegistrationCountryOptionsLv
+);
+impl RegistrationCountryOptionsLv {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsLvStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ma` object of `Registration`.
+    RegistrationCountryOptionsMa
+);
+impl RegistrationCountryOptionsMa {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.md` object of `Registration`.
+    RegistrationCountryOptionsMd
+);
+impl RegistrationCountryOptionsMd {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.me` object of `Registration`.
+    RegistrationCountryOptionsMe
+);
+impl RegistrationCountryOptionsMe {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.mk` object of `Registration`.
+    RegistrationCountryOptionsMk
+);
+impl RegistrationCountryOptionsMk {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.mr` object of `Registration`.
+    RegistrationCountryOptionsMr
+);
+impl RegistrationCountryOptionsMr {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.mt.standard` object of `Registration`.
+    RegistrationCountryOptionsMtStandard
+);
+impl RegistrationCountryOptionsMtStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.mt` object of `Registration`.
+    RegistrationCountryOptionsMt
+);
+impl RegistrationCountryOptionsMt {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMtStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.mu` object of `Registration`.
+    RegistrationCountryOptionsMu
+);
+impl RegistrationCountryOptionsMu {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.mx` object of `Registration`.
+    RegistrationCountryOptionsMx
+);
+impl RegistrationCountryOptionsMx {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.my` object of `Registration`.
+    RegistrationCountryOptionsMy
+);
+impl RegistrationCountryOptionsMy {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ng` object of `Registration`.
+    RegistrationCountryOptionsNg
+);
+impl RegistrationCountryOptionsNg {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.nl.standard` object of `Registration`.
+    RegistrationCountryOptionsNlStandard
+);
+impl RegistrationCountryOptionsNlStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.nl` object of `Registration`.
+    RegistrationCountryOptionsNl
+);
+impl RegistrationCountryOptionsNl {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsNlStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.no.standard` object of `Registration`.
+    RegistrationCountryOptionsNoStandard
+);
+impl RegistrationCountryOptionsNoStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.no` object of `Registration`.
+    RegistrationCountryOptionsNo
+);
+impl RegistrationCountryOptionsNo {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsNoStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.np` object of `Registration`.
+    RegistrationCountryOptionsNp
+);
+impl RegistrationCountryOptionsNp {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.nz.standard` object of `Registration`.
+    RegistrationCountryOptionsNzStandard
+);
+impl RegistrationCountryOptionsNzStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.nz` object of `Registration`.
+    RegistrationCountryOptionsNz
+);
+impl RegistrationCountryOptionsNz {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsNzStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.om` object of `Registration`.
+    RegistrationCountryOptionsOm
+);
+impl RegistrationCountryOptionsOm {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.pe` object of `Registration`.
+    RegistrationCountryOptionsPe
+);
+impl RegistrationCountryOptionsPe {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ph` object of `Registration`.
+    RegistrationCountryOptionsPh
+);
+impl RegistrationCountryOptionsPh {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.pl.standard` object of `Registration`.
+    RegistrationCountryOptionsPlStandard
+);
+impl RegistrationCountryOptionsPlStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.pl` object of `Registration`.
+    RegistrationCountryOptionsPl
+);
+impl RegistrationCountryOptionsPl {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsPlStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.pt.standard` object of `Registration`.
+    RegistrationCountryOptionsPtStandard
+);
+impl RegistrationCountryOptionsPtStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.pt` object of `Registration`.
+    RegistrationCountryOptionsPt
+);
+impl RegistrationCountryOptionsPt {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsPtStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ro.standard` object of `Registration`.
+    RegistrationCountryOptionsRoStandard
+);
+impl RegistrationCountryOptionsRoStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ro` object of `Registration`.
+    RegistrationCountryOptionsRo
+);
+impl RegistrationCountryOptionsRo {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsRoStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.rs` object of `Registration`.
+    RegistrationCountryOptionsRs
+);
+impl RegistrationCountryOptionsRs {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ru` object of `Registration`.
+    RegistrationCountryOptionsRu
+);
+impl RegistrationCountryOptionsRu {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.sa` object of `Registration`.
+    RegistrationCountryOptionsSa
+);
+impl RegistrationCountryOptionsSa {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.se.standard` object of `Registration`.
+    RegistrationCountryOptionsSeStandard
+);
+impl RegistrationCountryOptionsSeStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.se` object of `Registration`.
+    RegistrationCountryOptionsSe
+);
+impl RegistrationCountryOptionsSe {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSeStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.sg.standard` object of `Registration`.
+    RegistrationCountryOptionsSgStandard
+);
+impl RegistrationCountryOptionsSgStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.sg` object of `Registration`.
+    RegistrationCountryOptionsSg
+);
+impl RegistrationCountryOptionsSg {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSgStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.si.standard` object of `Registration`.
+    RegistrationCountryOptionsSiStandard
+);
+impl RegistrationCountryOptionsSiStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.si` object of `Registration`.
+    RegistrationCountryOptionsSi
+);
+impl RegistrationCountryOptionsSi {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSiStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.sk.standard` object of `Registration`.
+    RegistrationCountryOptionsSkStandard
+);
+impl RegistrationCountryOptionsSkStandard {
+    #[inline]
+    pub fn place_of_supply_scheme(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "place_of_supply_scheme")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.sk` object of `Registration`.
+    RegistrationCountryOptionsSk
+);
+impl RegistrationCountryOptionsSk {
+    #[inline]
+    pub fn standard(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSkStandard> {
+        crate::typed::object(&self.0, "standard")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.sn` object of `Registration`.
+    RegistrationCountryOptionsSn
+);
+impl RegistrationCountryOptionsSn {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.sr` object of `Registration`.
+    RegistrationCountryOptionsSr
+);
+impl RegistrationCountryOptionsSr {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.th` object of `Registration`.
+    RegistrationCountryOptionsTh
+);
+impl RegistrationCountryOptionsTh {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.tj` object of `Registration`.
+    RegistrationCountryOptionsTj
+);
+impl RegistrationCountryOptionsTj {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.tr` object of `Registration`.
+    RegistrationCountryOptionsTr
+);
+impl RegistrationCountryOptionsTr {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.tw` object of `Registration`.
+    RegistrationCountryOptionsTw
+);
+impl RegistrationCountryOptionsTw {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.tz` object of `Registration`.
+    RegistrationCountryOptionsTz
+);
+impl RegistrationCountryOptionsTz {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ua` object of `Registration`.
+    RegistrationCountryOptionsUa
+);
+impl RegistrationCountryOptionsUa {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.ug` object of `Registration`.
+    RegistrationCountryOptionsUg
+);
+impl RegistrationCountryOptionsUg {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.admissions_tax` object of `Registration`.
+    RegistrationCountryOptionsUsAdmissionsTax
+);
+impl RegistrationCountryOptionsUsAdmissionsTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.attendance_tax` object of `Registration`.
+    RegistrationCountryOptionsUsAttendanceTax
+);
+impl RegistrationCountryOptionsUsAttendanceTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.entertainment_tax` object of `Registration`.
+    RegistrationCountryOptionsUsEntertainmentTax
+);
+impl RegistrationCountryOptionsUsEntertainmentTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.gross_receipts_tax` object of `Registration`.
+    RegistrationCountryOptionsUsGrossReceiptsTax
+);
+impl RegistrationCountryOptionsUsGrossReceiptsTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.hospitality_tax` object of `Registration`.
+    RegistrationCountryOptionsUsHospitalityTax
+);
+impl RegistrationCountryOptionsUsHospitalityTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.local_amusement_tax` object of `Registration`.
+    RegistrationCountryOptionsUsLocalAmusementTax
+);
+impl RegistrationCountryOptionsUsLocalAmusementTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.local_lease_tax` object of `Registration`.
+    RegistrationCountryOptionsUsLocalLeaseTax
+);
+impl RegistrationCountryOptionsUsLocalLeaseTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.luxury_tax` object of `Registration`.
+    RegistrationCountryOptionsUsLuxuryTax
+);
+impl RegistrationCountryOptionsUsLuxuryTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.mass_transit_parking_tax` object of `Registration`.
+    RegistrationCountryOptionsUsMassTransitParkingTax
+);
+impl RegistrationCountryOptionsUsMassTransitParkingTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.parking_tax` object of `Registration`.
+    RegistrationCountryOptionsUsParkingTax
+);
+impl RegistrationCountryOptionsUsParkingTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.resort_tax` object of `Registration`.
+    RegistrationCountryOptionsUsResortTax
+);
+impl RegistrationCountryOptionsUsResortTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.state_sales_tax.elections[]` object of `Registration`.
+    RegistrationCountryOptionsUsStateSalesTaxElections
+);
+impl RegistrationCountryOptionsUsStateSalesTaxElections {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.state_sales_tax` object of `Registration`.
+    RegistrationCountryOptionsUsStateSalesTax
+);
+impl RegistrationCountryOptionsUsStateSalesTax {
+    #[inline]
+    pub fn elections(&self) -> Vec<&crate::generated::resources::tax::RegistrationCountryOptionsUsStateSalesTaxElections> {
+        crate::typed::object_list(&self.0, "elections")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.tourism_tax` object of `Registration`.
+    RegistrationCountryOptionsUsTourismTax
+);
+impl RegistrationCountryOptionsUsTourismTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us.utility_users_tax` object of `Registration`.
+    RegistrationCountryOptionsUsUtilityUsersTax
+);
+impl RegistrationCountryOptionsUsUtilityUsersTax {
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "jurisdiction")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.us` object of `Registration`.
+    RegistrationCountryOptionsUs
+);
+impl RegistrationCountryOptionsUs {
+    #[inline]
+    pub fn admissions_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsAdmissionsTax> {
+        crate::typed::object(&self.0, "admissions_tax")
+    }
+    #[inline]
+    pub fn attendance_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsAttendanceTax> {
+        crate::typed::object(&self.0, "attendance_tax")
+    }
+    #[inline]
+    pub fn entertainment_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsEntertainmentTax> {
+        crate::typed::object(&self.0, "entertainment_tax")
+    }
+    #[inline]
+    pub fn gross_receipts_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsGrossReceiptsTax> {
+        crate::typed::object(&self.0, "gross_receipts_tax")
+    }
+    #[inline]
+    pub fn hospitality_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsHospitalityTax> {
+        crate::typed::object(&self.0, "hospitality_tax")
+    }
+    #[inline]
+    pub fn local_amusement_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsLocalAmusementTax> {
+        crate::typed::object(&self.0, "local_amusement_tax")
+    }
+    #[inline]
+    pub fn local_lease_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsLocalLeaseTax> {
+        crate::typed::object(&self.0, "local_lease_tax")
+    }
+    #[inline]
+    pub fn luxury_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsLuxuryTax> {
+        crate::typed::object(&self.0, "luxury_tax")
+    }
+    #[inline]
+    pub fn mass_transit_parking_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsMassTransitParkingTax> {
+        crate::typed::object(&self.0, "mass_transit_parking_tax")
+    }
+    #[inline]
+    pub fn parking_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsParkingTax> {
+        crate::typed::object(&self.0, "parking_tax")
+    }
+    #[inline]
+    pub fn resort_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsResortTax> {
+        crate::typed::object(&self.0, "resort_tax")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn state_sales_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsStateSalesTax> {
+        crate::typed::object(&self.0, "state_sales_tax")
+    }
+    #[inline]
+    pub fn tourism_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsTourismTax> {
+        crate::typed::object(&self.0, "tourism_tax")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn utility_users_tax(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUsUtilityUsersTax> {
+        crate::typed::object(&self.0, "utility_users_tax")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.uy` object of `Registration`.
+    RegistrationCountryOptionsUy
+);
+impl RegistrationCountryOptionsUy {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.uz` object of `Registration`.
+    RegistrationCountryOptionsUz
+);
+impl RegistrationCountryOptionsUz {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.vn` object of `Registration`.
+    RegistrationCountryOptionsVn
+);
+impl RegistrationCountryOptionsVn {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.za` object of `Registration`.
+    RegistrationCountryOptionsZa
+);
+impl RegistrationCountryOptionsZa {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.zm` object of `Registration`.
+    RegistrationCountryOptionsZm
+);
+impl RegistrationCountryOptionsZm {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options.zw` object of `Registration`.
+    RegistrationCountryOptionsZw
+);
+impl RegistrationCountryOptionsZw {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `country_options` object of `Registration`.
+    RegistrationCountryOptions
+);
+impl RegistrationCountryOptions {
+    #[inline]
+    pub fn ae(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAe> {
+        crate::typed::object(&self.0, "ae")
+    }
+    #[inline]
+    pub fn al(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAl> {
+        crate::typed::object(&self.0, "al")
+    }
+    #[inline]
+    pub fn am(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAm> {
+        crate::typed::object(&self.0, "am")
+    }
+    #[inline]
+    pub fn ao(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAo> {
+        crate::typed::object(&self.0, "ao")
+    }
+    #[inline]
+    pub fn at(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAt> {
+        crate::typed::object(&self.0, "at")
+    }
+    #[inline]
+    pub fn au(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAu> {
+        crate::typed::object(&self.0, "au")
+    }
+    #[inline]
+    pub fn aw(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAw> {
+        crate::typed::object(&self.0, "aw")
+    }
+    #[inline]
+    pub fn az(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsAz> {
+        crate::typed::object(&self.0, "az")
+    }
+    #[inline]
+    pub fn ba(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBa> {
+        crate::typed::object(&self.0, "ba")
+    }
+    #[inline]
+    pub fn bb(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBb> {
+        crate::typed::object(&self.0, "bb")
+    }
+    #[inline]
+    pub fn bd(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBd> {
+        crate::typed::object(&self.0, "bd")
+    }
+    #[inline]
+    pub fn be(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBe> {
+        crate::typed::object(&self.0, "be")
+    }
+    #[inline]
+    pub fn bf(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBf> {
+        crate::typed::object(&self.0, "bf")
+    }
+    #[inline]
+    pub fn bg(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBg> {
+        crate::typed::object(&self.0, "bg")
+    }
+    #[inline]
+    pub fn bh(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBh> {
+        crate::typed::object(&self.0, "bh")
+    }
+    #[inline]
+    pub fn bj(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBj> {
+        crate::typed::object(&self.0, "bj")
+    }
+    #[inline]
+    pub fn bs(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBs> {
+        crate::typed::object(&self.0, "bs")
+    }
+    #[inline]
+    pub fn bw(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBw> {
+        crate::typed::object(&self.0, "bw")
+    }
+    #[inline]
+    pub fn by(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsBy> {
+        crate::typed::object(&self.0, "by")
+    }
+    #[inline]
+    pub fn ca(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCa> {
+        crate::typed::object(&self.0, "ca")
+    }
+    #[inline]
+    pub fn cd(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCd> {
+        crate::typed::object(&self.0, "cd")
+    }
+    #[inline]
+    pub fn ch(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCh> {
+        crate::typed::object(&self.0, "ch")
+    }
+    #[inline]
+    pub fn ci(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCi> {
+        crate::typed::object(&self.0, "ci")
+    }
+    #[inline]
+    pub fn cl(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCl> {
+        crate::typed::object(&self.0, "cl")
+    }
+    #[inline]
+    pub fn cm(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCm> {
+        crate::typed::object(&self.0, "cm")
+    }
+    #[inline]
+    pub fn co(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCo> {
+        crate::typed::object(&self.0, "co")
+    }
+    #[inline]
+    pub fn cr(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCr> {
+        crate::typed::object(&self.0, "cr")
+    }
+    #[inline]
+    pub fn cv(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCv> {
+        crate::typed::object(&self.0, "cv")
+    }
+    #[inline]
+    pub fn cy(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCy> {
+        crate::typed::object(&self.0, "cy")
+    }
+    #[inline]
+    pub fn cz(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsCz> {
+        crate::typed::object(&self.0, "cz")
+    }
+    #[inline]
+    pub fn de(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsDe> {
+        crate::typed::object(&self.0, "de")
+    }
+    #[inline]
+    pub fn dk(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsDk> {
+        crate::typed::object(&self.0, "dk")
+    }
+    #[inline]
+    pub fn ec(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsEc> {
+        crate::typed::object(&self.0, "ec")
+    }
+    #[inline]
+    pub fn ee(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsEe> {
+        crate::typed::object(&self.0, "ee")
+    }
+    #[inline]
+    pub fn eg(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsEg> {
+        crate::typed::object(&self.0, "eg")
+    }
+    #[inline]
+    pub fn es(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsEs> {
+        crate::typed::object(&self.0, "es")
+    }
+    #[inline]
+    pub fn et(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsEt> {
+        crate::typed::object(&self.0, "et")
+    }
+    #[inline]
+    pub fn fi(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsFi> {
+        crate::typed::object(&self.0, "fi")
+    }
+    #[inline]
+    pub fn fr(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsFr> {
+        crate::typed::object(&self.0, "fr")
+    }
+    #[inline]
+    pub fn gb(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsGb> {
+        crate::typed::object(&self.0, "gb")
+    }
+    #[inline]
+    pub fn ge(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsGe> {
+        crate::typed::object(&self.0, "ge")
+    }
+    #[inline]
+    pub fn gh(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsGh> {
+        crate::typed::object(&self.0, "gh")
+    }
+    #[inline]
+    pub fn gn(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsGn> {
+        crate::typed::object(&self.0, "gn")
+    }
+    #[inline]
+    pub fn gr(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsGr> {
+        crate::typed::object(&self.0, "gr")
+    }
+    #[inline]
+    pub fn hr(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsHr> {
+        crate::typed::object(&self.0, "hr")
+    }
+    #[inline]
+    pub fn hu(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsHu> {
+        crate::typed::object(&self.0, "hu")
+    }
+    #[inline]
+    pub fn id_field(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsId> {
+        crate::typed::object(&self.0, "id")
+    }
+    #[inline]
+    pub fn ie(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsIe> {
+        crate::typed::object(&self.0, "ie")
+    }
+    #[inline]
+    pub fn in_(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsIn> {
+        crate::typed::object(&self.0, "in")
+    }
+    #[inline]
+    pub fn is_field(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsIs> {
+        crate::typed::object(&self.0, "is")
+    }
+    #[inline]
+    pub fn it(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsIt> {
+        crate::typed::object(&self.0, "it")
+    }
+    #[inline]
+    pub fn jp(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsJp> {
+        crate::typed::object(&self.0, "jp")
+    }
+    #[inline]
+    pub fn ke(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsKe> {
+        crate::typed::object(&self.0, "ke")
+    }
+    #[inline]
+    pub fn kg(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsKg> {
+        crate::typed::object(&self.0, "kg")
+    }
+    #[inline]
+    pub fn kh(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsKh> {
+        crate::typed::object(&self.0, "kh")
+    }
+    #[inline]
+    pub fn kr(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsKr> {
+        crate::typed::object(&self.0, "kr")
+    }
+    #[inline]
+    pub fn kz(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsKz> {
+        crate::typed::object(&self.0, "kz")
+    }
+    #[inline]
+    pub fn la(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsLa> {
+        crate::typed::object(&self.0, "la")
+    }
+    #[inline]
+    pub fn lk(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsLk> {
+        crate::typed::object(&self.0, "lk")
+    }
+    #[inline]
+    pub fn lt(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsLt> {
+        crate::typed::object(&self.0, "lt")
+    }
+    #[inline]
+    pub fn lu(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsLu> {
+        crate::typed::object(&self.0, "lu")
+    }
+    #[inline]
+    pub fn lv(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsLv> {
+        crate::typed::object(&self.0, "lv")
+    }
+    #[inline]
+    pub fn ma(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMa> {
+        crate::typed::object(&self.0, "ma")
+    }
+    #[inline]
+    pub fn md(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMd> {
+        crate::typed::object(&self.0, "md")
+    }
+    #[inline]
+    pub fn me(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMe> {
+        crate::typed::object(&self.0, "me")
+    }
+    #[inline]
+    pub fn mk(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMk> {
+        crate::typed::object(&self.0, "mk")
+    }
+    #[inline]
+    pub fn mr(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMr> {
+        crate::typed::object(&self.0, "mr")
+    }
+    #[inline]
+    pub fn mt(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMt> {
+        crate::typed::object(&self.0, "mt")
+    }
+    #[inline]
+    pub fn mu(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMu> {
+        crate::typed::object(&self.0, "mu")
+    }
+    #[inline]
+    pub fn mx(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMx> {
+        crate::typed::object(&self.0, "mx")
+    }
+    #[inline]
+    pub fn my(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsMy> {
+        crate::typed::object(&self.0, "my")
+    }
+    #[inline]
+    pub fn ng(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsNg> {
+        crate::typed::object(&self.0, "ng")
+    }
+    #[inline]
+    pub fn nl(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsNl> {
+        crate::typed::object(&self.0, "nl")
+    }
+    #[inline]
+    pub fn no(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsNo> {
+        crate::typed::object(&self.0, "no")
+    }
+    #[inline]
+    pub fn np(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsNp> {
+        crate::typed::object(&self.0, "np")
+    }
+    #[inline]
+    pub fn nz(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsNz> {
+        crate::typed::object(&self.0, "nz")
+    }
+    #[inline]
+    pub fn om(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsOm> {
+        crate::typed::object(&self.0, "om")
+    }
+    #[inline]
+    pub fn pe(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsPe> {
+        crate::typed::object(&self.0, "pe")
+    }
+    #[inline]
+    pub fn ph(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsPh> {
+        crate::typed::object(&self.0, "ph")
+    }
+    #[inline]
+    pub fn pl(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsPl> {
+        crate::typed::object(&self.0, "pl")
+    }
+    #[inline]
+    pub fn pt(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsPt> {
+        crate::typed::object(&self.0, "pt")
+    }
+    #[inline]
+    pub fn ro(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsRo> {
+        crate::typed::object(&self.0, "ro")
+    }
+    #[inline]
+    pub fn rs(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsRs> {
+        crate::typed::object(&self.0, "rs")
+    }
+    #[inline]
+    pub fn ru(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsRu> {
+        crate::typed::object(&self.0, "ru")
+    }
+    #[inline]
+    pub fn sa(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSa> {
+        crate::typed::object(&self.0, "sa")
+    }
+    #[inline]
+    pub fn se(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSe> {
+        crate::typed::object(&self.0, "se")
+    }
+    #[inline]
+    pub fn sg(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSg> {
+        crate::typed::object(&self.0, "sg")
+    }
+    #[inline]
+    pub fn si(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSi> {
+        crate::typed::object(&self.0, "si")
+    }
+    #[inline]
+    pub fn sk(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSk> {
+        crate::typed::object(&self.0, "sk")
+    }
+    #[inline]
+    pub fn sn(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSn> {
+        crate::typed::object(&self.0, "sn")
+    }
+    #[inline]
+    pub fn sr(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsSr> {
+        crate::typed::object(&self.0, "sr")
+    }
+    #[inline]
+    pub fn th(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsTh> {
+        crate::typed::object(&self.0, "th")
+    }
+    #[inline]
+    pub fn tj(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsTj> {
+        crate::typed::object(&self.0, "tj")
+    }
+    #[inline]
+    pub fn tr(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsTr> {
+        crate::typed::object(&self.0, "tr")
+    }
+    #[inline]
+    pub fn tw(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsTw> {
+        crate::typed::object(&self.0, "tw")
+    }
+    #[inline]
+    pub fn tz(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsTz> {
+        crate::typed::object(&self.0, "tz")
+    }
+    #[inline]
+    pub fn ua(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUa> {
+        crate::typed::object(&self.0, "ua")
+    }
+    #[inline]
+    pub fn ug(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUg> {
+        crate::typed::object(&self.0, "ug")
+    }
+    #[inline]
+    pub fn us(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUs> {
+        crate::typed::object(&self.0, "us")
+    }
+    #[inline]
+    pub fn uy(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUy> {
+        crate::typed::object(&self.0, "uy")
+    }
+    #[inline]
+    pub fn uz(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsUz> {
+        crate::typed::object(&self.0, "uz")
+    }
+    #[inline]
+    pub fn vn(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsVn> {
+        crate::typed::object(&self.0, "vn")
+    }
+    #[inline]
+    pub fn za(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsZa> {
+        crate::typed::object(&self.0, "za")
+    }
+    #[inline]
+    pub fn zm(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsZm> {
+        crate::typed::object(&self.0, "zm")
+    }
+    #[inline]
+    pub fn zw(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptionsZw> {
+        crate::typed::object(&self.0, "zw")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Registration {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the registration becomes active. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn active_from(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "active_from")
+    }
+    /// Two-letter country code ([ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)).
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn country_options(&self) -> Option<&crate::generated::resources::tax::RegistrationCountryOptions> {
+        crate::typed::object(&self.0, "country_options")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// If set, the registration stops being active at this time. If not set, the registration will be active indefinitely. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn expires_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_at")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The status of the registration. This field is present for convenience and can be deduced from `active_from` and `expires_at`.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::tax::RegistrationStatus> {
+        crate::typed::enumeration(&self.0, "status")
     }
 }
 
@@ -143,6 +3025,7 @@ impl Settings {
     pub const STATUS_PENDING: &'static str = "pending";
     crate::api_resource_methods!();
     /// Retrieves Tax Settings for a merchant.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(opts: impl Into<Opts>) -> Result<Self> {
         api_resource::singleton_retrieve(Self::CLASS, opts.into()).await.map(StripeClass::from_object)
     }
@@ -150,8 +3033,133 @@ impl Settings {
         api_resource::save(&mut self.0, opts.into()).await?;
         Ok(self)
     }
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         h::static_op(Self::CLASS, true, "post", h::Url::Literal("/v1/tax/settings"), "", params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `Settings` (the `Settings::STATUS_*` constants).
+    SettingsStatus {
+        Active = "active",
+        Pending = "pending",
+    }
+);
+crate::typed_view!(
+    /// The `defaults` object of `Settings`.
+    SettingsDefaults
+);
+impl SettingsDefaults {
+    #[inline]
+    pub fn provider(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "provider")
+    }
+    #[inline]
+    pub fn tax_behavior(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_behavior")
+    }
+    #[inline]
+    pub fn tax_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_code")
+    }
+}
+crate::typed_view!(
+    /// The `head_office.address` object of `Settings`.
+    SettingsHeadOfficeAddress
+);
+impl SettingsHeadOfficeAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `head_office` object of `Settings`.
+    SettingsHeadOffice
+);
+impl SettingsHeadOffice {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::tax::SettingsHeadOfficeAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.active` object of `Settings`.
+    SettingsStatusDetailsActive
+);
+crate::typed_view!(
+    /// The `status_details.pending` object of `Settings`.
+    SettingsStatusDetailsPending
+);
+impl SettingsStatusDetailsPending {
+    #[inline]
+    pub fn missing_fields(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "missing_fields")
+    }
+}
+crate::typed_view!(
+    /// The `status_details` object of `Settings`.
+    SettingsStatusDetails
+);
+impl SettingsStatusDetails {
+    #[inline]
+    pub fn active(&self) -> Option<&crate::generated::resources::tax::SettingsStatusDetailsActive> {
+        crate::typed::object(&self.0, "active")
+    }
+    #[inline]
+    pub fn pending(&self) -> Option<&crate::generated::resources::tax::SettingsStatusDetailsPending> {
+        crate::typed::object(&self.0, "pending")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Settings {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    #[inline]
+    pub fn defaults(&self) -> Option<&crate::generated::resources::tax::SettingsDefaults> {
+        crate::typed::object(&self.0, "defaults")
+    }
+    /// The place where your business is located.
+    #[inline]
+    pub fn head_office(&self) -> Option<&crate::generated::resources::tax::SettingsHeadOffice> {
+        crate::typed::object(&self.0, "head_office")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Whether these settings have the information Stripe Tax needs to calculate tax. It doesn't reflect whether your integration is ready to collect tax.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::tax::SettingsStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Option<&crate::generated::resources::tax::SettingsStatusDetails> {
+        crate::typed::object(&self.0, "status_details")
     }
 }
 
@@ -167,18 +3175,326 @@ impl Transaction {
     pub const TYPE_REVERSAL: &'static str = "reversal";
     pub const TYPE_TRANSACTION: &'static str = "transaction";
     crate::api_resource_methods!();
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all_line_items(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<crate::generated::resources::tax::TransactionLineItem>> {
         h::static_op(Self::CLASS, false, "get", h::Url::Resource(&id.into()), "/line_items", params.into(), opts.into()).await.map(StripeClass::from_object)
     }
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create_from_calculation(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         h::static_op(Self::CLASS, false, "post", h::Url::Class, "/create_from_calculation", params.into(), opts.into()).await.map(StripeClass::from_object)
     }
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create_reversal(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         h::static_op(Self::CLASS, false, "post", h::Url::Class, "/create_reversal", params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves a Tax Transaction object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `type` field of `Transaction` (the `Transaction::TYPE_*` constants).
+    TransactionType {
+        Reversal = "reversal",
+        Transaction = "transaction",
+    }
+);
+crate::typed_view!(
+    /// The `customer_details.address` object of `Transaction`.
+    TransactionCustomerDetailsAddress
+);
+impl TransactionCustomerDetailsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `customer_details.tax_ids[]` object of `Transaction`.
+    TransactionCustomerDetailsTaxIds
+);
+impl TransactionCustomerDetailsTaxIds {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `customer_details` object of `Transaction`.
+    TransactionCustomerDetails
+);
+impl TransactionCustomerDetails {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::tax::TransactionCustomerDetailsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn address_source(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "address_source")
+    }
+    #[inline]
+    pub fn ip_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip_address")
+    }
+    #[inline]
+    pub fn tax_ids(&self) -> Vec<&crate::generated::resources::tax::TransactionCustomerDetailsTaxIds> {
+        crate::typed::object_list(&self.0, "tax_ids")
+    }
+    #[inline]
+    pub fn taxability_override(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "taxability_override")
+    }
+}
+crate::typed_view!(
+    /// The `reversal` object of `Transaction`.
+    TransactionReversal
+);
+impl TransactionReversal {
+    #[inline]
+    pub fn original_transaction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "original_transaction")
+    }
+}
+crate::typed_view!(
+    /// The `ship_from_details.address` object of `Transaction`.
+    TransactionShipFromDetailsAddress
+);
+impl TransactionShipFromDetailsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `ship_from_details` object of `Transaction`.
+    TransactionShipFromDetails
+);
+impl TransactionShipFromDetails {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::tax::TransactionShipFromDetailsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost.tax_breakdown[].jurisdiction` object of `Transaction`.
+    TransactionShippingCostTaxBreakdownJurisdiction
+);
+impl TransactionShippingCostTaxBreakdownJurisdiction {
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    #[inline]
+    pub fn level(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "level")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost.tax_breakdown[].tax_rate_details` object of `Transaction`.
+    TransactionShippingCostTaxBreakdownTaxRateDetails
+);
+impl TransactionShippingCostTaxBreakdownTaxRateDetails {
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    #[inline]
+    pub fn percentage_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "percentage_decimal")
+    }
+    #[inline]
+    pub fn tax_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_type")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost.tax_breakdown[]` object of `Transaction`.
+    TransactionShippingCostTaxBreakdown
+);
+impl TransactionShippingCostTaxBreakdown {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn jurisdiction(&self) -> Option<&crate::generated::resources::tax::TransactionShippingCostTaxBreakdownJurisdiction> {
+        crate::typed::object(&self.0, "jurisdiction")
+    }
+    #[inline]
+    pub fn sourcing(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sourcing")
+    }
+    #[inline]
+    pub fn tax_rate_details(&self) -> Option<&crate::generated::resources::tax::TransactionShippingCostTaxBreakdownTaxRateDetails> {
+        crate::typed::object(&self.0, "tax_rate_details")
+    }
+    #[inline]
+    pub fn taxability_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "taxability_reason")
+    }
+    #[inline]
+    pub fn taxable_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "taxable_amount")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost` object of `Transaction`.
+    TransactionShippingCost
+);
+impl TransactionShippingCost {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn amount_tax(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_tax")
+    }
+    #[inline]
+    pub fn shipping_rate(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "shipping_rate")
+    }
+    #[inline]
+    pub fn tax_behavior(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_behavior")
+    }
+    #[inline]
+    pub fn tax_breakdown(&self) -> Vec<&crate::generated::resources::tax::TransactionShippingCostTaxBreakdown> {
+        crate::typed::object_list(&self.0, "tax_breakdown")
+    }
+    #[inline]
+    pub fn tax_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_code")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Transaction {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// The ID of an existing [Customer](https://docs.stripe.com/api/customers/object) used for the resource.
+    #[inline]
+    pub fn customer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer")
+    }
+    #[inline]
+    pub fn customer_details(&self) -> Option<&crate::generated::resources::tax::TransactionCustomerDetails> {
+        crate::typed::object(&self.0, "customer_details")
+    }
+    /// The tax collected or refunded, by line item.
+    #[inline]
+    pub fn line_items(&self) -> Option<&crate::collection::Collection<crate::generated::resources::tax::TransactionLineItem>> {
+        crate::typed::object(&self.0, "line_items")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The Unix timestamp representing when the tax liability is assumed or reduced.
+    #[inline]
+    pub fn posted_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "posted_at")
+    }
+    /// A custom unique identifier, such as 'myOrder_123'.
+    #[inline]
+    pub fn reference(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reference")
+    }
+    /// If `type=reversal`, contains information about what was reversed.
+    #[inline]
+    pub fn reversal(&self) -> Option<&crate::generated::resources::tax::TransactionReversal> {
+        crate::typed::object(&self.0, "reversal")
+    }
+    /// The details of the ship from location, such as the address.
+    #[inline]
+    pub fn ship_from_details(&self) -> Option<&crate::generated::resources::tax::TransactionShipFromDetails> {
+        crate::typed::object(&self.0, "ship_from_details")
+    }
+    /// The shipping cost details for the transaction.
+    #[inline]
+    pub fn shipping_cost(&self) -> Option<&crate::generated::resources::tax::TransactionShippingCost> {
+        crate::typed::object(&self.0, "shipping_cost")
+    }
+    /// The calculation uses the tax rules and rates that are in effect at this timestamp. You can use a date up to 31 days in the past or up to 31 days in the future. If you use a future date, Stripe doesn't guarantee that the expected tax rules and rate being used match the actual rules and rate that will be in effect on that date. We deploy tax changes before their effective date, but not within a fixed window.
+    #[inline]
+    pub fn tax_date(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "tax_date")
+    }
+    /// If `reversal`, this transaction reverses an earlier transaction.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::tax::TransactionType> {
+        crate::typed::enumeration(&self.0, "type")
     }
 }
 
@@ -196,4 +3512,91 @@ impl TransactionLineItem {
     pub const TYPE_REVERSAL: &'static str = "reversal";
     pub const TYPE_TRANSACTION: &'static str = "transaction";
     crate::api_resource_methods!();
+}
+crate::typed_enum!(
+    /// Values of the `tax_behavior` field of `TransactionLineItem` (the `TransactionLineItem::TAX_BEHAVIOR_*` constants).
+    TransactionLineItemTaxBehavior {
+        Exclusive = "exclusive",
+        Inclusive = "inclusive",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `TransactionLineItem` (the `TransactionLineItem::TYPE_*` constants).
+    TransactionLineItemType {
+        Reversal = "reversal",
+        Transaction = "transaction",
+    }
+);
+crate::typed_view!(
+    /// The `reversal` object of `TransactionLineItem`.
+    TransactionLineItemReversal
+);
+impl TransactionLineItemReversal {
+    #[inline]
+    pub fn original_line_item(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "original_line_item")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl TransactionLineItem {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The line item amount in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units). If `tax_behavior=inclusive`, then this amount includes taxes. Otherwise, taxes were calculated on top of this amount.
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    /// The amount of tax calculated for this line item, in the [smallest currency unit](https://docs.stripe.com/currencies#minor-units).
+    #[inline]
+    pub fn amount_tax(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_tax")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The ID of an existing [Product](https://docs.stripe.com/api/products/object).
+    #[inline]
+    pub fn product(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "product")
+    }
+    /// The number of units of the item being purchased. For reversals, this is the quantity reversed.
+    #[inline]
+    pub fn quantity(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "quantity")
+    }
+    /// A custom identifier for this line item in the transaction.
+    #[inline]
+    pub fn reference(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reference")
+    }
+    /// If `type=reversal`, contains information about what was reversed.
+    #[inline]
+    pub fn reversal(&self) -> Option<&crate::generated::resources::tax::TransactionLineItemReversal> {
+        crate::typed::object(&self.0, "reversal")
+    }
+    /// Specifies whether the `amount` includes taxes. If `tax_behavior=inclusive`, then the amount includes taxes.
+    #[inline]
+    pub fn tax_behavior(&self) -> Option<crate::generated::resources::tax::TransactionLineItemTaxBehavior> {
+        crate::typed::enumeration(&self.0, "tax_behavior")
+    }
+    /// The [tax code](https://docs.stripe.com/tax/tax-categories) ID used for this resource.
+    #[inline]
+    pub fn tax_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_code")
+    }
+    /// If `reversal`, this line item reverses an earlier transaction.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::tax::TransactionLineItemType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
 }

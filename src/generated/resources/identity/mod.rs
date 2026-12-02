@@ -27,12 +27,459 @@ impl VerificationReport {
     pub const TYPE_VERIFICATION_FLOW: &'static str = "verification_flow";
     crate::api_resource_methods!();
     /// List all verification reports.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves an existing VerificationReport.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `type` field of `VerificationReport` (the `VerificationReport::TYPE_*` constants).
+    VerificationReportType {
+        Document = "document",
+        IdNumber = "id_number",
+        VerificationFlow = "verification_flow",
+    }
+);
+crate::typed_view!(
+    /// The `document.address` object of `VerificationReport`.
+    VerificationReportDocumentAddress
+);
+impl VerificationReportDocumentAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `document.dob` object of `VerificationReport`.
+    VerificationReportDocumentDob
+);
+impl VerificationReportDocumentDob {
+    #[inline]
+    pub fn day(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "day")
+    }
+    #[inline]
+    pub fn month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "month")
+    }
+    #[inline]
+    pub fn year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "year")
+    }
+}
+crate::typed_view!(
+    /// The `document.error` object of `VerificationReport`.
+    VerificationReportDocumentError
+);
+impl VerificationReportDocumentError {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `document.expiration_date` object of `VerificationReport`.
+    VerificationReportDocumentExpirationDate
+);
+impl VerificationReportDocumentExpirationDate {
+    #[inline]
+    pub fn day(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "day")
+    }
+    #[inline]
+    pub fn month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "month")
+    }
+    #[inline]
+    pub fn year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "year")
+    }
+}
+crate::typed_view!(
+    /// The `document.issued_date` object of `VerificationReport`.
+    VerificationReportDocumentIssuedDate
+);
+impl VerificationReportDocumentIssuedDate {
+    #[inline]
+    pub fn day(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "day")
+    }
+    #[inline]
+    pub fn month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "month")
+    }
+    #[inline]
+    pub fn year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "year")
+    }
+}
+crate::typed_view!(
+    /// The `document` object of `VerificationReport`.
+    VerificationReportDocument
+);
+impl VerificationReportDocument {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::identity::VerificationReportDocumentAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn dob(&self) -> Option<&crate::generated::resources::identity::VerificationReportDocumentDob> {
+        crate::typed::object(&self.0, "dob")
+    }
+    #[inline]
+    pub fn error(&self) -> Option<&crate::generated::resources::identity::VerificationReportDocumentError> {
+        crate::typed::object(&self.0, "error")
+    }
+    #[inline]
+    pub fn expiration_date(&self) -> Option<&crate::generated::resources::identity::VerificationReportDocumentExpirationDate> {
+        crate::typed::object(&self.0, "expiration_date")
+    }
+    #[inline]
+    pub fn files(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "files")
+    }
+    #[inline]
+    pub fn first_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "first_name")
+    }
+    #[inline]
+    pub fn issued_date(&self) -> Option<&crate::generated::resources::identity::VerificationReportDocumentIssuedDate> {
+        crate::typed::object(&self.0, "issued_date")
+    }
+    #[inline]
+    pub fn issuing_country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "issuing_country")
+    }
+    #[inline]
+    pub fn last_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last_name")
+    }
+    #[inline]
+    pub fn number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "number")
+    }
+    #[inline]
+    pub fn sex(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sex")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn unparsed_place_of_birth(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unparsed_place_of_birth")
+    }
+    #[inline]
+    pub fn unparsed_sex(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unparsed_sex")
+    }
+}
+crate::typed_view!(
+    /// The `email.error` object of `VerificationReport`.
+    VerificationReportEmailError
+);
+impl VerificationReportEmailError {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `email` object of `VerificationReport`.
+    VerificationReportEmail
+);
+impl VerificationReportEmail {
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn error(&self) -> Option<&crate::generated::resources::identity::VerificationReportEmailError> {
+        crate::typed::object(&self.0, "error")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `id_number.dob` object of `VerificationReport`.
+    VerificationReportIdNumberDob
+);
+impl VerificationReportIdNumberDob {
+    #[inline]
+    pub fn day(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "day")
+    }
+    #[inline]
+    pub fn month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "month")
+    }
+    #[inline]
+    pub fn year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "year")
+    }
+}
+crate::typed_view!(
+    /// The `id_number.error` object of `VerificationReport`.
+    VerificationReportIdNumberError
+);
+impl VerificationReportIdNumberError {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `id_number` object of `VerificationReport`.
+    VerificationReportIdNumber
+);
+impl VerificationReportIdNumber {
+    #[inline]
+    pub fn dob(&self) -> Option<&crate::generated::resources::identity::VerificationReportIdNumberDob> {
+        crate::typed::object(&self.0, "dob")
+    }
+    #[inline]
+    pub fn error(&self) -> Option<&crate::generated::resources::identity::VerificationReportIdNumberError> {
+        crate::typed::object(&self.0, "error")
+    }
+    #[inline]
+    pub fn first_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "first_name")
+    }
+    #[inline]
+    pub fn id_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "id_number")
+    }
+    #[inline]
+    pub fn id_number_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "id_number_type")
+    }
+    #[inline]
+    pub fn last_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last_name")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `options.document` object of `VerificationReport`.
+    VerificationReportOptionsDocument
+);
+impl VerificationReportOptionsDocument {
+    #[inline]
+    pub fn allowed_types(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_types")
+    }
+    #[inline]
+    pub fn require_id_number(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "require_id_number")
+    }
+    #[inline]
+    pub fn require_live_capture(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "require_live_capture")
+    }
+    #[inline]
+    pub fn require_matching_selfie(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "require_matching_selfie")
+    }
+}
+crate::typed_view!(
+    /// The `options.id_number` object of `VerificationReport`.
+    VerificationReportOptionsIdNumber
+);
+crate::typed_view!(
+    /// The `options` object of `VerificationReport`.
+    VerificationReportOptions
+);
+impl VerificationReportOptions {
+    #[inline]
+    pub fn document(&self) -> Option<&crate::generated::resources::identity::VerificationReportOptionsDocument> {
+        crate::typed::object(&self.0, "document")
+    }
+    #[inline]
+    pub fn id_number(&self) -> Option<&crate::generated::resources::identity::VerificationReportOptionsIdNumber> {
+        crate::typed::object(&self.0, "id_number")
+    }
+}
+crate::typed_view!(
+    /// The `phone.error` object of `VerificationReport`.
+    VerificationReportPhoneError
+);
+impl VerificationReportPhoneError {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `phone` object of `VerificationReport`.
+    VerificationReportPhone
+);
+impl VerificationReportPhone {
+    #[inline]
+    pub fn error(&self) -> Option<&crate::generated::resources::identity::VerificationReportPhoneError> {
+        crate::typed::object(&self.0, "error")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `selfie.error` object of `VerificationReport`.
+    VerificationReportSelfieError
+);
+impl VerificationReportSelfieError {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `selfie` object of `VerificationReport`.
+    VerificationReportSelfie
+);
+impl VerificationReportSelfie {
+    #[inline]
+    pub fn document(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "document")
+    }
+    #[inline]
+    pub fn error(&self) -> Option<&crate::generated::resources::identity::VerificationReportSelfieError> {
+        crate::typed::object(&self.0, "error")
+    }
+    #[inline]
+    pub fn selfie(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "selfie")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl VerificationReport {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// A string to reference this user. This can be a customer ID, a session ID, or similar, and can be used to reconcile this verification with your internal systems.
+    #[inline]
+    pub fn client_reference_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "client_reference_id")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Result from a document check
+    #[inline]
+    pub fn document(&self) -> Option<&crate::generated::resources::identity::VerificationReportDocument> {
+        crate::typed::object(&self.0, "document")
+    }
+    /// Result from a email check
+    #[inline]
+    pub fn email(&self) -> Option<&crate::generated::resources::identity::VerificationReportEmail> {
+        crate::typed::object(&self.0, "email")
+    }
+    /// Result from an id_number check
+    #[inline]
+    pub fn id_number(&self) -> Option<&crate::generated::resources::identity::VerificationReportIdNumber> {
+        crate::typed::object(&self.0, "id_number")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    #[inline]
+    pub fn options(&self) -> Option<&crate::generated::resources::identity::VerificationReportOptions> {
+        crate::typed::object(&self.0, "options")
+    }
+    /// Result from a phone check
+    #[inline]
+    pub fn phone(&self) -> Option<&crate::generated::resources::identity::VerificationReportPhone> {
+        crate::typed::object(&self.0, "phone")
+    }
+    /// Result from a selfie check
+    #[inline]
+    pub fn selfie(&self) -> Option<&crate::generated::resources::identity::VerificationReportSelfie> {
+        crate::typed::object(&self.0, "selfie")
+    }
+    /// Type of report.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::identity::VerificationReportType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
+    /// The configuration token of a verification flow from the dashboard.
+    #[inline]
+    pub fn verification_flow(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "verification_flow")
+    }
+    /// ID of the VerificationSession that created this report.
+    #[inline]
+    pub fn verification_session(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "verification_session")
     }
 }
 
@@ -57,6 +504,7 @@ impl VerificationSession {
     pub const TYPE_VERIFICATION_FLOW: &'static str = "verification_flow";
     crate::api_resource_methods!();
     /// Returns a list of VerificationSessions.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -65,6 +513,7 @@ impl VerificationSession {
         Ok(self)
     }
     /// Creates a VerificationSession object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -73,6 +522,7 @@ impl VerificationSession {
         Ok(self)
     }
     /// Retrieves the details of a VerificationSession that was previously created.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -81,7 +531,358 @@ impl VerificationSession {
         Ok(self)
     }
     /// Updates a VerificationSession object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `VerificationSession` (the `VerificationSession::STATUS_*` constants).
+    VerificationSessionStatus {
+        Canceled = "canceled",
+        Processing = "processing",
+        RequiresInput = "requires_input",
+        Verified = "verified",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `VerificationSession` (the `VerificationSession::TYPE_*` constants).
+    VerificationSessionType {
+        Document = "document",
+        IdNumber = "id_number",
+        VerificationFlow = "verification_flow",
+    }
+);
+crate::typed_view!(
+    /// The `last_error` object of `VerificationSession`.
+    VerificationSessionLastError
+);
+impl VerificationSessionLastError {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `options.document` object of `VerificationSession`.
+    VerificationSessionOptionsDocument
+);
+impl VerificationSessionOptionsDocument {
+    #[inline]
+    pub fn allowed_types(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_types")
+    }
+    #[inline]
+    pub fn require_id_number(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "require_id_number")
+    }
+    #[inline]
+    pub fn require_live_capture(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "require_live_capture")
+    }
+    #[inline]
+    pub fn require_matching_selfie(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "require_matching_selfie")
+    }
+}
+crate::typed_view!(
+    /// The `options.email` object of `VerificationSession`.
+    VerificationSessionOptionsEmail
+);
+impl VerificationSessionOptionsEmail {
+    #[inline]
+    pub fn require_verification(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "require_verification")
+    }
+}
+crate::typed_view!(
+    /// The `options.id_number` object of `VerificationSession`.
+    VerificationSessionOptionsIdNumber
+);
+crate::typed_view!(
+    /// The `options.matching` object of `VerificationSession`.
+    VerificationSessionOptionsMatching
+);
+impl VerificationSessionOptionsMatching {
+    #[inline]
+    pub fn dob(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "dob")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+}
+crate::typed_view!(
+    /// The `options.phone` object of `VerificationSession`.
+    VerificationSessionOptionsPhone
+);
+impl VerificationSessionOptionsPhone {
+    #[inline]
+    pub fn require_verification(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "require_verification")
+    }
+}
+crate::typed_view!(
+    /// The `options` object of `VerificationSession`.
+    VerificationSessionOptions
+);
+impl VerificationSessionOptions {
+    #[inline]
+    pub fn document(&self) -> Option<&crate::generated::resources::identity::VerificationSessionOptionsDocument> {
+        crate::typed::object(&self.0, "document")
+    }
+    #[inline]
+    pub fn email(&self) -> Option<&crate::generated::resources::identity::VerificationSessionOptionsEmail> {
+        crate::typed::object(&self.0, "email")
+    }
+    #[inline]
+    pub fn id_number(&self) -> Option<&crate::generated::resources::identity::VerificationSessionOptionsIdNumber> {
+        crate::typed::object(&self.0, "id_number")
+    }
+    #[inline]
+    pub fn matching(&self) -> Option<&crate::generated::resources::identity::VerificationSessionOptionsMatching> {
+        crate::typed::object(&self.0, "matching")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&crate::generated::resources::identity::VerificationSessionOptionsPhone> {
+        crate::typed::object(&self.0, "phone")
+    }
+}
+crate::typed_view!(
+    /// The `provided_details` object of `VerificationSession`.
+    VerificationSessionProvidedDetails
+);
+impl VerificationSessionProvidedDetails {
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+}
+crate::typed_view!(
+    /// The `redaction` object of `VerificationSession`.
+    VerificationSessionRedaction
+);
+impl VerificationSessionRedaction {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `related_person` object of `VerificationSession`.
+    VerificationSessionRelatedPerson
+);
+impl VerificationSessionRelatedPerson {
+    #[inline]
+    pub fn account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account")
+    }
+    #[inline]
+    pub fn person(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "person")
+    }
+}
+crate::typed_view!(
+    /// The `verified_outputs.address` object of `VerificationSession`.
+    VerificationSessionVerifiedOutputsAddress
+);
+impl VerificationSessionVerifiedOutputsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `verified_outputs.dob` object of `VerificationSession`.
+    VerificationSessionVerifiedOutputsDob
+);
+impl VerificationSessionVerifiedOutputsDob {
+    #[inline]
+    pub fn day(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "day")
+    }
+    #[inline]
+    pub fn month(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "month")
+    }
+    #[inline]
+    pub fn year(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "year")
+    }
+}
+crate::typed_view!(
+    /// The `verified_outputs` object of `VerificationSession`.
+    VerificationSessionVerifiedOutputs
+);
+impl VerificationSessionVerifiedOutputs {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::identity::VerificationSessionVerifiedOutputsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn dob(&self) -> Option<&crate::generated::resources::identity::VerificationSessionVerifiedOutputsDob> {
+        crate::typed::object(&self.0, "dob")
+    }
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn first_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "first_name")
+    }
+    #[inline]
+    pub fn id_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "id_number")
+    }
+    #[inline]
+    pub fn id_number_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "id_number_type")
+    }
+    #[inline]
+    pub fn last_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last_name")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+    #[inline]
+    pub fn sex(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sex")
+    }
+    #[inline]
+    pub fn unparsed_place_of_birth(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unparsed_place_of_birth")
+    }
+    #[inline]
+    pub fn unparsed_sex(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "unparsed_sex")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl VerificationSession {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// A string to reference this user. This can be a customer ID, a session ID, or similar, and can be used to reconcile this verification with your internal systems.
+    #[inline]
+    pub fn client_reference_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "client_reference_id")
+    }
+    /// The short-lived client secret used by Stripe.js to [show a verification modal](https://docs.stripe.com/js/identity/modal) inside your app. This client secret expires after 24 hours and can only be used once. Don’t store it, log it, embed it in a URL, or expose it to anyone other than the user. Make sure that you have TLS enabled on any page that includes the client secret. Refer to our docs on [passing the client secret to the frontend](https://docs.stripe.com/identity/verification-sessions#client-secret) to learn more.
+    #[inline]
+    pub fn client_secret(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "client_secret")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// If present, this property tells you the last error encountered when processing the verification.
+    #[inline]
+    pub fn last_error(&self) -> Option<&crate::generated::resources::identity::VerificationSessionLastError> {
+        crate::typed::object(&self.0, "last_error")
+    }
+    /// ID of the most recent VerificationReport. [Learn more about accessing detailed verification results.](https://docs.stripe.com/identity/verification-sessions#results)
+    #[inline]
+    pub fn last_verification_report(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::identity::VerificationReport>> {
+        crate::typed::expandable(&self.0, "last_verification_report")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// A set of options for the session’s verification checks.
+    #[inline]
+    pub fn options(&self) -> Option<&crate::generated::resources::identity::VerificationSessionOptions> {
+        crate::typed::object(&self.0, "options")
+    }
+    /// Details provided about the user being verified. These details may be shown to the user.
+    #[inline]
+    pub fn provided_details(&self) -> Option<&crate::generated::resources::identity::VerificationSessionProvidedDetails> {
+        crate::typed::object(&self.0, "provided_details")
+    }
+    /// Redaction status of this VerificationSession. If the VerificationSession is not redacted, this field will be null.
+    #[inline]
+    pub fn redaction(&self) -> Option<&crate::generated::resources::identity::VerificationSessionRedaction> {
+        crate::typed::object(&self.0, "redaction")
+    }
+    /// Customer ID
+    #[inline]
+    pub fn related_customer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "related_customer")
+    }
+    /// The ID of the Account representing a customer.
+    #[inline]
+    pub fn related_customer_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "related_customer_account")
+    }
+    #[inline]
+    pub fn related_person(&self) -> Option<&crate::generated::resources::identity::VerificationSessionRelatedPerson> {
+        crate::typed::object(&self.0, "related_person")
+    }
+    /// Status of this VerificationSession. [Learn more about the lifecycle of sessions](https://docs.stripe.com/identity/how-sessions-work).
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::identity::VerificationSessionStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// The type of [verification check](https://docs.stripe.com/identity/verification-checks) to be performed.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::identity::VerificationSessionType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
+    /// The short-lived URL that you use to redirect a user to Stripe to submit their identity information. This URL expires after 48 hours and can only be used once. Don’t store it, log it, send it in emails or expose it to anyone other than the user. Refer to our docs on [verifying identity documents](https://docs.stripe.com/identity/verify-identity-documents?platform=web&type=redirect) to learn how to redirect users to Stripe.
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+    /// The configuration token of a verification flow from the dashboard.
+    #[inline]
+    pub fn verification_flow(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "verification_flow")
+    }
+    /// The user’s verified data.
+    #[inline]
+    pub fn verified_outputs(&self) -> Option<&crate::generated::resources::identity::VerificationSessionVerifiedOutputs> {
+        crate::typed::object(&self.0, "verified_outputs")
     }
 }

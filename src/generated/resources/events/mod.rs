@@ -21,6 +21,34 @@ impl V1AccountApplicationAuthorizedEvent {
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl V1AccountApplicationAuthorizedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+}
 
 /// Class of `Stripe\Events\V1AccountApplicationDeauthorizedEvent`.
 pub static V1_ACCOUNT_APPLICATION_DEAUTHORIZED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1AccountApplicationDeauthorizedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -32,6 +60,34 @@ impl V1AccountApplicationDeauthorizedEvent {
     pub const LOOKUP_TYPE: &'static str = "v1.account.application.deauthorized";
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl V1AccountApplicationDeauthorizedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
 }
 
 /// Class of `Stripe\Events\V1AccountExternalAccountCreatedEvent`.
@@ -45,6 +101,34 @@ impl V1AccountExternalAccountCreatedEvent {
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl V1AccountExternalAccountCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+}
 
 /// Class of `Stripe\Events\V1AccountExternalAccountDeletedEvent`.
 pub static V1_ACCOUNT_EXTERNAL_ACCOUNT_DELETED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1AccountExternalAccountDeletedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -57,6 +141,34 @@ impl V1AccountExternalAccountDeletedEvent {
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl V1AccountExternalAccountDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+}
 
 /// Class of `Stripe\Events\V1AccountExternalAccountUpdatedEvent`.
 pub static V1_ACCOUNT_EXTERNAL_ACCOUNT_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1AccountExternalAccountUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -68,6 +180,34 @@ impl V1AccountExternalAccountUpdatedEvent {
     pub const LOOKUP_TYPE: &'static str = "v1.account.external_account.updated";
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl V1AccountExternalAccountUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
 }
 
 /// Class of `Stripe\Events\V1AccountUpdatedEvent`.
@@ -83,6 +223,39 @@ impl V1AccountUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1AccountUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -101,6 +274,39 @@ impl V1ApplicationFeeCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ApplicationFeeCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ApplicationFeeRefundUpdatedEvent`.
 pub static V1_APPLICATION_FEE_REFUND_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ApplicationFeeRefundUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -115,6 +321,39 @@ impl V1ApplicationFeeRefundUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::ApplicationFeeRefund> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ApplicationFeeRefundUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -133,6 +372,39 @@ impl V1ApplicationFeeRefundedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ApplicationFeeRefundedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1BalanceAvailableEvent`.
 pub static V1_BALANCE_AVAILABLE_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1BalanceAvailableEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -147,6 +419,39 @@ impl V1BalanceAvailableEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Balance> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1BalanceAvailableEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -165,6 +470,39 @@ impl V1BalanceSettingsUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1BalanceSettingsUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1BillingAlertTriggeredEvent`.
 pub static V1_BILLING_ALERT_TRIGGERED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1BillingAlertTriggeredEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -179,6 +517,39 @@ impl V1BillingAlertTriggeredEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::billing::Alert> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1BillingAlertTriggeredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -197,6 +568,39 @@ impl V1BillingCreditBalanceTransactionCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1BillingCreditBalanceTransactionCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1BillingCreditGrantCreatedEvent`.
 pub static V1_BILLING_CREDIT_GRANT_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1BillingCreditGrantCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -211,6 +615,39 @@ impl V1BillingCreditGrantCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::billing::CreditGrant> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1BillingCreditGrantCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -229,6 +666,39 @@ impl V1BillingCreditGrantUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1BillingCreditGrantUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1BillingMeterCreatedEvent`.
 pub static V1_BILLING_METER_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1BillingMeterCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -245,6 +715,39 @@ impl V1BillingMeterCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1BillingMeterCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1BillingMeterDeactivatedEvent`.
 pub static V1_BILLING_METER_DEACTIVATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1BillingMeterDeactivatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -259,6 +762,39 @@ impl V1BillingMeterDeactivatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::billing::Meter> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1BillingMeterDeactivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -280,6 +816,44 @@ impl V1BillingMeterErrorReportTriggeredEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1BillingMeterErrorReportTriggeredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V1BillingMeterErrorReportTriggeredEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 fn v1_billing_meter_no_meter_found_event_after_construct(obj: &mut StripeObject, opts: &RequestOptions, api_mode: &str) {
     h::event_construct_data(obj, &crate::generated::resources::event_data::V1_BILLING_METER_NO_METER_FOUND_EVENT_DATA, opts, api_mode)
@@ -295,6 +869,39 @@ impl V1BillingMeterNoMeterFoundEvent {
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl V1BillingMeterNoMeterFoundEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V1BillingMeterNoMeterFoundEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 /// Class of `Stripe\Events\V1BillingMeterReactivatedEvent`.
 pub static V1_BILLING_METER_REACTIVATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1BillingMeterReactivatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -309,6 +916,39 @@ impl V1BillingMeterReactivatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::billing::Meter> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1BillingMeterReactivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -327,6 +967,39 @@ impl V1BillingMeterUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1BillingMeterUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1BillingPortalConfigurationCreatedEvent`.
 pub static V1_BILLING_PORTAL_CONFIGURATION_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1BillingPortalConfigurationCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -341,6 +1014,39 @@ impl V1BillingPortalConfigurationCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::billing_portal::Configuration> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1BillingPortalConfigurationCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -359,6 +1065,39 @@ impl V1BillingPortalConfigurationUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1BillingPortalConfigurationUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1BillingPortalSessionCreatedEvent`.
 pub static V1_BILLING_PORTAL_SESSION_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1BillingPortalSessionCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -370,6 +1109,34 @@ impl V1BillingPortalSessionCreatedEvent {
     pub const LOOKUP_TYPE: &'static str = "v1.billing_portal.session.created";
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl V1BillingPortalSessionCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
 }
 
 /// Class of `Stripe\Events\V1CapabilityUpdatedEvent`.
@@ -385,6 +1152,39 @@ impl V1CapabilityUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Capability> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CapabilityUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -403,6 +1203,39 @@ impl V1CashBalanceFundsAvailableEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CashBalanceFundsAvailableEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ChargeCapturedEvent`.
 pub static V1_CHARGE_CAPTURED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ChargeCapturedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -417,6 +1250,39 @@ impl V1ChargeCapturedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Charge> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeCapturedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -435,6 +1301,39 @@ impl V1ChargeDisputeClosedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeDisputeClosedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ChargeDisputeCreatedEvent`.
 pub static V1_CHARGE_DISPUTE_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ChargeDisputeCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -449,6 +1348,39 @@ impl V1ChargeDisputeCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Dispute> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeDisputeCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -467,6 +1399,39 @@ impl V1ChargeDisputeFundsReinstatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeDisputeFundsReinstatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ChargeDisputeFundsWithdrawnEvent`.
 pub static V1_CHARGE_DISPUTE_FUNDS_WITHDRAWN_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ChargeDisputeFundsWithdrawnEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -481,6 +1446,39 @@ impl V1ChargeDisputeFundsWithdrawnEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Dispute> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeDisputeFundsWithdrawnEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -499,6 +1497,39 @@ impl V1ChargeDisputeUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeDisputeUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ChargeExpiredEvent`.
 pub static V1_CHARGE_EXPIRED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ChargeExpiredEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -513,6 +1544,39 @@ impl V1ChargeExpiredEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Charge> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeExpiredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -531,6 +1595,39 @@ impl V1ChargeFailedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ChargePendingEvent`.
 pub static V1_CHARGE_PENDING_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ChargePendingEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -545,6 +1642,39 @@ impl V1ChargePendingEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Charge> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ChargePendingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -563,6 +1693,39 @@ impl V1ChargeRefundUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeRefundUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ChargeRefundedEvent`.
 pub static V1_CHARGE_REFUNDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ChargeRefundedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -577,6 +1740,39 @@ impl V1ChargeRefundedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Charge> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeRefundedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -595,6 +1791,39 @@ impl V1ChargeSucceededEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ChargeUpdatedEvent`.
 pub static V1_CHARGE_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ChargeUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -609,6 +1838,39 @@ impl V1ChargeUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Charge> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ChargeUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -627,6 +1889,39 @@ impl V1CheckoutSessionAsyncPaymentFailedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CheckoutSessionAsyncPaymentFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CheckoutSessionAsyncPaymentSucceededEvent`.
 pub static V1_CHECKOUT_SESSION_ASYNC_PAYMENT_SUCCEEDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CheckoutSessionAsyncPaymentSucceededEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -641,6 +1936,39 @@ impl V1CheckoutSessionAsyncPaymentSucceededEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::checkout::Session> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CheckoutSessionAsyncPaymentSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -659,6 +1987,39 @@ impl V1CheckoutSessionCompletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CheckoutSessionCompletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CheckoutSessionExpiredEvent`.
 pub static V1_CHECKOUT_SESSION_EXPIRED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CheckoutSessionExpiredEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -673,6 +2034,39 @@ impl V1CheckoutSessionExpiredEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::checkout::Session> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CheckoutSessionExpiredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -691,6 +2085,39 @@ impl V1ClimateOrderCanceledEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ClimateOrderCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ClimateOrderCreatedEvent`.
 pub static V1_CLIMATE_ORDER_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ClimateOrderCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -705,6 +2132,39 @@ impl V1ClimateOrderCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::climate::Order> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ClimateOrderCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -723,6 +2183,39 @@ impl V1ClimateOrderDelayedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ClimateOrderDelayedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ClimateOrderDeliveredEvent`.
 pub static V1_CLIMATE_ORDER_DELIVERED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ClimateOrderDeliveredEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -737,6 +2230,39 @@ impl V1ClimateOrderDeliveredEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::climate::Order> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ClimateOrderDeliveredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -755,6 +2281,39 @@ impl V1ClimateOrderProductSubstitutedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ClimateOrderProductSubstitutedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ClimateProductCreatedEvent`.
 pub static V1_CLIMATE_PRODUCT_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ClimateProductCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -769,6 +2328,39 @@ impl V1ClimateProductCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::climate::Product> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ClimateProductCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -787,6 +2379,39 @@ impl V1ClimateProductPricingUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ClimateProductPricingUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CouponCreatedEvent`.
 pub static V1_COUPON_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CouponCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -801,6 +2426,39 @@ impl V1CouponCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Coupon> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CouponCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -819,6 +2477,39 @@ impl V1CouponDeletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CouponDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CouponUpdatedEvent`.
 pub static V1_COUPON_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CouponUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -833,6 +2524,39 @@ impl V1CouponUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Coupon> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CouponUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -851,6 +2575,39 @@ impl V1CreditNoteCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CreditNoteCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CreditNoteUpdatedEvent`.
 pub static V1_CREDIT_NOTE_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CreditNoteUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -865,6 +2622,39 @@ impl V1CreditNoteUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::CreditNote> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CreditNoteUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -883,6 +2673,39 @@ impl V1CreditNoteVoidedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CreditNoteVoidedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerCashBalanceTransactionCreatedEvent`.
 pub static V1_CUSTOMER_CASH_BALANCE_TRANSACTION_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerCashBalanceTransactionCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -897,6 +2720,39 @@ impl V1CustomerCashBalanceTransactionCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::CustomerCashBalanceTransaction> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerCashBalanceTransactionCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -915,6 +2771,39 @@ impl V1CustomerCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerDeletedEvent`.
 pub static V1_CUSTOMER_DELETED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerDeletedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -929,6 +2818,39 @@ impl V1CustomerDeletedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Customer> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -947,6 +2869,39 @@ impl V1CustomerDiscountCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerDiscountCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerDiscountDeletedEvent`.
 pub static V1_CUSTOMER_DISCOUNT_DELETED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerDiscountDeletedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -963,6 +2918,39 @@ impl V1CustomerDiscountDeletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerDiscountDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerDiscountSourceChangedEvent`.
 pub static V1_CUSTOMER_DISCOUNT_SOURCE_CHANGED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerDiscountSourceChangedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -974,6 +2962,34 @@ impl V1CustomerDiscountSourceChangedEvent {
     pub const LOOKUP_TYPE: &'static str = "v1.customer.discount.source_changed";
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerDiscountSourceChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
 }
 
 /// Class of `Stripe\Events\V1CustomerDiscountUpdatedEvent`.
@@ -989,6 +3005,39 @@ impl V1CustomerDiscountUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Discount> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerDiscountUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1007,6 +3056,39 @@ impl V1CustomerSubscriptionActiveEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionActiveEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionCancelAtChangedEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_CANCEL_AT_CHANGED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionCancelAtChangedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1021,6 +3103,39 @@ impl V1CustomerSubscriptionCancelAtChangedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionCancelAtChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1039,6 +3154,39 @@ impl V1CustomerSubscriptionCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionDefaultPaymentMethodChangedEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_DEFAULT_PAYMENT_METHOD_CHANGED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionDefaultPaymentMethodChangedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1053,6 +3201,39 @@ impl V1CustomerSubscriptionDefaultPaymentMethodChangedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionDefaultPaymentMethodChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1071,6 +3252,39 @@ impl V1CustomerSubscriptionDeletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionIncompleteEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_INCOMPLETE_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionIncompleteEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1085,6 +3299,39 @@ impl V1CustomerSubscriptionIncompleteEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionIncompleteEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1103,6 +3350,39 @@ impl V1CustomerSubscriptionIncompleteExpiredEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionIncompleteExpiredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionItemAddedEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_ITEM_ADDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionItemAddedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1117,6 +3397,39 @@ impl V1CustomerSubscriptionItemAddedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionItemAddedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1135,6 +3448,39 @@ impl V1CustomerSubscriptionItemPriceChangedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionItemPriceChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionItemQuantityChangedEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_ITEM_QUANTITY_CHANGED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionItemQuantityChangedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1149,6 +3495,39 @@ impl V1CustomerSubscriptionItemQuantityChangedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionItemQuantityChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1167,6 +3546,39 @@ impl V1CustomerSubscriptionItemRemovedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionItemRemovedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionItemTaxRatesChangedEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_ITEM_TAX_RATES_CHANGED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionItemTaxRatesChangedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1181,6 +3593,39 @@ impl V1CustomerSubscriptionItemTaxRatesChangedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionItemTaxRatesChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1199,6 +3644,39 @@ impl V1CustomerSubscriptionPastDueEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionPastDueEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionPausedEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_PAUSED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionPausedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1213,6 +3691,39 @@ impl V1CustomerSubscriptionPausedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionPausedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1231,6 +3742,39 @@ impl V1CustomerSubscriptionPendingUpdateAppliedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionPendingUpdateAppliedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionPendingUpdateExpiredEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_PENDING_UPDATE_EXPIRED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionPendingUpdateExpiredEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1245,6 +3789,39 @@ impl V1CustomerSubscriptionPendingUpdateExpiredEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionPendingUpdateExpiredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1263,6 +3840,39 @@ impl V1CustomerSubscriptionResumedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionResumedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionTrialWillEndEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_TRIAL_WILL_END_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionTrialWillEndEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1277,6 +3887,39 @@ impl V1CustomerSubscriptionTrialWillEndEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionTrialWillEndEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1295,6 +3938,39 @@ impl V1CustomerSubscriptionTrialingEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionTrialingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerSubscriptionUnpaidEvent`.
 pub static V1_CUSTOMER_SUBSCRIPTION_UNPAID_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerSubscriptionUnpaidEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1309,6 +3985,39 @@ impl V1CustomerSubscriptionUnpaidEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Subscription> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionUnpaidEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1327,6 +4036,39 @@ impl V1CustomerSubscriptionUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerSubscriptionUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerTaxIdCreatedEvent`.
 pub static V1_CUSTOMER_TAX_ID_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerTaxIdCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1341,6 +4083,39 @@ impl V1CustomerTaxIdCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::TaxId> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerTaxIdCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1359,6 +4134,39 @@ impl V1CustomerTaxIdDeletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerTaxIdDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1CustomerTaxIdUpdatedEvent`.
 pub static V1_CUSTOMER_TAX_ID_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1CustomerTaxIdUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1373,6 +4181,39 @@ impl V1CustomerTaxIdUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::TaxId> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerTaxIdUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1391,6 +4232,39 @@ impl V1CustomerUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1CustomerUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent`.
 pub static V1_ENTITLEMENTS_ACTIVE_ENTITLEMENT_SUMMARY_ENTITLEMENT_ADDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1402,6 +4276,34 @@ impl V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent {
     pub const LOOKUP_TYPE: &'static str = "v1.entitlements.active_entitlement_summary.entitlement_added";
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl V1EntitlementsActiveEntitlementSummaryEntitlementAddedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
 }
 
 /// Class of `Stripe\Events\V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent`.
@@ -1415,6 +4317,34 @@ impl V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent {
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl V1EntitlementsActiveEntitlementSummaryEntitlementRemovedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+}
 
 /// Class of `Stripe\Events\V1EntitlementsActiveEntitlementSummaryUpdatedEvent`.
 pub static V1_ENTITLEMENTS_ACTIVE_ENTITLEMENT_SUMMARY_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1EntitlementsActiveEntitlementSummaryUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1426,6 +4356,34 @@ impl V1EntitlementsActiveEntitlementSummaryUpdatedEvent {
     pub const LOOKUP_TYPE: &'static str = "v1.entitlements.active_entitlement_summary.updated";
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl V1EntitlementsActiveEntitlementSummaryUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
 }
 
 /// Class of `Stripe\Events\V1FileCreatedEvent`.
@@ -1441,6 +4399,39 @@ impl V1FileCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::File> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FileCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1459,6 +4450,39 @@ impl V1FinancialConnectionsAccountAccountNumbersUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountAccountNumbersUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountBalanceRefreshFailedEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_BALANCE_REFRESH_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountBalanceRefreshFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1473,6 +4497,39 @@ impl V1FinancialConnectionsAccountBalanceRefreshFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountBalanceRefreshFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1491,6 +4548,39 @@ impl V1FinancialConnectionsAccountBalanceRefreshSucceededEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountBalanceRefreshSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountCreatedEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1505,6 +4595,39 @@ impl V1FinancialConnectionsAccountCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1523,6 +4646,39 @@ impl V1FinancialConnectionsAccountDeactivatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountDeactivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountDisconnectedEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_DISCONNECTED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountDisconnectedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1537,6 +4693,39 @@ impl V1FinancialConnectionsAccountDisconnectedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountDisconnectedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1555,6 +4744,39 @@ impl V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountExpectedDeactivationDateUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountInferredBalancesRefreshFailedEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_INFERRED_BALANCES_REFRESH_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountInferredBalancesRefreshFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1569,6 +4791,39 @@ impl V1FinancialConnectionsAccountInferredBalancesRefreshFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountInferredBalancesRefreshFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1587,6 +4842,39 @@ impl V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountInferredBalancesRefreshSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountOwnershipRefreshFailedEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_OWNERSHIP_REFRESH_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountOwnershipRefreshFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1601,6 +4889,39 @@ impl V1FinancialConnectionsAccountOwnershipRefreshFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountOwnershipRefreshFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1619,6 +4940,39 @@ impl V1FinancialConnectionsAccountOwnershipRefreshSucceededEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountOwnershipRefreshSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountReactivatedEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_REACTIVATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountReactivatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1633,6 +4987,39 @@ impl V1FinancialConnectionsAccountReactivatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountReactivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1651,6 +5038,39 @@ impl V1FinancialConnectionsAccountRefreshedBalanceEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountRefreshedBalanceEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountRefreshedOwnershipEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_REFRESHED_OWNERSHIP_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountRefreshedOwnershipEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1665,6 +5085,39 @@ impl V1FinancialConnectionsAccountRefreshedOwnershipEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountRefreshedOwnershipEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1683,6 +5136,39 @@ impl V1FinancialConnectionsAccountRefreshedTransactionsEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountRefreshedTransactionsEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_RISK_INTELLIGENCE_REFRESH_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1697,6 +5183,39 @@ impl V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountRiskIntelligenceRefreshFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1715,6 +5234,39 @@ impl V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountRiskIntelligenceRefreshSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_SUPPORTED_PAYMENT_METHOD_TYPES_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1729,6 +5281,39 @@ impl V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountSupportedPaymentMethodTypesUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1747,6 +5332,39 @@ impl V1FinancialConnectionsAccountTransactionsRefreshFailedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountTransactionsRefreshFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountTransactionsRefreshSucceededEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_TRANSACTIONS_REFRESH_SUCCEEDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountTransactionsRefreshSucceededEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1761,6 +5379,39 @@ impl V1FinancialConnectionsAccountTransactionsRefreshSucceededEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountTransactionsRefreshSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1779,6 +5430,39 @@ impl V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountUpcomingAccountNumberExpiryEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1FinancialConnectionsAccountUpcomingDeactivationEvent`.
 pub static V1_FINANCIAL_CONNECTIONS_ACCOUNT_UPCOMING_DEACTIVATION_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1FinancialConnectionsAccountUpcomingDeactivationEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1793,6 +5477,39 @@ impl V1FinancialConnectionsAccountUpcomingDeactivationEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::financial_connections::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1FinancialConnectionsAccountUpcomingDeactivationEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1811,6 +5528,39 @@ impl V1IdentityVerificationSessionCanceledEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IdentityVerificationSessionCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IdentityVerificationSessionCreatedEvent`.
 pub static V1_IDENTITY_VERIFICATION_SESSION_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IdentityVerificationSessionCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1825,6 +5575,39 @@ impl V1IdentityVerificationSessionCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::identity::VerificationSession> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IdentityVerificationSessionCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1843,6 +5626,39 @@ impl V1IdentityVerificationSessionProcessingEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IdentityVerificationSessionProcessingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IdentityVerificationSessionRedactedEvent`.
 pub static V1_IDENTITY_VERIFICATION_SESSION_REDACTED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IdentityVerificationSessionRedactedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1857,6 +5673,39 @@ impl V1IdentityVerificationSessionRedactedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::identity::VerificationSession> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IdentityVerificationSessionRedactedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1875,6 +5724,39 @@ impl V1IdentityVerificationSessionRequiresInputEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IdentityVerificationSessionRequiresInputEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IdentityVerificationSessionVerifiedEvent`.
 pub static V1_IDENTITY_VERIFICATION_SESSION_VERIFIED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IdentityVerificationSessionVerifiedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1889,6 +5771,39 @@ impl V1IdentityVerificationSessionVerifiedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::identity::VerificationSession> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IdentityVerificationSessionVerifiedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1907,6 +5822,39 @@ impl V1InvoiceCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceDeletedEvent`.
 pub static V1_INVOICE_DELETED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceDeletedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1921,6 +5869,39 @@ impl V1InvoiceDeletedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1939,6 +5920,39 @@ impl V1InvoiceDiscountAddedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceDiscountAddedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceDiscountRemovedEvent`.
 pub static V1_INVOICE_DISCOUNT_REMOVED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceDiscountRemovedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1953,6 +5967,39 @@ impl V1InvoiceDiscountRemovedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceDiscountRemovedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -1971,6 +6018,39 @@ impl V1InvoiceFinalizationFailedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceFinalizationFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceFinalizedEvent`.
 pub static V1_INVOICE_FINALIZED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceFinalizedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -1985,6 +6065,39 @@ impl V1InvoiceFinalizedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceFinalizedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2003,6 +6116,39 @@ impl V1InvoiceLineItemAddedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceLineItemAddedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceLineItemPricingChangedEvent`.
 pub static V1_INVOICE_LINE_ITEM_PRICING_CHANGED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceLineItemPricingChangedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2017,6 +6163,39 @@ impl V1InvoiceLineItemPricingChangedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceLineItemPricingChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2035,6 +6214,39 @@ impl V1InvoiceLineItemQuantityChangedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceLineItemQuantityChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceLineItemRemovedEvent`.
 pub static V1_INVOICE_LINE_ITEM_REMOVED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceLineItemRemovedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2049,6 +6261,39 @@ impl V1InvoiceLineItemRemovedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceLineItemRemovedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2067,6 +6312,39 @@ impl V1InvoiceMarkedUncollectibleEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceMarkedUncollectibleEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceOverdueEvent`.
 pub static V1_INVOICE_OVERDUE_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceOverdueEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2081,6 +6359,39 @@ impl V1InvoiceOverdueEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceOverdueEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2099,6 +6410,39 @@ impl V1InvoiceOverpaidEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceOverpaidEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoicePaidEvent`.
 pub static V1_INVOICE_PAID_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoicePaidEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2113,6 +6457,39 @@ impl V1InvoicePaidEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoicePaidEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2131,6 +6508,39 @@ impl V1InvoicePaymentActionRequiredEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoicePaymentActionRequiredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoicePaymentAttemptRequiredEvent`.
 pub static V1_INVOICE_PAYMENT_ATTEMPT_REQUIRED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoicePaymentAttemptRequiredEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2145,6 +6555,39 @@ impl V1InvoicePaymentAttemptRequiredEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoicePaymentAttemptRequiredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2163,6 +6606,39 @@ impl V1InvoicePaymentCanceledEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoicePaymentCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoicePaymentFailedEvent`.
 pub static V1_INVOICE_PAYMENT_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoicePaymentFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2177,6 +6653,39 @@ impl V1InvoicePaymentFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoicePaymentFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2195,6 +6704,39 @@ impl V1InvoicePaymentOpenEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoicePaymentOpenEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoicePaymentPaidEvent`.
 pub static V1_INVOICE_PAYMENT_PAID_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoicePaymentPaidEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2209,6 +6751,39 @@ impl V1InvoicePaymentPaidEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::InvoicePayment> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoicePaymentPaidEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2227,6 +6802,39 @@ impl V1InvoicePaymentSucceededEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoicePaymentSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceSentEvent`.
 pub static V1_INVOICE_SENT_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceSentEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2241,6 +6849,39 @@ impl V1InvoiceSentEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceSentEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2258,6 +6899,39 @@ impl V1InvoiceUpcomingEvent {
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceUpcomingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V1InvoiceUpcomingEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceUpdatedEvent`.
 pub static V1_INVOICE_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2272,6 +6946,39 @@ impl V1InvoiceUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2290,6 +6997,39 @@ impl V1InvoiceVoidedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceVoidedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceWillBeDueEvent`.
 pub static V1_INVOICE_WILL_BE_DUE_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceWillBeDueEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2304,6 +7044,39 @@ impl V1InvoiceWillBeDueEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Invoice> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceWillBeDueEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2322,6 +7095,39 @@ impl V1InvoiceitemAmountChangedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceitemAmountChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceitemCreatedEvent`.
 pub static V1_INVOICEITEM_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceitemCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2336,6 +7142,39 @@ impl V1InvoiceitemCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::InvoiceItem> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceitemCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2354,6 +7193,39 @@ impl V1InvoiceitemDeletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceitemDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1InvoiceitemDiscountAddedEvent`.
 pub static V1_INVOICEITEM_DISCOUNT_ADDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1InvoiceitemDiscountAddedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2368,6 +7240,39 @@ impl V1InvoiceitemDiscountAddedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::InvoiceItem> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceitemDiscountAddedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2386,6 +7291,39 @@ impl V1InvoiceitemDiscountRemovedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1InvoiceitemDiscountRemovedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingAuthorizationCreatedEvent`.
 pub static V1_ISSUING_AUTHORIZATION_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingAuthorizationCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2400,6 +7338,39 @@ impl V1IssuingAuthorizationCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::Authorization> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingAuthorizationCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2418,6 +7389,39 @@ impl V1IssuingAuthorizationRequestEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingAuthorizationRequestEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingAuthorizationUpdatedEvent`.
 pub static V1_ISSUING_AUTHORIZATION_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingAuthorizationUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2432,6 +7436,39 @@ impl V1IssuingAuthorizationUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::Authorization> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingAuthorizationUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2450,6 +7487,39 @@ impl V1IssuingCardCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingCardCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingCardUpdatedEvent`.
 pub static V1_ISSUING_CARD_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingCardUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2464,6 +7534,39 @@ impl V1IssuingCardUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::Card> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingCardUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2482,6 +7585,39 @@ impl V1IssuingCardholderCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingCardholderCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingCardholderUpdatedEvent`.
 pub static V1_ISSUING_CARDHOLDER_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingCardholderUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2496,6 +7632,39 @@ impl V1IssuingCardholderUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::Cardholder> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingCardholderUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2514,6 +7683,39 @@ impl V1IssuingDisputeClosedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingDisputeClosedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingDisputeCreatedEvent`.
 pub static V1_ISSUING_DISPUTE_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingDisputeCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2528,6 +7730,39 @@ impl V1IssuingDisputeCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::Dispute> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingDisputeCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2546,6 +7781,39 @@ impl V1IssuingDisputeFundsReinstatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingDisputeFundsReinstatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingDisputeFundsRescindedEvent`.
 pub static V1_ISSUING_DISPUTE_FUNDS_RESCINDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingDisputeFundsRescindedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2560,6 +7828,39 @@ impl V1IssuingDisputeFundsRescindedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::Dispute> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingDisputeFundsRescindedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2578,6 +7879,39 @@ impl V1IssuingDisputeSubmittedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingDisputeSubmittedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingDisputeUpdatedEvent`.
 pub static V1_ISSUING_DISPUTE_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingDisputeUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2592,6 +7926,39 @@ impl V1IssuingDisputeUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::Dispute> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingDisputeUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2610,6 +7977,39 @@ impl V1IssuingPersonalizationDesignActivatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingPersonalizationDesignActivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingPersonalizationDesignDeactivatedEvent`.
 pub static V1_ISSUING_PERSONALIZATION_DESIGN_DEACTIVATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingPersonalizationDesignDeactivatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2624,6 +8024,39 @@ impl V1IssuingPersonalizationDesignDeactivatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::PersonalizationDesign> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingPersonalizationDesignDeactivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2642,6 +8075,39 @@ impl V1IssuingPersonalizationDesignRejectedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingPersonalizationDesignRejectedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingPersonalizationDesignUpdatedEvent`.
 pub static V1_ISSUING_PERSONALIZATION_DESIGN_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingPersonalizationDesignUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2656,6 +8122,39 @@ impl V1IssuingPersonalizationDesignUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::PersonalizationDesign> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingPersonalizationDesignUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2674,6 +8173,39 @@ impl V1IssuingTokenCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingTokenCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingTokenUpdatedEvent`.
 pub static V1_ISSUING_TOKEN_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingTokenUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2688,6 +8220,39 @@ impl V1IssuingTokenUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::Token> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingTokenUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2706,6 +8271,39 @@ impl V1IssuingTransactionCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingTransactionCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent`.
 pub static V1_ISSUING_TRANSACTION_PURCHASE_DETAILS_RECEIPT_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2720,6 +8318,39 @@ impl V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::issuing::Transaction> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingTransactionPurchaseDetailsReceiptUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2738,6 +8369,39 @@ impl V1IssuingTransactionUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1IssuingTransactionUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1MandateUpdatedEvent`.
 pub static V1_MANDATE_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1MandateUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2752,6 +8416,39 @@ impl V1MandateUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Mandate> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1MandateUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2770,6 +8467,39 @@ impl V1PaymentIntentAmountCapturableUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentIntentAmountCapturableUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PaymentIntentCanceledEvent`.
 pub static V1_PAYMENT_INTENT_CANCELED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PaymentIntentCanceledEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2784,6 +8514,39 @@ impl V1PaymentIntentCanceledEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::PaymentIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentIntentCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2802,6 +8565,39 @@ impl V1PaymentIntentCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentIntentCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PaymentIntentPartiallyFundedEvent`.
 pub static V1_PAYMENT_INTENT_PARTIALLY_FUNDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PaymentIntentPartiallyFundedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2816,6 +8612,39 @@ impl V1PaymentIntentPartiallyFundedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::PaymentIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentIntentPartiallyFundedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2834,6 +8663,39 @@ impl V1PaymentIntentPaymentFailedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentIntentPaymentFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PaymentIntentProcessingEvent`.
 pub static V1_PAYMENT_INTENT_PROCESSING_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PaymentIntentProcessingEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2848,6 +8710,39 @@ impl V1PaymentIntentProcessingEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::PaymentIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentIntentProcessingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2866,6 +8761,39 @@ impl V1PaymentIntentRequiresActionEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentIntentRequiresActionEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PaymentIntentSucceededEvent`.
 pub static V1_PAYMENT_INTENT_SUCCEEDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PaymentIntentSucceededEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2880,6 +8808,39 @@ impl V1PaymentIntentSucceededEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::PaymentIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentIntentSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2898,6 +8859,39 @@ impl V1PaymentLinkCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentLinkCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PaymentLinkUpdatedEvent`.
 pub static V1_PAYMENT_LINK_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PaymentLinkUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2912,6 +8906,39 @@ impl V1PaymentLinkUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::PaymentLink> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentLinkUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2930,6 +8957,39 @@ impl V1PaymentMethodAttachedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentMethodAttachedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PaymentMethodAutomaticallyUpdatedEvent`.
 pub static V1_PAYMENT_METHOD_AUTOMATICALLY_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PaymentMethodAutomaticallyUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2944,6 +9004,39 @@ impl V1PaymentMethodAutomaticallyUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::PaymentMethod> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentMethodAutomaticallyUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2962,6 +9055,39 @@ impl V1PaymentMethodDetachedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentMethodDetachedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PaymentMethodUpdatedEvent`.
 pub static V1_PAYMENT_METHOD_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PaymentMethodUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -2976,6 +9102,39 @@ impl V1PaymentMethodUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::PaymentMethod> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PaymentMethodUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -2994,6 +9153,39 @@ impl V1PayoutCanceledEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PayoutCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PayoutCreatedEvent`.
 pub static V1_PAYOUT_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PayoutCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3008,6 +9200,39 @@ impl V1PayoutCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Payout> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PayoutCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3026,6 +9251,39 @@ impl V1PayoutFailedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PayoutFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PayoutPaidEvent`.
 pub static V1_PAYOUT_PAID_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PayoutPaidEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3040,6 +9298,39 @@ impl V1PayoutPaidEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Payout> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PayoutPaidEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3058,6 +9349,39 @@ impl V1PayoutReconciliationCompletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PayoutReconciliationCompletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PayoutUpdatedEvent`.
 pub static V1_PAYOUT_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PayoutUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3072,6 +9396,39 @@ impl V1PayoutUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Payout> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PayoutUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3090,6 +9447,39 @@ impl V1PersonCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PersonCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PersonDeletedEvent`.
 pub static V1_PERSON_DELETED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PersonDeletedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3104,6 +9494,39 @@ impl V1PersonDeletedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Person> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PersonDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3122,6 +9545,39 @@ impl V1PersonUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PersonUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PlanCreatedEvent`.
 pub static V1_PLAN_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PlanCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3136,6 +9592,39 @@ impl V1PlanCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Plan> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PlanCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3154,6 +9643,39 @@ impl V1PlanDeletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PlanDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PlanUpdatedEvent`.
 pub static V1_PLAN_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PlanUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3168,6 +9690,39 @@ impl V1PlanUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Plan> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PlanUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3186,6 +9741,39 @@ impl V1PriceActivatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PriceActivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PriceCreatedEvent`.
 pub static V1_PRICE_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PriceCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3200,6 +9788,39 @@ impl V1PriceCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Price> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PriceCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3218,6 +9839,39 @@ impl V1PriceDeactivatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PriceDeactivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PriceDeletedEvent`.
 pub static V1_PRICE_DELETED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PriceDeletedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3232,6 +9886,39 @@ impl V1PriceDeletedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Price> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PriceDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3250,6 +9937,39 @@ impl V1PriceLookupKeyChangedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PriceLookupKeyChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PriceTaxBehaviorChangedEvent`.
 pub static V1_PRICE_TAX_BEHAVIOR_CHANGED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PriceTaxBehaviorChangedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3264,6 +9984,39 @@ impl V1PriceTaxBehaviorChangedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Price> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PriceTaxBehaviorChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3282,6 +10035,39 @@ impl V1PriceUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PriceUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ProductActivatedEvent`.
 pub static V1_PRODUCT_ACTIVATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ProductActivatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3296,6 +10082,39 @@ impl V1ProductActivatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Product> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ProductActivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3314,6 +10133,39 @@ impl V1ProductCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ProductCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ProductDeactivatedEvent`.
 pub static V1_PRODUCT_DEACTIVATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ProductDeactivatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3328,6 +10180,39 @@ impl V1ProductDeactivatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Product> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ProductDeactivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3346,6 +10231,39 @@ impl V1ProductDefaultPriceChangedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ProductDefaultPriceChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ProductDeletedEvent`.
 pub static V1_PRODUCT_DELETED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ProductDeletedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3360,6 +10278,39 @@ impl V1ProductDeletedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Product> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ProductDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3378,6 +10329,39 @@ impl V1ProductTaxCodeChangedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ProductTaxCodeChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ProductUpdatedEvent`.
 pub static V1_PRODUCT_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ProductUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3392,6 +10376,39 @@ impl V1ProductUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Product> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ProductUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3410,6 +10427,39 @@ impl V1PromotionCodeCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PromotionCodeCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1PromotionCodeFullyRedeemedEvent`.
 pub static V1_PROMOTION_CODE_FULLY_REDEEMED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1PromotionCodeFullyRedeemedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3424,6 +10474,39 @@ impl V1PromotionCodeFullyRedeemedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::PromotionCode> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1PromotionCodeFullyRedeemedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3442,6 +10525,39 @@ impl V1PromotionCodeUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1PromotionCodeUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1QuoteAcceptedEvent`.
 pub static V1_QUOTE_ACCEPTED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1QuoteAcceptedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3456,6 +10572,39 @@ impl V1QuoteAcceptedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Quote> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1QuoteAcceptedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3474,6 +10623,39 @@ impl V1QuoteCanceledEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1QuoteCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1QuoteCreatedEvent`.
 pub static V1_QUOTE_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1QuoteCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3488,6 +10670,39 @@ impl V1QuoteCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Quote> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1QuoteCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3506,6 +10721,39 @@ impl V1QuoteFinalizedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1QuoteFinalizedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1RadarEarlyFraudWarningCreatedEvent`.
 pub static V1_RADAR_EARLY_FRAUD_WARNING_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1RadarEarlyFraudWarningCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3520,6 +10768,39 @@ impl V1RadarEarlyFraudWarningCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::radar::EarlyFraudWarning> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1RadarEarlyFraudWarningCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3538,6 +10819,39 @@ impl V1RadarEarlyFraudWarningUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1RadarEarlyFraudWarningUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1RefundCreatedEvent`.
 pub static V1_REFUND_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1RefundCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3552,6 +10866,39 @@ impl V1RefundCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Refund> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1RefundCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3570,6 +10917,39 @@ impl V1RefundFailedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1RefundFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1RefundUpdatedEvent`.
 pub static V1_REFUND_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1RefundUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3584,6 +10964,39 @@ impl V1RefundUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Refund> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1RefundUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3602,6 +11015,39 @@ impl V1ReviewClosedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1ReviewClosedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1ReviewOpenedEvent`.
 pub static V1_REVIEW_OPENED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1ReviewOpenedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3616,6 +11062,39 @@ impl V1ReviewOpenedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Review> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1ReviewOpenedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3634,6 +11113,39 @@ impl V1SetupIntentCanceledEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SetupIntentCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SetupIntentCreatedEvent`.
 pub static V1_SETUP_INTENT_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SetupIntentCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3648,6 +11160,39 @@ impl V1SetupIntentCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::SetupIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SetupIntentCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3666,6 +11211,39 @@ impl V1SetupIntentRequiresActionEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SetupIntentRequiresActionEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SetupIntentSetupFailedEvent`.
 pub static V1_SETUP_INTENT_SETUP_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SetupIntentSetupFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3680,6 +11258,39 @@ impl V1SetupIntentSetupFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::SetupIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SetupIntentSetupFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3698,6 +11309,39 @@ impl V1SetupIntentSucceededEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SetupIntentSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SigmaScheduledQueryRunCreatedEvent`.
 pub static V1_SIGMA_SCHEDULED_QUERY_RUN_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SigmaScheduledQueryRunCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3712,6 +11356,39 @@ impl V1SigmaScheduledQueryRunCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::sigma::ScheduledQueryRun> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SigmaScheduledQueryRunCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3730,6 +11407,39 @@ impl V1SourceCanceledEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SourceCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SourceChargeableEvent`.
 pub static V1_SOURCE_CHARGEABLE_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SourceChargeableEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3744,6 +11454,39 @@ impl V1SourceChargeableEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Source> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SourceChargeableEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3762,6 +11505,39 @@ impl V1SourceFailedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SourceFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SourceRefundAttributesRequiredEvent`.
 pub static V1_SOURCE_REFUND_ATTRIBUTES_REQUIRED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SourceRefundAttributesRequiredEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3776,6 +11552,39 @@ impl V1SourceRefundAttributesRequiredEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Source> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SourceRefundAttributesRequiredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3794,6 +11603,39 @@ impl V1SubscriptionScheduleAbortedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionScheduleAbortedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SubscriptionScheduleCanceledEvent`.
 pub static V1_SUBSCRIPTION_SCHEDULE_CANCELED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SubscriptionScheduleCanceledEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3808,6 +11650,39 @@ impl V1SubscriptionScheduleCanceledEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::SubscriptionSchedule> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionScheduleCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3826,6 +11701,39 @@ impl V1SubscriptionScheduleCompletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionScheduleCompletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SubscriptionScheduleCreatedEvent`.
 pub static V1_SUBSCRIPTION_SCHEDULE_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SubscriptionScheduleCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3840,6 +11748,39 @@ impl V1SubscriptionScheduleCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::SubscriptionSchedule> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionScheduleCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3858,6 +11799,39 @@ impl V1SubscriptionScheduleExpiringEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionScheduleExpiringEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SubscriptionSchedulePhaseAddedEvent`.
 pub static V1_SUBSCRIPTION_SCHEDULE_PHASE_ADDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SubscriptionSchedulePhaseAddedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3872,6 +11846,39 @@ impl V1SubscriptionSchedulePhaseAddedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::SubscriptionSchedule> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionSchedulePhaseAddedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3890,6 +11897,39 @@ impl V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionSchedulePhaseDefaultTaxRatesChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SubscriptionSchedulePhaseEndDateChangedEvent`.
 pub static V1_SUBSCRIPTION_SCHEDULE_PHASE_END_DATE_CHANGED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SubscriptionSchedulePhaseEndDateChangedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3904,6 +11944,39 @@ impl V1SubscriptionSchedulePhaseEndDateChangedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::SubscriptionSchedule> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionSchedulePhaseEndDateChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3922,6 +11995,39 @@ impl V1SubscriptionSchedulePhaseRemovedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionSchedulePhaseRemovedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SubscriptionSchedulePhaseTrialEndChangedEvent`.
 pub static V1_SUBSCRIPTION_SCHEDULE_PHASE_TRIAL_END_CHANGED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SubscriptionSchedulePhaseTrialEndChangedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3936,6 +12042,39 @@ impl V1SubscriptionSchedulePhaseTrialEndChangedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::SubscriptionSchedule> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionSchedulePhaseTrialEndChangedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3954,6 +12093,39 @@ impl V1SubscriptionScheduleReleasedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionScheduleReleasedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1SubscriptionScheduleUpdatedEvent`.
 pub static V1_SUBSCRIPTION_SCHEDULE_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1SubscriptionScheduleUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -3968,6 +12140,39 @@ impl V1SubscriptionScheduleUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::SubscriptionSchedule> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1SubscriptionScheduleUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -3986,6 +12191,39 @@ impl V1TaxRateCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TaxRateCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1TaxRateUpdatedEvent`.
 pub static V1_TAX_RATE_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1TaxRateUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4000,6 +12238,39 @@ impl V1TaxRateUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::TaxRate> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1TaxRateUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4018,6 +12289,39 @@ impl V1TaxSettingsUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TaxSettingsUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1TerminalReaderActionFailedEvent`.
 pub static V1_TERMINAL_READER_ACTION_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1TerminalReaderActionFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4032,6 +12336,39 @@ impl V1TerminalReaderActionFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::terminal::Reader> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1TerminalReaderActionFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4050,6 +12387,39 @@ impl V1TerminalReaderActionSucceededEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TerminalReaderActionSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1TerminalReaderActionUpdatedEvent`.
 pub static V1_TERMINAL_READER_ACTION_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1TerminalReaderActionUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4064,6 +12434,39 @@ impl V1TerminalReaderActionUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::terminal::Reader> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1TerminalReaderActionUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4082,6 +12485,39 @@ impl V1TestHelpersTestClockAdvancingEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TestHelpersTestClockAdvancingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1TestHelpersTestClockCreatedEvent`.
 pub static V1_TEST_HELPERS_TEST_CLOCK_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1TestHelpersTestClockCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4096,6 +12532,39 @@ impl V1TestHelpersTestClockCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::test_helpers::TestClock> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1TestHelpersTestClockCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4114,6 +12583,39 @@ impl V1TestHelpersTestClockDeletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TestHelpersTestClockDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1TestHelpersTestClockInternalFailureEvent`.
 pub static V1_TEST_HELPERS_TEST_CLOCK_INTERNAL_FAILURE_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1TestHelpersTestClockInternalFailureEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4128,6 +12630,39 @@ impl V1TestHelpersTestClockInternalFailureEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::test_helpers::TestClock> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1TestHelpersTestClockInternalFailureEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4146,6 +12681,39 @@ impl V1TestHelpersTestClockReadyEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TestHelpersTestClockReadyEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1TopupCanceledEvent`.
 pub static V1_TOPUP_CANCELED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1TopupCanceledEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4160,6 +12728,39 @@ impl V1TopupCanceledEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Topup> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1TopupCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4178,6 +12779,39 @@ impl V1TopupCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TopupCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1TopupFailedEvent`.
 pub static V1_TOPUP_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1TopupFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4192,6 +12826,39 @@ impl V1TopupFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Topup> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1TopupFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4210,6 +12877,39 @@ impl V1TopupReversedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TopupReversedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1TopupSucceededEvent`.
 pub static V1_TOPUP_SUCCEEDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1TopupSucceededEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4224,6 +12924,39 @@ impl V1TopupSucceededEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Topup> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1TopupSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4242,6 +12975,39 @@ impl V1TransferCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TransferCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V1TransferReversedEvent`.
 pub static V1_TRANSFER_REVERSED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V1TransferReversedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4256,6 +13022,39 @@ impl V1TransferReversedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::Transfer> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V1TransferReversedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4274,6 +13073,39 @@ impl V1TransferUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V1TransferUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2CommerceProductCatalogImportsFailedEvent`.
 pub static V2_COMMERCE_PRODUCT_CATALOG_IMPORTS_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CommerceProductCatalogImportsFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4288,6 +13120,39 @@ impl V2CommerceProductCatalogImportsFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::commerce::ProductCatalogImport> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CommerceProductCatalogImportsFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4306,6 +13171,39 @@ impl V2CommerceProductCatalogImportsProcessingEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CommerceProductCatalogImportsProcessingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2CommerceProductCatalogImportsSucceededEvent`.
 pub static V2_COMMERCE_PRODUCT_CATALOG_IMPORTS_SUCCEEDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CommerceProductCatalogImportsSucceededEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4320,6 +13218,39 @@ impl V2CommerceProductCatalogImportsSucceededEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::commerce::ProductCatalogImport> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CommerceProductCatalogImportsSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4338,6 +13269,39 @@ impl V2CommerceProductCatalogImportsSucceededWithErrorsEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CommerceProductCatalogImportsSucceededWithErrorsEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreAccountClosedEvent`.
 pub static V2_CORE_ACCOUNT_CLOSED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreAccountClosedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4354,6 +13318,39 @@ impl V2CoreAccountClosedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountClosedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreAccountCreatedEvent`.
 pub static V2_CORE_ACCOUNT_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreAccountCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4368,6 +13365,39 @@ impl V2CoreAccountCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4389,6 +13419,44 @@ impl V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2CoreAccountIncludingConfigurationCustomerCapabilityStatusUpdatedEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreAccountIncludingConfigurationCustomerUpdatedEvent`.
 pub static V2_CORE_ACCOUNT_INCLUDING_CONFIGURATION_CUSTOMER_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreAccountIncludingConfigurationCustomerUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4403,6 +13471,39 @@ impl V2CoreAccountIncludingConfigurationCustomerUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingConfigurationCustomerUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4424,6 +13525,44 @@ impl V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2CoreAccountIncludingConfigurationMerchantCapabilityStatusUpdatedEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreAccountIncludingConfigurationMerchantUpdatedEvent`.
 pub static V2_CORE_ACCOUNT_INCLUDING_CONFIGURATION_MERCHANT_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreAccountIncludingConfigurationMerchantUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4438,6 +13577,39 @@ impl V2CoreAccountIncludingConfigurationMerchantUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingConfigurationMerchantUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4459,6 +13631,44 @@ impl V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2CoreAccountIncludingConfigurationRecipientCapabilityStatusUpdatedEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreAccountIncludingConfigurationRecipientUpdatedEvent`.
 pub static V2_CORE_ACCOUNT_INCLUDING_CONFIGURATION_RECIPIENT_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreAccountIncludingConfigurationRecipientUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4473,6 +13683,39 @@ impl V2CoreAccountIncludingConfigurationRecipientUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingConfigurationRecipientUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4491,6 +13734,39 @@ impl V2CoreAccountIncludingDefaultsUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingDefaultsUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreAccountIncludingFutureRequirementsUpdatedEvent`.
 pub static V2_CORE_ACCOUNT_INCLUDING_FUTURE_REQUIREMENTS_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreAccountIncludingFutureRequirementsUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4505,6 +13781,39 @@ impl V2CoreAccountIncludingFutureRequirementsUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingFutureRequirementsUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4523,6 +13832,39 @@ impl V2CoreAccountIncludingIdentityUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingIdentityUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreAccountIncludingRequirementsUpdatedEvent`.
 pub static V2_CORE_ACCOUNT_INCLUDING_REQUIREMENTS_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreAccountIncludingRequirementsUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4539,6 +13881,39 @@ impl V2CoreAccountIncludingRequirementsUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountIncludingRequirementsUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 fn v2_core_account_link_returned_event_after_construct(obj: &mut StripeObject, opts: &RequestOptions, api_mode: &str) {
     h::event_construct_data(obj, &crate::generated::resources::event_data::V2_CORE_ACCOUNT_LINK_RETURNED_EVENT_DATA, opts, api_mode)
@@ -4553,6 +13928,39 @@ impl V2CoreAccountLinkReturnedEvent {
     pub const LOOKUP_TYPE: &'static str = "v2.core.account_link.returned";
     pub const OBJECT_NAME: &'static str = "v2.core.event";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountLinkReturnedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2CoreAccountLinkReturnedEventData> {
+        crate::typed::object(&self.0, "data")
+    }
 }
 
 fn v2_core_account_person_created_event_after_construct(obj: &mut StripeObject, opts: &RequestOptions, api_mode: &str) {
@@ -4571,6 +13979,44 @@ impl V2CoreAccountPersonCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::AccountPerson> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountPersonCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2CoreAccountPersonCreatedEventData> {
+        crate::typed::object(&self.0, "data")
     }
 }
 
@@ -4592,6 +14038,44 @@ impl V2CoreAccountPersonDeletedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountPersonDeletedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2CoreAccountPersonDeletedEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 fn v2_core_account_person_updated_event_after_construct(obj: &mut StripeObject, opts: &RequestOptions, api_mode: &str) {
     h::event_construct_data(obj, &crate::generated::resources::event_data::V2_CORE_ACCOUNT_PERSON_UPDATED_EVENT_DATA, opts, api_mode)
@@ -4611,6 +14095,44 @@ impl V2CoreAccountPersonUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountPersonUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2CoreAccountPersonUpdatedEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreAccountUpdatedEvent`.
 pub static V2_CORE_ACCOUNT_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreAccountUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4625,6 +14147,39 @@ impl V2CoreAccountUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::Account> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreAccountUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4643,6 +14198,39 @@ impl V2CoreClaimableSandboxClaimedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreClaimableSandboxClaimedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreClaimableSandboxCreatedEvent`.
 pub static V2_CORE_CLAIMABLE_SANDBOX_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreClaimableSandboxCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4657,6 +14245,39 @@ impl V2CoreClaimableSandboxCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::ClaimableSandbox> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreClaimableSandboxCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4675,6 +14296,39 @@ impl V2CoreClaimableSandboxExpiredEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreClaimableSandboxExpiredEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreClaimableSandboxExpiringEvent`.
 pub static V2_CORE_CLAIMABLE_SANDBOX_EXPIRING_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreClaimableSandboxExpiringEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4689,6 +14343,39 @@ impl V2CoreClaimableSandboxExpiringEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::ClaimableSandbox> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreClaimableSandboxExpiringEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4707,6 +14394,39 @@ impl V2CoreClaimableSandboxUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2CoreClaimableSandboxUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2CoreEventDestinationPingEvent`.
 pub static V2_CORE_EVENT_DESTINATION_PING_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2CoreEventDestinationPingEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4721,6 +14441,39 @@ impl V2CoreEventDestinationPingEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::core::EventDestination> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2CoreEventDestinationPingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4739,6 +14492,39 @@ impl V2MoneyManagementAdjustmentCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementAdjustmentCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementFinancialAccountCreatedEvent`.
 pub static V2_MONEY_MANAGEMENT_FINANCIAL_ACCOUNT_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementFinancialAccountCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4753,6 +14539,39 @@ impl V2MoneyManagementFinancialAccountCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::FinancialAccount> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementFinancialAccountCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4771,6 +14590,39 @@ impl V2MoneyManagementFinancialAccountUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementFinancialAccountUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementFinancialAddressActivatedEvent`.
 pub static V2_MONEY_MANAGEMENT_FINANCIAL_ADDRESS_ACTIVATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementFinancialAddressActivatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4787,6 +14639,39 @@ impl V2MoneyManagementFinancialAddressActivatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementFinancialAddressActivatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementFinancialAddressFailedEvent`.
 pub static V2_MONEY_MANAGEMENT_FINANCIAL_ADDRESS_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementFinancialAddressFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4801,6 +14686,39 @@ impl V2MoneyManagementFinancialAddressFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::FinancialAddress> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementFinancialAddressFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4822,6 +14740,44 @@ impl V2MoneyManagementInboundTransferAvailableEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementInboundTransferAvailableEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2MoneyManagementInboundTransferAvailableEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementInboundTransferBankDebitFailedEvent`.
 pub static V2_MONEY_MANAGEMENT_INBOUND_TRANSFER_BANK_DEBIT_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementInboundTransferBankDebitFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4836,6 +14792,39 @@ impl V2MoneyManagementInboundTransferBankDebitFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::InboundTransfer> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementInboundTransferBankDebitFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4854,6 +14843,39 @@ impl V2MoneyManagementInboundTransferBankDebitProcessingEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementInboundTransferBankDebitProcessingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementInboundTransferBankDebitQueuedEvent`.
 pub static V2_MONEY_MANAGEMENT_INBOUND_TRANSFER_BANK_DEBIT_QUEUED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementInboundTransferBankDebitQueuedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4868,6 +14890,39 @@ impl V2MoneyManagementInboundTransferBankDebitQueuedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::InboundTransfer> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementInboundTransferBankDebitQueuedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4886,6 +14941,39 @@ impl V2MoneyManagementInboundTransferBankDebitReturnedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementInboundTransferBankDebitReturnedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementInboundTransferBankDebitSucceededEvent`.
 pub static V2_MONEY_MANAGEMENT_INBOUND_TRANSFER_BANK_DEBIT_SUCCEEDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementInboundTransferBankDebitSucceededEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4900,6 +14988,39 @@ impl V2MoneyManagementInboundTransferBankDebitSucceededEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::InboundTransfer> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementInboundTransferBankDebitSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4918,6 +15039,39 @@ impl V2MoneyManagementOutboundPaymentCanceledEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementOutboundPaymentCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentCreatedEvent`.
 pub static V2_MONEY_MANAGEMENT_OUTBOUND_PAYMENT_CREATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementOutboundPaymentCreatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4932,6 +15086,39 @@ impl V2MoneyManagementOutboundPaymentCreatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::OutboundPayment> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementOutboundPaymentCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4950,6 +15137,39 @@ impl V2MoneyManagementOutboundPaymentFailedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementOutboundPaymentFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentPostedEvent`.
 pub static V2_MONEY_MANAGEMENT_OUTBOUND_PAYMENT_POSTED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementOutboundPaymentPostedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4964,6 +15184,39 @@ impl V2MoneyManagementOutboundPaymentPostedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::OutboundPayment> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementOutboundPaymentPostedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -4982,6 +15235,39 @@ impl V2MoneyManagementOutboundPaymentReturnedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementOutboundPaymentReturnedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementOutboundPaymentUnderReviewEvent`.
 pub static V2_MONEY_MANAGEMENT_OUTBOUND_PAYMENT_UNDER_REVIEW_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementOutboundPaymentUnderReviewEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -4996,6 +15282,39 @@ impl V2MoneyManagementOutboundPaymentUnderReviewEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::OutboundPayment> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementOutboundPaymentUnderReviewEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -5014,6 +15333,39 @@ impl V2MoneyManagementOutboundPaymentUpdatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementOutboundPaymentUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentCanceledEvent`.
 pub static V2_MONEY_MANAGEMENT_PAYOUT_INTENT_CANCELED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementPayoutIntentCanceledEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -5028,6 +15380,39 @@ impl V2MoneyManagementPayoutIntentCanceledEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::PayoutIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementPayoutIntentCanceledEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -5046,6 +15431,39 @@ impl V2MoneyManagementPayoutIntentCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementPayoutIntentCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentPendingEvent`.
 pub static V2_MONEY_MANAGEMENT_PAYOUT_INTENT_PENDING_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementPayoutIntentPendingEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -5060,6 +15478,39 @@ impl V2MoneyManagementPayoutIntentPendingEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::PayoutIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementPayoutIntentPendingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -5078,6 +15529,39 @@ impl V2MoneyManagementPayoutIntentPostedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementPayoutIntentPostedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentProcessingEvent`.
 pub static V2_MONEY_MANAGEMENT_PAYOUT_INTENT_PROCESSING_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementPayoutIntentProcessingEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -5092,6 +15576,39 @@ impl V2MoneyManagementPayoutIntentProcessingEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::PayoutIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementPayoutIntentProcessingEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -5110,6 +15627,39 @@ impl V2MoneyManagementPayoutIntentRequiresActionEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementPayoutIntentRequiresActionEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementPayoutIntentUpdatedEvent`.
 pub static V2_MONEY_MANAGEMENT_PAYOUT_INTENT_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementPayoutIntentUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -5124,6 +15674,39 @@ impl V2MoneyManagementPayoutIntentUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::PayoutIntent> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementPayoutIntentUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -5142,6 +15725,39 @@ impl V2MoneyManagementPayoutMethodCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementPayoutMethodCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementPayoutMethodUpdatedEvent`.
 pub static V2_MONEY_MANAGEMENT_PAYOUT_METHOD_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementPayoutMethodUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -5156,6 +15772,39 @@ impl V2MoneyManagementPayoutMethodUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::PayoutMethod> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementPayoutMethodUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -5177,6 +15826,44 @@ impl V2MoneyManagementReceivedCreditAvailableEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementReceivedCreditAvailableEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2MoneyManagementReceivedCreditAvailableEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementReceivedCreditFailedEvent`.
 pub static V2_MONEY_MANAGEMENT_RECEIVED_CREDIT_FAILED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementReceivedCreditFailedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -5191,6 +15878,39 @@ impl V2MoneyManagementReceivedCreditFailedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::ReceivedCredit> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementReceivedCreditFailedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -5209,6 +15929,39 @@ impl V2MoneyManagementReceivedCreditReturnedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementReceivedCreditReturnedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementReceivedCreditSucceededEvent`.
 pub static V2_MONEY_MANAGEMENT_RECEIVED_CREDIT_SUCCEEDED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementReceivedCreditSucceededEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -5223,6 +15976,39 @@ impl V2MoneyManagementReceivedCreditSucceededEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::ReceivedCredit> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementReceivedCreditSucceededEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -5241,6 +16027,39 @@ impl V2MoneyManagementRecipientVerificationCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementRecipientVerificationCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+}
 
 /// Class of `Stripe\Events\V2MoneyManagementRecipientVerificationUpdatedEvent`.
 pub static V2_MONEY_MANAGEMENT_RECIPIENT_VERIFICATION_UPDATED_EVENT: ClassMeta = ClassMeta { name: "stripe::events::V2MoneyManagementRecipientVerificationUpdatedEvent", object_name: Some("v2.core.event"), parents: &["stripe::v2::core::Event", "stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, after_refresh: Some(crate::resources_ext::v2_core_event::after_refresh), ..ClassMeta::DEFAULT };
@@ -5255,6 +16074,39 @@ impl V2MoneyManagementRecipientVerificationUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::RecipientVerification> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementRecipientVerificationUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
     }
 }
 
@@ -5276,6 +16128,44 @@ impl V2MoneyManagementTransactionCreatedEvent {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
     }
 }
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementTransactionCreatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2MoneyManagementTransactionCreatedEventData> {
+        crate::typed::object(&self.0, "data")
+    }
+}
 
 fn v2_money_management_transaction_updated_event_after_construct(obj: &mut StripeObject, opts: &RequestOptions, api_mode: &str) {
     h::event_construct_data(obj, &crate::generated::resources::event_data::V2_MONEY_MANAGEMENT_TRANSACTION_UPDATED_EVENT_DATA, opts, api_mode)
@@ -5293,6 +16183,44 @@ impl V2MoneyManagementTransactionUpdatedEvent {
     /// Retrieves the related object from the API. Make an API request on every call.
     pub async fn fetch_related_object(&mut self) -> Result<crate::generated::resources::v2::money_management::Transaction> {
         h::fetch_related_object(&mut self.0).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl V2MoneyManagementTransactionUpdatedEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Reason for the event.
+    #[inline]
+    pub fn reason(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "reason")
+    }
+    /// The type of the event.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    /// The Stripe account of the event
+    #[inline]
+    pub fn context(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "context")
+    }
+    /// Object containing the reference to API resource relevant to the event
+    #[inline]
+    pub fn related_object(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "related_object")
+    }
+    /// data associated with the event
+    #[inline]
+    pub fn data(&self) -> Option<&crate::generated::resources::event_data::V2MoneyManagementTransactionUpdatedEventData> {
+        crate::typed::object(&self.0, "data")
     }
 }
 

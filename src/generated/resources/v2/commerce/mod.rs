@@ -35,3 +35,236 @@ impl ProductCatalogImport {
     pub const STATUS_SUCCEEDED_WITH_ERRORS: &'static str = "succeeded_with_errors";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `feed_type` field of `ProductCatalogImport` (the `ProductCatalogImport::FEED_TYPE_*` constants).
+    ProductCatalogImportFeedType {
+        Inventory = "inventory",
+        Pricing = "pricing",
+        Product = "product",
+        Promotion = "promotion",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `mode` field of `ProductCatalogImport` (the `ProductCatalogImport::MODE_*` constants).
+    ProductCatalogImportMode {
+        Replace = "replace",
+        Upsert = "upsert",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `ProductCatalogImport` (the `ProductCatalogImport::STATUS_*` constants).
+    ProductCatalogImportStatus {
+        AwaitingUpload = "awaiting_upload",
+        Failed = "failed",
+        Processing = "processing",
+        Succeeded = "succeeded",
+        SucceededWithErrors = "succeeded_with_errors",
+    }
+);
+crate::typed_view!(
+    /// The `status_details.awaiting_upload.upload_url` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetailsAwaitingUploadUploadUrl
+);
+impl ProductCatalogImportStatusDetailsAwaitingUploadUploadUrl {
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.awaiting_upload` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetailsAwaitingUpload
+);
+impl ProductCatalogImportStatusDetailsAwaitingUpload {
+    #[inline]
+    pub fn upload_url(&self) -> Option<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetailsAwaitingUploadUploadUrl> {
+        crate::typed::object(&self.0, "upload_url")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.failed` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetailsFailed
+);
+impl ProductCatalogImportStatusDetailsFailed {
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn failure_message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "failure_message")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.processing` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetailsProcessing
+);
+impl ProductCatalogImportStatusDetailsProcessing {
+    #[inline]
+    pub fn error_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "error_count")
+    }
+    #[inline]
+    pub fn success_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "success_count")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.succeeded` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetailsSucceeded
+);
+impl ProductCatalogImportStatusDetailsSucceeded {
+    #[inline]
+    pub fn success_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "success_count")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.succeeded_with_errors.error_file.download_url` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetailsSucceededWithErrorsErrorFileDownloadUrl
+);
+impl ProductCatalogImportStatusDetailsSucceededWithErrorsErrorFileDownloadUrl {
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.succeeded_with_errors.error_file` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetailsSucceededWithErrorsErrorFile
+);
+impl ProductCatalogImportStatusDetailsSucceededWithErrorsErrorFile {
+    #[inline]
+    pub fn content_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "content_type")
+    }
+    #[inline]
+    pub fn download_url(&self) -> Option<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetailsSucceededWithErrorsErrorFileDownloadUrl> {
+        crate::typed::object(&self.0, "download_url")
+    }
+    #[inline]
+    pub fn size(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "size")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.succeeded_with_errors.samples[]` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetailsSucceededWithErrorsSamples
+);
+impl ProductCatalogImportStatusDetailsSucceededWithErrorsSamples {
+    #[inline]
+    pub fn error_message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "error_message")
+    }
+    #[inline]
+    pub fn field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "field")
+    }
+    #[inline]
+    pub fn row(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "row")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.succeeded_with_errors` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetailsSucceededWithErrors
+);
+impl ProductCatalogImportStatusDetailsSucceededWithErrors {
+    #[inline]
+    pub fn error_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "error_count")
+    }
+    #[inline]
+    pub fn error_file(&self) -> Option<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetailsSucceededWithErrorsErrorFile> {
+        crate::typed::object(&self.0, "error_file")
+    }
+    #[inline]
+    pub fn samples(&self) -> Vec<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetailsSucceededWithErrorsSamples> {
+        crate::typed::object_list(&self.0, "samples")
+    }
+    #[inline]
+    pub fn success_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "success_count")
+    }
+}
+crate::typed_view!(
+    /// The `status_details` object of `ProductCatalogImport`.
+    ProductCatalogImportStatusDetails
+);
+impl ProductCatalogImportStatusDetails {
+    #[inline]
+    pub fn awaiting_upload(&self) -> Option<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetailsAwaitingUpload> {
+        crate::typed::object(&self.0, "awaiting_upload")
+    }
+    #[inline]
+    pub fn failed(&self) -> Option<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetailsFailed> {
+        crate::typed::object(&self.0, "failed")
+    }
+    #[inline]
+    pub fn processing(&self) -> Option<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetailsProcessing> {
+        crate::typed::object(&self.0, "processing")
+    }
+    #[inline]
+    pub fn succeeded(&self) -> Option<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetailsSucceeded> {
+        crate::typed::object(&self.0, "succeeded")
+    }
+    #[inline]
+    pub fn succeeded_with_errors(&self) -> Option<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetailsSucceededWithErrors> {
+        crate::typed::object(&self.0, "succeeded_with_errors")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl ProductCatalogImport {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The time this ProductCatalogImport was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// The type of feed data being imported into the product catalog.
+    #[inline]
+    pub fn feed_type(&self) -> Option<crate::generated::resources::v2::commerce::ProductCatalogImportFeedType> {
+        crate::typed::enumeration(&self.0, "feed_type")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The import strategy for handling existing catalog data.
+    #[inline]
+    pub fn mode(&self) -> Option<crate::generated::resources::v2::commerce::ProductCatalogImportMode> {
+        crate::typed::enumeration(&self.0, "mode")
+    }
+    /// The current status of this ProductCatalogImport.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::commerce::ProductCatalogImportStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Details about the current import status.
+    #[inline]
+    pub fn status_details(&self) -> Option<&crate::generated::resources::v2::commerce::ProductCatalogImportStatusDetails> {
+        crate::typed::object(&self.0, "status_details")
+    }
+}

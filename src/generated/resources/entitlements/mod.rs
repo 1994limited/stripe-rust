@@ -21,12 +21,37 @@ impl ActiveEntitlement {
     pub const OBJECT_NAME: &'static str = "entitlements.active_entitlement";
     crate::api_resource_methods!();
     /// Retrieve a list of active entitlements for a customer.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieve an active entitlement.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl ActiveEntitlement {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The [Feature](https://docs.stripe.com/api/entitlements/feature) that the customer is entitled to.
+    #[inline]
+    pub fn feature(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::entitlements::Feature>> {
+        crate::typed::expandable(&self.0, "feature")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// A unique key you provide as your own system identifier. This may be up to 80 characters.
+    #[inline]
+    pub fn lookup_key(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "lookup_key")
     }
 }
 
@@ -41,6 +66,29 @@ impl ActiveEntitlementSummary {
     pub const OBJECT_NAME: &'static str = "entitlements.active_entitlement_summary";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl ActiveEntitlementSummary {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The customer that is entitled to this feature.
+    #[inline]
+    pub fn customer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer")
+    }
+    /// The list of entitlements this customer has.
+    #[inline]
+    pub fn entitlements(&self) -> Option<&crate::collection::Collection<crate::generated::resources::entitlements::ActiveEntitlement>> {
+        crate::typed::object(&self.0, "entitlements")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+}
 
 /// Class of `Stripe\Entitlements\Feature`.
 pub static FEATURE: ClassMeta = ClassMeta { name: "stripe::entitlements::Feature", object_name: Some("entitlements.feature"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -54,14 +102,17 @@ impl Feature {
     pub const OBJECT_NAME: &'static str = "entitlements.feature";
     crate::api_resource_methods!();
     /// Retrieve a list of features.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a feature.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves a feature.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -70,7 +121,41 @@ impl Feature {
         Ok(self)
     }
     /// Update a feature’s metadata or permanently deactivate it.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Feature {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Inactive features cannot be attached to new products and will not be returned from the features list endpoint.
+    #[inline]
+    pub fn active(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "active")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// A unique key you provide as your own system identifier. This may be up to 80 characters.
+    #[inline]
+    pub fn lookup_key(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "lookup_key")
+    }
+    /// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The feature's name, for your own purpose, not meant to be displayable to the customer.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
     }
 }

@@ -53,13 +53,16 @@ impl Session {
     pub const UI_MODE_HOSTED_PAGE: &'static str = "hosted_page";
     crate::api_resource_methods!();
     /// Returns a list of Checkout Sessions.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all_line_items(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<crate::generated::resources::LineItem>> {
         h::static_op(Self::CLASS, false, "get", h::Url::Resource(&id.into()), "/line_items", params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a Checkout Session object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -68,6 +71,7 @@ impl Session {
         Ok(self)
     }
     /// Retrieves a Checkout Session object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -76,7 +80,2495 @@ impl Session {
         Ok(self)
     }
     /// Updates a Checkout Session object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `billing_address_collection` field of `Session` (the `Session::BILLING_ADDRESS_COLLECTION_*` constants).
+    SessionBillingAddressCollection {
+        Auto = "auto",
+        Required = "required",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `customer_creation` field of `Session` (the `Session::CUSTOMER_CREATION_*` constants).
+    SessionCustomerCreation {
+        Always = "always",
+        IfRequired = "if_required",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `mode` field of `Session` (the `Session::MODE_*` constants).
+    SessionMode {
+        Payment = "payment",
+        Setup = "setup",
+        Subscription = "subscription",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `origin_context` field of `Session` (the `Session::ORIGIN_CONTEXT_*` constants).
+    SessionOriginContext {
+        MobileApp = "mobile_app",
+        Web = "web",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `payment_method_collection` field of `Session` (the `Session::PAYMENT_METHOD_COLLECTION_*` constants).
+    SessionPaymentMethodCollection {
+        Always = "always",
+        IfRequired = "if_required",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `payment_status` field of `Session` (the `Session::PAYMENT_STATUS_*` constants).
+    SessionPaymentStatus {
+        NoPaymentRequired = "no_payment_required",
+        Paid = "paid",
+        Unpaid = "unpaid",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `redirect_on_completion` field of `Session` (the `Session::REDIRECT_ON_COMPLETION_*` constants).
+    SessionRedirectOnCompletion {
+        Always = "always",
+        IfRequired = "if_required",
+        Never = "never",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Session` (the `Session::STATUS_*` constants).
+    SessionStatus {
+        Complete = "complete",
+        Expired = "expired",
+        Open = "open",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `submit_type` field of `Session` (the `Session::SUBMIT_TYPE_*` constants).
+    SessionSubmitType {
+        Auto = "auto",
+        Book = "book",
+        Donate = "donate",
+        Pay = "pay",
+        Subscribe = "subscribe",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `ui_mode` field of `Session` (the `Session::UI_MODE_*` constants).
+    SessionUiMode {
+        Elements = "elements",
+        EmbeddedPage = "embedded_page",
+        Form = "form",
+        HostedPage = "hosted_page",
+    }
+);
+crate::typed_view!(
+    /// The `adaptive_pricing` object of `Session`.
+    SessionAdaptivePricing
+);
+impl SessionAdaptivePricing {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+}
+crate::typed_view!(
+    /// The `after_expiration.recovery` object of `Session`.
+    SessionAfterExpirationRecovery
+);
+impl SessionAfterExpirationRecovery {
+    #[inline]
+    pub fn allow_promotion_codes(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "allow_promotion_codes")
+    }
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn expires_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_at")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+crate::typed_view!(
+    /// The `after_expiration` object of `Session`.
+    SessionAfterExpiration
+);
+impl SessionAfterExpiration {
+    #[inline]
+    pub fn recovery(&self) -> Option<&crate::generated::resources::checkout::SessionAfterExpirationRecovery> {
+        crate::typed::object(&self.0, "recovery")
+    }
+}
+crate::typed_view!(
+    /// The `automatic_tax.liability` object of `Session`.
+    SessionAutomaticTaxLiability
+);
+impl SessionAutomaticTaxLiability {
+    #[inline]
+    pub fn account(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Account>> {
+        crate::typed::expandable(&self.0, "account")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `automatic_tax` object of `Session`.
+    SessionAutomaticTax
+);
+impl SessionAutomaticTax {
+    #[inline]
+    pub fn address_collection_precision(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "address_collection_precision")
+    }
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn liability(&self) -> Option<&crate::generated::resources::checkout::SessionAutomaticTaxLiability> {
+        crate::typed::object(&self.0, "liability")
+    }
+    #[inline]
+    pub fn provider(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "provider")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `branding_settings.icon` object of `Session`.
+    SessionBrandingSettingsIcon
+);
+impl SessionBrandingSettingsIcon {
+    #[inline]
+    pub fn file(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "file")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+crate::typed_view!(
+    /// The `branding_settings.logo` object of `Session`.
+    SessionBrandingSettingsLogo
+);
+impl SessionBrandingSettingsLogo {
+    #[inline]
+    pub fn file(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "file")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+}
+crate::typed_view!(
+    /// The `branding_settings` object of `Session`.
+    SessionBrandingSettings
+);
+impl SessionBrandingSettings {
+    #[inline]
+    pub fn background_color(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "background_color")
+    }
+    #[inline]
+    pub fn border_style(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "border_style")
+    }
+    #[inline]
+    pub fn button_color(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "button_color")
+    }
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    #[inline]
+    pub fn font_family(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "font_family")
+    }
+    #[inline]
+    pub fn icon(&self) -> Option<&crate::generated::resources::checkout::SessionBrandingSettingsIcon> {
+        crate::typed::object(&self.0, "icon")
+    }
+    #[inline]
+    pub fn logo(&self) -> Option<&crate::generated::resources::checkout::SessionBrandingSettingsLogo> {
+        crate::typed::object(&self.0, "logo")
+    }
+}
+crate::typed_view!(
+    /// The `collected_information.shipping_details.address` object of `Session`.
+    SessionCollectedInformationShippingDetailsAddress
+);
+impl SessionCollectedInformationShippingDetailsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `collected_information.shipping_details` object of `Session`.
+    SessionCollectedInformationShippingDetails
+);
+impl SessionCollectedInformationShippingDetails {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::checkout::SessionCollectedInformationShippingDetailsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+}
+crate::typed_view!(
+    /// The `collected_information` object of `Session`.
+    SessionCollectedInformation
+);
+impl SessionCollectedInformation {
+    #[inline]
+    pub fn business_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "business_name")
+    }
+    #[inline]
+    pub fn individual_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "individual_name")
+    }
+    #[inline]
+    pub fn shipping_details(&self) -> Option<&crate::generated::resources::checkout::SessionCollectedInformationShippingDetails> {
+        crate::typed::object(&self.0, "shipping_details")
+    }
+}
+crate::typed_view!(
+    /// The `consent` object of `Session`.
+    SessionConsent
+);
+impl SessionConsent {
+    #[inline]
+    pub fn promotions(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "promotions")
+    }
+    #[inline]
+    pub fn terms_of_service(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "terms_of_service")
+    }
+}
+crate::typed_view!(
+    /// The `consent_collection.payment_method_reuse_agreement` object of `Session`.
+    SessionConsentCollectionPaymentMethodReuseAgreement
+);
+impl SessionConsentCollectionPaymentMethodReuseAgreement {
+    #[inline]
+    pub fn position(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "position")
+    }
+}
+crate::typed_view!(
+    /// The `consent_collection` object of `Session`.
+    SessionConsentCollection
+);
+impl SessionConsentCollection {
+    #[inline]
+    pub fn payment_method_reuse_agreement(&self) -> Option<&crate::generated::resources::checkout::SessionConsentCollectionPaymentMethodReuseAgreement> {
+        crate::typed::object(&self.0, "payment_method_reuse_agreement")
+    }
+    #[inline]
+    pub fn promotions(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "promotions")
+    }
+    #[inline]
+    pub fn terms_of_service(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "terms_of_service")
+    }
+}
+crate::typed_view!(
+    /// The `currency_conversion` object of `Session`.
+    SessionCurrencyConversion
+);
+impl SessionCurrencyConversion {
+    #[inline]
+    pub fn amount_subtotal(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_subtotal")
+    }
+    #[inline]
+    pub fn amount_total(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_total")
+    }
+    #[inline]
+    pub fn fx_rate(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fx_rate")
+    }
+    #[inline]
+    pub fn source_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "source_currency")
+    }
+}
+crate::typed_view!(
+    /// The `custom_fields[].dropdown.options[]` object of `Session`.
+    SessionCustomFieldsDropdownOptions
+);
+impl SessionCustomFieldsDropdownOptions {
+    #[inline]
+    pub fn label(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "label")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `custom_fields[].dropdown` object of `Session`.
+    SessionCustomFieldsDropdown
+);
+impl SessionCustomFieldsDropdown {
+    #[inline]
+    pub fn default_value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "default_value")
+    }
+    #[inline]
+    pub fn options(&self) -> Vec<&crate::generated::resources::checkout::SessionCustomFieldsDropdownOptions> {
+        crate::typed::object_list(&self.0, "options")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `custom_fields[].label` object of `Session`.
+    SessionCustomFieldsLabel
+);
+impl SessionCustomFieldsLabel {
+    #[inline]
+    pub fn custom(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "custom")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `custom_fields[].numeric` object of `Session`.
+    SessionCustomFieldsNumeric
+);
+impl SessionCustomFieldsNumeric {
+    #[inline]
+    pub fn default_value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "default_value")
+    }
+    #[inline]
+    pub fn maximum_length(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "maximum_length")
+    }
+    #[inline]
+    pub fn minimum_length(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "minimum_length")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `custom_fields[].text` object of `Session`.
+    SessionCustomFieldsText
+);
+impl SessionCustomFieldsText {
+    #[inline]
+    pub fn default_value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "default_value")
+    }
+    #[inline]
+    pub fn maximum_length(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "maximum_length")
+    }
+    #[inline]
+    pub fn minimum_length(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "minimum_length")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `custom_fields[]` object of `Session`.
+    SessionCustomFields
+);
+impl SessionCustomFields {
+    #[inline]
+    pub fn dropdown(&self) -> Option<&crate::generated::resources::checkout::SessionCustomFieldsDropdown> {
+        crate::typed::object(&self.0, "dropdown")
+    }
+    #[inline]
+    pub fn key(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "key")
+    }
+    #[inline]
+    pub fn label(&self) -> Option<&crate::generated::resources::checkout::SessionCustomFieldsLabel> {
+        crate::typed::object(&self.0, "label")
+    }
+    #[inline]
+    pub fn numeric(&self) -> Option<&crate::generated::resources::checkout::SessionCustomFieldsNumeric> {
+        crate::typed::object(&self.0, "numeric")
+    }
+    #[inline]
+    pub fn optional(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "optional")
+    }
+    #[inline]
+    pub fn text(&self) -> Option<&crate::generated::resources::checkout::SessionCustomFieldsText> {
+        crate::typed::object(&self.0, "text")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `custom_text.after_submit` object of `Session`.
+    SessionCustomTextAfterSubmit
+);
+impl SessionCustomTextAfterSubmit {
+    #[inline]
+    pub fn message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "message")
+    }
+}
+crate::typed_view!(
+    /// The `custom_text.shipping_address` object of `Session`.
+    SessionCustomTextShippingAddress
+);
+impl SessionCustomTextShippingAddress {
+    #[inline]
+    pub fn message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "message")
+    }
+}
+crate::typed_view!(
+    /// The `custom_text.submit` object of `Session`.
+    SessionCustomTextSubmit
+);
+impl SessionCustomTextSubmit {
+    #[inline]
+    pub fn message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "message")
+    }
+}
+crate::typed_view!(
+    /// The `custom_text.terms_of_service_acceptance` object of `Session`.
+    SessionCustomTextTermsOfServiceAcceptance
+);
+impl SessionCustomTextTermsOfServiceAcceptance {
+    #[inline]
+    pub fn message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "message")
+    }
+}
+crate::typed_view!(
+    /// The `custom_text` object of `Session`.
+    SessionCustomText
+);
+impl SessionCustomText {
+    #[inline]
+    pub fn after_submit(&self) -> Option<&crate::generated::resources::checkout::SessionCustomTextAfterSubmit> {
+        crate::typed::object(&self.0, "after_submit")
+    }
+    #[inline]
+    pub fn shipping_address(&self) -> Option<&crate::generated::resources::checkout::SessionCustomTextShippingAddress> {
+        crate::typed::object(&self.0, "shipping_address")
+    }
+    #[inline]
+    pub fn submit(&self) -> Option<&crate::generated::resources::checkout::SessionCustomTextSubmit> {
+        crate::typed::object(&self.0, "submit")
+    }
+    #[inline]
+    pub fn terms_of_service_acceptance(&self) -> Option<&crate::generated::resources::checkout::SessionCustomTextTermsOfServiceAcceptance> {
+        crate::typed::object(&self.0, "terms_of_service_acceptance")
+    }
+}
+crate::typed_view!(
+    /// The `customer_details.address` object of `Session`.
+    SessionCustomerDetailsAddress
+);
+impl SessionCustomerDetailsAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `customer_details.tax_ids[]` object of `Session`.
+    SessionCustomerDetailsTaxIds
+);
+impl SessionCustomerDetailsTaxIds {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `customer_details` object of `Session`.
+    SessionCustomerDetails
+);
+impl SessionCustomerDetails {
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::checkout::SessionCustomerDetailsAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn business_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "business_name")
+    }
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    #[inline]
+    pub fn individual_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "individual_name")
+    }
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+    #[inline]
+    pub fn tax_exempt(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_exempt")
+    }
+    #[inline]
+    pub fn tax_ids(&self) -> Vec<&crate::generated::resources::checkout::SessionCustomerDetailsTaxIds> {
+        crate::typed::object_list(&self.0, "tax_ids")
+    }
+}
+crate::typed_view!(
+    /// The `discounts[]` object of `Session`.
+    SessionDiscounts
+);
+impl SessionDiscounts {
+    #[inline]
+    pub fn coupon(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Coupon>> {
+        crate::typed::expandable(&self.0, "coupon")
+    }
+    #[inline]
+    pub fn promotion_code(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PromotionCode>> {
+        crate::typed::expandable(&self.0, "promotion_code")
+    }
+}
+crate::typed_view!(
+    /// The `invoice_creation.invoice_data.custom_fields[]` object of `Session`.
+    SessionInvoiceCreationInvoiceDataCustomFields
+);
+impl SessionInvoiceCreationInvoiceDataCustomFields {
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `invoice_creation.invoice_data.issuer` object of `Session`.
+    SessionInvoiceCreationInvoiceDataIssuer
+);
+impl SessionInvoiceCreationInvoiceDataIssuer {
+    #[inline]
+    pub fn account(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Account>> {
+        crate::typed::expandable(&self.0, "account")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `invoice_creation.invoice_data.rendering_options` object of `Session`.
+    SessionInvoiceCreationInvoiceDataRenderingOptions
+);
+impl SessionInvoiceCreationInvoiceDataRenderingOptions {
+    #[inline]
+    pub fn amount_tax_display(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "amount_tax_display")
+    }
+    #[inline]
+    pub fn template(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "template")
+    }
+}
+crate::typed_view!(
+    /// The `invoice_creation.invoice_data` object of `Session`.
+    SessionInvoiceCreationInvoiceData
+);
+impl SessionInvoiceCreationInvoiceData {
+    #[inline]
+    pub fn account_tax_ids(&self) -> Vec<crate::expandable::Expandable<'_, crate::generated::resources::TaxId>> {
+        crate::typed::expandable_list(&self.0, "account_tax_ids")
+    }
+    #[inline]
+    pub fn custom_fields(&self) -> Vec<&crate::generated::resources::checkout::SessionInvoiceCreationInvoiceDataCustomFields> {
+        crate::typed::object_list(&self.0, "custom_fields")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn footer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "footer")
+    }
+    #[inline]
+    pub fn issuer(&self) -> Option<&crate::generated::resources::checkout::SessionInvoiceCreationInvoiceDataIssuer> {
+        crate::typed::object(&self.0, "issuer")
+    }
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    #[inline]
+    pub fn rendering_options(&self) -> Option<&crate::generated::resources::checkout::SessionInvoiceCreationInvoiceDataRenderingOptions> {
+        crate::typed::object(&self.0, "rendering_options")
+    }
+}
+crate::typed_view!(
+    /// The `invoice_creation` object of `Session`.
+    SessionInvoiceCreation
+);
+impl SessionInvoiceCreation {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn invoice_data(&self) -> Option<&crate::generated::resources::checkout::SessionInvoiceCreationInvoiceData> {
+        crate::typed::object(&self.0, "invoice_data")
+    }
+}
+crate::typed_view!(
+    /// The `managed_payments` object of `Session`.
+    SessionManagedPayments
+);
+impl SessionManagedPayments {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+}
+crate::typed_view!(
+    /// The `name_collection.business` object of `Session`.
+    SessionNameCollectionBusiness
+);
+impl SessionNameCollectionBusiness {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn optional(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "optional")
+    }
+}
+crate::typed_view!(
+    /// The `name_collection.individual` object of `Session`.
+    SessionNameCollectionIndividual
+);
+impl SessionNameCollectionIndividual {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn optional(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "optional")
+    }
+}
+crate::typed_view!(
+    /// The `name_collection` object of `Session`.
+    SessionNameCollection
+);
+impl SessionNameCollection {
+    #[inline]
+    pub fn business(&self) -> Option<&crate::generated::resources::checkout::SessionNameCollectionBusiness> {
+        crate::typed::object(&self.0, "business")
+    }
+    #[inline]
+    pub fn individual(&self) -> Option<&crate::generated::resources::checkout::SessionNameCollectionIndividual> {
+        crate::typed::object(&self.0, "individual")
+    }
+}
+crate::typed_view!(
+    /// The `optional_items[].adjustable_quantity` object of `Session`.
+    SessionOptionalItemsAdjustableQuantity
+);
+impl SessionOptionalItemsAdjustableQuantity {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn maximum(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "maximum")
+    }
+    #[inline]
+    pub fn minimum(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "minimum")
+    }
+}
+crate::typed_view!(
+    /// The `optional_items[]` object of `Session`.
+    SessionOptionalItems
+);
+impl SessionOptionalItems {
+    #[inline]
+    pub fn adjustable_quantity(&self) -> Option<&crate::generated::resources::checkout::SessionOptionalItemsAdjustableQuantity> {
+        crate::typed::object(&self.0, "adjustable_quantity")
+    }
+    #[inline]
+    pub fn price(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "price")
+    }
+    #[inline]
+    pub fn quantity(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "quantity")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_configuration_details` object of `Session`.
+    SessionPaymentMethodConfigurationDetails
+);
+impl SessionPaymentMethodConfigurationDetails {
+    #[inline]
+    pub fn parent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "parent")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.acss_debit.mandate_options` object of `Session`.
+    SessionPaymentMethodOptionsAcssDebitMandateOptions
+);
+impl SessionPaymentMethodOptionsAcssDebitMandateOptions {
+    #[inline]
+    pub fn custom_mandate_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "custom_mandate_url")
+    }
+    #[inline]
+    pub fn default_for(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "default_for")
+    }
+    #[inline]
+    pub fn interval_description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "interval_description")
+    }
+    #[inline]
+    pub fn payment_schedule(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_schedule")
+    }
+    #[inline]
+    pub fn transaction_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction_type")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.acss_debit` object of `Session`.
+    SessionPaymentMethodOptionsAcssDebit
+);
+impl SessionPaymentMethodOptionsAcssDebit {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn mandate_options(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsAcssDebitMandateOptions> {
+        crate::typed::object(&self.0, "mandate_options")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+    #[inline]
+    pub fn target_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "target_date")
+    }
+    #[inline]
+    pub fn verification_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "verification_method")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.affirm` object of `Session`.
+    SessionPaymentMethodOptionsAffirm
+);
+impl SessionPaymentMethodOptionsAffirm {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.afterpay_clearpay` object of `Session`.
+    SessionPaymentMethodOptionsAfterpayClearpay
+);
+impl SessionPaymentMethodOptionsAfterpayClearpay {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.alipay` object of `Session`.
+    SessionPaymentMethodOptionsAlipay
+);
+impl SessionPaymentMethodOptionsAlipay {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.alma` object of `Session`.
+    SessionPaymentMethodOptionsAlma
+);
+impl SessionPaymentMethodOptionsAlma {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.amazon_pay` object of `Session`.
+    SessionPaymentMethodOptionsAmazonPay
+);
+impl SessionPaymentMethodOptionsAmazonPay {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.au_becs_debit` object of `Session`.
+    SessionPaymentMethodOptionsAuBecsDebit
+);
+impl SessionPaymentMethodOptionsAuBecsDebit {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+    #[inline]
+    pub fn target_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "target_date")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.bacs_debit.mandate_options` object of `Session`.
+    SessionPaymentMethodOptionsBacsDebitMandateOptions
+);
+impl SessionPaymentMethodOptionsBacsDebitMandateOptions {
+    #[inline]
+    pub fn reference_prefix(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reference_prefix")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.bacs_debit` object of `Session`.
+    SessionPaymentMethodOptionsBacsDebit
+);
+impl SessionPaymentMethodOptionsBacsDebit {
+    #[inline]
+    pub fn mandate_options(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsBacsDebitMandateOptions> {
+        crate::typed::object(&self.0, "mandate_options")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+    #[inline]
+    pub fn target_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "target_date")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.bancontact` object of `Session`.
+    SessionPaymentMethodOptionsBancontact
+);
+impl SessionPaymentMethodOptionsBancontact {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.billie` object of `Session`.
+    SessionPaymentMethodOptionsBillie
+);
+impl SessionPaymentMethodOptionsBillie {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.boleto` object of `Session`.
+    SessionPaymentMethodOptionsBoleto
+);
+impl SessionPaymentMethodOptionsBoleto {
+    #[inline]
+    pub fn expires_after_days(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_after_days")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.card.installments` object of `Session`.
+    SessionPaymentMethodOptionsCardInstallments
+);
+impl SessionPaymentMethodOptionsCardInstallments {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.card.restrictions` object of `Session`.
+    SessionPaymentMethodOptionsCardRestrictions
+);
+impl SessionPaymentMethodOptionsCardRestrictions {
+    #[inline]
+    pub fn brands_blocked(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "brands_blocked")
+    }
+    #[inline]
+    pub fn funding_types_blocked(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "funding_types_blocked")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.card` object of `Session`.
+    SessionPaymentMethodOptionsCard
+);
+impl SessionPaymentMethodOptionsCard {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn installments(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsCardInstallments> {
+        crate::typed::object(&self.0, "installments")
+    }
+    #[inline]
+    pub fn request_extended_authorization(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "request_extended_authorization")
+    }
+    #[inline]
+    pub fn request_incremental_authorization(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "request_incremental_authorization")
+    }
+    #[inline]
+    pub fn request_multicapture(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "request_multicapture")
+    }
+    #[inline]
+    pub fn request_overcapture(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "request_overcapture")
+    }
+    #[inline]
+    pub fn request_three_d_secure(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "request_three_d_secure")
+    }
+    #[inline]
+    pub fn restrictions(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsCardRestrictions> {
+        crate::typed::object(&self.0, "restrictions")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+    #[inline]
+    pub fn statement_descriptor_suffix_kana(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "statement_descriptor_suffix_kana")
+    }
+    #[inline]
+    pub fn statement_descriptor_suffix_kanji(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "statement_descriptor_suffix_kanji")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.cashapp` object of `Session`.
+    SessionPaymentMethodOptionsCashapp
+);
+impl SessionPaymentMethodOptionsCashapp {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.customer_balance.bank_transfer.eu_bank_transfer` object of `Session`.
+    SessionPaymentMethodOptionsCustomerBalanceBankTransferEuBankTransfer
+);
+impl SessionPaymentMethodOptionsCustomerBalanceBankTransferEuBankTransfer {
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.customer_balance.bank_transfer` object of `Session`.
+    SessionPaymentMethodOptionsCustomerBalanceBankTransfer
+);
+impl SessionPaymentMethodOptionsCustomerBalanceBankTransfer {
+    #[inline]
+    pub fn eu_bank_transfer(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsCustomerBalanceBankTransferEuBankTransfer> {
+        crate::typed::object(&self.0, "eu_bank_transfer")
+    }
+    #[inline]
+    pub fn requested_address_types(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "requested_address_types")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.customer_balance` object of `Session`.
+    SessionPaymentMethodOptionsCustomerBalance
+);
+impl SessionPaymentMethodOptionsCustomerBalance {
+    #[inline]
+    pub fn bank_transfer(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsCustomerBalanceBankTransfer> {
+        crate::typed::object(&self.0, "bank_transfer")
+    }
+    #[inline]
+    pub fn funding_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "funding_type")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.eps` object of `Session`.
+    SessionPaymentMethodOptionsEps
+);
+impl SessionPaymentMethodOptionsEps {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.fpx` object of `Session`.
+    SessionPaymentMethodOptionsFpx
+);
+impl SessionPaymentMethodOptionsFpx {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.giropay` object of `Session`.
+    SessionPaymentMethodOptionsGiropay
+);
+impl SessionPaymentMethodOptionsGiropay {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.grabpay` object of `Session`.
+    SessionPaymentMethodOptionsGrabpay
+);
+impl SessionPaymentMethodOptionsGrabpay {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.ideal` object of `Session`.
+    SessionPaymentMethodOptionsIdeal
+);
+impl SessionPaymentMethodOptionsIdeal {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.kakao_pay` object of `Session`.
+    SessionPaymentMethodOptionsKakaoPay
+);
+impl SessionPaymentMethodOptionsKakaoPay {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.klarna` object of `Session`.
+    SessionPaymentMethodOptionsKlarna
+);
+impl SessionPaymentMethodOptionsKlarna {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.konbini` object of `Session`.
+    SessionPaymentMethodOptionsKonbini
+);
+impl SessionPaymentMethodOptionsKonbini {
+    #[inline]
+    pub fn expires_after_days(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_after_days")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.kr_card` object of `Session`.
+    SessionPaymentMethodOptionsKrCard
+);
+impl SessionPaymentMethodOptionsKrCard {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.link` object of `Session`.
+    SessionPaymentMethodOptionsLink
+);
+impl SessionPaymentMethodOptionsLink {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.mobilepay` object of `Session`.
+    SessionPaymentMethodOptionsMobilepay
+);
+impl SessionPaymentMethodOptionsMobilepay {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.multibanco` object of `Session`.
+    SessionPaymentMethodOptionsMultibanco
+);
+impl SessionPaymentMethodOptionsMultibanco {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.naver_pay` object of `Session`.
+    SessionPaymentMethodOptionsNaverPay
+);
+impl SessionPaymentMethodOptionsNaverPay {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.oxxo` object of `Session`.
+    SessionPaymentMethodOptionsOxxo
+);
+impl SessionPaymentMethodOptionsOxxo {
+    #[inline]
+    pub fn expires_after_days(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_after_days")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.p24` object of `Session`.
+    SessionPaymentMethodOptionsP24
+);
+impl SessionPaymentMethodOptionsP24 {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.payco` object of `Session`.
+    SessionPaymentMethodOptionsPayco
+);
+impl SessionPaymentMethodOptionsPayco {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.paynow` object of `Session`.
+    SessionPaymentMethodOptionsPaynow
+);
+impl SessionPaymentMethodOptionsPaynow {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.paypal` object of `Session`.
+    SessionPaymentMethodOptionsPaypal
+);
+impl SessionPaymentMethodOptionsPaypal {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn preferred_locale(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "preferred_locale")
+    }
+    #[inline]
+    pub fn reference(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reference")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.payto.mandate_options` object of `Session`.
+    SessionPaymentMethodOptionsPaytoMandateOptions
+);
+impl SessionPaymentMethodOptionsPaytoMandateOptions {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn amount_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "amount_type")
+    }
+    #[inline]
+    pub fn end_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "end_date")
+    }
+    #[inline]
+    pub fn payment_schedule(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_schedule")
+    }
+    #[inline]
+    pub fn payments_per_period(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "payments_per_period")
+    }
+    #[inline]
+    pub fn purpose(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "purpose")
+    }
+    #[inline]
+    pub fn start_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "start_date")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.payto` object of `Session`.
+    SessionPaymentMethodOptionsPayto
+);
+impl SessionPaymentMethodOptionsPayto {
+    #[inline]
+    pub fn mandate_options(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsPaytoMandateOptions> {
+        crate::typed::object(&self.0, "mandate_options")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.pix.mandate_options` object of `Session`.
+    SessionPaymentMethodOptionsPixMandateOptions
+);
+impl SessionPaymentMethodOptionsPixMandateOptions {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn amount_includes_iof(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "amount_includes_iof")
+    }
+    #[inline]
+    pub fn amount_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "amount_type")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn end_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "end_date")
+    }
+    #[inline]
+    pub fn payment_schedule(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_schedule")
+    }
+    #[inline]
+    pub fn reference(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reference")
+    }
+    #[inline]
+    pub fn start_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "start_date")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.pix` object of `Session`.
+    SessionPaymentMethodOptionsPix
+);
+impl SessionPaymentMethodOptionsPix {
+    #[inline]
+    pub fn amount_includes_iof(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "amount_includes_iof")
+    }
+    #[inline]
+    pub fn expires_after_seconds(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_after_seconds")
+    }
+    #[inline]
+    pub fn mandate_options(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsPixMandateOptions> {
+        crate::typed::object(&self.0, "mandate_options")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.revolut_pay` object of `Session`.
+    SessionPaymentMethodOptionsRevolutPay
+);
+impl SessionPaymentMethodOptionsRevolutPay {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.samsung_pay` object of `Session`.
+    SessionPaymentMethodOptionsSamsungPay
+);
+impl SessionPaymentMethodOptionsSamsungPay {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.satispay` object of `Session`.
+    SessionPaymentMethodOptionsSatispay
+);
+impl SessionPaymentMethodOptionsSatispay {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.scalapay` object of `Session`.
+    SessionPaymentMethodOptionsScalapay
+);
+impl SessionPaymentMethodOptionsScalapay {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.sepa_debit.mandate_options` object of `Session`.
+    SessionPaymentMethodOptionsSepaDebitMandateOptions
+);
+impl SessionPaymentMethodOptionsSepaDebitMandateOptions {
+    #[inline]
+    pub fn reference_prefix(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reference_prefix")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.sepa_debit` object of `Session`.
+    SessionPaymentMethodOptionsSepaDebit
+);
+impl SessionPaymentMethodOptionsSepaDebit {
+    #[inline]
+    pub fn mandate_options(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsSepaDebitMandateOptions> {
+        crate::typed::object(&self.0, "mandate_options")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+    #[inline]
+    pub fn target_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "target_date")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.sequra` object of `Session`.
+    SessionPaymentMethodOptionsSequra
+);
+impl SessionPaymentMethodOptionsSequra {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.sofort` object of `Session`.
+    SessionPaymentMethodOptionsSofort
+);
+impl SessionPaymentMethodOptionsSofort {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.sunbit` object of `Session`.
+    SessionPaymentMethodOptionsSunbit
+);
+impl SessionPaymentMethodOptionsSunbit {
+    #[inline]
+    pub fn capture_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "capture_method")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.swish` object of `Session`.
+    SessionPaymentMethodOptionsSwish
+);
+impl SessionPaymentMethodOptionsSwish {
+    #[inline]
+    pub fn reference(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reference")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.twint` object of `Session`.
+    SessionPaymentMethodOptionsTwint
+);
+impl SessionPaymentMethodOptionsTwint {
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.upi.mandate_options` object of `Session`.
+    SessionPaymentMethodOptionsUpiMandateOptions
+);
+impl SessionPaymentMethodOptionsUpiMandateOptions {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn amount_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "amount_type")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn end_date(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "end_date")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.upi` object of `Session`.
+    SessionPaymentMethodOptionsUpi
+);
+impl SessionPaymentMethodOptionsUpi {
+    #[inline]
+    pub fn mandate_options(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsUpiMandateOptions> {
+        crate::typed::object(&self.0, "mandate_options")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.us_bank_account.financial_connections.filters` object of `Session`.
+    SessionPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters
+);
+impl SessionPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters {
+    #[inline]
+    pub fn account_subcategories(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "account_subcategories")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.us_bank_account.financial_connections` object of `Session`.
+    SessionPaymentMethodOptionsUsBankAccountFinancialConnections
+);
+impl SessionPaymentMethodOptionsUsBankAccountFinancialConnections {
+    #[inline]
+    pub fn filters(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsUsBankAccountFinancialConnectionsFilters> {
+        crate::typed::object(&self.0, "filters")
+    }
+    #[inline]
+    pub fn permissions(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "permissions")
+    }
+    #[inline]
+    pub fn prefetch(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "prefetch")
+    }
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.us_bank_account` object of `Session`.
+    SessionPaymentMethodOptionsUsBankAccount
+);
+impl SessionPaymentMethodOptionsUsBankAccount {
+    #[inline]
+    pub fn financial_connections(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsUsBankAccountFinancialConnections> {
+        crate::typed::object(&self.0, "financial_connections")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+    #[inline]
+    pub fn target_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "target_date")
+    }
+    #[inline]
+    pub fn verification_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "verification_method")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options.wechat_pay` object of `Session`.
+    SessionPaymentMethodOptionsWechatPay
+);
+impl SessionPaymentMethodOptionsWechatPay {
+    #[inline]
+    pub fn app_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "app_id")
+    }
+    #[inline]
+    pub fn client(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "client")
+    }
+    #[inline]
+    pub fn setup_future_usage(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setup_future_usage")
+    }
+}
+crate::typed_view!(
+    /// The `payment_method_options` object of `Session`.
+    SessionPaymentMethodOptions
+);
+impl SessionPaymentMethodOptions {
+    #[inline]
+    pub fn acss_debit(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsAcssDebit> {
+        crate::typed::object(&self.0, "acss_debit")
+    }
+    #[inline]
+    pub fn affirm(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsAffirm> {
+        crate::typed::object(&self.0, "affirm")
+    }
+    #[inline]
+    pub fn afterpay_clearpay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsAfterpayClearpay> {
+        crate::typed::object(&self.0, "afterpay_clearpay")
+    }
+    #[inline]
+    pub fn alipay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsAlipay> {
+        crate::typed::object(&self.0, "alipay")
+    }
+    #[inline]
+    pub fn alma(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsAlma> {
+        crate::typed::object(&self.0, "alma")
+    }
+    #[inline]
+    pub fn amazon_pay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsAmazonPay> {
+        crate::typed::object(&self.0, "amazon_pay")
+    }
+    #[inline]
+    pub fn au_becs_debit(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsAuBecsDebit> {
+        crate::typed::object(&self.0, "au_becs_debit")
+    }
+    #[inline]
+    pub fn bacs_debit(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsBacsDebit> {
+        crate::typed::object(&self.0, "bacs_debit")
+    }
+    #[inline]
+    pub fn bancontact(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsBancontact> {
+        crate::typed::object(&self.0, "bancontact")
+    }
+    #[inline]
+    pub fn billie(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsBillie> {
+        crate::typed::object(&self.0, "billie")
+    }
+    #[inline]
+    pub fn boleto(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsBoleto> {
+        crate::typed::object(&self.0, "boleto")
+    }
+    #[inline]
+    pub fn card(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsCard> {
+        crate::typed::object(&self.0, "card")
+    }
+    #[inline]
+    pub fn cashapp(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsCashapp> {
+        crate::typed::object(&self.0, "cashapp")
+    }
+    #[inline]
+    pub fn customer_balance(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsCustomerBalance> {
+        crate::typed::object(&self.0, "customer_balance")
+    }
+    #[inline]
+    pub fn eps(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsEps> {
+        crate::typed::object(&self.0, "eps")
+    }
+    #[inline]
+    pub fn fpx(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsFpx> {
+        crate::typed::object(&self.0, "fpx")
+    }
+    #[inline]
+    pub fn giropay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsGiropay> {
+        crate::typed::object(&self.0, "giropay")
+    }
+    #[inline]
+    pub fn grabpay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsGrabpay> {
+        crate::typed::object(&self.0, "grabpay")
+    }
+    #[inline]
+    pub fn ideal(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsIdeal> {
+        crate::typed::object(&self.0, "ideal")
+    }
+    #[inline]
+    pub fn kakao_pay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsKakaoPay> {
+        crate::typed::object(&self.0, "kakao_pay")
+    }
+    #[inline]
+    pub fn klarna(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsKlarna> {
+        crate::typed::object(&self.0, "klarna")
+    }
+    #[inline]
+    pub fn konbini(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsKonbini> {
+        crate::typed::object(&self.0, "konbini")
+    }
+    #[inline]
+    pub fn kr_card(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsKrCard> {
+        crate::typed::object(&self.0, "kr_card")
+    }
+    #[inline]
+    pub fn link(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsLink> {
+        crate::typed::object(&self.0, "link")
+    }
+    #[inline]
+    pub fn mobilepay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsMobilepay> {
+        crate::typed::object(&self.0, "mobilepay")
+    }
+    #[inline]
+    pub fn multibanco(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsMultibanco> {
+        crate::typed::object(&self.0, "multibanco")
+    }
+    #[inline]
+    pub fn naver_pay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsNaverPay> {
+        crate::typed::object(&self.0, "naver_pay")
+    }
+    #[inline]
+    pub fn oxxo(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsOxxo> {
+        crate::typed::object(&self.0, "oxxo")
+    }
+    #[inline]
+    pub fn p24(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsP24> {
+        crate::typed::object(&self.0, "p24")
+    }
+    #[inline]
+    pub fn payco(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsPayco> {
+        crate::typed::object(&self.0, "payco")
+    }
+    #[inline]
+    pub fn paynow(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsPaynow> {
+        crate::typed::object(&self.0, "paynow")
+    }
+    #[inline]
+    pub fn paypal(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsPaypal> {
+        crate::typed::object(&self.0, "paypal")
+    }
+    #[inline]
+    pub fn payto(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsPayto> {
+        crate::typed::object(&self.0, "payto")
+    }
+    #[inline]
+    pub fn pix(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsPix> {
+        crate::typed::object(&self.0, "pix")
+    }
+    #[inline]
+    pub fn revolut_pay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsRevolutPay> {
+        crate::typed::object(&self.0, "revolut_pay")
+    }
+    #[inline]
+    pub fn samsung_pay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsSamsungPay> {
+        crate::typed::object(&self.0, "samsung_pay")
+    }
+    #[inline]
+    pub fn satispay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsSatispay> {
+        crate::typed::object(&self.0, "satispay")
+    }
+    #[inline]
+    pub fn scalapay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsScalapay> {
+        crate::typed::object(&self.0, "scalapay")
+    }
+    #[inline]
+    pub fn sepa_debit(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsSepaDebit> {
+        crate::typed::object(&self.0, "sepa_debit")
+    }
+    #[inline]
+    pub fn sequra(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsSequra> {
+        crate::typed::object(&self.0, "sequra")
+    }
+    #[inline]
+    pub fn sofort(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsSofort> {
+        crate::typed::object(&self.0, "sofort")
+    }
+    #[inline]
+    pub fn sunbit(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsSunbit> {
+        crate::typed::object(&self.0, "sunbit")
+    }
+    #[inline]
+    pub fn swish(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsSwish> {
+        crate::typed::object(&self.0, "swish")
+    }
+    #[inline]
+    pub fn twint(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsTwint> {
+        crate::typed::object(&self.0, "twint")
+    }
+    #[inline]
+    pub fn upi(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsUpi> {
+        crate::typed::object(&self.0, "upi")
+    }
+    #[inline]
+    pub fn us_bank_account(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsUsBankAccount> {
+        crate::typed::object(&self.0, "us_bank_account")
+    }
+    #[inline]
+    pub fn wechat_pay(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptionsWechatPay> {
+        crate::typed::object(&self.0, "wechat_pay")
+    }
+}
+crate::typed_view!(
+    /// The `permissions` object of `Session`.
+    SessionPermissions
+);
+impl SessionPermissions {
+    #[inline]
+    pub fn update_shipping_details(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "update_shipping_details")
+    }
+}
+crate::typed_view!(
+    /// The `phone_number_collection` object of `Session`.
+    SessionPhoneNumberCollection
+);
+impl SessionPhoneNumberCollection {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+}
+crate::typed_view!(
+    /// The `presentment_details` object of `Session`.
+    SessionPresentmentDetails
+);
+impl SessionPresentmentDetails {
+    #[inline]
+    pub fn presentment_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "presentment_amount")
+    }
+    #[inline]
+    pub fn presentment_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "presentment_currency")
+    }
+}
+crate::typed_view!(
+    /// The `saved_payment_method_options` object of `Session`.
+    SessionSavedPaymentMethodOptions
+);
+impl SessionSavedPaymentMethodOptions {
+    #[inline]
+    pub fn allow_redisplay_filters(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allow_redisplay_filters")
+    }
+    #[inline]
+    pub fn payment_method_remove(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_method_remove")
+    }
+    #[inline]
+    pub fn payment_method_save(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_method_save")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_address_collection` object of `Session`.
+    SessionShippingAddressCollection
+);
+impl SessionShippingAddressCollection {
+    #[inline]
+    pub fn allowed_countries(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_countries")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost.taxes[]` object of `Session`.
+    SessionShippingCostTaxes
+);
+impl SessionShippingCostTaxes {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn rate(&self) -> Option<&crate::generated::resources::TaxRate> {
+        crate::typed::object(&self.0, "rate")
+    }
+    #[inline]
+    pub fn taxability_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "taxability_reason")
+    }
+    #[inline]
+    pub fn taxable_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "taxable_amount")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_cost` object of `Session`.
+    SessionShippingCost
+);
+impl SessionShippingCost {
+    #[inline]
+    pub fn amount_subtotal(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_subtotal")
+    }
+    #[inline]
+    pub fn amount_tax(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_tax")
+    }
+    #[inline]
+    pub fn amount_total(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_total")
+    }
+    #[inline]
+    pub fn shipping_rate(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::ShippingRate>> {
+        crate::typed::expandable(&self.0, "shipping_rate")
+    }
+    #[inline]
+    pub fn taxes(&self) -> Vec<&crate::generated::resources::checkout::SessionShippingCostTaxes> {
+        crate::typed::object_list(&self.0, "taxes")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_options[]` object of `Session`.
+    SessionShippingOptions
+);
+impl SessionShippingOptions {
+    #[inline]
+    pub fn shipping_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "shipping_amount")
+    }
+    #[inline]
+    pub fn shipping_rate(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::ShippingRate>> {
+        crate::typed::expandable(&self.0, "shipping_rate")
+    }
+}
+crate::typed_view!(
+    /// The `tax_id_collection` object of `Session`.
+    SessionTaxIdCollection
+);
+impl SessionTaxIdCollection {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+    #[inline]
+    pub fn required(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "required")
+    }
+}
+crate::typed_view!(
+    /// The `total_details.breakdown.discounts[]` object of `Session`.
+    SessionTotalDetailsBreakdownDiscounts
+);
+impl SessionTotalDetailsBreakdownDiscounts {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn discount(&self) -> Option<&crate::generated::resources::Discount> {
+        crate::typed::object(&self.0, "discount")
+    }
+}
+crate::typed_view!(
+    /// The `total_details.breakdown.taxes[]` object of `Session`.
+    SessionTotalDetailsBreakdownTaxes
+);
+impl SessionTotalDetailsBreakdownTaxes {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn rate(&self) -> Option<&crate::generated::resources::TaxRate> {
+        crate::typed::object(&self.0, "rate")
+    }
+    #[inline]
+    pub fn taxability_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "taxability_reason")
+    }
+    #[inline]
+    pub fn taxable_amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "taxable_amount")
+    }
+}
+crate::typed_view!(
+    /// The `total_details.breakdown` object of `Session`.
+    SessionTotalDetailsBreakdown
+);
+impl SessionTotalDetailsBreakdown {
+    #[inline]
+    pub fn discounts(&self) -> Vec<&crate::generated::resources::checkout::SessionTotalDetailsBreakdownDiscounts> {
+        crate::typed::object_list(&self.0, "discounts")
+    }
+    #[inline]
+    pub fn taxes(&self) -> Vec<&crate::generated::resources::checkout::SessionTotalDetailsBreakdownTaxes> {
+        crate::typed::object_list(&self.0, "taxes")
+    }
+}
+crate::typed_view!(
+    /// The `total_details` object of `Session`.
+    SessionTotalDetails
+);
+impl SessionTotalDetails {
+    #[inline]
+    pub fn amount_discount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_discount")
+    }
+    #[inline]
+    pub fn amount_shipping(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_shipping")
+    }
+    #[inline]
+    pub fn amount_tax(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_tax")
+    }
+    #[inline]
+    pub fn breakdown(&self) -> Option<&crate::generated::resources::checkout::SessionTotalDetailsBreakdown> {
+        crate::typed::object(&self.0, "breakdown")
+    }
+}
+crate::typed_view!(
+    /// The `wallet_options.link` object of `Session`.
+    SessionWalletOptionsLink
+);
+impl SessionWalletOptionsLink {
+    #[inline]
+    pub fn display(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display")
+    }
+}
+crate::typed_view!(
+    /// The `wallet_options` object of `Session`.
+    SessionWalletOptions
+);
+impl SessionWalletOptions {
+    #[inline]
+    pub fn link(&self) -> Option<&crate::generated::resources::checkout::SessionWalletOptionsLink> {
+        crate::typed::object(&self.0, "link")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Session {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Settings for price localization with [Adaptive Pricing](https://docs.stripe.com/payments/checkout/adaptive-pricing).
+    #[inline]
+    pub fn adaptive_pricing(&self) -> Option<&crate::generated::resources::checkout::SessionAdaptivePricing> {
+        crate::typed::object(&self.0, "adaptive_pricing")
+    }
+    /// When set, provides configuration for actions to take if this Checkout Session expires.
+    #[inline]
+    pub fn after_expiration(&self) -> Option<&crate::generated::resources::checkout::SessionAfterExpiration> {
+        crate::typed::object(&self.0, "after_expiration")
+    }
+    /// Enables user redeemable promotion codes.
+    #[inline]
+    pub fn allow_promotion_codes(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "allow_promotion_codes")
+    }
+    /// A list of the types of payment methods (e.g., `card`) this Checkout Session can accept.
+    #[inline]
+    pub fn allowed_payment_method_types(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "allowed_payment_method_types")
+    }
+    /// Total of all items before discounts or taxes are applied.
+    #[inline]
+    pub fn amount_subtotal(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_subtotal")
+    }
+    /// Total of all items after discounts and taxes are applied.
+    #[inline]
+    pub fn amount_total(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_total")
+    }
+    #[inline]
+    pub fn automatic_tax(&self) -> Option<&crate::generated::resources::checkout::SessionAutomaticTax> {
+        crate::typed::object(&self.0, "automatic_tax")
+    }
+    /// Describes whether Checkout should collect the customer's billing address. Defaults to `auto`.
+    #[inline]
+    pub fn billing_address_collection(&self) -> Option<crate::generated::resources::checkout::SessionBillingAddressCollection> {
+        crate::typed::enumeration(&self.0, "billing_address_collection")
+    }
+    #[inline]
+    pub fn branding_settings(&self) -> Option<&crate::generated::resources::checkout::SessionBrandingSettings> {
+        crate::typed::object(&self.0, "branding_settings")
+    }
+    /// If set, Checkout displays a back button and customers will be directed to this URL if they decide to cancel payment and return to your website.
+    #[inline]
+    pub fn cancel_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cancel_url")
+    }
+    /// A unique string to reference the Checkout Session. This can be a customer ID, a cart ID, or similar, and can be used to reconcile the Session with your internal systems.
+    #[inline]
+    pub fn client_reference_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "client_reference_id")
+    }
+    /// The client secret of your Checkout Session. Applies to Checkout Sessions with `ui_mode: embedded_page` or `ui_mode: elements`. For `ui_mode: embedded_page`, the client secret is to be used when initializing Stripe.js embedded checkout. For `ui_mode: elements`, use the client secret with [initCheckout](https://docs.stripe.com/js/custom_checkout/init) on your front end.
+    #[inline]
+    pub fn client_secret(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "client_secret")
+    }
+    /// Information about the customer collected within the Checkout Session.
+    #[inline]
+    pub fn collected_information(&self) -> Option<&crate::generated::resources::checkout::SessionCollectedInformation> {
+        crate::typed::object(&self.0, "collected_information")
+    }
+    /// Results of `consent_collection` for this session.
+    #[inline]
+    pub fn consent(&self) -> Option<&crate::generated::resources::checkout::SessionConsent> {
+        crate::typed::object(&self.0, "consent")
+    }
+    /// When set, provides configuration for the Checkout Session to gather active consent from customers.
+    #[inline]
+    pub fn consent_collection(&self) -> Option<&crate::generated::resources::checkout::SessionConsentCollection> {
+        crate::typed::object(&self.0, "consent_collection")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// Currency conversion details for [Adaptive Pricing](https://docs.stripe.com/payments/checkout/adaptive-pricing) sessions created before 2025-03-31.
+    #[inline]
+    pub fn currency_conversion(&self) -> Option<&crate::generated::resources::checkout::SessionCurrencyConversion> {
+        crate::typed::object(&self.0, "currency_conversion")
+    }
+    /// Collect additional information from your customer using custom fields. Up to 3 fields are supported. You can't set this parameter if `ui_mode` is `elements`.
+    #[inline]
+    pub fn custom_fields(&self) -> Vec<&crate::generated::resources::checkout::SessionCustomFields> {
+        crate::typed::object_list(&self.0, "custom_fields")
+    }
+    #[inline]
+    pub fn custom_text(&self) -> Option<&crate::generated::resources::checkout::SessionCustomText> {
+        crate::typed::object(&self.0, "custom_text")
+    }
+    /// The ID of the customer for this Session. For Checkout Sessions in `subscription` mode or Checkout Sessions with `customer_creation` set as `always` in `payment` mode, Checkout will create a new customer object based on information provided during the payment flow unless an existing customer was provided when the Session was created.
+    #[inline]
+    pub fn customer(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Customer>> {
+        crate::typed::expandable(&self.0, "customer")
+    }
+    /// The ID of the account for this Session.
+    #[inline]
+    pub fn customer_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer_account")
+    }
+    /// Configure whether a Checkout Session creates a Customer when the Checkout Session completes.
+    #[inline]
+    pub fn customer_creation(&self) -> Option<crate::generated::resources::checkout::SessionCustomerCreation> {
+        crate::typed::enumeration(&self.0, "customer_creation")
+    }
+    /// The customer details including the customer's tax exempt status and the customer's tax IDs. Customer's address details are not present on Sessions in `setup` mode.
+    #[inline]
+    pub fn customer_details(&self) -> Option<&crate::generated::resources::checkout::SessionCustomerDetails> {
+        crate::typed::object(&self.0, "customer_details")
+    }
+    /// If provided, this value will be used when the Customer object is created. If not provided, customers will be asked to enter their email address. Use this parameter to prefill customer data if you already have an email on file. To access information about the customer once the payment flow is complete, use the `customer` attribute.
+    #[inline]
+    pub fn customer_email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer_email")
+    }
+    /// List of coupons and promotion codes attached to the Checkout Session.
+    #[inline]
+    pub fn discounts(&self) -> Vec<&crate::generated::resources::checkout::SessionDiscounts> {
+        crate::typed::object_list(&self.0, "discounts")
+    }
+    /// A list of the types of payment methods (e.g., `card`) that should be excluded from this Checkout Session. This should only be used when payment methods for this Checkout Session are managed through the [Stripe Dashboard](https://dashboard.stripe.com/settings/payment_methods).
+    #[inline]
+    pub fn excluded_payment_method_types(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "excluded_payment_method_types")
+    }
+    /// The timestamp at which the Checkout Session will expire.
+    #[inline]
+    pub fn expires_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_at")
+    }
+    /// The integration identifier for this Checkout Session. Multiple Checkout Sessions can have the same integration identifier.
+    #[inline]
+    pub fn integration_identifier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "integration_identifier")
+    }
+    /// ID of the invoice created by the Checkout Session, if it exists.
+    #[inline]
+    pub fn invoice(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Invoice>> {
+        crate::typed::expandable(&self.0, "invoice")
+    }
+    /// Details on the state of invoice creation for the Checkout Session.
+    #[inline]
+    pub fn invoice_creation(&self) -> Option<&crate::generated::resources::checkout::SessionInvoiceCreation> {
+        crate::typed::object(&self.0, "invoice_creation")
+    }
+    /// The line items purchased by the customer.
+    #[inline]
+    pub fn line_items(&self) -> Option<&crate::collection::Collection<crate::generated::resources::LineItem>> {
+        crate::typed::object(&self.0, "line_items")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The IETF language tag of the locale Checkout is displayed in. If blank or `auto`, the browser's locale is used.
+    #[inline]
+    pub fn locale(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "locale")
+    }
+    /// Settings for Managed Payments for this Checkout Session and resulting [PaymentIntents](/api/payment_intents/object), [Invoices](/api/invoices/object), and [Subscriptions](/api/subscriptions/object).
+    #[inline]
+    pub fn managed_payments(&self) -> Option<&crate::generated::resources::checkout::SessionManagedPayments> {
+        crate::typed::object(&self.0, "managed_payments")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The mode of the Checkout Session.
+    #[inline]
+    pub fn mode(&self) -> Option<crate::generated::resources::checkout::SessionMode> {
+        crate::typed::enumeration(&self.0, "mode")
+    }
+    #[inline]
+    pub fn name_collection(&self) -> Option<&crate::generated::resources::checkout::SessionNameCollection> {
+        crate::typed::object(&self.0, "name_collection")
+    }
+    /// The optional items presented to the customer at checkout.
+    #[inline]
+    pub fn optional_items(&self) -> Vec<&crate::generated::resources::checkout::SessionOptionalItems> {
+        crate::typed::object_list(&self.0, "optional_items")
+    }
+    /// Where the user is coming from. This informs the optimizations that are applied to the session.
+    #[inline]
+    pub fn origin_context(&self) -> Option<crate::generated::resources::checkout::SessionOriginContext> {
+        crate::typed::enumeration(&self.0, "origin_context")
+    }
+    /// The ID of the PaymentIntent for Checkout Sessions in `payment` mode. You can't confirm or cancel the PaymentIntent for a Checkout Session. To cancel, [expire the Checkout Session](https://docs.stripe.com/api/checkout/sessions/expire) instead.
+    #[inline]
+    pub fn payment_intent(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PaymentIntent>> {
+        crate::typed::expandable(&self.0, "payment_intent")
+    }
+    /// The ID of the Payment Link that created this Session.
+    #[inline]
+    pub fn payment_link(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PaymentLink>> {
+        crate::typed::expandable(&self.0, "payment_link")
+    }
+    /// Configure whether a Checkout Session should collect a payment method. Can only be set in `subscription` mode. Defaults to `always`.
+    #[inline]
+    pub fn payment_method_collection(&self) -> Option<crate::generated::resources::checkout::SessionPaymentMethodCollection> {
+        crate::typed::enumeration(&self.0, "payment_method_collection")
+    }
+    /// Information about the payment method configuration used for this Checkout session if using dynamic payment methods.
+    #[inline]
+    pub fn payment_method_configuration_details(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodConfigurationDetails> {
+        crate::typed::object(&self.0, "payment_method_configuration_details")
+    }
+    /// Payment-method-specific configuration for the PaymentIntent or SetupIntent of this CheckoutSession.
+    #[inline]
+    pub fn payment_method_options(&self) -> Option<&crate::generated::resources::checkout::SessionPaymentMethodOptions> {
+        crate::typed::object(&self.0, "payment_method_options")
+    }
+    /// A list of the types of payment methods (e.g. card) this Checkout Session is allowed to accept.
+    #[inline]
+    pub fn payment_method_types(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "payment_method_types")
+    }
+    /// The payment status of the Checkout Session, one of `paid`, `unpaid`, or `no_payment_required`. You can use this value to decide when to fulfill your customer's order.
+    #[inline]
+    pub fn payment_status(&self) -> Option<crate::generated::resources::checkout::SessionPaymentStatus> {
+        crate::typed::enumeration(&self.0, "payment_status")
+    }
+    /// This property is used to set up permissions for various actions (e.g., update) on the CheckoutSession object.
+    ///
+    /// For specific permissions, please refer to their dedicated subsections, such as `permissions.update_shipping_details`.
+    #[inline]
+    pub fn permissions(&self) -> Option<&crate::generated::resources::checkout::SessionPermissions> {
+        crate::typed::object(&self.0, "permissions")
+    }
+    #[inline]
+    pub fn phone_number_collection(&self) -> Option<&crate::generated::resources::checkout::SessionPhoneNumberCollection> {
+        crate::typed::object(&self.0, "phone_number_collection")
+    }
+    #[inline]
+    pub fn presentment_details(&self) -> Option<&crate::generated::resources::checkout::SessionPresentmentDetails> {
+        crate::typed::object(&self.0, "presentment_details")
+    }
+    /// The ID of the original expired Checkout Session that triggered the recovery flow.
+    #[inline]
+    pub fn recovered_from(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "recovered_from")
+    }
+    /// This parameter applies to `ui_mode: embedded_page`. Learn more about the [redirect behavior](https://docs.stripe.com/payments/checkout/custom-success-page?payment-ui=embedded-form) of embedded sessions. Defaults to `always`.
+    #[inline]
+    pub fn redirect_on_completion(&self) -> Option<crate::generated::resources::checkout::SessionRedirectOnCompletion> {
+        crate::typed::enumeration(&self.0, "redirect_on_completion")
+    }
+    /// Applies to Checkout Sessions with `ui_mode: embedded_page` or `ui_mode: elements`. The URL to redirect your customer back to after they authenticate or cancel their payment on the payment method's app or site.
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
+    }
+    /// Controls saved payment method settings for the session. Only available in `payment` and `subscription` mode.
+    #[inline]
+    pub fn saved_payment_method_options(&self) -> Option<&crate::generated::resources::checkout::SessionSavedPaymentMethodOptions> {
+        crate::typed::object(&self.0, "saved_payment_method_options")
+    }
+    /// The ID of the SetupIntent for Checkout Sessions in `setup` mode. You can't confirm or cancel the SetupIntent for a Checkout Session. To cancel, [expire the Checkout Session](https://docs.stripe.com/api/checkout/sessions/expire) instead.
+    #[inline]
+    pub fn setup_intent(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::SetupIntent>> {
+        crate::typed::expandable(&self.0, "setup_intent")
+    }
+    /// When set, provides configuration for Checkout to collect a shipping address from a customer.
+    #[inline]
+    pub fn shipping_address_collection(&self) -> Option<&crate::generated::resources::checkout::SessionShippingAddressCollection> {
+        crate::typed::object(&self.0, "shipping_address_collection")
+    }
+    /// The details of the customer cost of shipping, including the customer chosen ShippingRate.
+    #[inline]
+    pub fn shipping_cost(&self) -> Option<&crate::generated::resources::checkout::SessionShippingCost> {
+        crate::typed::object(&self.0, "shipping_cost")
+    }
+    /// The shipping rate options applied to this Session.
+    #[inline]
+    pub fn shipping_options(&self) -> Vec<&crate::generated::resources::checkout::SessionShippingOptions> {
+        crate::typed::object_list(&self.0, "shipping_options")
+    }
+    /// The status of the Checkout Session, one of `open`, `complete`, or `expired`.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::checkout::SessionStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Describes the type of transaction being performed by Checkout in order to customize relevant text on the page, such as the submit button. `submit_type` can only be specified on Checkout Sessions in `payment` mode. If blank or `auto`, `pay` is used.
+    #[inline]
+    pub fn submit_type(&self) -> Option<crate::generated::resources::checkout::SessionSubmitType> {
+        crate::typed::enumeration(&self.0, "submit_type")
+    }
+    /// The ID of the [Subscription](https://docs.stripe.com/api/subscriptions) for Checkout Sessions in `subscription` mode.
+    #[inline]
+    pub fn subscription(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Subscription>> {
+        crate::typed::expandable(&self.0, "subscription")
+    }
+    /// The URL the customer will be directed to after the payment or subscription creation is successful.
+    #[inline]
+    pub fn success_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "success_url")
+    }
+    #[inline]
+    pub fn tax_id_collection(&self) -> Option<&crate::generated::resources::checkout::SessionTaxIdCollection> {
+        crate::typed::object(&self.0, "tax_id_collection")
+    }
+    /// Tax and discount details for the computed total amount.
+    #[inline]
+    pub fn total_details(&self) -> Option<&crate::generated::resources::checkout::SessionTotalDetails> {
+        crate::typed::object(&self.0, "total_details")
+    }
+    /// The UI mode of the Session. Defaults to `hosted_page`.
+    #[inline]
+    pub fn ui_mode(&self) -> Option<crate::generated::resources::checkout::SessionUiMode> {
+        crate::typed::enumeration(&self.0, "ui_mode")
+    }
+    /// The URL to the Checkout Session. Applies to Checkout Sessions with `ui_mode: hosted_page`. Redirect customers to this URL to take them to Checkout. If you’re using [Custom Domains](https://docs.stripe.com/payments/checkout/custom-domains), the URL will use your subdomain. Otherwise, it’ll use `checkout.stripe.com.` This value is only present when the session is active.
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+    /// Wallet-specific configuration for this Checkout Session.
+    #[inline]
+    pub fn wallet_options(&self) -> Option<&crate::generated::resources::checkout::SessionWalletOptions> {
+        crate::typed::object(&self.0, "wallet_options")
     }
 }

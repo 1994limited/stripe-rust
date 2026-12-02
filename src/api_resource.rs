@@ -56,12 +56,30 @@ pub fn instance_url(obj: &StripeObject) -> Result<String> {
     resource_url(obj.class(), obj.get("id"))
 }
 
+/// The requestor and retry count for a request made with `opts`.
+///
+/// Options that belong to a client (see [`RequestOptions::is_client_bound`])
+/// get that client's HTTP client, telemetry, app info and retry count, and
+/// never the process-wide key or account. `base` is the base URL to use for
+/// such a request when the options name none: `None` for the client's API
+/// base. Unbound options behave like stripe-php's static API: the
+/// process-wide HTTP client and `default_base`.
+fn requestor_for(opts: &RequestOptions, bound_base: Option<String>, default_base: impl FnOnce() -> String) -> (ApiRequestor, Option<i64>) {
+    match &opts.client {
+        Some(client) => {
+            let base = bound_base.filter(|b| !b.is_empty()).unwrap_or_else(|| client.api_base.clone());
+            (ApiRequestor::for_client(opts.api_key.clone(), Some(base), client.app_info.clone(), client.scope.clone()), opts.max_network_retries)
+        }
+        None => (ApiRequestor::new(opts.api_key.clone(), Some(default_base()), None), None),
+    }
+}
+
 /// `$this->refresh()`.
 pub async fn refresh(obj: &mut StripeObject) -> Result<()> {
-    let requestor = ApiRequestor::new(obj.opts.api_key.clone(), Some(base_url(obj.class())), None);
+    let (requestor, retries) = requestor_for(&obj.opts, None, || base_url(obj.class()));
     let url = instance_url(obj)?;
 
-    let (response, api_key) = requestor.request("get", &url, Some(obj.retrieve_options.clone()), Some(obj.opts.headers.clone()), "v1", &[], None).await?;
+    let (response, api_key) = requestor.request("get", &url, Some(obj.retrieve_options.clone()), Some(obj.opts.headers.clone()), "v1", &[], retries).await?;
     obj.opts.api_key = Some(api_key);
     let json = response.json.clone();
     obj.set_last_response(response);
@@ -89,9 +107,8 @@ fn params_opt(params: Value) -> Option<Value> {
 /// Port of `_staticRequest`.
 pub async fn static_request(class: &ClassMeta, method: &str, url: &str, params: Value, options: impl Into<Opts>, usage: &[&str], api_mode: &str) -> Result<(ApiResponse, RequestOptions)> {
     let mut opts = RequestOptions::parse(options, false)?;
-    let base = opts.api_base.clone().unwrap_or_else(|| base_url(class));
-    let requestor = ApiRequestor::new(opts.api_key.clone(), Some(base), None);
-    let (response, api_key) = requestor.request(method, url, params_opt(params), Some(opts.headers.clone()), api_mode, usage, None).await?;
+    let (requestor, retries) = requestor_for(&opts, opts.api_base.clone(), || opts.api_base.clone().unwrap_or_else(|| base_url(class)));
+    let (response, api_key) = requestor.request(method, url, params_opt(params), Some(opts.headers.clone()), api_mode, usage, retries).await?;
     opts.api_key = Some(api_key);
     opts.discard_non_persistent_headers();
     Ok((response, opts))
@@ -100,9 +117,8 @@ pub async fn static_request(class: &ClassMeta, method: &str, url: &str, params: 
 /// Port of `_staticStreamingRequest`.
 pub async fn static_streaming_request(class: &ClassMeta, method: &str, url: &str, read_body_chunk: ReadBodyChunk<'_>, params: Value, options: impl Into<Opts>, usage: &[&str]) -> Result<()> {
     let opts = RequestOptions::parse(options, false)?;
-    let base = opts.api_base.clone().unwrap_or_else(|| base_url(class));
-    let requestor = ApiRequestor::new(opts.api_key.clone(), Some(base), None);
-    requestor.request_stream(method, url, read_body_chunk, params_opt(params), Some(opts.headers.clone()), "v1", usage, None).await
+    let (requestor, retries) = requestor_for(&opts, opts.api_base.clone(), || opts.api_base.clone().unwrap_or_else(|| base_url(class)));
+    requestor.request_stream(method, url, read_body_chunk, params_opt(params), Some(opts.headers.clone()), "v1", usage, retries).await
 }
 
 /// Port of the instance `_request`: returns the decoded JSON and the options.

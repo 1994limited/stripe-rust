@@ -34,9 +34,11 @@ impl Account {
     pub const SUBCATEGORY_SAVINGS: &'static str = "savings";
     crate::api_resource_methods!();
     /// Returns a list of Financial Connections Account objects.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all_owners(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<crate::generated::resources::financial_connections::AccountOwner>> {
         h::static_op(Self::CLASS, false, "get", h::Url::Resource(&id.into()), "/owners", params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -49,6 +51,7 @@ impl Account {
         Ok(self)
     }
     /// Retrieves the details of a Financial Connections Account.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -59,6 +62,316 @@ impl Account {
     pub async fn unsubscribe(&mut self, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<&mut Self> {
         h::instance_op(&mut self.0, "post", "/unsubscribe", params.into(), opts.into()).await?;
         Ok(self)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `category` field of `Account` (the `Account::CATEGORY_*` constants).
+    AccountCategory {
+        Cash = "cash",
+        Credit = "credit",
+        Investment = "investment",
+        Other = "other",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Account` (the `Account::STATUS_*` constants).
+    AccountStatus {
+        Active = "active",
+        Disconnected = "disconnected",
+        Inactive = "inactive",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `subcategory` field of `Account` (the `Account::SUBCATEGORY_*` constants).
+    AccountSubcategory {
+        Checking = "checking",
+        CreditCard = "credit_card",
+        LineOfCredit = "line_of_credit",
+        Mortgage = "mortgage",
+        Other = "other",
+        Savings = "savings",
+    }
+);
+crate::typed_view!(
+    /// The `account_holder` object of `Account`.
+    AccountAccountHolder
+);
+impl AccountAccountHolder {
+    #[inline]
+    pub fn account(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Account>> {
+        crate::typed::expandable(&self.0, "account")
+    }
+    #[inline]
+    pub fn customer(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Customer>> {
+        crate::typed::expandable(&self.0, "customer")
+    }
+    #[inline]
+    pub fn customer_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer_account")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `account_numbers[]` object of `Account`.
+    AccountAccountNumbers
+);
+impl AccountAccountNumbers {
+    #[inline]
+    pub fn expected_expiry_date(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expected_expiry_date")
+    }
+    #[inline]
+    pub fn identifier_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "identifier_type")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn supported_networks(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "supported_networks")
+    }
+}
+crate::typed_view!(
+    /// The `balance.cash` object of `Account`.
+    AccountBalanceCash
+);
+impl AccountBalanceCash {
+    #[inline]
+    pub fn available(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "available")
+    }
+}
+crate::typed_view!(
+    /// The `balance.credit` object of `Account`.
+    AccountBalanceCredit
+);
+impl AccountBalanceCredit {
+    #[inline]
+    pub fn used(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "used")
+    }
+}
+crate::typed_view!(
+    /// The `balance` object of `Account`.
+    AccountBalance
+);
+impl AccountBalance {
+    #[inline]
+    pub fn as_of(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "as_of")
+    }
+    #[inline]
+    pub fn cash(&self) -> Option<&crate::generated::resources::financial_connections::AccountBalanceCash> {
+        crate::typed::object(&self.0, "cash")
+    }
+    #[inline]
+    pub fn credit(&self) -> Option<&crate::generated::resources::financial_connections::AccountBalanceCredit> {
+        crate::typed::object(&self.0, "credit")
+    }
+    #[inline]
+    pub fn current(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "current")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `balance_refresh` object of `Account`.
+    AccountBalanceRefresh
+);
+impl AccountBalanceRefresh {
+    #[inline]
+    pub fn last_attempted_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "last_attempted_at")
+    }
+    #[inline]
+    pub fn next_refresh_available_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "next_refresh_available_at")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `ownership_refresh` object of `Account`.
+    AccountOwnershipRefresh
+);
+impl AccountOwnershipRefresh {
+    #[inline]
+    pub fn last_attempted_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "last_attempted_at")
+    }
+    #[inline]
+    pub fn next_refresh_available_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "next_refresh_available_at")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.active` object of `Account`.
+    AccountStatusDetailsActive
+);
+impl AccountStatusDetailsActive {
+    #[inline]
+    pub fn action(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "action")
+    }
+    #[inline]
+    pub fn cause(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cause")
+    }
+    #[inline]
+    pub fn expected_deactivation_date(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expected_deactivation_date")
+    }
+}
+crate::typed_view!(
+    /// The `status_details` object of `Account`.
+    AccountStatusDetails
+);
+impl AccountStatusDetails {
+    #[inline]
+    pub fn active(&self) -> Option<&crate::generated::resources::financial_connections::AccountStatusDetailsActive> {
+        crate::typed::object(&self.0, "active")
+    }
+}
+crate::typed_view!(
+    /// The `transaction_refresh` object of `Account`.
+    AccountTransactionRefresh
+);
+impl AccountTransactionRefresh {
+    #[inline]
+    pub fn last_attempted_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "last_attempted_at")
+    }
+    #[inline]
+    pub fn next_refresh_available_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "next_refresh_available_at")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Account {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The account holder that this account belongs to.
+    #[inline]
+    pub fn account_holder(&self) -> Option<&crate::generated::resources::financial_connections::AccountAccountHolder> {
+        crate::typed::object(&self.0, "account_holder")
+    }
+    /// Details about the account numbers.
+    #[inline]
+    pub fn account_numbers(&self) -> Vec<&crate::generated::resources::financial_connections::AccountAccountNumbers> {
+        crate::typed::object_list(&self.0, "account_numbers")
+    }
+    /// The most recent information about the account's balance.
+    #[inline]
+    pub fn balance(&self) -> Option<&crate::generated::resources::financial_connections::AccountBalance> {
+        crate::typed::object(&self.0, "balance")
+    }
+    /// The state of the most recent attempt to refresh the account balance.
+    #[inline]
+    pub fn balance_refresh(&self) -> Option<&crate::generated::resources::financial_connections::AccountBalanceRefresh> {
+        crate::typed::object(&self.0, "balance_refresh")
+    }
+    /// The type of the account. Account category is further divided in `subcategory`.
+    #[inline]
+    pub fn category(&self) -> Option<crate::generated::resources::financial_connections::AccountCategory> {
+        crate::typed::enumeration(&self.0, "category")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// A human-readable name that has been assigned to this account, either by the account holder or by the institution.
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    /// The name of the institution that holds this account.
+    #[inline]
+    pub fn institution_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "institution_name")
+    }
+    /// The last 4 digits of the account number. If present, this will be 4 numeric characters.
+    #[inline]
+    pub fn last4(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last4")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The ID of the [Financial Connections Account Ownership](https://docs.stripe.com/api/financial_connections/ownership) object associated with this account.
+    #[inline]
+    pub fn ownership(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::financial_connections::AccountOwnership>> {
+        crate::typed::expandable(&self.0, "ownership")
+    }
+    /// The state of the most recent attempt to refresh the account owners.
+    #[inline]
+    pub fn ownership_refresh(&self) -> Option<&crate::generated::resources::financial_connections::AccountOwnershipRefresh> {
+        crate::typed::object(&self.0, "ownership_refresh")
+    }
+    /// The list of permissions granted by this account.
+    #[inline]
+    pub fn permissions(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "permissions")
+    }
+    /// The status of the link to the account.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::financial_connections::AccountStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Option<&crate::generated::resources::financial_connections::AccountStatusDetails> {
+        crate::typed::object(&self.0, "status_details")
+    }
+    /// If `category` is `cash`, one of:
+    ///
+    /// - `checking` - `savings` - `other`
+    ///
+    /// If `category` is `credit`, one of:
+    ///
+    /// - `mortgage` - `line_of_credit` - `credit_card` - `other`
+    ///
+    /// If `category` is `investment` or `other`, this will be `other`.
+    #[inline]
+    pub fn subcategory(&self) -> Option<crate::generated::resources::financial_connections::AccountSubcategory> {
+        crate::typed::enumeration(&self.0, "subcategory")
+    }
+    /// The list of data refresh subscriptions requested on this account.
+    #[inline]
+    pub fn subscriptions(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "subscriptions")
+    }
+    /// The [PaymentMethod type](https://docs.stripe.com/api/payment_methods/object#payment_method_object-type)(s) that can be created from this account.
+    #[inline]
+    pub fn supported_payment_method_types(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "supported_payment_method_types")
+    }
+    /// The state of the most recent attempt to refresh the account transactions.
+    #[inline]
+    pub fn transaction_refresh(&self) -> Option<&crate::generated::resources::financial_connections::AccountTransactionRefresh> {
+        crate::typed::object(&self.0, "transaction_refresh")
     }
 }
 
@@ -73,6 +386,44 @@ impl AccountOwner {
     pub const OBJECT_NAME: &'static str = "financial_connections.account_owner";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl AccountOwner {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The email address of the owner.
+    #[inline]
+    pub fn email(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "email")
+    }
+    /// The full name of the owner.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// The ownership object that this owner belongs to.
+    #[inline]
+    pub fn ownership(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ownership")
+    }
+    /// The raw phone number of the owner.
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
+    }
+    /// The raw physical address of the owner.
+    #[inline]
+    pub fn raw_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "raw_address")
+    }
+    /// The timestamp of the refresh that updated this owner.
+    #[inline]
+    pub fn refreshed_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "refreshed_at")
+    }
+}
 
 /// Class of `Stripe\FinancialConnections\AccountOwnership`.
 pub static ACCOUNT_OWNERSHIP: ClassMeta = ClassMeta { name: "stripe::financial_connections::AccountOwnership", object_name: Some("financial_connections.account_ownership"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -84,6 +435,24 @@ crate::stripe_class!(
 impl AccountOwnership {
     pub const OBJECT_NAME: &'static str = "financial_connections.account_ownership";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl AccountOwnership {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// A paginated list of owners for this account.
+    #[inline]
+    pub fn owners(&self) -> Option<&crate::collection::Collection<crate::generated::resources::financial_connections::AccountOwner>> {
+        crate::typed::object(&self.0, "owners")
+    }
 }
 
 /// Class of `Stripe\FinancialConnections\Authorization`.
@@ -99,6 +468,78 @@ impl Authorization {
     pub const STATUS_INACTIVE: &'static str = "inactive";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `status` field of `Authorization` (the `Authorization::STATUS_*` constants).
+    AuthorizationStatus {
+        Active = "active",
+        Inactive = "inactive",
+    }
+);
+crate::typed_view!(
+    /// The `status_details.active` object of `Authorization`.
+    AuthorizationStatusDetailsActive
+);
+impl AuthorizationStatusDetailsActive {
+    #[inline]
+    pub fn action(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "action")
+    }
+    #[inline]
+    pub fn expected_deactivation_date(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expected_deactivation_date")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.inactive` object of `Authorization`.
+    AuthorizationStatusDetailsInactive
+);
+impl AuthorizationStatusDetailsInactive {
+    #[inline]
+    pub fn action(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "action")
+    }
+}
+crate::typed_view!(
+    /// The `status_details` object of `Authorization`.
+    AuthorizationStatusDetails
+);
+impl AuthorizationStatusDetails {
+    #[inline]
+    pub fn active(&self) -> Option<&crate::generated::resources::financial_connections::AuthorizationStatusDetailsActive> {
+        crate::typed::object(&self.0, "active")
+    }
+    #[inline]
+    pub fn inactive(&self) -> Option<&crate::generated::resources::financial_connections::AuthorizationStatusDetailsInactive> {
+        crate::typed::object(&self.0, "inactive")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Authorization {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The name of the institution that this authorization belongs to.
+    #[inline]
+    pub fn institution_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "institution_name")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The status of the connection to the Authorization.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::financial_connections::AuthorizationStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Option<&crate::generated::resources::financial_connections::AuthorizationStatusDetails> {
+        crate::typed::object(&self.0, "status_details")
+    }
+}
 
 /// Class of `Stripe\FinancialConnections\Session`.
 pub static SESSION: ClassMeta = ClassMeta { name: "stripe::financial_connections::Session", object_name: Some("financial_connections.session"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -113,12 +554,138 @@ impl Session {
     /// To launch the Financial Connections authorization flow, create a
     /// Session. The session’s client_secret can be used to
     /// launch the flow using Stripe.js.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves the details of a Financial Connections Session.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `account_holder` object of `Session`.
+    SessionAccountHolder
+);
+impl SessionAccountHolder {
+    #[inline]
+    pub fn account(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Account>> {
+        crate::typed::expandable(&self.0, "account")
+    }
+    #[inline]
+    pub fn customer(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Customer>> {
+        crate::typed::expandable(&self.0, "customer")
+    }
+    #[inline]
+    pub fn customer_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer_account")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `filters` object of `Session`.
+    SessionFilters
+);
+impl SessionFilters {
+    #[inline]
+    pub fn account_subcategories(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "account_subcategories")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn require_payment_method_support(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "require_payment_method_support")
+    }
+}
+crate::typed_view!(
+    /// The `limits` object of `Session`.
+    SessionLimits
+);
+impl SessionLimits {
+    #[inline]
+    pub fn accounts(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "accounts")
+    }
+}
+crate::typed_view!(
+    /// The `manual_entry` object of `Session`.
+    SessionManualEntry
+);
+impl SessionManualEntry {
+    #[inline]
+    pub fn mode(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "mode")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Session {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The account holder for whom accounts are collected in this session.
+    #[inline]
+    pub fn account_holder(&self) -> Option<&crate::generated::resources::financial_connections::SessionAccountHolder> {
+        crate::typed::object(&self.0, "account_holder")
+    }
+    /// The accounts that were collected as part of this Session.
+    #[inline]
+    pub fn accounts(&self) -> Option<&crate::collection::Collection<crate::generated::resources::financial_connections::Account>> {
+        crate::typed::object(&self.0, "accounts")
+    }
+    /// Tokenization is the process Stripe uses to collect sensitive card or bank account details, or personally identifiable information (PII), directly from your customers in a secure manner. A token representing this information is returned to your server to use. Use our [recommended payments integrations](https://docs.stripe.com/payments) to perform this process on the client-side. This guarantees that no sensitive card data touches your server, and allows your integration to operate in a PCI-compliant way.
+    ///
+    /// If you can't use client-side tokenization, you can also create tokens using the API with either your publishable or secret API key. If your integration uses this method, you're responsible for any PCI compliance that it might require, and you must keep your secret API key safe. Unlike with client-side tokenization, your customer's information isn't sent directly to Stripe, so we can't determine how it's handled or stored.
+    ///
+    /// You can't store or use tokens more than once. To store card or bank account information for later use, create [Customer](https://docs.stripe.com/api#customers) objects or [External accounts](/api#external_accounts). [Radar](https://docs.stripe.com/radar), our integrated solution for automatic fraud protection, performs best with integrations that use client-side tokenization.
+    #[inline]
+    pub fn bank_account_token(&self) -> Option<&crate::generated::resources::Token> {
+        crate::typed::object(&self.0, "bank_account_token")
+    }
+    /// A value that will be passed to the client to launch the authentication flow.
+    #[inline]
+    pub fn client_secret(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "client_secret")
+    }
+    #[inline]
+    pub fn filters(&self) -> Option<&crate::generated::resources::financial_connections::SessionFilters> {
+        crate::typed::object(&self.0, "filters")
+    }
+    #[inline]
+    pub fn limits(&self) -> Option<&crate::generated::resources::financial_connections::SessionLimits> {
+        crate::typed::object(&self.0, "limits")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    #[inline]
+    pub fn manual_entry(&self) -> Option<&crate::generated::resources::financial_connections::SessionManualEntry> {
+        crate::typed::object(&self.0, "manual_entry")
+    }
+    /// Permissions requested for accounts collected during this session.
+    #[inline]
+    pub fn permissions(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "permissions")
+    }
+    /// Data features requested to be retrieved upon account creation.
+    #[inline]
+    pub fn prefetch(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "prefetch")
+    }
+    /// For webview integrations only. Upon completing OAuth login in the native browser, the user will be redirected to this URL to return to your app.
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
     }
 }
 
@@ -136,11 +703,92 @@ impl Transaction {
     pub const STATUS_VOID: &'static str = "void";
     crate::api_resource_methods!();
     /// Returns a list of Financial Connections Transaction objects.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves the details of a Financial Connections Transaction.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `Transaction` (the `Transaction::STATUS_*` constants).
+    TransactionStatus {
+        Pending = "pending",
+        Posted = "posted",
+        Void = "void",
+    }
+);
+crate::typed_view!(
+    /// The `status_transitions` object of `Transaction`.
+    TransactionStatusTransitions
+);
+impl TransactionStatusTransitions {
+    #[inline]
+    pub fn posted_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "posted_at")
+    }
+    #[inline]
+    pub fn void_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "void_at")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Transaction {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The ID of the Financial Connections Account this transaction belongs to.
+    #[inline]
+    pub fn account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account")
+    }
+    /// The amount of this transaction, in cents (or local equivalent).
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// The description of this transaction.
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The status of the transaction.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::financial_connections::TransactionStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_transitions(&self) -> Option<&crate::generated::resources::financial_connections::TransactionStatusTransitions> {
+        crate::typed::object(&self.0, "status_transitions")
+    }
+    /// Time at which the transaction was transacted. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn transacted_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "transacted_at")
+    }
+    /// The token of the transaction refresh that last updated or created this transaction.
+    #[inline]
+    pub fn transaction_refresh(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction_refresh")
+    }
+    /// Time at which the object was last updated. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn updated(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "updated")
     }
 }

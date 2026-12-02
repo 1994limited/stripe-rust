@@ -35,6 +35,21 @@ pub(crate) struct Inner {
     pub(crate) default_opts: RequestOptions,
     /// Request state owned by this client rather than the process.
     pub(crate) scope: Arc<crate::api_requestor::ClientScope>,
+    /// What objects fetched through this client remember about it.
+    pub(crate) binding: Arc<crate::api_requestor::ClientBinding>,
+}
+
+impl Inner {
+    fn new(config: Map, stripe_context: Option<StripeContext>, default_opts: RequestOptions, scope: Arc<crate::api_requestor::ClientScope>) -> Self {
+        let text = |key: &str| config.get(key).and_then(Value::as_str).unwrap_or_default().to_string();
+        let binding = Arc::new(crate::api_requestor::ClientBinding {
+            scope: scope.clone(),
+            api_base: text("api_base"),
+            files_base: text("files_base"),
+            app_info: config.get("app_info").filter(|v| !v.is_null()).cloned(),
+        });
+        Inner { config, stripe_context, default_opts, scope, binding }
+    }
 }
 
 /// The argument of [`BaseStripeClient::new`]: an API key string or a
@@ -100,6 +115,22 @@ impl ClientConfig {
     /// client, overriding `Stripe::set_enable_telemetry`.
     pub fn enable_telemetry(mut self, enable: bool) -> Self {
         self.enable_telemetry = Some(enable);
+        self
+    }
+
+    /// Pins the settings a client would otherwise inherit from the
+    /// process-wide configuration when it is created (retry count,
+    /// telemetry), so that a test client behaves the same whatever the
+    /// process-wide configuration is.
+    #[cfg(feature = "testing")]
+    pub(crate) fn isolated_from_process_defaults(mut self) -> Self {
+        if let Value::String(key) = &self.values {
+            self.values = Value::Map(Map::from_iter([("api_key".to_string(), Value::from(key.as_str()))]));
+        }
+        if let Value::Map(values) = &mut self.values {
+            values.entry("max_network_retries".to_string()).or_insert(Value::from(0));
+        }
+        self.enable_telemetry.get_or_insert(false);
         self
     }
 }
@@ -289,7 +320,7 @@ impl BaseStripeClient {
 
         AgentPluginHint::maybe_emit();
 
-        Ok(BaseStripeClient { inner: Arc::new(Inner { config: merged, stripe_context, default_opts, scope }) })
+        Ok(BaseStripeClient { inner: Arc::new(Inner::new(merged, stripe_context, default_opts, scope)) })
     }
 
     /// `DEFAULT_CONFIG`.
@@ -330,7 +361,7 @@ impl BaseStripeClient {
         let mut config = config.unwrap_or_else(Self::default_config);
         config.insert("api_key".into(), Value::Null);
         let default_opts = default_opts.unwrap_or_default().to_serialized_form();
-        BaseStripeClient { inner: Arc::new(Inner { config, stripe_context, default_opts, scope: Arc::default() }) }
+        BaseStripeClient { inner: Arc::new(Inner::new(config, stripe_context, default_opts, Arc::default())) }
     }
 
     /// The client as it comes back from a serialize/unserialize round trip:
@@ -409,14 +440,7 @@ impl BaseStripeClient {
         // The new client is the same tenant: it keeps this client's HTTP
         // client, telemetry setting and telemetry state.
         let client = Self::new(config)?;
-        Ok(BaseStripeClient {
-            inner: Arc::new(Inner {
-                config: client.inner.config.clone(),
-                stripe_context: client.inner.stripe_context.clone(),
-                default_opts: client.inner.default_opts.clone(),
-                scope: self.inner.scope.clone(),
-            }),
-        })
+        Ok(BaseStripeClient { inner: Arc::new(Inner::new(client.inner.config.clone(), client.inner.stripe_context.clone(), client.inner.default_opts.clone(), self.inner.scope.clone())) })
     }
 
     /// Telemetry of the last request made through this client (sent as
@@ -497,6 +521,10 @@ impl BaseStripeClient {
         let (response, api_key) = requestor.request(method, path, params, Some(opts.headers.clone()), api_mode, &["stripe_client"], opts.max_network_retries).await?;
         opts.api_key = Some(api_key);
         opts.discard_non_persistent_headers();
+        // The object, and everything nested in or derived from it, belongs
+        // to this client: its own requests use this client's HTTP client,
+        // bases and telemetry, never the process-wide ones.
+        opts.client = Some(self.inner.binding.clone());
         let mut obj = match util::convert_to_stripe_object(response.json.clone(), &opts, api_mode, util::is_v2_delete_request(method, api_mode)) {
             Value::Object(o) => *o,
             // Edge case for v2 endpoints that return empty/void response
@@ -735,6 +763,7 @@ impl BaseStripeClient {
         opts.api_key = self.get_api_key();
         opts.api_base = Some(self.get_api_base());
         opts.discard_non_persistent_headers();
+        opts.client = Some(self.inner.binding.clone());
 
         let decoded = serde_json::from_str::<serde_json::Value>(json).map(Value::from).unwrap_or(Value::Null);
         util::convert_to_stripe_object(decoded, &opts, api_mode, false)

@@ -31,6 +31,146 @@ impl Hold {
     pub const SOURCE_TYPE_FPX: &'static str = "fpx";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `created_by` field of `Hold` (the `Hold::CREATED_BY_*` constants).
+    HoldCreatedBy {
+        Application = "application",
+        Stripe = "stripe",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `destination` field of `Hold` (the `Hold::DESTINATION_*` constants).
+    HoldDestination {
+        Other = "other",
+        RiskReserved = "risk_reserved",
+        SettlementReserved = "settlement_reserved",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `reason` field of `Hold` (the `Hold::REASON_*` constants).
+    HoldReason {
+        Charge = "charge",
+        Standalone = "standalone",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `source_type` field of `Hold` (the `Hold::SOURCE_TYPE_*` constants).
+    HoldSourceType {
+        BankAccount = "bank_account",
+        Card = "card",
+        Fpx = "fpx",
+    }
+);
+crate::typed_view!(
+    /// The `release_details[]` object of `Hold`.
+    HoldReleaseDetails
+);
+impl HoldReleaseDetails {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn reserve_release(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reserve_release")
+    }
+}
+crate::typed_view!(
+    /// The `release_schedule` object of `Hold`.
+    HoldReleaseSchedule
+);
+impl HoldReleaseSchedule {
+    #[inline]
+    pub fn release_after(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "release_after")
+    }
+    #[inline]
+    pub fn scheduled_release(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "scheduled_release")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Hold {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Amount reserved. A positive integer representing how much is reserved in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    /// Amount in cents that can be released from this ReserveHold
+    #[inline]
+    pub fn amount_releasable(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_releasable")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Indicates which party created this ReserveHold.
+    #[inline]
+    pub fn created_by(&self) -> Option<crate::generated::resources::reserve::HoldCreatedBy> {
+        crate::typed::enumeration(&self.0, "created_by")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// The balance destination to which the reserved funds are sent.
+    #[inline]
+    pub fn destination(&self) -> Option<crate::generated::resources::reserve::HoldDestination> {
+        crate::typed::enumeration(&self.0, "destination")
+    }
+    /// Whether there are any funds available to release on this ReserveHold. Note that if the ReserveHold is in the process of being released, this could be false, even though the funds haven't been fully released yet.
+    #[inline]
+    pub fn is_releasable(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "is_releasable")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The reason for the ReserveHold.
+    #[inline]
+    pub fn reason(&self) -> Option<crate::generated::resources::reserve::HoldReason> {
+        crate::typed::enumeration(&self.0, "reason")
+    }
+    /// List of ReserveReleases and the amounts released from this ReserveHold.
+    #[inline]
+    pub fn release_details(&self) -> Vec<&crate::generated::resources::reserve::HoldReleaseDetails> {
+        crate::typed::object_list(&self.0, "release_details")
+    }
+    #[inline]
+    pub fn release_schedule(&self) -> Option<&crate::generated::resources::reserve::HoldReleaseSchedule> {
+        crate::typed::object(&self.0, "release_schedule")
+    }
+    /// The ReservePlan which produced this ReserveHold (i.e., resplan_123)
+    #[inline]
+    pub fn reserve_plan(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::reserve::Plan>> {
+        crate::typed::expandable(&self.0, "reserve_plan")
+    }
+    /// The Charge which funded this ReserveHold (e.g., ch_123)
+    #[inline]
+    pub fn source_charge(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Charge>> {
+        crate::typed::expandable(&self.0, "source_charge")
+    }
+    /// Which source balance type this ReserveHold reserves funds from. One of `bank_account`, `card`, or `fpx`.
+    #[inline]
+    pub fn source_type(&self) -> Option<crate::generated::resources::reserve::HoldSourceType> {
+        crate::typed::enumeration(&self.0, "source_type")
+    }
+}
 
 /// Class of `Stripe\Reserve\Plan`.
 pub static PLAN: ClassMeta = ClassMeta { name: "stripe::reserve::Plan", object_name: Some("reserve.plan"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -56,6 +196,141 @@ impl Plan {
     pub const TYPE_ROLLING_RELEASE: &'static str = "rolling_release";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `created_by` field of `Plan` (the `Plan::CREATED_BY_*` constants).
+    PlanCreatedBy {
+        Application = "application",
+        Stripe = "stripe",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `destination` field of `Plan` (the `Plan::DESTINATION_*` constants).
+    PlanDestination {
+        Other = "other",
+        RiskReserved = "risk_reserved",
+        SettlementReserved = "settlement_reserved",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Plan` (the `Plan::STATUS_*` constants).
+    PlanStatus {
+        Active = "active",
+        Disabled = "disabled",
+        Expired = "expired",
+        Other = "other",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `Plan` (the `Plan::TYPE_*` constants).
+    PlanType {
+        FixedRelease = "fixed_release",
+        ManualRelease = "manual_release",
+        Other = "other",
+        RollingRelease = "rolling_release",
+    }
+);
+crate::typed_view!(
+    /// The `fixed_release` object of `Plan`.
+    PlanFixedRelease
+);
+impl PlanFixedRelease {
+    #[inline]
+    pub fn release_after(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "release_after")
+    }
+    #[inline]
+    pub fn scheduled_release(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "scheduled_release")
+    }
+}
+crate::typed_view!(
+    /// The `manual_release` object of `Plan`.
+    PlanManualRelease
+);
+crate::typed_view!(
+    /// The `rolling_release` object of `Plan`.
+    PlanRollingRelease
+);
+impl PlanRollingRelease {
+    #[inline]
+    pub fn days_after_charge(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "days_after_charge")
+    }
+    #[inline]
+    pub fn expires_on(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_on")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Plan {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Indicates which party created this ReservePlan.
+    #[inline]
+    pub fn created_by(&self) -> Option<crate::generated::resources::reserve::PlanCreatedBy> {
+        crate::typed::enumeration(&self.0, "created_by")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies). An unset currency indicates that the plan applies to all currencies.
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// The balance destination to which the reserved funds are sent.
+    #[inline]
+    pub fn destination(&self) -> Option<crate::generated::resources::reserve::PlanDestination> {
+        crate::typed::enumeration(&self.0, "destination")
+    }
+    /// Time at which the ReservePlan was disabled.
+    #[inline]
+    pub fn disabled_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "disabled_at")
+    }
+    #[inline]
+    pub fn fixed_release(&self) -> Option<&crate::generated::resources::reserve::PlanFixedRelease> {
+        crate::typed::object(&self.0, "fixed_release")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    #[inline]
+    pub fn manual_release(&self) -> Option<&crate::generated::resources::reserve::PlanManualRelease> {
+        crate::typed::object(&self.0, "manual_release")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The percent of each Charge to reserve.
+    #[inline]
+    pub fn percent(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "percent")
+    }
+    #[inline]
+    pub fn rolling_release(&self) -> Option<&crate::generated::resources::reserve::PlanRollingRelease> {
+        crate::typed::object(&self.0, "rolling_release")
+    }
+    /// The current status of the ReservePlan. The ReservePlan only affects charges if it is `active`.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::reserve::PlanStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// The type of the ReservePlan.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::reserve::PlanType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
+}
 
 /// Class of `Stripe\Reserve\Release`.
 pub static RELEASE: ClassMeta = ClassMeta { name: "stripe::reserve::Release", object_name: Some("reserve.release"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -75,4 +350,112 @@ impl Release {
     pub const REASON_HOLD_REVERSED: &'static str = "hold_reversed";
     pub const REASON_PLAN_DISABLED: &'static str = "plan_disabled";
     crate::api_resource_methods!();
+}
+crate::typed_enum!(
+    /// Values of the `created_by` field of `Release` (the `Release::CREATED_BY_*` constants).
+    ReleaseCreatedBy {
+        Application = "application",
+        Stripe = "stripe",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `destination` field of `Release` (the `Release::DESTINATION_*` constants).
+    ReleaseDestination {
+        Other = "other",
+        Payments = "payments",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `reason` field of `Release` (the `Release::REASON_*` constants).
+    ReleaseReason {
+        HoldExpired = "hold_expired",
+        HoldReleasedEarly = "hold_released_early",
+        HoldReversed = "hold_reversed",
+        PlanDisabled = "plan_disabled",
+    }
+);
+crate::typed_view!(
+    /// The `source_transaction` object of `Release`.
+    ReleaseSourceTransaction
+);
+impl ReleaseSourceTransaction {
+    #[inline]
+    pub fn dispute(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Dispute>> {
+        crate::typed::expandable(&self.0, "dispute")
+    }
+    #[inline]
+    pub fn refund(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Refund>> {
+        crate::typed::expandable(&self.0, "refund")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Release {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Amount released. A positive integer representing how much is released in the [smallest currency unit](https://docs.stripe.com/currencies#zero-decimal).
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Indicates which party created this ReserveRelease.
+    #[inline]
+    pub fn created_by(&self) -> Option<crate::generated::resources::reserve::ReleaseCreatedBy> {
+        crate::typed::enumeration(&self.0, "created_by")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// The balance destination to which the released funds are sent.
+    #[inline]
+    pub fn destination(&self) -> Option<crate::generated::resources::reserve::ReleaseDestination> {
+        crate::typed::enumeration(&self.0, "destination")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The reason for the ReserveRelease, indicating why the funds were released.
+    #[inline]
+    pub fn reason(&self) -> Option<crate::generated::resources::reserve::ReleaseReason> {
+        crate::typed::enumeration(&self.0, "reason")
+    }
+    /// The release timestamp of the funds.
+    #[inline]
+    pub fn released_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "released_at")
+    }
+    /// The ReserveHold this ReserveRelease is associated with.
+    #[inline]
+    pub fn reserve_hold(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::reserve::Hold>> {
+        crate::typed::expandable(&self.0, "reserve_hold")
+    }
+    /// The ReservePlan ID this ReserveRelease is associated with. This field is only populated if a ReserveRelease is created by a ReservePlan disable operation, or from a scheduled ReservedHold expiry.
+    #[inline]
+    pub fn reserve_plan(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::reserve::Plan>> {
+        crate::typed::expandable(&self.0, "reserve_plan")
+    }
+    #[inline]
+    pub fn source_transaction(&self) -> Option<&crate::generated::resources::reserve::ReleaseSourceTransaction> {
+        crate::typed::object(&self.0, "source_transaction")
+    }
 }

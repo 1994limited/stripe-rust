@@ -17,6 +17,7 @@ pub mod bank_account;
 pub mod capability;
 pub mod card;
 pub mod cash_balance;
+#[cfg(feature = "legacy-static-api")]
 pub mod customer;
 pub mod customer_balance_transaction;
 pub mod ephemeral_key;

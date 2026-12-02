@@ -2,7 +2,9 @@
 
 use crate::error::{ApiErrorKind, Error, Result};
 use crate::value::Value;
+use crate::api_requestor::ClientBinding;
 use indexmap::IndexMap;
+use std::sync::Arc;
 
 /// Anything accepted where stripe-php takes `$opts`: nothing, an API key
 /// string, an options array, or a [`RequestOptions`].
@@ -86,7 +88,7 @@ impl<T: Into<Opts>> From<Option<T>> for Opts {
     }
 }
 
-#[derive(Clone, PartialEq, Default)]
+#[derive(Clone, Default)]
 pub struct RequestOptions {
     /// Headers that should be sent with the request (and, for the persistent
     /// ones, with follow-up requests on the returned object).
@@ -94,6 +96,20 @@ pub struct RequestOptions {
     pub api_key: Option<String>,
     pub api_base: Option<String>,
     pub max_network_retries: Option<i64>,
+    /// The client these options came from, if any. Objects returned by a
+    /// [`StripeClient`](crate::StripeClient) carry it so that their own
+    /// requests (`save`, `refresh`, paging, ...) go through that client's
+    /// HTTP client, API base and telemetry rather than the process-wide
+    /// ones. Not part of equality or `Debug`; dropped on serialization.
+    pub(crate) client: Option<Arc<ClientBinding>>,
+}
+
+/// Two sets of options are equal when they would send the same key, headers,
+/// base and retry count; which client they belong to is not compared.
+impl PartialEq for RequestOptions {
+    fn eq(&self, other: &Self) -> bool {
+        self.headers == other.headers && self.api_key == other.api_key && self.api_base == other.api_base && self.max_network_retries == other.max_network_retries
+    }
 }
 
 impl RequestOptions {
@@ -104,7 +120,7 @@ impl RequestOptions {
     pub const HEADERS_TO_PERSIST: [&'static str; 3] = ["Stripe-Account", "Stripe-Context", "Stripe-Version"];
 
     pub fn new(key: Option<String>, headers: IndexMap<String, String>, base: Option<String>, max_network_retries: Option<i64>) -> Self {
-        RequestOptions { api_key: key, headers, api_base: base, max_network_retries }
+        RequestOptions { api_key: key, headers, api_base: base, max_network_retries, client: None }
     }
 
     /// The state an options object has after a serialize/unserialize round
@@ -112,7 +128,15 @@ impl RequestOptions {
     pub fn to_serialized_form(&self) -> RequestOptions {
         let mut o = self.clone();
         o.api_key = Some(Self::API_KEY_SERIALIZATION_CONSTANT.to_string());
+        o.client = None;
         o
+    }
+
+    /// Whether these options belong to a [`StripeClient`](crate::StripeClient):
+    /// requests made with them use that client's HTTP client, API base and
+    /// telemetry instead of the process-wide ones.
+    pub fn is_client_bound(&self) -> bool {
+        self.client.is_some()
     }
 
     /// Port of `__serialize`: the serialized state, without the API key.
@@ -160,6 +184,9 @@ impl RequestOptions {
         }
         if other.max_network_retries.is_none() {
             other.max_network_retries = self.max_network_retries;
+        }
+        if other.client.is_none() {
+            other.client = self.client.clone();
         }
         let mut headers = self.headers.clone();
         for (k, v) in other.headers {

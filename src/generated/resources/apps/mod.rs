@@ -43,6 +43,7 @@ impl Install {
     /// managed sandbox filtering by app lists that app’s installs across
     /// every sandbox, and also that app’s legacy test mode installs when the developer
     /// has no legacy test mode.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -55,12 +56,14 @@ impl Install {
     /// private app, creating an install installs the newest completed upload; when that
     /// version is already installed with nothing pending, the existing install is
     /// returned.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves an app install. The installing account, the app’s developer (with the
     /// keys of the account that owns the app or of the app’s managed sandbox), and the
     /// embedding platform that created the install can retrieve it.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -82,8 +85,138 @@ impl Install {
     /// embedding platform can grant new access only once the app’s developer approves
     /// its request to embed the app. For private apps, the version being installed is
     /// the newest completed upload.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `channel` field of `Install` (the `Install::CHANNEL_*` constants).
+    InstallChannel {
+        PrivateLive = "private_live",
+        PrivateTest = "private_test",
+        Public = "public",
+        Review = "review",
+        Testing = "testing",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Install` (the `Install::STATUS_*` constants).
+    InstallStatus {
+        Installed = "installed",
+        Installing = "installing",
+        InstallFailed = "install_failed",
+        Uninstalling = "uninstalling",
+        UninstallFailed = "uninstall_failed",
+    }
+);
+crate::typed_view!(
+    /// The `content_security_policy_granted` object of `Install`.
+    InstallContentSecurityPolicyGranted
+);
+impl InstallContentSecurityPolicyGranted {
+    #[inline]
+    pub fn connect_src(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "connect_src")
+    }
+    #[inline]
+    pub fn image_src(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "image_src")
+    }
+}
+crate::typed_view!(
+    /// The `content_security_policy_pending` object of `Install`.
+    InstallContentSecurityPolicyPending
+);
+impl InstallContentSecurityPolicyPending {
+    #[inline]
+    pub fn connect_src(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "connect_src")
+    }
+    #[inline]
+    pub fn image_src(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "image_src")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Install {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The ID of the account that the app install belongs to.
+    #[inline]
+    pub fn account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account")
+    }
+    /// The ID of the app installed.
+    #[inline]
+    pub fn app(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "app")
+    }
+    /// Whether the installer must authorize pending permissions, content security policy entries, or endpoints. For private apps, `approval_required` stays `false`; creating or reauthorizing the install through the API installs the newest completed upload and grants its permissions.
+    #[inline]
+    pub fn approval_required(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "approval_required")
+    }
+    /// The authorization code for an oauth app install.
+    #[inline]
+    pub fn auth_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "auth_code")
+    }
+    /// The distribution channel associated with the app install.
+    #[inline]
+    pub fn channel(&self) -> Option<crate::generated::resources::apps::InstallChannel> {
+        crate::typed::enumeration(&self.0, "channel")
+    }
+    #[inline]
+    pub fn content_security_policy_granted(&self) -> Option<&crate::generated::resources::apps::InstallContentSecurityPolicyGranted> {
+        crate::typed::object(&self.0, "content_security_policy_granted")
+    }
+    #[inline]
+    pub fn content_security_policy_pending(&self) -> Option<&crate::generated::resources::apps::InstallContentSecurityPolicyPending> {
+        crate::typed::object(&self.0, "content_security_policy_pending")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The ID of the embedding platform that created the install, if applicable.
+    #[inline]
+    pub fn created_by(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created_by")
+    }
+    /// The endpoint URLs authorized by the installer.
+    #[inline]
+    pub fn endpoints_granted(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "endpoints_granted")
+    }
+    /// The endpoint URLs requested by the latest app version that the installer has not authorized.
+    #[inline]
+    pub fn endpoints_pending(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "endpoints_pending")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The permissions authorized by the installer.
+    #[inline]
+    pub fn permissions_granted(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "permissions_granted")
+    }
+    /// The permissions requested by the latest app version that the installer has not authorized.
+    #[inline]
+    pub fn permissions_pending(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "permissions_pending")
+    }
+    /// The status of the app install.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::apps::InstallStatus> {
+        crate::typed::enumeration(&self.0, "status")
     }
 }
 
@@ -98,17 +231,77 @@ impl Secret {
     pub const OBJECT_NAME: &'static str = "apps.secret";
     crate::api_resource_methods!();
     /// List all secrets stored on the given scope.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Create or replace a secret in the secret store.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
+    #[cfg(feature = "legacy-static-api")]
     pub async fn delete_where(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         h::static_op(Self::CLASS, false, "post", h::Url::Class, "/delete", params.into(), opts.into()).await.map(StripeClass::from_object)
     }
+    #[cfg(feature = "legacy-static-api")]
     pub async fn find(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         h::static_op(Self::CLASS, false, "get", h::Url::Class, "/find", params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `scope` object of `Secret`.
+    SecretScope
+);
+impl SecretScope {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn user(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Secret {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// If true, indicates that this secret has been deleted
+    #[inline]
+    pub fn deleted(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "deleted")
+    }
+    /// The Unix timestamp for the expiry time of the secret, after which the secret deletes.
+    #[inline]
+    pub fn expires_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_at")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// A name for the secret that's unique within the scope.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// The plaintext secret value to be stored.
+    #[inline]
+    pub fn payload(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payload")
+    }
+    #[inline]
+    pub fn scope(&self) -> Option<&crate::generated::resources::apps::SecretScope> {
+        crate::typed::object(&self.0, "scope")
     }
 }

@@ -30,10 +30,12 @@ impl TestClock {
         Ok(self)
     }
     /// Returns a list of your test clocks.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a new test clock that can be attached to new customers and quotes.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -43,7 +45,78 @@ impl TestClock {
         Ok(self)
     }
     /// Retrieves a test clock.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `TestClock` (the `TestClock::STATUS_*` constants).
+    TestClockStatus {
+        Advancing = "advancing",
+        InternalFailure = "internal_failure",
+        Ready = "ready",
+    }
+);
+crate::typed_view!(
+    /// The `status_details.advancing` object of `TestClock`.
+    TestClockStatusDetailsAdvancing
+);
+impl TestClockStatusDetailsAdvancing {
+    #[inline]
+    pub fn target_frozen_time(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "target_frozen_time")
+    }
+}
+crate::typed_view!(
+    /// The `status_details` object of `TestClock`.
+    TestClockStatusDetails
+);
+impl TestClockStatusDetails {
+    #[inline]
+    pub fn advancing(&self) -> Option<&crate::generated::resources::test_helpers::TestClockStatusDetailsAdvancing> {
+        crate::typed::object(&self.0, "advancing")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl TestClock {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Time at which this clock is scheduled to auto delete.
+    #[inline]
+    pub fn deletes_after(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "deletes_after")
+    }
+    /// Time at which all objects belonging to this clock are frozen.
+    #[inline]
+    pub fn frozen_time(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "frozen_time")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The custom name supplied at creation.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// The status of the Test Clock.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::test_helpers::TestClockStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_details(&self) -> Option<&crate::generated::resources::test_helpers::TestClockStatusDetails> {
+        crate::typed::object(&self.0, "status_details")
     }
 }

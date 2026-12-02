@@ -28,15 +28,12 @@ async fn test_account_links_post() {
     let result = client
         .v1()
         .account_links()
-        .create(
-            json!({
-                "account": "acct_xxxxxxxxxxxxx",
-                "refresh_url": "https://example.com/reauth",
-                "return_url": "https://example.com/return",
-                "type": "account_onboarding",
-            }),
-            (),
-        )
+        .create(json!({
+            "account": "acct_xxxxxxxxxxxxx",
+            "refresh_url": "https://example.com/reauth",
+            "return_url": "https://example.com/return",
+            "type": "account_onboarding",
+        }))
         .await
         .unwrap();
     assert!(result.is::<AccountLink>());
@@ -47,7 +44,7 @@ async fn test_customers_post() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("post", "/v1/customers");
-    let result = client.v1().customers().create(json!({"description": "My First Test Customer (created for API docs at https://www.stripe.com/docs/api)"}), ()).await.unwrap();
+    let result = client.v1().customers().create(json!({"description": "My First Test Customer (created for API docs at https://www.stripe.com/docs/api)"})).await.unwrap();
     assert!(result.is::<Customer>());
 }
 
@@ -56,7 +53,7 @@ async fn test_customers_post2() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("post", "/v1/customers/cus_xxxxxxxxxxxxx");
-    let result = client.v1().customers().update("cus_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}}), ()).await.unwrap();
+    let result = client.v1().customers().update("cus_xxxxxxxxxxxxx", json!({"metadata": {"order_id": "6735"}})).await.unwrap();
     assert!(result.is::<Customer>());
 }
 
@@ -65,7 +62,7 @@ async fn test_customers_get() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("get", "/v1/customers");
-    let result = client.v1().customers().all(json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().customers().list(json!({"limit": 3})).await.unwrap();
     assert!(result.is::<Collection>());
     assert!(result.data()[0].as_object().unwrap().is::<Customer>());
 }
@@ -75,7 +72,7 @@ async fn test_customers_get3() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("get", "/v1/customers/cus_xxxxxxxxxxxxx");
-    let result = client.v1().customers().retrieve("cus_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().retrieve("cus_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<Customer>());
 }
 
@@ -84,7 +81,7 @@ async fn test_customers_search_get() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("get", "/v1/customers/search");
-    let result = client.v1().customers().search(json!({"query": "name:'fakename' AND metadata['foo']:'bar'"}), ()).await.unwrap();
+    let result = client.v1().customers().search(json!({"query": "name:'fakename' AND metadata['foo']:'bar'"})).await.unwrap();
     assert!(result.is::<SearchResult>());
     assert!(result.data()[0].as_object().unwrap().is::<Customer>());
 }
@@ -94,7 +91,7 @@ async fn test_customers_delete() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("delete", "/v1/customers/cus_xxxxxxxxxxxxx");
-    let result = client.v1().customers().delete("cus_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().delete("cus_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<Customer>());
 }
 
@@ -104,7 +101,7 @@ async fn test_checkout_sessions_expire_post() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("post", "/v1/checkout/sessions/sess_xyz/expire");
-    let result = client.v1().checkout().sessions().expire("sess_xyz", json!([]), ()).await.unwrap();
+    let result = client.v1().checkout().sessions().expire("sess_xyz", json!([])).await.unwrap();
     assert!(result.is::<checkout::Session>());
 }
 
@@ -113,7 +110,7 @@ async fn test_terminal_readers_get2() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("get", "/v1/terminal/readers/tmr_xxxxxxxxxxxxx");
-    let result = client.v1().terminal().readers().retrieve("tmr_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().terminal().readers().retrieve("tmr_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<terminal::Reader>());
 }
 
@@ -126,13 +123,11 @@ async fn test_apps_secrets_find_get() {
         .v1()
         .apps()
         .secrets()
-        .find(
-            json!({
-                "name": "sec_123",
-                "scope": {"type": "account"},
-            }),
-            (),
-        )
+        .find()
+        .params(json!({
+            "name": "sec_123",
+            "scope": {"type": "account"},
+        }))
         .await
         .unwrap();
     assert!(result.is::<apps::Secret>());
@@ -144,7 +139,7 @@ async fn test_accounts_persons_get() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("get", "/v1/accounts/acct_xxxxxxxxxxxxx/persons");
-    let result = client.v1().accounts().all_persons("acct_xxxxxxxxxxxxx", json!({"limit": 3}), ()).await.unwrap();
+    let result = client.v1().accounts().list_persons("acct_xxxxxxxxxxxxx", json!({"limit": 3})).await.unwrap();
     assert!(result.is::<Collection>());
     assert!(result.data()[0].as_object().unwrap().is::<Person>());
 }
@@ -154,7 +149,7 @@ async fn test_customers_balance_transactions_get2() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("get", "/v1/customers/cus_xxxxxxxxxxxxx/balance_transactions/cbtxn_xxxxxxxxxxxxx");
-    let result = client.v1().customers().retrieve_balance_transaction("cus_xxxxxxxxxxxxx", "cbtxn_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().retrieve_balance_transaction("cus_xxxxxxxxxxxxx", "cbtxn_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<CustomerBalanceTransaction>());
 }
 
@@ -163,7 +158,7 @@ async fn test_customers_tax_ids_delete() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("delete", "/v1/customers/cus_xxxxxxxxxxxxx/tax_ids/txi_xxxxxxxxxxxxx");
-    let result = client.v1().customers().delete_tax_id("cus_xxxxxxxxxxxxx", "txi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().customers().delete_tax_id("cus_xxxxxxxxxxxxx", "txi_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<TaxId>());
 }
 
@@ -173,7 +168,7 @@ async fn test_payment_intents_capture_post() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("post", "/v1/payment_intents/pi_xxxxxxxxxxxxx/capture");
-    let result = client.v1().payment_intents().capture("pi_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().payment_intents().capture("pi_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<PaymentIntent>());
 }
 
@@ -182,7 +177,7 @@ async fn test_invoices_send_post() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("post", "/v1/invoices/in_xxxxxxxxxxxxx/send");
-    let result = client.v1().invoices().send_invoice("in_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.v1().invoices().send_invoice("in_xxxxxxxxxxxxx", json!([])).await.unwrap();
     assert!(result.is::<Invoice>());
 }
 
@@ -191,7 +186,7 @@ async fn test_test_helpers_test_clocks_advance_post() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("post", "/v1/test_helpers/test_clocks/clock_xyz/advance");
-    let result = client.v1().test_helpers().test_clocks().advance("clock_xyz", json!({"frozen_time": 142}), ()).await.unwrap();
+    let result = client.v1().test_helpers().test_clocks().advance("clock_xyz", json!({"frozen_time": 142})).await.unwrap();
     assert!(result.is::<test_helpers::TestClock>());
 }
 
@@ -200,7 +195,7 @@ async fn test_quotes_pdf_get() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request_stream("get", "/v1/quotes/qt_xxxxxxxxxxxxx/pdf", None, None, false, None);
-    client.v1().quotes().pdf("qt_xxxxxxxxxxxxx", &mut |_chunk: &[u8]| {}, json!([]), ()).await.unwrap();
+    client.v1().quotes().pdf("qt_xxxxxxxxxxxxx", &mut |_chunk: &[u8]| {}).await.unwrap();
 }
 
 /// The root accessors (`$client->customers`) reach the same services.
@@ -209,7 +204,7 @@ async fn test_customers_get3_via_root_accessors() {
     let t = TestHelper::set_up();
     let (client, _) = clients();
     t.expects_request("get", "/v1/customers/cus_xxxxxxxxxxxxx");
-    let result = client.customers().retrieve("cus_xxxxxxxxxxxxx", json!([]), ()).await.unwrap();
+    let result = client.customers().retrieve("cus_xxxxxxxxxxxxx").await.unwrap();
     assert!(result.is::<Customer>());
 }
 
@@ -236,7 +231,7 @@ async fn test_v2_billing_meter_event_session_post() {
         200,
         Some(DEFAULT_API_BASE),
     );
-    let result = v2_client.v2().billing().meter_event_session().create(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().billing().meter_event_session().create(json!([])).await.unwrap();
     assert!(result.is::<v2::billing::MeterEventSession>());
 }
 
@@ -255,7 +250,7 @@ async fn test_v2_billing_meter_event_stream_post() {
         ],
     });
     t.stub_request("post", "/v2/billing/meter_event_stream", Some(params.clone().into()), None, false, json!([]), 200, Some(DEFAULT_METER_EVENTS_BASE));
-    v2_client.v2().billing().meter_event_stream().create(params, ()).await.unwrap();
+    v2_client.v2().billing().meter_event_stream().create(params).await.unwrap();
 }
 
 #[tokio::test]
@@ -285,7 +280,7 @@ async fn test_v2_core_event_get() {
         200,
         Some(DEFAULT_API_BASE),
     );
-    let result = v2_client.v2().core().events().all(json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().events().list(json!([])).await.unwrap();
     assert!(result.is::<v2::Collection>());
     assert!(result.data()[0].as_object().unwrap().is::<v2::core::Event>());
 }
@@ -307,7 +302,7 @@ async fn test_v2_core_event_destination_delete() {
         200,
         Some(DEFAULT_API_BASE),
     );
-    let result = v2_client.v2().core().event_destinations().delete("id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().event_destinations().delete("id_123").await.unwrap();
     assert!(result.is::<v2::DeletedObject>());
 }
 
@@ -326,7 +321,7 @@ async fn test_v2_core_accounts_person_get() {
         200,
         Some(DEFAULT_API_BASE),
     );
-    let result = v2_client.v2().core().accounts().persons().retrieve("account_id_123", "id_123", json!([]), ()).await.unwrap();
+    let result = v2_client.v2().core().accounts().persons().retrieve("account_id_123", "id_123").await.unwrap();
     assert!(result.is::<v2::core::AccountPerson>());
 }
 

@@ -57,5 +57,8 @@ fn test_get_message_without_request_id_is_unchanged() {
 fn test_to_string() {
     let _t = TestHelper::set_up();
     let e = create_fixture(default_headers());
-    assert!(e.to_string().contains("[req_test]"));
+    // PHP's `(string) $e` is `to_php_string()`; `Display` is the message
+    // on one line.
+    assert!(e.to_php_string().contains("[req_test]"));
+    assert_eq!(e.to_string(), "description");
 }

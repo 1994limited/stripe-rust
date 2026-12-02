@@ -75,18 +75,15 @@ fn test_authorize_url() {
     let (_client, service) = set_up_service();
 
     let uri_str = service
-        .authorize_url(
-            json!({
-                "scope": "read_write",
-                "state": "csrf_token",
-                "stripe_user": {
-                    "email": "test@example.com",
-                    "url": "https://example.com/profile/test",
-                    "country": "US",
-                },
-            }),
-            (),
-        )
+        .authorize_url(json!({
+            "scope": "read_write",
+            "state": "csrf_token",
+            "stripe_user": {
+                "email": "test@example.com",
+                "url": "https://example.com/profile/test",
+                "country": "US",
+            },
+        }))
         .unwrap();
 
     let uri = parse_url(&uri_str);
@@ -108,7 +105,7 @@ fn test_authorize_url_raises_authentication_error_when_no_client_id() {
     let _t = TestHelper::set_up();
     let (_client, service) = set_up_service_with_no_client_id();
 
-    let err = service.authorize_url((), ()).unwrap_err();
+    let err = service.authorize_url(()).unwrap_err();
     assert!(err.is_api(ApiErrorKind::Authentication), "{err:?}");
     assert!(err.message().contains("No client_id provided"), "{}", err.message());
 }
@@ -118,7 +115,7 @@ fn test_authorize_url_raises_invalid_argument_exception_when_connect_base() {
     let _t = TestHelper::set_up();
     let (_client, service) = set_up_service();
 
-    let err = service.authorize_url((), json!({"connect_base": "foo"})).unwrap_err();
+    let err = service.authorize_url_with_options((), json!({"connect_base": "foo"})).unwrap_err();
     assert!(err.is_invalid_argument(), "{err:?}");
     assert!(err.message().contains("Use `api_base`"), "{}", err.message());
 }
@@ -128,7 +125,7 @@ async fn test_deauthorize_raises_authentication_error_when_no_client_id() {
     let _t = TestHelper::set_up();
     let (_client, service) = set_up_service_with_no_client_id();
 
-    let err = service.deauthorize((), ()).await.unwrap_err();
+    let err = service.deauthorize(()).await.unwrap_err();
     assert!(err.is_api(ApiErrorKind::Authentication), "{err:?}");
     assert!(err.message().contains("No client_id provided"), "{}", err.message());
 }
@@ -141,38 +138,35 @@ async fn test_token() {
     t.stub_request(
         "POST",
         "/oauth/token",
-        Some(
-            json!({
-                "grant_type": "authorization_code",
-                "code": "this_is_an_authorization_code",
-                "client_secret": "sk_test_123",
-            })
-            .into(),
-        ),
-        None,
-        false,
-        json!({
-            "access_token": "sk_access_token",
-            "scope": "read_only",
-            "livemode": false,
-            "token_type": "bearer",
-            "refresh_token": "sk_refresh_token",
-            "stripe_user_id": "acct_test",
-            "stripe_publishable_key": "pk_test",
-        }),
-        200,
-        Some(&client.get_connect_base()),
-    );
+        Some(json!({
+            "grant_type": "authorization_code",
+            "code": "this_is_an_authorization_code",
+            "client_secret": "sk_test_123",
+        })
+        .into(),
+    ),
+    None,
+    false,
+    json!({
+        "access_token": "sk_access_token",
+        "scope": "read_only",
+        "livemode": false,
+        "token_type": "bearer",
+        "refresh_token": "sk_refresh_token",
+        "stripe_user_id": "acct_test",
+        "stripe_publishable_key": "pk_test",
+    }),
+    200,
+    Some(&client.get_connect_base()),
+);
 
-    let resp = client
-        .oauth()
-        .token(
-            json!({
-                "grant_type": "authorization_code",
-                "code": "this_is_an_authorization_code",
-            }),
-            (),
-        )
+let resp = client
+    .oauth()
+    .token(
+        json!({
+            "grant_type": "authorization_code",
+            "code": "this_is_an_authorization_code",
+        }))
         .await
         .unwrap();
     assert_eq!(resp["access_token"], "sk_access_token");
@@ -186,31 +180,28 @@ async fn test_deauthorize() {
     t.stub_request(
         "POST",
         "/oauth/deauthorize",
-        Some(
-            json!({
-                "client_id": "ca_123",
-                "stripe_user_id": "acct_test",
-            })
-            .into(),
-        ),
-        None,
-        false,
-        json!({
+        Some(json!({
+            "client_id": "ca_123",
             "stripe_user_id": "acct_test",
-        }),
-        200,
-        Some(&client.get_connect_base()),
-    );
+        })
+        .into(),
+    ),
+    None,
+    false,
+    json!({
+        "stripe_user_id": "acct_test",
+    }),
+    200,
+    Some(&client.get_connect_base()),
+);
 
-    let resp = client
-        .oauth()
-        .deauthorize(
-            json!({
-                "client_id": "ca_123",
-                "stripe_user_id": "acct_test",
-            }),
-            (),
-        )
+let resp = client
+    .oauth()
+    .deauthorize(
+        json!({
+            "client_id": "ca_123",
+            "stripe_user_id": "acct_test",
+        }))
         .await
         .unwrap();
     assert_eq!(resp["stripe_user_id"], "acct_test");

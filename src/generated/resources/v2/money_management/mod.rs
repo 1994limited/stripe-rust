@@ -22,6 +22,78 @@ impl Adjustment {
     pub const OBJECT_NAME: &'static str = "v2.money_management.adjustment";
     crate::api_resource_methods!();
 }
+crate::typed_view!(
+    /// The `adjusted_flow` object of `Adjustment`.
+    AdjustmentAdjustedFlow
+);
+impl AdjustmentAdjustedFlow {
+    #[inline]
+    pub fn adjustment(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "adjustment")
+    }
+    #[inline]
+    pub fn inbound_transfer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "inbound_transfer")
+    }
+    #[inline]
+    pub fn outbound_payment(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_payment")
+    }
+    #[inline]
+    pub fn outbound_transfer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_transfer")
+    }
+    #[inline]
+    pub fn received_credit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "received_credit")
+    }
+    #[inline]
+    pub fn received_debit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "received_debit")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Adjustment {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Details about the original flow object linked to this Adjustment, if applicable. `adjusted_flow.type` identifies the kind of object. The corresponding field contains its ID: for an InboundTransfer, `adjusted_flow.inbound_transfer` contains the InboundTransfer's ID. Pass that ID to the `adjusted_flow` parameter on List Adjustments.
+    #[inline]
+    pub fn adjusted_flow(&self) -> Option<&crate::generated::resources::v2::money_management::AdjustmentAdjustedFlow> {
+        crate::typed::object(&self.0, "adjusted_flow")
+    }
+    /// The amount of the Adjustment.
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount")
+    }
+    /// Time at which the object was created. Represented as an RFC 3339 timestamp in UTC with millisecond precision, for example `2022-09-18T13:22:18.123Z`.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// A description of the Adjustment and its purpose.
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// The ID of the FinancialAccount whose balance this Adjustment affects.
+    #[inline]
+    pub fn financial_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_account")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+}
 
 /// Class of `Stripe\V2\MoneyManagement\FinancialAccount`.
 pub static FINANCIAL_ACCOUNT: ClassMeta = ClassMeta { name: "stripe::v2::money_management::FinancialAccount", object_name: Some("v2.money_management.financial_account"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -38,6 +110,139 @@ impl FinancialAccount {
     pub const TYPE_OTHER: &'static str = "other";
     pub const TYPE_STORAGE: &'static str = "storage";
     crate::api_resource_methods!();
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `FinancialAccount` (the `FinancialAccount::STATUS_*` constants).
+    FinancialAccountStatus {
+        Closed = "closed",
+        Open = "open",
+        Pending = "pending",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `FinancialAccount` (the `FinancialAccount::TYPE_*` constants).
+    FinancialAccountType {
+        Other = "other",
+        Storage = "storage",
+    }
+);
+crate::typed_view!(
+    /// The `balance` object of `FinancialAccount`.
+    FinancialAccountBalance
+);
+impl FinancialAccountBalance {
+    #[inline]
+    pub fn available(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "available")
+    }
+    #[inline]
+    pub fn inbound_pending(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "inbound_pending")
+    }
+    #[inline]
+    pub fn outbound_pending(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "outbound_pending")
+    }
+}
+crate::typed_view!(
+    /// The `other` object of `FinancialAccount`.
+    FinancialAccountOther
+);
+impl FinancialAccountOther {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `storage.deposit_insurance_eligibility[]` object of `FinancialAccount`.
+    FinancialAccountStorageDepositInsuranceEligibility
+);
+impl FinancialAccountStorageDepositInsuranceEligibility {
+    #[inline]
+    pub fn bank_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_name")
+    }
+    #[inline]
+    pub fn currencies(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "currencies")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `storage` object of `FinancialAccount`.
+    FinancialAccountStorage
+);
+impl FinancialAccountStorage {
+    #[inline]
+    pub fn deposit_insurance_eligibility(&self) -> Vec<&crate::generated::resources::v2::money_management::FinancialAccountStorageDepositInsuranceEligibility> {
+        crate::typed::object_list(&self.0, "deposit_insurance_eligibility")
+    }
+    #[inline]
+    pub fn holds_currencies(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "holds_currencies")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl FinancialAccount {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The FinancialAccount's balance, split into `available`, `inbound_pending`, and `outbound_pending` balances. Each balance is a hash keyed by lowercase currency codes, with an amount for each currency.
+    #[inline]
+    pub fn balance(&self) -> Option<&crate::generated::resources::v2::money_management::FinancialAccountBalance> {
+        crate::typed::object(&self.0, "balance")
+    }
+    /// Open Enum. The country where the LegalEntity associated with the FinancialAccount is based, represented as a two-letter country code.
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    /// Time at which the object was created. Represented as an RFC 3339 timestamp in UTC with millisecond precision, for example `2022-09-18T13:22:18.123Z`.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// A descriptive name for the FinancialAccount, up to 50 characters long. This name appears in the Stripe Dashboard and embedded components.
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// If the FinancialAccount's `type` is `other`, this hash identifies its actual type. Upgrade your API version to see that type in `type`.
+    #[inline]
+    pub fn other(&self) -> Option<&crate::generated::resources::v2::money_management::FinancialAccountOther> {
+        crate::typed::object(&self.0, "other")
+    }
+    /// Closed Enum. An enum representing the status of the FinancialAccount. This indicates whether or not the FinancialAccount can be used for any money movement flows.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::money_management::FinancialAccountStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// If the FinancialAccount's `type` is `storage`, this hash contains details specific to that type.
+    #[inline]
+    pub fn storage(&self) -> Option<&crate::generated::resources::v2::money_management::FinancialAccountStorage> {
+        crate::typed::object(&self.0, "storage")
+    }
+    /// Closed Enum. The type of the FinancialAccount. Details specific to the type appear in the matching hash. For example, a `storage` FinancialAccount includes a `storage` hash.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::v2::money_management::FinancialAccountType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
 }
 
 /// Class of `Stripe\V2\MoneyManagement\FinancialAddress`.
@@ -56,6 +261,189 @@ impl FinancialAddress {
     pub const TYPE_BANK_ACCOUNT: &'static str = "bank_account";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `status` field of `FinancialAddress` (the `FinancialAddress::STATUS_*` constants).
+    FinancialAddressStatus {
+        Active = "active",
+        Archived = "archived",
+        Failed = "failed",
+        Pending = "pending",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `FinancialAddress` (the `FinancialAddress::TYPE_*` constants).
+    FinancialAddressType {
+        BankAccount = "bank_account",
+    }
+);
+crate::typed_view!(
+    /// The `bank_account.aba.address` object of `FinancialAddress`.
+    FinancialAddressBankAccountAbaAddress
+);
+impl FinancialAddressBankAccountAbaAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `bank_account.aba` object of `FinancialAddress`.
+    FinancialAddressBankAccountAba
+);
+impl FinancialAddressBankAccountAba {
+    #[inline]
+    pub fn account_holder_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_holder_name")
+    }
+    #[inline]
+    pub fn account_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_number")
+    }
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::v2::money_management::FinancialAddressBankAccountAbaAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn bank_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_name")
+    }
+    #[inline]
+    pub fn routing_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "routing_number")
+    }
+}
+crate::typed_view!(
+    /// The `bank_account.iban` object of `FinancialAddress`.
+    FinancialAddressBankAccountIban
+);
+impl FinancialAddressBankAccountIban {
+    #[inline]
+    pub fn account_holder_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_holder_name")
+    }
+    #[inline]
+    pub fn bank_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_name")
+    }
+    #[inline]
+    pub fn iban(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "iban")
+    }
+}
+crate::typed_view!(
+    /// The `bank_account.sort_code` object of `FinancialAddress`.
+    FinancialAddressBankAccountSortCode
+);
+impl FinancialAddressBankAccountSortCode {
+    #[inline]
+    pub fn account_holder_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_holder_name")
+    }
+    #[inline]
+    pub fn account_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_number")
+    }
+    #[inline]
+    pub fn sort_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sort_code")
+    }
+}
+crate::typed_view!(
+    /// The `bank_account` object of `FinancialAddress`.
+    FinancialAddressBankAccount
+);
+impl FinancialAddressBankAccount {
+    #[inline]
+    pub fn aba(&self) -> Option<&crate::generated::resources::v2::money_management::FinancialAddressBankAccountAba> {
+        crate::typed::object(&self.0, "aba")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn iban(&self) -> Option<&crate::generated::resources::v2::money_management::FinancialAddressBankAccountIban> {
+        crate::typed::object(&self.0, "iban")
+    }
+    #[inline]
+    pub fn sort_code(&self) -> Option<&crate::generated::resources::v2::money_management::FinancialAddressBankAccountSortCode> {
+        crate::typed::object(&self.0, "sort_code")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl FinancialAddress {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Bank account details for this FinancialAddress.
+    #[inline]
+    pub fn bank_account(&self) -> Option<&crate::generated::resources::v2::money_management::FinancialAddressBankAccount> {
+        crate::typed::object(&self.0, "bank_account")
+    }
+    /// The creation timestamp of the FinancialAddress.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// The ID of the FinancialAccount this FinancialAddress corresponds to.
+    #[inline]
+    pub fn financial_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_account")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    #[inline]
+    pub fn settlement_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "settlement_currency")
+    }
+    /// Closed Enum. The status of the FinancialAddress.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::money_management::FinancialAddressStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Open Enum. The type of FinancialAddress.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::v2::money_management::FinancialAddressType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
+}
 
 /// Class of `Stripe\V2\MoneyManagement\FinancialAddressCreditSimulation`.
 pub static FINANCIAL_ADDRESS_CREDIT_SIMULATION: ClassMeta = ClassMeta { name: "stripe::v2::money_management::FinancialAddressCreditSimulation", object_name: Some("v2.money_management.financial_address_credit_simulation"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -67,6 +455,24 @@ crate::stripe_class!(
 impl FinancialAddressCreditSimulation {
     pub const OBJECT_NAME: &'static str = "v2.money_management.financial_address_credit_simulation";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl FinancialAddressCreditSimulation {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The status of the request, signifying whether a simulated credit was initiated.
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
 }
 
 /// Class of `Stripe\V2\MoneyManagement\InboundTransfer`.
@@ -80,6 +486,161 @@ crate::stripe_class!(
 impl InboundTransfer {
     pub const OBJECT_NAME: &'static str = "v2.money_management.inbound_transfer";
     crate::api_resource_methods!();
+}
+crate::typed_view!(
+    /// The `from.payment_method` object of `InboundTransfer`.
+    InboundTransferFromPaymentMethod
+);
+impl InboundTransferFromPaymentMethod {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+    #[inline]
+    pub fn us_bank_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "us_bank_account")
+    }
+}
+crate::typed_view!(
+    /// The `from` object of `InboundTransfer`.
+    InboundTransferFrom
+);
+impl InboundTransferFrom {
+    #[inline]
+    pub fn debited(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "debited")
+    }
+    #[inline]
+    pub fn payment_method(&self) -> Option<&crate::generated::resources::v2::money_management::InboundTransferFromPaymentMethod> {
+        crate::typed::object(&self.0, "payment_method")
+    }
+}
+crate::typed_view!(
+    /// The `to` object of `InboundTransfer`.
+    InboundTransferTo
+);
+impl InboundTransferTo {
+    #[inline]
+    pub fn credited(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "credited")
+    }
+    #[inline]
+    pub fn financial_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_account")
+    }
+}
+crate::typed_view!(
+    /// The `transfer_history[].bank_debit_failed` object of `InboundTransfer`.
+    InboundTransferTransferHistoryBankDebitFailed
+);
+impl InboundTransferTransferHistoryBankDebitFailed {
+    #[inline]
+    pub fn failure_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "failure_reason")
+    }
+}
+crate::typed_view!(
+    /// The `transfer_history[].bank_debit_processing` object of `InboundTransfer`.
+    InboundTransferTransferHistoryBankDebitProcessing
+);
+crate::typed_view!(
+    /// The `transfer_history[].bank_debit_queued` object of `InboundTransfer`.
+    InboundTransferTransferHistoryBankDebitQueued
+);
+crate::typed_view!(
+    /// The `transfer_history[].bank_debit_returned` object of `InboundTransfer`.
+    InboundTransferTransferHistoryBankDebitReturned
+);
+impl InboundTransferTransferHistoryBankDebitReturned {
+    #[inline]
+    pub fn return_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_reason")
+    }
+}
+crate::typed_view!(
+    /// The `transfer_history[].bank_debit_succeeded` object of `InboundTransfer`.
+    InboundTransferTransferHistoryBankDebitSucceeded
+);
+crate::typed_view!(
+    /// The `transfer_history[]` object of `InboundTransfer`.
+    InboundTransferTransferHistory
+);
+impl InboundTransferTransferHistory {
+    #[inline]
+    pub fn bank_debit_failed(&self) -> Option<&crate::generated::resources::v2::money_management::InboundTransferTransferHistoryBankDebitFailed> {
+        crate::typed::object(&self.0, "bank_debit_failed")
+    }
+    #[inline]
+    pub fn bank_debit_processing(&self) -> Option<&crate::generated::resources::v2::money_management::InboundTransferTransferHistoryBankDebitProcessing> {
+        crate::typed::object(&self.0, "bank_debit_processing")
+    }
+    #[inline]
+    pub fn bank_debit_queued(&self) -> Option<&crate::generated::resources::v2::money_management::InboundTransferTransferHistoryBankDebitQueued> {
+        crate::typed::object(&self.0, "bank_debit_queued")
+    }
+    #[inline]
+    pub fn bank_debit_returned(&self) -> Option<&crate::generated::resources::v2::money_management::InboundTransferTransferHistoryBankDebitReturned> {
+        crate::typed::object(&self.0, "bank_debit_returned")
+    }
+    #[inline]
+    pub fn bank_debit_succeeded(&self) -> Option<&crate::generated::resources::v2::money_management::InboundTransferTransferHistoryBankDebitSucceeded> {
+        crate::typed::object(&self.0, "bank_debit_succeeded")
+    }
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    #[inline]
+    pub fn effective_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "effective_at")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl InboundTransfer {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The amount in specified currency that will land in the FinancialAccount balance.
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount")
+    }
+    /// Creation time of the InboundTransfer. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// A freeform text field provided by user, containing metadata.
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// A nested object containing information about the origin of the InboundTransfer.
+    #[inline]
+    pub fn from_field(&self) -> Option<&crate::generated::resources::v2::money_management::InboundTransferFrom> {
+        crate::typed::object(&self.0, "from")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// A nested object containing information about the destination of the InboundTransfer.
+    #[inline]
+    pub fn to(&self) -> Option<&crate::generated::resources::v2::money_management::InboundTransferTo> {
+        crate::typed::object(&self.0, "to")
+    }
+    /// A list of history objects, representing changes in the state of the InboundTransfer. The most recent entry's type indicates the current status of the InboundTransfer.
+    #[inline]
+    pub fn transfer_history(&self) -> Vec<&crate::generated::resources::v2::money_management::InboundTransferTransferHistory> {
+        crate::typed::object_list(&self.0, "transfer_history")
+    }
 }
 
 /// Class of `Stripe\V2\MoneyManagement\OutboundPayment`.
@@ -98,6 +659,315 @@ impl OutboundPayment {
     pub const STATUS_RETURNED: &'static str = "returned";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `status` field of `OutboundPayment` (the `OutboundPayment::STATUS_*` constants).
+    OutboundPaymentStatus {
+        Canceled = "canceled",
+        Failed = "failed",
+        Posted = "posted",
+        Processing = "processing",
+        Returned = "returned",
+    }
+);
+crate::typed_view!(
+    /// The `from` object of `OutboundPayment`.
+    OutboundPaymentFrom
+);
+impl OutboundPaymentFrom {
+    #[inline]
+    pub fn debited(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "debited")
+    }
+    #[inline]
+    pub fn financial_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_account")
+    }
+}
+crate::typed_view!(
+    /// The `recipient_notification` object of `OutboundPayment`.
+    OutboundPaymentRecipientNotification
+);
+impl OutboundPaymentRecipientNotification {
+    #[inline]
+    pub fn setting(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setting")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.failed` object of `OutboundPayment`.
+    OutboundPaymentStatusDetailsFailed
+);
+impl OutboundPaymentStatusDetailsFailed {
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.processing` object of `OutboundPayment`.
+    OutboundPaymentStatusDetailsProcessing
+);
+impl OutboundPaymentStatusDetailsProcessing {
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.returned` object of `OutboundPayment`.
+    OutboundPaymentStatusDetailsReturned
+);
+impl OutboundPaymentStatusDetailsReturned {
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `status_details` object of `OutboundPayment`.
+    OutboundPaymentStatusDetails
+);
+impl OutboundPaymentStatusDetails {
+    #[inline]
+    pub fn failed(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentStatusDetailsFailed> {
+        crate::typed::object(&self.0, "failed")
+    }
+    #[inline]
+    pub fn processing(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentStatusDetailsProcessing> {
+        crate::typed::object(&self.0, "processing")
+    }
+    #[inline]
+    pub fn returned(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentStatusDetailsReturned> {
+        crate::typed::object(&self.0, "returned")
+    }
+}
+crate::typed_view!(
+    /// The `status_transitions` object of `OutboundPayment`.
+    OutboundPaymentStatusTransitions
+);
+impl OutboundPaymentStatusTransitions {
+    #[inline]
+    pub fn canceled_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "canceled_at")
+    }
+    #[inline]
+    pub fn failed_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "failed_at")
+    }
+    #[inline]
+    pub fn posted_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "posted_at")
+    }
+    #[inline]
+    pub fn returned_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "returned_at")
+    }
+}
+crate::typed_view!(
+    /// The `to.payout_method_options.bank_account.preferred_network_options.ach` object of `OutboundPayment`.
+    OutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkOptionsAch
+);
+impl OutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkOptionsAch {
+    #[inline]
+    pub fn submission(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "submission")
+    }
+    #[inline]
+    pub fn transaction_purpose(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction_purpose")
+    }
+}
+crate::typed_view!(
+    /// The `to.payout_method_options.bank_account.preferred_network_options` object of `OutboundPayment`.
+    OutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkOptions
+);
+impl OutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkOptions {
+    #[inline]
+    pub fn ach(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkOptionsAch> {
+        crate::typed::object(&self.0, "ach")
+    }
+}
+crate::typed_view!(
+    /// The `to.payout_method_options.bank_account` object of `OutboundPayment`.
+    OutboundPaymentToPayoutMethodOptionsBankAccount
+);
+impl OutboundPaymentToPayoutMethodOptionsBankAccount {
+    #[inline]
+    pub fn preferred_network_options(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentToPayoutMethodOptionsBankAccountPreferredNetworkOptions> {
+        crate::typed::object(&self.0, "preferred_network_options")
+    }
+    #[inline]
+    pub fn preferred_networks(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "preferred_networks")
+    }
+}
+crate::typed_view!(
+    /// The `to.payout_method_options` object of `OutboundPayment`.
+    OutboundPaymentToPayoutMethodOptions
+);
+impl OutboundPaymentToPayoutMethodOptions {
+    #[inline]
+    pub fn bank_account(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentToPayoutMethodOptionsBankAccount> {
+        crate::typed::object(&self.0, "bank_account")
+    }
+}
+crate::typed_view!(
+    /// The `to` object of `OutboundPayment`.
+    OutboundPaymentTo
+);
+impl OutboundPaymentTo {
+    #[inline]
+    pub fn credited(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "credited")
+    }
+    #[inline]
+    pub fn payout_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payout_method")
+    }
+    #[inline]
+    pub fn payout_method_options(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentToPayoutMethodOptions> {
+        crate::typed::object(&self.0, "payout_method_options")
+    }
+    #[inline]
+    pub fn recipient(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "recipient")
+    }
+}
+crate::typed_view!(
+    /// The `tracking_details.bank_account` object of `OutboundPayment`.
+    OutboundPaymentTrackingDetailsBankAccount
+);
+impl OutboundPaymentTrackingDetailsBankAccount {
+    #[inline]
+    pub fn trace_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "trace_id")
+    }
+}
+crate::typed_view!(
+    /// The `tracking_details.card` object of `OutboundPayment`.
+    OutboundPaymentTrackingDetailsCard
+);
+impl OutboundPaymentTrackingDetailsCard {
+    #[inline]
+    pub fn retrieval_reference(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "retrieval_reference")
+    }
+}
+crate::typed_view!(
+    /// The `tracking_details` object of `OutboundPayment`.
+    OutboundPaymentTrackingDetails
+);
+impl OutboundPaymentTrackingDetails {
+    #[inline]
+    pub fn bank_account(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentTrackingDetailsBankAccount> {
+        crate::typed::object(&self.0, "bank_account")
+    }
+    #[inline]
+    pub fn card(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentTrackingDetailsCard> {
+        crate::typed::object(&self.0, "card")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl OutboundPayment {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The amount and currency requested for this OutboundPayment.
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount")
+    }
+    /// Returns true if the OutboundPayment can be canceled, and false otherwise.
+    #[inline]
+    pub fn cancelable(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "cancelable")
+    }
+    /// Time at which the OutboundPayment was created. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// An arbitrary string attached to the OutboundPayment. Often useful for displaying to users.
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// The date when funds are expected to arrive in the payout method. This field is not set if the payout method is in a `failed`, `canceled`, or `returned` state. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn expected_arrival_date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expected_arrival_date")
+    }
+    /// The FinancialAccount that funds were pulled from.
+    #[inline]
+    pub fn from_field(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentFrom> {
+        crate::typed::object(&self.0, "from")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The PayoutIntent ID that triggered this OutboundPayment.
+    #[inline]
+    pub fn payout_intent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payout_intent")
+    }
+    /// Details about the OutboundPayment notification settings for recipient.
+    #[inline]
+    pub fn recipient_notification(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentRecipientNotification> {
+        crate::typed::object(&self.0, "recipient_notification")
+    }
+    /// The ID of the RecipientVerification for this OutboundPayment. Required where recipient-name verification is mandated before creating an OutboundPayment.
+    #[inline]
+    pub fn recipient_verification(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "recipient_verification")
+    }
+    /// The description that appears on the receiving end of an OutboundPayment (for example, on a bank statement). Defaults to `STRIPE` if not configured in the account settings.
+    #[inline]
+    pub fn statement_descriptor(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "statement_descriptor")
+    }
+    /// Current status of the OutboundPayment. An OutboundPayment is `processing` after creation. It becomes `posted` when funds leave the account, `failed` if it cannot be sent, `canceled` if canceled before posting, or `returned` if the funds are returned.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::money_management::OutboundPaymentStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Status details for an OutboundPayment in a `processing`, `failed`, or `returned` state.
+    #[inline]
+    pub fn status_details(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentStatusDetails> {
+        crate::typed::object(&self.0, "status_details")
+    }
+    /// Hash containing timestamps of when the object transitioned to a particular status.
+    #[inline]
+    pub fn status_transitions(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentStatusTransitions> {
+        crate::typed::object(&self.0, "status_transitions")
+    }
+    /// To which payout method the OutboundPayment was sent.
+    #[inline]
+    pub fn to(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentTo> {
+        crate::typed::object(&self.0, "to")
+    }
+    /// Information to track this OutboundPayment with the recipient bank.
+    #[inline]
+    pub fn tracking_details(&self) -> Option<&crate::generated::resources::v2::money_management::OutboundPaymentTrackingDetails> {
+        crate::typed::object(&self.0, "tracking_details")
+    }
+}
 
 /// Class of `Stripe\V2\MoneyManagement\OutboundSetupIntent`.
 pub static OUTBOUND_SETUP_INTENT: ClassMeta = ClassMeta { name: "stripe::v2::money_management::OutboundSetupIntent", object_name: Some("v2.money_management.outbound_setup_intent"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -115,6 +985,55 @@ impl OutboundSetupIntent {
     pub const USAGE_INTENT_PAYMENT: &'static str = "payment";
     pub const USAGE_INTENT_TRANSFER: &'static str = "transfer";
     crate::api_resource_methods!();
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `OutboundSetupIntent` (the `OutboundSetupIntent::STATUS_*` constants).
+    OutboundSetupIntentStatus {
+        Canceled = "canceled",
+        RequiresAction = "requires_action",
+        RequiresPayoutMethod = "requires_payout_method",
+        Succeeded = "succeeded",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `usage_intent` field of `OutboundSetupIntent` (the `OutboundSetupIntent::USAGE_INTENT_*` constants).
+    OutboundSetupIntentUsageIntent {
+        Payment = "payment",
+        Transfer = "transfer",
+    }
+);
+/// Typed, read-only access to the fields of the object.
+impl OutboundSetupIntent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Created timestamp.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Use the PayoutMethods API to list and interact with PayoutMethod objects.
+    #[inline]
+    pub fn payout_method(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutMethod> {
+        crate::typed::object(&self.0, "payout_method")
+    }
+    /// Closed Enum. Status of the outbound setup intent.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::money_management::OutboundSetupIntentStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// The intended money movement flow this payout method should be set up for, specified in params.
+    #[inline]
+    pub fn usage_intent(&self) -> Option<crate::generated::resources::v2::money_management::OutboundSetupIntentUsageIntent> {
+        crate::typed::enumeration(&self.0, "usage_intent")
+    }
 }
 
 /// Class of `Stripe\V2\MoneyManagement\PayoutIntent`.
@@ -135,6 +1054,451 @@ impl PayoutIntent {
     pub const STATUS_REQUIRES_ACTION: &'static str = "requires_action";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `confirmation_method` field of `PayoutIntent` (the `PayoutIntent::CONFIRMATION_METHOD_*` constants).
+    PayoutIntentConfirmationMethod {
+        Automatic = "automatic",
+        Manual = "manual",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `PayoutIntent` (the `PayoutIntent::STATUS_*` constants).
+    PayoutIntentStatus {
+        Canceled = "canceled",
+        Pending = "pending",
+        Posted = "posted",
+        Processing = "processing",
+        RequiresAction = "requires_action",
+    }
+);
+crate::typed_view!(
+    /// The `estimated_fees[].network_fee_details.network_options.ach` object of `PayoutIntent`.
+    PayoutIntentEstimatedFeesNetworkFeeDetailsNetworkOptionsAch
+);
+impl PayoutIntentEstimatedFeesNetworkFeeDetailsNetworkOptionsAch {
+    #[inline]
+    pub fn submission(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "submission")
+    }
+}
+crate::typed_view!(
+    /// The `estimated_fees[].network_fee_details.network_options` object of `PayoutIntent`.
+    PayoutIntentEstimatedFeesNetworkFeeDetailsNetworkOptions
+);
+impl PayoutIntentEstimatedFeesNetworkFeeDetailsNetworkOptions {
+    #[inline]
+    pub fn ach(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentEstimatedFeesNetworkFeeDetailsNetworkOptionsAch> {
+        crate::typed::object(&self.0, "ach")
+    }
+}
+crate::typed_view!(
+    /// The `estimated_fees[].network_fee_details` object of `PayoutIntent`.
+    PayoutIntentEstimatedFeesNetworkFeeDetails
+);
+impl PayoutIntentEstimatedFeesNetworkFeeDetails {
+    #[inline]
+    pub fn network(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "network")
+    }
+    #[inline]
+    pub fn network_options(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentEstimatedFeesNetworkFeeDetailsNetworkOptions> {
+        crate::typed::object(&self.0, "network_options")
+    }
+}
+crate::typed_view!(
+    /// The `estimated_fees[].tax_amount` object of `PayoutIntent`.
+    PayoutIntentEstimatedFeesTaxAmount
+);
+impl PayoutIntentEstimatedFeesTaxAmount {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn value_decimal(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value_decimal")
+    }
+}
+crate::typed_view!(
+    /// The `estimated_fees[]` object of `PayoutIntent`.
+    PayoutIntentEstimatedFees
+);
+impl PayoutIntentEstimatedFees {
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount")
+    }
+    #[inline]
+    pub fn network_fee_details(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentEstimatedFeesNetworkFeeDetails> {
+        crate::typed::object(&self.0, "network_fee_details")
+    }
+    #[inline]
+    pub fn tax_amount(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentEstimatedFeesTaxAmount> {
+        crate::typed::object(&self.0, "tax_amount")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `from` object of `PayoutIntent`.
+    PayoutIntentFrom
+);
+impl PayoutIntentFrom {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn debited(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "debited")
+    }
+    #[inline]
+    pub fn financial_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_account")
+    }
+}
+crate::typed_view!(
+    /// The `fx_quote` object of `PayoutIntent`.
+    PayoutIntentFxQuote
+);
+impl PayoutIntentFxQuote {
+    #[inline]
+    pub fn lock_duration(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "lock_duration")
+    }
+    #[inline]
+    pub fn lock_expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "lock_expires_at")
+    }
+    #[inline]
+    pub fn lock_status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "lock_status")
+    }
+    #[inline]
+    pub fn rates(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "rates")
+    }
+    #[inline]
+    pub fn to_currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "to_currency")
+    }
+}
+crate::typed_view!(
+    /// The `latest_payout` object of `PayoutIntent`.
+    PayoutIntentLatestPayout
+);
+impl PayoutIntentLatestPayout {
+    #[inline]
+    pub fn outbound_payment(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_payment")
+    }
+    #[inline]
+    pub fn outbound_transfer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_transfer")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `next_action.confirm` object of `PayoutIntent`.
+    PayoutIntentNextActionConfirm
+);
+impl PayoutIntentNextActionConfirm {
+    #[inline]
+    pub fn fields_to_review(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "fields_to_review")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `next_action.handle_failure` object of `PayoutIntent`.
+    PayoutIntentNextActionHandleFailure
+);
+impl PayoutIntentNextActionHandleFailure {
+    #[inline]
+    pub fn failure_reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "failure_reason")
+    }
+}
+crate::typed_view!(
+    /// The `next_action` object of `PayoutIntent`.
+    PayoutIntentNextAction
+);
+impl PayoutIntentNextAction {
+    #[inline]
+    pub fn confirm(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentNextActionConfirm> {
+        crate::typed::object(&self.0, "confirm")
+    }
+    #[inline]
+    pub fn handle_failure(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentNextActionHandleFailure> {
+        crate::typed::object(&self.0, "handle_failure")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `recipient_notification` object of `PayoutIntent`.
+    PayoutIntentRecipientNotification
+);
+impl PayoutIntentRecipientNotification {
+    #[inline]
+    pub fn setting(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "setting")
+    }
+}
+crate::typed_view!(
+    /// The `recipient_verification.match_result_details` object of `PayoutIntent`.
+    PayoutIntentRecipientVerificationMatchResultDetails
+);
+impl PayoutIntentRecipientVerificationMatchResultDetails {
+    #[inline]
+    pub fn matched_business_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "matched_business_type")
+    }
+    #[inline]
+    pub fn matched_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "matched_name")
+    }
+    #[inline]
+    pub fn message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "message")
+    }
+    #[inline]
+    pub fn provided_business_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "provided_business_type")
+    }
+    #[inline]
+    pub fn provided_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "provided_name")
+    }
+}
+crate::typed_view!(
+    /// The `recipient_verification` object of `PayoutIntent`.
+    PayoutIntentRecipientVerification
+);
+impl PayoutIntentRecipientVerification {
+    #[inline]
+    pub fn match_result(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "match_result")
+    }
+    #[inline]
+    pub fn match_result_details(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentRecipientVerificationMatchResultDetails> {
+        crate::typed::object(&self.0, "match_result_details")
+    }
+}
+crate::typed_view!(
+    /// The `schedule_options` object of `PayoutIntent`.
+    PayoutIntentScheduleOptions
+);
+impl PayoutIntentScheduleOptions {
+    #[inline]
+    pub fn execute_on(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "execute_on")
+    }
+}
+crate::typed_view!(
+    /// The `status_transitions` object of `PayoutIntent`.
+    PayoutIntentStatusTransitions
+);
+impl PayoutIntentStatusTransitions {
+    #[inline]
+    pub fn canceled_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "canceled_at")
+    }
+    #[inline]
+    pub fn posted_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "posted_at")
+    }
+    #[inline]
+    pub fn processing_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "processing_at")
+    }
+    #[inline]
+    pub fn requires_action_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "requires_action_at")
+    }
+}
+crate::typed_view!(
+    /// The `to.payout_method_options.bank_account.preferred_network_options.ach` object of `PayoutIntent`.
+    PayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkOptionsAch
+);
+impl PayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkOptionsAch {
+    #[inline]
+    pub fn submission(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "submission")
+    }
+    #[inline]
+    pub fn transaction_purpose(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction_purpose")
+    }
+}
+crate::typed_view!(
+    /// The `to.payout_method_options.bank_account.preferred_network_options` object of `PayoutIntent`.
+    PayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkOptions
+);
+impl PayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkOptions {
+    #[inline]
+    pub fn ach(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkOptionsAch> {
+        crate::typed::object(&self.0, "ach")
+    }
+}
+crate::typed_view!(
+    /// The `to.payout_method_options.bank_account` object of `PayoutIntent`.
+    PayoutIntentToPayoutMethodOptionsBankAccount
+);
+impl PayoutIntentToPayoutMethodOptionsBankAccount {
+    #[inline]
+    pub fn preferred_network_options(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentToPayoutMethodOptionsBankAccountPreferredNetworkOptions> {
+        crate::typed::object(&self.0, "preferred_network_options")
+    }
+    #[inline]
+    pub fn preferred_networks(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "preferred_networks")
+    }
+}
+crate::typed_view!(
+    /// The `to.payout_method_options` object of `PayoutIntent`.
+    PayoutIntentToPayoutMethodOptions
+);
+impl PayoutIntentToPayoutMethodOptions {
+    #[inline]
+    pub fn bank_account(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentToPayoutMethodOptionsBankAccount> {
+        crate::typed::object(&self.0, "bank_account")
+    }
+}
+crate::typed_view!(
+    /// The `to` object of `PayoutIntent`.
+    PayoutIntentTo
+);
+impl PayoutIntentTo {
+    #[inline]
+    pub fn credited(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "credited")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn payout_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payout_method")
+    }
+    #[inline]
+    pub fn payout_method_options(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentToPayoutMethodOptions> {
+        crate::typed::object(&self.0, "payout_method_options")
+    }
+    #[inline]
+    pub fn recipient(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "recipient")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl PayoutIntent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The monetary amount to be sent.
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount")
+    }
+    /// Controls whether the PayoutIntent requires explicit confirmation before transitioning to `pending`. Even when `automatic`, regulatory requirements may require confirmation. See [Send money with Global Payouts](https://docs.stripe.com/global-payouts/send-money) for details.
+    #[inline]
+    pub fn confirmation_method(&self) -> Option<crate::generated::resources::v2::money_management::PayoutIntentConfirmationMethod> {
+        crate::typed::enumeration(&self.0, "confirmation_method")
+    }
+    /// Time at which the PayoutIntent was created. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// An arbitrary string attached to the PayoutIntent. Often useful for displaying to users.
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// Estimated fees and taxes.
+    #[inline]
+    pub fn estimated_fees(&self) -> Vec<&crate::generated::resources::v2::money_management::PayoutIntentEstimatedFees> {
+        crate::typed::object_list(&self.0, "estimated_fees")
+    }
+    /// The FinancialAccount that funds are pulled from.
+    #[inline]
+    pub fn from_field(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentFrom> {
+        crate::typed::object(&self.0, "from")
+    }
+    /// FX rate information for fee transparency.
+    #[inline]
+    pub fn fx_quote(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentFxQuote> {
+        crate::typed::object(&self.0, "fx_quote")
+    }
+    /// Details about the latest payout associated with this PayoutIntent.
+    #[inline]
+    pub fn latest_payout(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentLatestPayout> {
+        crate::typed::object(&self.0, "latest_payout")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Next action required for a PayoutIntent in the `requires_action` state. Populated when `status` is `requires_action`.
+    #[inline]
+    pub fn next_action(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentNextAction> {
+        crate::typed::object(&self.0, "next_action")
+    }
+    /// Recipient notification settings for the PayoutIntent. Only applicable when the PayoutIntent creates an OutboundPayment.
+    #[inline]
+    pub fn recipient_notification(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentRecipientNotification> {
+        crate::typed::object(&self.0, "recipient_notification")
+    }
+    /// Recipient verification details for this PayoutIntent.
+    #[inline]
+    pub fn recipient_verification(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentRecipientVerification> {
+        crate::typed::object(&self.0, "recipient_verification")
+    }
+    /// Scheduling options for the payout. If omitted, the payout is scheduled for immediate execution.
+    #[inline]
+    pub fn schedule_options(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentScheduleOptions> {
+        crate::typed::object(&self.0, "schedule_options")
+    }
+    /// The description that appears on the receiving end for the payout (for example, on a bank statement).
+    #[inline]
+    pub fn statement_descriptor(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "statement_descriptor")
+    }
+    /// Current status of the PayoutIntent.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::money_management::PayoutIntentStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Hash containing timestamps of when transitioned to a particular status.
+    #[inline]
+    pub fn status_transitions(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentStatusTransitions> {
+        crate::typed::object(&self.0, "status_transitions")
+    }
+    /// To which payout method the payout is sent.
+    #[inline]
+    pub fn to(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutIntentTo> {
+        crate::typed::object(&self.0, "to")
+    }
+}
 
 /// Class of `Stripe\V2\MoneyManagement\PayoutMethod`.
 pub static PAYOUT_METHOD: ClassMeta = ClassMeta { name: "stripe::v2::money_management::PayoutMethod", object_name: Some("v2.money_management.payout_method"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -148,6 +1512,148 @@ impl PayoutMethod {
     pub const TYPE_BANK_ACCOUNT: &'static str = "bank_account";
     pub const TYPE_CARD: &'static str = "card";
     crate::api_resource_methods!();
+}
+crate::typed_enum!(
+    /// Values of the `type` field of `PayoutMethod` (the `PayoutMethod::TYPE_*` constants).
+    PayoutMethodType {
+        BankAccount = "bank_account",
+        Card = "card",
+    }
+);
+crate::typed_view!(
+    /// The `bank_account` object of `PayoutMethod`.
+    PayoutMethodBankAccount
+);
+impl PayoutMethodBankAccount {
+    #[inline]
+    pub fn bank_account_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_account_type")
+    }
+    #[inline]
+    pub fn bank_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_name")
+    }
+    #[inline]
+    pub fn branch_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "branch_number")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn financial_connections_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_connections_account")
+    }
+    #[inline]
+    pub fn last4(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last4")
+    }
+    #[inline]
+    pub fn routing_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "routing_number")
+    }
+    #[inline]
+    pub fn supported_currencies(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "supported_currencies")
+    }
+    #[inline]
+    pub fn swift_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "swift_code")
+    }
+}
+crate::typed_view!(
+    /// The `card` object of `PayoutMethod`.
+    PayoutMethodCard
+);
+impl PayoutMethodCard {
+    #[inline]
+    pub fn exp_month(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "exp_month")
+    }
+    #[inline]
+    pub fn exp_year(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "exp_year")
+    }
+    #[inline]
+    pub fn fingerprint(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fingerprint")
+    }
+    #[inline]
+    pub fn last4(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last4")
+    }
+    #[inline]
+    pub fn supported_currencies(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "supported_currencies")
+    }
+}
+crate::typed_view!(
+    /// The `usage_status` object of `PayoutMethod`.
+    PayoutMethodUsageStatus
+);
+impl PayoutMethodUsageStatus {
+    #[inline]
+    pub fn payments(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payments")
+    }
+    #[inline]
+    pub fn transfers(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transfers")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl PayoutMethod {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Whether the payout method was archived. Payout methods can be archived through the /archive API, and they will not be automatically archived by Stripe. Archived payout methods cannot be used for outbound money movement.
+    #[inline]
+    pub fn archived(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "archived")
+    }
+    /// The PayoutMethodBankAccount object details.
+    #[inline]
+    pub fn bank_account(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutMethodBankAccount> {
+        crate::typed::object(&self.0, "bank_account")
+    }
+    /// The PayoutMethodCard object details.
+    #[inline]
+    pub fn card(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutMethodCard> {
+        crate::typed::object(&self.0, "card")
+    }
+    /// Created timestamp.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// ID of the underlying active OutboundSetupIntent object, if any.
+    #[inline]
+    pub fn latest_outbound_setup_intent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "latest_outbound_setup_intent")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Whether the Payout Method is currently unusable for money movement, despite potentially being correctly set up. Please reach out to Stripe Support for more information.
+    #[inline]
+    pub fn restricted(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "restricted")
+    }
+    /// Open Enum. The type of payout method.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::v2::money_management::PayoutMethodType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
+    /// Indicates whether the payout method has met the necessary requirements for outbound money movement.
+    #[inline]
+    pub fn usage_status(&self) -> Option<&crate::generated::resources::v2::money_management::PayoutMethodUsageStatus> {
+        crate::typed::object(&self.0, "usage_status")
+    }
 }
 
 fn payout_methods_bank_account_spec_class_url() -> Result<String> {
@@ -163,6 +1669,24 @@ crate::stripe_class!(
 impl PayoutMethodsBankAccountSpec {
     pub const OBJECT_NAME: &'static str = "v2.money_management.payout_methods_bank_account_spec";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl PayoutMethodsBankAccountSpec {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The list of specs by country.
+    #[inline]
+    pub fn countries(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "countries")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
 }
 
 /// Class of `Stripe\V2\MoneyManagement\ReceivedCredit`.
@@ -181,6 +1705,286 @@ impl ReceivedCredit {
     pub const TYPE_BALANCE_TRANSFER: &'static str = "balance_transfer";
     pub const TYPE_BANK_TRANSFER: &'static str = "bank_transfer";
     crate::api_resource_methods!();
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `ReceivedCredit` (the `ReceivedCredit::STATUS_*` constants).
+    ReceivedCreditStatus {
+        Failed = "failed",
+        Pending = "pending",
+        Returned = "returned",
+        Succeeded = "succeeded",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `ReceivedCredit` (the `ReceivedCredit::TYPE_*` constants).
+    ReceivedCreditType {
+        BalanceTransfer = "balance_transfer",
+        BankTransfer = "bank_transfer",
+    }
+);
+crate::typed_view!(
+    /// The `balance_transfer` object of `ReceivedCredit`.
+    ReceivedCreditBalanceTransfer
+);
+impl ReceivedCreditBalanceTransfer {
+    #[inline]
+    pub fn from_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "from_account")
+    }
+    #[inline]
+    pub fn outbound_payment(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_payment")
+    }
+    #[inline]
+    pub fn outbound_transfer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_transfer")
+    }
+    #[inline]
+    pub fn payout(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payout")
+    }
+    #[inline]
+    pub fn transfer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transfer")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `bank_transfer.originating_bank_account.aba` object of `ReceivedCredit`.
+    ReceivedCreditBankTransferOriginatingBankAccountAba
+);
+impl ReceivedCreditBankTransferOriginatingBankAccountAba {
+    #[inline]
+    pub fn account_holder_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_holder_name")
+    }
+    #[inline]
+    pub fn bank_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_name")
+    }
+    #[inline]
+    pub fn last4(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last4")
+    }
+    #[inline]
+    pub fn routing_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "routing_number")
+    }
+}
+crate::typed_view!(
+    /// The `bank_transfer.originating_bank_account.iban` object of `ReceivedCredit`.
+    ReceivedCreditBankTransferOriginatingBankAccountIban
+);
+impl ReceivedCreditBankTransferOriginatingBankAccountIban {
+    #[inline]
+    pub fn account_holder_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_holder_name")
+    }
+    #[inline]
+    pub fn bank_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_name")
+    }
+    #[inline]
+    pub fn bic(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bic")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn iban(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "iban")
+    }
+}
+crate::typed_view!(
+    /// The `bank_transfer.originating_bank_account.sort_code` object of `ReceivedCredit`.
+    ReceivedCreditBankTransferOriginatingBankAccountSortCode
+);
+impl ReceivedCreditBankTransferOriginatingBankAccountSortCode {
+    #[inline]
+    pub fn account_holder_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "account_holder_name")
+    }
+    #[inline]
+    pub fn bank_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_name")
+    }
+    #[inline]
+    pub fn last4(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last4")
+    }
+    #[inline]
+    pub fn sort_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sort_code")
+    }
+}
+crate::typed_view!(
+    /// The `bank_transfer.originating_bank_account` object of `ReceivedCredit`.
+    ReceivedCreditBankTransferOriginatingBankAccount
+);
+impl ReceivedCreditBankTransferOriginatingBankAccount {
+    #[inline]
+    pub fn aba(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditBankTransferOriginatingBankAccountAba> {
+        crate::typed::object(&self.0, "aba")
+    }
+    #[inline]
+    pub fn iban(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditBankTransferOriginatingBankAccountIban> {
+        crate::typed::object(&self.0, "iban")
+    }
+    #[inline]
+    pub fn sort_code(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditBankTransferOriginatingBankAccountSortCode> {
+        crate::typed::object(&self.0, "sort_code")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `bank_transfer` object of `ReceivedCredit`.
+    ReceivedCreditBankTransfer
+);
+impl ReceivedCreditBankTransfer {
+    #[inline]
+    pub fn financial_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_address")
+    }
+    #[inline]
+    pub fn network(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "network")
+    }
+    #[inline]
+    pub fn originating_bank_account(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditBankTransferOriginatingBankAccount> {
+        crate::typed::object(&self.0, "originating_bank_account")
+    }
+    #[inline]
+    pub fn statement_descriptor(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "statement_descriptor")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.failed` object of `ReceivedCredit`.
+    ReceivedCreditStatusDetailsFailed
+);
+impl ReceivedCreditStatusDetailsFailed {
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `status_details.returned` object of `ReceivedCredit`.
+    ReceivedCreditStatusDetailsReturned
+);
+impl ReceivedCreditStatusDetailsReturned {
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+}
+crate::typed_view!(
+    /// The `status_details` object of `ReceivedCredit`.
+    ReceivedCreditStatusDetails
+);
+impl ReceivedCreditStatusDetails {
+    #[inline]
+    pub fn failed(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditStatusDetailsFailed> {
+        crate::typed::object(&self.0, "failed")
+    }
+    #[inline]
+    pub fn returned(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditStatusDetailsReturned> {
+        crate::typed::object(&self.0, "returned")
+    }
+}
+crate::typed_view!(
+    /// The `status_transitions` object of `ReceivedCredit`.
+    ReceivedCreditStatusTransitions
+);
+impl ReceivedCreditStatusTransitions {
+    #[inline]
+    pub fn failed_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "failed_at")
+    }
+    #[inline]
+    pub fn returned_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "returned_at")
+    }
+    #[inline]
+    pub fn succeeded_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "succeeded_at")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl ReceivedCredit {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The amount and currency credited to the FinancialAccount.
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount")
+    }
+    /// The amount and currency Stripe received from the external source, before any conversion or fees.
+    #[inline]
+    pub fn amount_received(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount_received")
+    }
+    /// This object stores details about the originating Stripe transaction that resulted in the ReceivedCredit. Present if `type` field value is `balance_transfer`.
+    #[inline]
+    pub fn balance_transfer(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditBalanceTransfer> {
+        crate::typed::object(&self.0, "balance_transfer")
+    }
+    /// This object stores details about the originating banking transaction that resulted in the ReceivedCredit. Present if `type` field value is `bank_transfer`.
+    #[inline]
+    pub fn bank_transfer(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditBankTransfer> {
+        crate::typed::object(&self.0, "bank_transfer")
+    }
+    /// Time at which the ReceivedCredit was created. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Freeform string set by originator of the ReceivedCredit.
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// Financial Account ID on which funds for ReceivedCredit were received.
+    #[inline]
+    pub fn financial_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_account")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Open Enum. The status of the ReceivedCredit.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::money_management::ReceivedCreditStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// This hash contains detailed information that elaborates on the specific status of the ReceivedCredit. e.g the reason behind a failure if the status is marked as `failed`.
+    #[inline]
+    pub fn status_details(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditStatusDetails> {
+        crate::typed::object(&self.0, "status_details")
+    }
+    /// Hash containing timestamps of when the object transitioned to a particular status.
+    #[inline]
+    pub fn status_transitions(&self) -> Option<&crate::generated::resources::v2::money_management::ReceivedCreditStatusTransitions> {
+        crate::typed::object(&self.0, "status_transitions")
+    }
+    /// Open Enum. The type of flow that caused the ReceivedCredit.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::v2::money_management::ReceivedCreditType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
 }
 
 /// Class of `Stripe\V2\MoneyManagement\RecipientVerification`.
@@ -204,6 +2008,149 @@ impl RecipientVerification {
     pub const VERIFICATION_TYPE_CONFIRMATION_OF_PAYEE: &'static str = "confirmation_of_payee";
     pub const VERIFICATION_TYPE_VERIFICATION_OF_PAYEE: &'static str = "verification_of_payee";
     crate::api_resource_methods!();
+}
+crate::typed_enum!(
+    /// Values of the `match_result` field of `RecipientVerification` (the `RecipientVerification::MATCH_RESULT_*` constants).
+    RecipientVerificationMatchResult {
+        CloseMatch = "close_match",
+        Match = "match",
+        NoMatch = "no_match",
+        Unavailable = "unavailable",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `RecipientVerification` (the `RecipientVerification::STATUS_*` constants).
+    RecipientVerificationStatus {
+        Acknowledged = "acknowledged",
+        AwaitingAcknowledgement = "awaiting_acknowledgement",
+        Consumed = "consumed",
+        Expired = "expired",
+        Verified = "verified",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `verification_type` field of `RecipientVerification` (the `RecipientVerification::VERIFICATION_TYPE_*` constants).
+    RecipientVerificationVerificationType {
+        ConfirmationOfPayee = "confirmation_of_payee",
+        VerificationOfPayee = "verification_of_payee",
+    }
+);
+crate::typed_view!(
+    /// The `consumed_by` object of `RecipientVerification`.
+    RecipientVerificationConsumedBy
+);
+impl RecipientVerificationConsumedBy {
+    #[inline]
+    pub fn outbound_payment(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_payment")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `match_result_details` object of `RecipientVerification`.
+    RecipientVerificationMatchResultDetails
+);
+impl RecipientVerificationMatchResultDetails {
+    #[inline]
+    pub fn matched_business_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "matched_business_type")
+    }
+    #[inline]
+    pub fn matched_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "matched_name")
+    }
+    #[inline]
+    pub fn message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "message")
+    }
+    #[inline]
+    pub fn provided_business_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "provided_business_type")
+    }
+    #[inline]
+    pub fn provided_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "provided_name")
+    }
+}
+crate::typed_view!(
+    /// The `status_transitions` object of `RecipientVerification`.
+    RecipientVerificationStatusTransitions
+);
+impl RecipientVerificationStatusTransitions {
+    #[inline]
+    pub fn acknowledged_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "acknowledged_at")
+    }
+    #[inline]
+    pub fn consumed_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "consumed_at")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl RecipientVerification {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The resource that consumed this verification.
+    #[inline]
+    pub fn consumed_by(&self) -> Option<&crate::generated::resources::v2::money_management::RecipientVerificationConsumedBy> {
+        crate::typed::object(&self.0, "consumed_by")
+    }
+    /// Time at which the RecipientVerification was created. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Time at which the RecipientVerification expires, 5 minutes after the creation. Only applicable for Verification of Payee (VoP) verifications. Represented as a RFC 3339 date & time UTC value in millisecond precision, for example: 2022-09-18T13:22:18.123Z.
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Closed Enum. Match level of the RecipientVerification: `match`, `close_match`, `no_match`, `unavailable`.
+    #[inline]
+    pub fn match_result(&self) -> Option<crate::generated::resources::v2::money_management::RecipientVerificationMatchResult> {
+        crate::typed::enumeration(&self.0, "match_result")
+    }
+    /// Details for the match result.
+    #[inline]
+    pub fn match_result_details(&self) -> Option<&crate::generated::resources::v2::money_management::RecipientVerificationMatchResultDetails> {
+        crate::typed::object(&self.0, "match_result_details")
+    }
+    /// ID of the payout method that was verified.
+    #[inline]
+    pub fn payout_method(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payout_method")
+    }
+    /// ID of the recipient account. Omitted for same-entity payouts.
+    #[inline]
+    pub fn recipient(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "recipient")
+    }
+    /// Current status of the recipient verification.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::money_management::RecipientVerificationStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Hash containing timestamps of when the object transitioned to a particular status.
+    #[inline]
+    pub fn status_transitions(&self) -> Option<&crate::generated::resources::v2::money_management::RecipientVerificationStatusTransitions> {
+        crate::typed::object(&self.0, "status_transitions")
+    }
+    /// Open Enum. The type of verification performed: `verification_of_payee`, `confirmation_of_payee`.
+    #[inline]
+    pub fn verification_type(&self) -> Option<crate::generated::resources::v2::money_management::RecipientVerificationVerificationType> {
+        crate::typed::enumeration(&self.0, "verification_type")
+    }
 }
 
 /// Class of `Stripe\V2\MoneyManagement\Transaction`.
@@ -235,6 +2182,208 @@ impl Transaction {
     pub const STATUS_VOID: &'static str = "void";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `category` field of `Transaction` (the `Transaction::CATEGORY_*` constants).
+    TransactionCategory {
+        Adjustment = "adjustment",
+        CurrencyConversion = "currency_conversion",
+        InboundTransfer = "inbound_transfer",
+        InboundTransferReversal = "inbound_transfer_reversal",
+        OutboundPayment = "outbound_payment",
+        OutboundPaymentReversal = "outbound_payment_reversal",
+        OutboundTransfer = "outbound_transfer",
+        OutboundTransferReversal = "outbound_transfer_reversal",
+        ReceivedCredit = "received_credit",
+        ReceivedCreditReversal = "received_credit_reversal",
+        ReceivedDebit = "received_debit",
+        ReceivedDebitReversal = "received_debit_reversal",
+        StripeFee = "stripe_fee",
+        StripeFeeTax = "stripe_fee_tax",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Transaction` (the `Transaction::STATUS_*` constants).
+    TransactionStatus {
+        Pending = "pending",
+        Posted = "posted",
+        Void = "void",
+    }
+);
+crate::typed_view!(
+    /// The `balance_impact` object of `Transaction`.
+    TransactionBalanceImpact
+);
+impl TransactionBalanceImpact {
+    #[inline]
+    pub fn available(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "available")
+    }
+    #[inline]
+    pub fn inbound_pending(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "inbound_pending")
+    }
+    #[inline]
+    pub fn outbound_pending(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "outbound_pending")
+    }
+}
+crate::typed_view!(
+    /// The `counterparty` object of `Transaction`.
+    TransactionCounterparty
+);
+impl TransactionCounterparty {
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+}
+crate::typed_view!(
+    /// The `flow` object of `Transaction`.
+    TransactionFlow
+);
+impl TransactionFlow {
+    #[inline]
+    pub fn adjustment(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "adjustment")
+    }
+    #[inline]
+    pub fn currency_conversion(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency_conversion")
+    }
+    #[inline]
+    pub fn fee_batch(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fee_batch")
+    }
+    #[inline]
+    pub fn inbound_transfer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "inbound_transfer")
+    }
+    #[inline]
+    pub fn outbound_payment(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_payment")
+    }
+    #[inline]
+    pub fn outbound_transfer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_transfer")
+    }
+    #[inline]
+    pub fn received_credit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "received_credit")
+    }
+    #[inline]
+    pub fn received_debit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "received_debit")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `regulatory_receipt` object of `Transaction`.
+    TransactionRegulatoryReceipt
+);
+impl TransactionRegulatoryReceipt {
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url")
+    }
+    #[inline]
+    pub fn url_expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "url_expires_at")
+    }
+}
+crate::typed_view!(
+    /// The `status_transitions` object of `Transaction`.
+    TransactionStatusTransitions
+);
+impl TransactionStatusTransitions {
+    #[inline]
+    pub fn posted_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "posted_at")
+    }
+    #[inline]
+    pub fn void_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "void_at")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Transaction {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The amount of the Transaction.
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "amount")
+    }
+    /// The change to the FinancialAccount's balance. This is the sum of the balance impacts of this Transaction's TransactionEntries with `effective_at` timestamps in the past.
+    #[inline]
+    pub fn balance_impact(&self) -> Option<&crate::generated::resources::v2::money_management::TransactionBalanceImpact> {
+        crate::typed::object(&self.0, "balance_impact")
+    }
+    /// Open Enum. A category used to classify the Transaction.
+    #[inline]
+    pub fn category(&self) -> Option<crate::generated::resources::v2::money_management::TransactionCategory> {
+        crate::typed::enumeration(&self.0, "category")
+    }
+    /// Details about the counterparty to this Transaction.
+    #[inline]
+    pub fn counterparty(&self) -> Option<&crate::generated::resources::v2::money_management::TransactionCounterparty> {
+        crate::typed::object(&self.0, "counterparty")
+    }
+    /// Time at which the object was created. Represented as an RFC 3339 timestamp in UTC with millisecond precision, for example `2022-09-18T13:22:18.123Z`.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// A description of the Transaction. When applicable, the description is copied from the flow object when the Transaction is created. You can update it using the Update Transaction endpoint.
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// The ID of the FinancialAccount affected by this Transaction.
+    #[inline]
+    pub fn financial_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_account")
+    }
+    /// Details about the flow object that created the Transaction, such as an InboundTransfer or OutboundPayment. `flow.type` identifies the kind of object. The corresponding field contains its ID, when available: for an InboundTransfer, `flow.inbound_transfer` contains the InboundTransfer's ID. Pass that ID to the `flow` parameter on List Transactions.
+    #[inline]
+    pub fn flow(&self) -> Option<&crate::generated::resources::v2::money_management::TransactionFlow> {
+        crate::typed::object(&self.0, "flow")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of key-value pairs that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Hosted transaction receipt that is provided when money movement is considered regulated under Stripe's money transmission licenses. If not applicable, `regulatory_receipt.status` will be `not_applicable` and no URL will be provided unless you opt in by calling `/refresh_regulatory_receipt`.
+    #[inline]
+    pub fn regulatory_receipt(&self) -> Option<&crate::generated::resources::v2::money_management::TransactionRegulatoryReceipt> {
+        crate::typed::object(&self.0, "regulatory_receipt")
+    }
+    /// Closed Enum. The current status of the Transaction. A Transaction is `pending` if either `balance_impact.inbound_pending` or `balance_impact.outbound_pending` is non-zero. A Transaction is `posted` if only `balance_impact.available` is non-zero. A Transaction is `void` if there is no balance impact. `posted` and `void` are terminal states, and no additional TransactionEntries will be added to the Transaction.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::money_management::TransactionStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Timestamps for when the Transaction transitioned to each status.
+    #[inline]
+    pub fn status_transitions(&self) -> Option<&crate::generated::resources::v2::money_management::TransactionStatusTransitions> {
+        crate::typed::object(&self.0, "status_transitions")
+    }
+}
 
 /// Class of `Stripe\V2\MoneyManagement\TransactionEntry`.
 pub static TRANSACTION_ENTRY: ClassMeta = ClassMeta { name: "stripe::v2::money_management::TransactionEntry", object_name: Some("v2.money_management.transaction_entry"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -246,4 +2395,120 @@ crate::stripe_class!(
 impl TransactionEntry {
     pub const OBJECT_NAME: &'static str = "v2.money_management.transaction_entry";
     crate::api_resource_methods!();
+}
+crate::typed_view!(
+    /// The `balance_impact` object of `TransactionEntry`.
+    TransactionEntryBalanceImpact
+);
+impl TransactionEntryBalanceImpact {
+    #[inline]
+    pub fn available(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "available")
+    }
+    #[inline]
+    pub fn inbound_pending(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "inbound_pending")
+    }
+    #[inline]
+    pub fn outbound_pending(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "outbound_pending")
+    }
+}
+crate::typed_view!(
+    /// The `transaction_details.flow` object of `TransactionEntry`.
+    TransactionEntryTransactionDetailsFlow
+);
+impl TransactionEntryTransactionDetailsFlow {
+    #[inline]
+    pub fn adjustment(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "adjustment")
+    }
+    #[inline]
+    pub fn currency_conversion(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency_conversion")
+    }
+    #[inline]
+    pub fn fee_batch(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fee_batch")
+    }
+    #[inline]
+    pub fn inbound_transfer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "inbound_transfer")
+    }
+    #[inline]
+    pub fn outbound_payment(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_payment")
+    }
+    #[inline]
+    pub fn outbound_transfer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "outbound_transfer")
+    }
+    #[inline]
+    pub fn received_credit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "received_credit")
+    }
+    #[inline]
+    pub fn received_debit(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "received_debit")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `transaction_details` object of `TransactionEntry`.
+    TransactionEntryTransactionDetails
+);
+impl TransactionEntryTransactionDetails {
+    #[inline]
+    pub fn category(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "category")
+    }
+    #[inline]
+    pub fn financial_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_account")
+    }
+    #[inline]
+    pub fn flow(&self) -> Option<&crate::generated::resources::v2::money_management::TransactionEntryTransactionDetailsFlow> {
+        crate::typed::object(&self.0, "flow")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl TransactionEntry {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The change to the FinancialAccount's balance that takes effect at this TransactionEntry's `effective_at` timestamp.
+    #[inline]
+    pub fn balance_impact(&self) -> Option<&crate::generated::resources::v2::money_management::TransactionEntryBalanceImpact> {
+        crate::typed::object(&self.0, "balance_impact")
+    }
+    /// Time at which the object was created. Represented as an RFC 3339 timestamp in UTC with millisecond precision, for example `2022-09-18T13:22:18.123Z`.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// Time at which the TransactionEntry affects the FinancialAccount balance. This can be in the past or future.
+    #[inline]
+    pub fn effective_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "effective_at")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The ID of the Transaction that this TransactionEntry belongs to.
+    #[inline]
+    pub fn transaction(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "transaction")
+    }
+    /// Details copied from the Transaction that this TransactionEntry belongs to.
+    #[inline]
+    pub fn transaction_details(&self) -> Option<&crate::generated::resources::v2::money_management::TransactionEntryTransactionDetails> {
+        crate::typed::object(&self.0, "transaction_details")
+    }
 }

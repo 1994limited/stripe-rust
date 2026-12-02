@@ -50,6 +50,7 @@ impl Authentication {
     pub const STATUS_SUCCEEDED: &'static str = "succeeded";
     crate::api_resource_methods!();
     /// Returns a list of 3D Secure Authentications.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -60,15 +61,540 @@ impl Authentication {
     /// This endpoint creates a 3DS Authentication. Refer to the Create
     /// a 3DS Authentication object section of the Standalone 3DS guide for more
     /// information.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// This endpoint retrieves a 3DS Authentication.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
     pub async fn submit(&mut self, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<&mut Self> {
         h::instance_op(&mut self.0, "post", "/submit", params.into(), opts.into()).await?;
         Ok(self)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `directory_server` field of `Authentication` (the `Authentication::DIRECTORY_SERVER_*` constants).
+    AuthenticationDirectoryServer {
+        AmericanExpress = "american_express",
+        CartesBancaires = "cartes_bancaires",
+        Discover = "discover",
+        Mastercard = "mastercard",
+        Visa = "visa",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `message_category` field of `Authentication` (the `Authentication::MESSAGE_CATEGORY_*` constants).
+    AuthenticationMessageCategory {
+        NonPaymentAuthentication = "non_payment_authentication",
+        PaymentAuthentication = "payment_authentication",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `outcome` field of `Authentication` (the `Authentication::OUTCOME_*` constants).
+    AuthenticationOutcome {
+        Abandoned = "abandoned",
+        AttemptAcknowledged = "attempt_acknowledged",
+        Authenticated = "authenticated",
+        Canceled = "canceled",
+        Denied = "denied",
+        Informational = "informational",
+        InternalError = "internal_error",
+        NotSupported = "not_supported",
+        NotTriggered = "not_triggered",
+        ProcessingError = "processing_error",
+        Rejected = "rejected",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `reason` field of `Authentication` (the `Authentication::REASON_*` constants).
+    AuthenticationReason {
+        CardholderAuthentication = "cardholder_authentication",
+        IssuerRequested = "issuer_requested",
+        LiabilityShift = "liability_shift",
+        ProcessingCosts = "processing_costs",
+        RegulatoryCompliance = "regulatory_compliance",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Authentication` (the `Authentication::STATUS_*` constants).
+    AuthenticationStatus {
+        Canceled = "canceled",
+        Error = "error",
+        Failed = "failed",
+        RequiresChallenge = "requires_challenge",
+        RequiresSubmission = "requires_submission",
+        Succeeded = "succeeded",
+    }
+);
+crate::typed_view!(
+    /// The `acquirer_details` object of `Authentication`.
+    AuthenticationAcquirerDetails
+);
+impl AuthenticationAcquirerDetails {
+    #[inline]
+    pub fn acquirer_bin(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "acquirer_bin")
+    }
+    #[inline]
+    pub fn acquirer_country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "acquirer_country")
+    }
+    #[inline]
+    pub fn acquirer_merchant_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "acquirer_merchant_id")
+    }
+    #[inline]
+    pub fn mcc(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "mcc")
+    }
+    #[inline]
+    pub fn merchant_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "merchant_name")
+    }
+    #[inline]
+    pub fn requestor_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "requestor_id")
+    }
+}
+crate::typed_view!(
+    /// The `channel.browser` object of `Authentication`.
+    AuthenticationChannelBrowser
+);
+impl AuthenticationChannelBrowser {
+    #[inline]
+    pub fn accept_header(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "accept_header")
+    }
+    #[inline]
+    pub fn color_depth(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "color_depth")
+    }
+    #[inline]
+    pub fn ip_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip_address")
+    }
+    #[inline]
+    pub fn java_enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "java_enabled")
+    }
+    #[inline]
+    pub fn javascript_enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "javascript_enabled")
+    }
+    #[inline]
+    pub fn language(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "language")
+    }
+    #[inline]
+    pub fn screen_height(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "screen_height")
+    }
+    #[inline]
+    pub fn screen_width(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "screen_width")
+    }
+    #[inline]
+    pub fn timezone_offset(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "timezone_offset")
+    }
+    #[inline]
+    pub fn user_agent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "user_agent")
+    }
+}
+crate::typed_view!(
+    /// The `channel.three_r_i` object of `Authentication`.
+    AuthenticationChannelThreeRI
+);
+impl AuthenticationChannelThreeRI {
+    #[inline]
+    pub fn previous_authentication(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "previous_authentication")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `channel` object of `Authentication`.
+    AuthenticationChannel
+);
+impl AuthenticationChannel {
+    #[inline]
+    pub fn browser(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationChannelBrowser> {
+        crate::typed::object(&self.0, "browser")
+    }
+    #[inline]
+    pub fn three_r_i(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationChannelThreeRI> {
+        crate::typed::object(&self.0, "three_r_i")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `flow_preference.challenge` object of `Authentication`.
+    AuthenticationFlowPreferenceChallenge
+);
+impl AuthenticationFlowPreferenceChallenge {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `flow_preference.data_share` object of `Authentication`.
+    AuthenticationFlowPreferenceDataShare
+);
+impl AuthenticationFlowPreferenceDataShare {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `flow_preference.frictionless` object of `Authentication`.
+    AuthenticationFlowPreferenceFrictionless
+);
+impl AuthenticationFlowPreferenceFrictionless {
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `flow_preference` object of `Authentication`.
+    AuthenticationFlowPreference
+);
+impl AuthenticationFlowPreference {
+    #[inline]
+    pub fn challenge(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationFlowPreferenceChallenge> {
+        crate::typed::object(&self.0, "challenge")
+    }
+    #[inline]
+    pub fn data_share(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationFlowPreferenceDataShare> {
+        crate::typed::object(&self.0, "data_share")
+    }
+    #[inline]
+    pub fn frictionless(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationFlowPreferenceFrictionless> {
+        crate::typed::object(&self.0, "frictionless")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `future_usage.installment.expiry` object of `Authentication`.
+    AuthenticationFutureUsageInstallmentExpiry
+);
+impl AuthenticationFutureUsageInstallmentExpiry {
+    #[inline]
+    pub fn date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "date")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `future_usage.installment` object of `Authentication`.
+    AuthenticationFutureUsageInstallment
+);
+impl AuthenticationFutureUsageInstallment {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn expiry(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationFutureUsageInstallmentExpiry> {
+        crate::typed::object(&self.0, "expiry")
+    }
+    #[inline]
+    pub fn interval(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "interval")
+    }
+    #[inline]
+    pub fn interval_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "interval_count")
+    }
+    #[inline]
+    pub fn number(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "number")
+    }
+}
+crate::typed_view!(
+    /// The `future_usage.recurring.expiry` object of `Authentication`.
+    AuthenticationFutureUsageRecurringExpiry
+);
+impl AuthenticationFutureUsageRecurringExpiry {
+    #[inline]
+    pub fn date(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "date")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `future_usage.recurring` object of `Authentication`.
+    AuthenticationFutureUsageRecurring
+);
+impl AuthenticationFutureUsageRecurring {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn expiry(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationFutureUsageRecurringExpiry> {
+        crate::typed::object(&self.0, "expiry")
+    }
+    #[inline]
+    pub fn interval(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "interval")
+    }
+    #[inline]
+    pub fn interval_count(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "interval_count")
+    }
+}
+crate::typed_view!(
+    /// The `future_usage` object of `Authentication`.
+    AuthenticationFutureUsage
+);
+impl AuthenticationFutureUsage {
+    #[inline]
+    pub fn installment(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationFutureUsageInstallment> {
+        crate::typed::object(&self.0, "installment")
+    }
+    #[inline]
+    pub fn recurring(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationFutureUsageRecurring> {
+        crate::typed::object(&self.0, "recurring")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `outcome_details.network_details.cartes_bancaires` object of `Authentication`.
+    AuthenticationOutcomeDetailsNetworkDetailsCartesBancaires
+);
+impl AuthenticationOutcomeDetailsNetworkDetailsCartesBancaires {
+    #[inline]
+    pub fn avalgo(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "avalgo")
+    }
+    #[inline]
+    pub fn cb_exemption(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cb_exemption")
+    }
+    #[inline]
+    pub fn cb_score(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cb_score")
+    }
+}
+crate::typed_view!(
+    /// The `outcome_details.network_details` object of `Authentication`.
+    AuthenticationOutcomeDetailsNetworkDetails
+);
+impl AuthenticationOutcomeDetailsNetworkDetails {
+    #[inline]
+    pub fn cartes_bancaires(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationOutcomeDetailsNetworkDetailsCartesBancaires> {
+        crate::typed::object(&self.0, "cartes_bancaires")
+    }
+}
+crate::typed_view!(
+    /// The `outcome_details` object of `Authentication`.
+    AuthenticationOutcomeDetails
+);
+impl AuthenticationOutcomeDetails {
+    #[inline]
+    pub fn acs_transaction_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "acs_transaction_id")
+    }
+    #[inline]
+    pub fn ares(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ares")
+    }
+    #[inline]
+    pub fn ares_trans_status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ares_trans_status")
+    }
+    #[inline]
+    pub fn cryptogram(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "cryptogram")
+    }
+    #[inline]
+    pub fn ds_transaction_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ds_transaction_id")
+    }
+    #[inline]
+    pub fn eci(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "eci")
+    }
+    #[inline]
+    pub fn network_details(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationOutcomeDetailsNetworkDetails> {
+        crate::typed::object(&self.0, "network_details")
+    }
+    #[inline]
+    pub fn protocol_version(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "protocol_version")
+    }
+    #[inline]
+    pub fn requestor_challenge_indicator(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "requestor_challenge_indicator")
+    }
+    #[inline]
+    pub fn rreq(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "rreq")
+    }
+    #[inline]
+    pub fn rreq_trans_status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "rreq_trans_status")
+    }
+    #[inline]
+    pub fn three_ds_server_transaction_id(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "three_ds_server_transaction_id")
+    }
+}
+crate::typed_view!(
+    /// The `shipping_address` object of `Authentication`.
+    AuthenticationShippingAddress
+);
+impl AuthenticationShippingAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Authentication {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Contains additional details about the acquirer for a 3DS Authentication.
+    #[inline]
+    pub fn acquirer_details(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationAcquirerDetails> {
+        crate::typed::object(&self.0, "acquirer_details")
+    }
+    /// The amount for this 3DS Authentication.
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    /// The URL for presenting a challenge to your cardholder, present if status is requires_challenge.
+    #[inline]
+    pub fn challenge_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "challenge_url")
+    }
+    /// Contains details on the channel used (browser, 3RI) for a standalone 3DS Authentication.
+    #[inline]
+    pub fn channel(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationChannel> {
+        crate::typed::object(&self.0, "channel")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Three-letter [ISO currency code](https://www.iso.org/iso-4217-currency-codes.html), in lowercase. Must be a [supported currency](https://stripe.com/docs/currencies).
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    /// The 3DS directory server with which this 3DS Authentication was processed.
+    #[inline]
+    pub fn directory_server(&self) -> Option<crate::generated::resources::three_d_secure::AuthenticationDirectoryServer> {
+        crate::typed::enumeration(&self.0, "directory_server")
+    }
+    /// The URL for performing issuer fingerprinting, present if fingerprinting is supported for the given payment method.
+    #[inline]
+    pub fn fingerprinting_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fingerprinting_url")
+    }
+    /// Contains details of the flow preference used for a standalone 3DS Authentication.
+    #[inline]
+    pub fn flow_preference(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationFlowPreference> {
+        crate::typed::object(&self.0, "flow_preference")
+    }
+    /// Contains information about the future authorisations related to this authentication
+    #[inline]
+    pub fn future_usage(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationFutureUsage> {
+        crate::typed::object(&self.0, "future_usage")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Indicates whether this 3DS Authentication is being performed for a payment or non-payment use case.
+    #[inline]
+    pub fn message_category(&self) -> Option<crate::generated::resources::three_d_secure::AuthenticationMessageCategory> {
+        crate::typed::enumeration(&self.0, "message_category")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The outcome of this 3DS Authentication.
+    #[inline]
+    pub fn outcome(&self) -> Option<crate::generated::resources::three_d_secure::AuthenticationOutcome> {
+        crate::typed::enumeration(&self.0, "outcome")
+    }
+    /// Contains details on the result for a standalone 3DS Authentication.
+    #[inline]
+    pub fn outcome_details(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationOutcomeDetails> {
+        crate::typed::object(&self.0, "outcome_details")
+    }
+    /// ID of the payment method (a PaymentMethod object) to attach to this 3DS Authentication.
+    #[inline]
+    pub fn payment_method(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PaymentMethod>> {
+        crate::typed::expandable(&self.0, "payment_method")
+    }
+    /// The reason for invoking this 3DS Authentication.
+    #[inline]
+    pub fn reason(&self) -> Option<crate::generated::resources::three_d_secure::AuthenticationReason> {
+        crate::typed::enumeration(&self.0, "reason")
+    }
+    /// Contains details about the shipping address for a 3DS Authentication.
+    #[inline]
+    pub fn shipping_address(&self) -> Option<&crate::generated::resources::three_d_secure::AuthenticationShippingAddress> {
+        crate::typed::object(&self.0, "shipping_address")
+    }
+    /// Status of this Authentication.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::three_d_secure::AuthenticationStatus> {
+        crate::typed::enumeration(&self.0, "status")
     }
 }

@@ -25,17 +25,109 @@ impl ReportRun {
     pub const OBJECT_NAME: &'static str = "reporting.report_run";
     crate::api_resource_methods!();
     /// Returns a list of Report Runs, with the most recent appearing first.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a new object and begin running the report. (Certain report types require
     /// a live-mode API key.).
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves the details of an existing Report Run.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `parameters` object of `ReportRun`.
+    ReportRunParameters
+);
+impl ReportRunParameters {
+    #[inline]
+    pub fn columns(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "columns")
+    }
+    #[inline]
+    pub fn connected_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "connected_account")
+    }
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn interval_end(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "interval_end")
+    }
+    #[inline]
+    pub fn interval_start(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "interval_start")
+    }
+    #[inline]
+    pub fn payout(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payout")
+    }
+    #[inline]
+    pub fn reporting_category(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reporting_category")
+    }
+    #[inline]
+    pub fn tax_invoice_month(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "tax_invoice_month")
+    }
+    #[inline]
+    pub fn timezone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "timezone")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl ReportRun {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// If something should go wrong during the run, a message about the failure (populated when `status=failed`).
+    #[inline]
+    pub fn error(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "error")
+    }
+    /// `true` if the report is run on live mode data and `false` if it is run on test mode data.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    #[inline]
+    pub fn parameters(&self) -> Option<&crate::generated::resources::reporting::ReportRunParameters> {
+        crate::typed::object(&self.0, "parameters")
+    }
+    /// The ID of the [report type](https://docs.stripe.com/reports/report-types) to run, such as `"balance.summary.1"`.
+    #[inline]
+    pub fn report_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "report_type")
+    }
+    /// The file object representing the result of the report run (populated when `status=succeeded`).
+    #[inline]
+    pub fn result(&self) -> Option<&crate::generated::resources::File> {
+        crate::typed::object(&self.0, "result")
+    }
+    /// Status of this report run. This will be `pending` when the run is initially created. When the run finishes, this will be set to `succeeded` and the `result` field will be populated. Rarely, we may encounter an error, at which point this will be set to `failed` and the `error` field will be populated.
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    /// Timestamp at which this run successfully finished (populated when `status=succeeded`). Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn succeeded_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "succeeded_at")
     }
 }
 
@@ -54,11 +146,56 @@ impl ReportType {
     pub const OBJECT_NAME: &'static str = "reporting.report_type";
     crate::api_resource_methods!();
     /// Returns a full list of Report Types.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves the details of a Report Type. (Certain report types require a live-mode API key.).
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl ReportType {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Most recent time for which this Report Type is available. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn data_available_end(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "data_available_end")
+    }
+    /// Earliest time for which this Report Type is available. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn data_available_start(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "data_available_start")
+    }
+    /// List of column names that are included by default when this Report Type gets run. (If the Report Type doesn't support the `columns` parameter, this will be null.)
+    #[inline]
+    pub fn default_columns(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "default_columns")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Human-readable name of the Report Type
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// When this Report Type was latest updated. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn updated(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "updated")
+    }
+    /// Version of the Report Type. Different versions report with the same ID will have the same purpose, but may take different run parameters or have different result schemas.
+    #[inline]
+    pub fn version(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "version")
     }
 }

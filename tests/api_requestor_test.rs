@@ -618,7 +618,7 @@ async fn test_raises_v2_error() {
     );
 
     let client = StripeClient::new("sk_test_123").unwrap();
-    let err = client.v2().core().events().retrieve("evt_123", (), ()).await.expect_err("Did not raise error");
+    let err = client.v2().core().events().retrieve("evt_123").await.expect_err("Did not raise error");
     assert_eq!(Some(ApiErrorKind::TemporarySessionExpired), err.api_kind(), "Unexpected exception: {err:?}");
     let e = err.as_api().unwrap();
     assert_eq!(Some(400), e.get_http_status());
@@ -648,7 +648,7 @@ async fn test_v2_calls_fall_back_to_v1_errors() {
     );
 
     let client = StripeClient::new("sk_test_123").unwrap();
-    let err = client.v2().core().events().retrieve("evt_123", (), ()).await.expect_err("Did not raise error");
+    let err = client.v2().core().events().retrieve("evt_123").await.expect_err("Did not raise error");
     assert_eq!(Some(ApiErrorKind::InvalidRequest), err.api_kind(), "Unexpected exception: {err:?}");
     let e = err.as_api().unwrap();
     assert_eq!(Some(400), e.get_http_status());
@@ -736,7 +736,7 @@ async fn test_header_stripe_context_request_options() {
     );
 
     let client = StripeClient::new("sk_test_123").unwrap();
-    client.v2().billing().meter_event_session().create(empty(), json!({"stripe_context": "wksp_123"})).await.unwrap();
+    client.v2().billing().meter_event_session().create(empty()).stripe_context("wksp_123").await.unwrap();
 }
 
 #[test]
@@ -1107,7 +1107,7 @@ async fn test_service_retrieve_rejects_dot_id_without_issuing_request() {
 
         let client = StripeClient::new(json!({"api_key": "sk_test_123"})).unwrap();
 
-        let err = client.checkout().sessions().retrieve(id, (), ()).await.unwrap_err();
+        let err = client.checkout().sessions().retrieve(id).await.unwrap_err();
         assert!(err.is_invalid_argument(), "{id}");
         assert_eq!(0, *t.client_mock.calls.lock().unwrap());
     }
@@ -1120,7 +1120,7 @@ async fn test_service_retrieve_rejects_id_with_encoded_dot_segments_without_issu
 
     let client = StripeClient::new(json!({"api_key": "sk_test_123"})).unwrap();
 
-    let err = client.coupons().retrieve("x/../../customers/cus_B", (), ()).await.unwrap_err();
+    let err = client.coupons().retrieve("x/../../customers/cus_B").await.unwrap_err();
     assert!(err.is_invalid_argument());
     assert!(err.message().contains("may not contain a \".\" or \"..\" segment"));
     assert_eq!(0, *t.client_mock.calls.lock().unwrap());
@@ -1133,7 +1133,7 @@ async fn test_service_nested_retrieve_rejects_dot_parent_id_without_issuing_requ
 
     let client = StripeClient::new(json!({"api_key": "sk_test_123"})).unwrap();
 
-    let err = client.customers().retrieve_payment_method("..", "pm_123", (), ()).await.unwrap_err();
+    let err = client.customers().retrieve_payment_method("..", "pm_123").await.unwrap_err();
     assert!(err.is_invalid_argument());
     assert_eq!(0, *t.client_mock.calls.lock().unwrap());
 }

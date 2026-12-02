@@ -9,6 +9,7 @@ use std::sync::{Arc, LazyLock, RwLock};
 #[derive(Clone)]
 struct Config {
     api_key: Option<String>,
+    #[cfg(feature = "legacy-static-api")]
     client_id: Option<String>,
     api_base: String,
     connect_base: String,
@@ -30,6 +31,7 @@ impl Default for Config {
     fn default() -> Self {
         Config {
             api_key: None,
+            #[cfg(feature = "legacy-static-api")]
             client_id: None,
             api_base: Stripe::DEFAULT_API_BASE.to_string(),
             connect_base: Stripe::DEFAULT_CONNECT_BASE.to_string(),
@@ -94,9 +96,17 @@ fn write(f: impl FnOnce(&mut Config)) {
     f(&mut CONFIG.write().unwrap_or_else(|e| e.into_inner()))
 }
 
-/// Process-wide Stripe configuration, used by the resource-level static API
-/// (`Customer::retrieve(...)` and friends). `StripeClient` does not read the
-/// API key from here.
+/// Process-wide Stripe configuration.
+///
+/// A [`StripeClient`](crate::StripeClient) carries its own credentials, API
+/// bases and HTTP client, and so does every object it returns; nothing here
+/// is needed to use one. What remains process-wide is ambient configuration
+/// (logger, warning handler, retry delays, TLS settings of the default HTTP
+/// client) and the defaults of stripe-php's resource-level static API.
+///
+/// The process-wide *credentials* (`set_api_key`, `set_client_id`,
+/// `set_account_id` and their getters) only exist with the
+/// `legacy-static-api` cargo feature.
 pub struct Stripe;
 
 impl Stripe {
@@ -105,28 +115,37 @@ impl Stripe {
     pub const DEFAULT_CONNECT_BASE: &'static str = "https://connect.stripe.com";
     pub const DEFAULT_UPLOAD_BASE: &'static str = "https://files.stripe.com";
 
+    /// The process-wide API key (see [`Stripe::set_api_key`]).
+    #[cfg(feature = "legacy-static-api")]
     pub fn get_api_key() -> Option<String> {
+        Self::global_api_key()
+    }
+    /// The process-wide API key. Without the `legacy-static-api` feature
+    /// nothing can set it, so it is always `None`.
+    pub(crate) fn global_api_key() -> Option<String> {
         read(|c| c.api_key.clone())
     }
     /// Process-wide credential, used only by the static resource API
     /// (`Customer::retrieve(...)`). Every task in the process shares it, so a
     /// server handling more than one Stripe account must not use it: build a
-    /// [`crate::StripeClient`] per account instead, and compile this crate
-    /// with `default-features = false` to remove these setters entirely.
-    #[cfg(feature = "global-credentials")]
+    /// [`crate::StripeClient`] per account instead. Only available with the
+    /// `legacy-static-api` cargo feature, which is off by default.
+    #[cfg(feature = "legacy-static-api")]
     pub fn set_api_key(api_key: impl IntoOptString) {
         let v = api_key.into_opt_string();
         write(|c| c.api_key = v);
     }
+    /// The process-wide OAuth client ID (see [`Stripe::set_client_id`]).
+    #[cfg(feature = "legacy-static-api")]
     pub fn get_client_id() -> Option<String> {
         read(|c| c.client_id.clone())
     }
     /// Process-wide credential, used only by the static resource API
     /// (`Customer::retrieve(...)`). Every task in the process shares it, so a
     /// server handling more than one Stripe account must not use it: build a
-    /// [`crate::StripeClient`] per account instead, and compile this crate
-    /// with `default-features = false` to remove these setters entirely.
-    #[cfg(feature = "global-credentials")]
+    /// [`crate::StripeClient`] per account instead. Only available with the
+    /// `legacy-static-api` cargo feature, which is off by default.
+    #[cfg(feature = "legacy-static-api")]
     pub fn set_client_id(client_id: impl IntoOptString) {
         let v = client_id.into_opt_string();
         write(|c| c.client_id = v);
@@ -193,15 +212,21 @@ impl Stripe {
         write(|c| c.verify_ssl_certs = verify);
     }
 
+    /// The process-wide connected account ID (see
+    /// [`Stripe::set_account_id`]).
+    #[cfg(feature = "legacy-static-api")]
     pub fn get_account_id() -> Option<String> {
+        Self::global_account_id()
+    }
+    pub(crate) fn global_account_id() -> Option<String> {
         read(|c| c.account_id.clone())
     }
     /// Process-wide credential, used only by the static resource API
     /// (`Customer::retrieve(...)`). Every task in the process shares it, so a
     /// server handling more than one Stripe account must not use it: build a
-    /// [`crate::StripeClient`] per account instead, and compile this crate
-    /// with `default-features = false` to remove these setters entirely.
-    #[cfg(feature = "global-credentials")]
+    /// [`crate::StripeClient`] per account instead. Only available with the
+    /// `legacy-static-api` cargo feature, which is off by default.
+    #[cfg(feature = "legacy-static-api")]
     pub fn set_account_id(v: impl IntoOptString) {
         let v = v.into_opt_string();
         write(|c| c.account_id = v);

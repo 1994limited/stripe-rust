@@ -23,6 +23,66 @@ impl GbBankAccount {
     pub const BANK_ACCOUNT_TYPE_SAVINGS: &'static str = "savings";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `bank_account_type` field of `GbBankAccount` (the `GbBankAccount::BANK_ACCOUNT_TYPE_*` constants).
+    GbBankAccountBankAccountType {
+        Checking = "checking",
+        Savings = "savings",
+    }
+);
+/// Typed, read-only access to the fields of the object.
+impl GbBankAccount {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Whether this bank account object was archived. Bank account objects can be archived through the /archive API, and they will not be automatically archived by Stripe. Archived bank account objects cannot be used as outbound destinations and will not appear in the outbound destination list.
+    #[inline]
+    pub fn archived(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "archived")
+    }
+    /// Closed Enum. The type of the bank account (checking or savings).
+    #[inline]
+    pub fn bank_account_type(&self) -> Option<crate::generated::resources::v2::core::vault::GbBankAccountBankAccountType> {
+        crate::typed::enumeration(&self.0, "bank_account_type")
+    }
+    /// The name of the bank.
+    #[inline]
+    pub fn bank_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_name")
+    }
+    /// Creation time.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// The last 4 digits of the account number or IBAN.
+    #[inline]
+    pub fn last4(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last4")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Whether the GB Bank Account is currently unusable for money movement, despite potentially being correctly set up. Please reach out to Stripe Support for more information.
+    #[inline]
+    pub fn restricted(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "restricted")
+    }
+    /// The Sort Code of the bank account.
+    #[inline]
+    pub fn sort_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sort_code")
+    }
+    /// The list of currencies supported by this bank account.
+    #[inline]
+    pub fn supported_currencies(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "supported_currencies")
+    }
+}
 
 /// Class of `Stripe\V2\Core\Vault\UsBankAccount`.
 pub static US_BANK_ACCOUNT: ClassMeta = ClassMeta { name: "stripe::v2::core::vault::UsBankAccount", object_name: Some("v2.core.vault.us_bank_account"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -36,4 +96,111 @@ impl UsBankAccount {
     pub const BANK_ACCOUNT_TYPE_CHECKING: &'static str = "checking";
     pub const BANK_ACCOUNT_TYPE_SAVINGS: &'static str = "savings";
     crate::api_resource_methods!();
+}
+crate::typed_enum!(
+    /// Values of the `bank_account_type` field of `UsBankAccount` (the `UsBankAccount::BANK_ACCOUNT_TYPE_*` constants).
+    UsBankAccountBankAccountType {
+        Checking = "checking",
+        Savings = "savings",
+    }
+);
+crate::typed_view!(
+    /// The `verification.microdeposit_verification_details` object of `UsBankAccount`.
+    UsBankAccountVerificationMicrodepositVerificationDetails
+);
+impl UsBankAccountVerificationMicrodepositVerificationDetails {
+    #[inline]
+    pub fn expires(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires")
+    }
+    #[inline]
+    pub fn microdeposit_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "microdeposit_type")
+    }
+    #[inline]
+    pub fn sent(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sent")
+    }
+}
+crate::typed_view!(
+    /// The `verification` object of `UsBankAccount`.
+    UsBankAccountVerification
+);
+impl UsBankAccountVerification {
+    #[inline]
+    pub fn microdeposit_verification_details(&self) -> Option<&crate::generated::resources::v2::core::vault::UsBankAccountVerificationMicrodepositVerificationDetails> {
+        crate::typed::object(&self.0, "microdeposit_verification_details")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl UsBankAccount {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Whether this USBankAccount object was archived.
+    #[inline]
+    pub fn archived(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "archived")
+    }
+    /// Closed Enum. The type of bank account (checking or savings).
+    #[inline]
+    pub fn bank_account_type(&self) -> Option<crate::generated::resources::v2::core::vault::UsBankAccountBankAccountType> {
+        crate::typed::enumeration(&self.0, "bank_account_type")
+    }
+    /// The name of the bank this bank account belongs to. This field is populated automatically by Stripe based on the routing number.
+    #[inline]
+    pub fn bank_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "bank_name")
+    }
+    /// Creation time of the object.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// The fedwire routing number of the bank account.
+    #[inline]
+    pub fn fedwire_routing_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "fedwire_routing_number")
+    }
+    /// The ID of the Financial Connections Account used to create the bank account.
+    #[inline]
+    pub fn financial_connections_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "financial_connections_account")
+    }
+    /// The last 4 digits of the account number.
+    #[inline]
+    pub fn last4(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "last4")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Whether the US Bank Account is currently unusable for money movement, despite potentially being correctly set up. Please reach out to Stripe Support for more information.
+    #[inline]
+    pub fn restricted(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "restricted")
+    }
+    /// The ACH routing number of the bank account.
+    #[inline]
+    pub fn routing_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "routing_number")
+    }
+    /// The list of currencies supported by this bank account.
+    #[inline]
+    pub fn supported_currencies(&self) -> Vec<&str> {
+        crate::typed::str_list(&self.0, "supported_currencies")
+    }
+    /// The bank account verification details.
+    #[inline]
+    pub fn verification(&self) -> Option<&crate::generated::resources::v2::core::vault::UsBankAccountVerification> {
+        crate::typed::object(&self.0, "verification")
+    }
 }

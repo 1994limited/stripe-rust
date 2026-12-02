@@ -28,6 +28,7 @@ impl Alert {
         Ok(self)
     }
     /// Lists billing active and inactive alerts.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -36,6 +37,7 @@ impl Alert {
         Ok(self)
     }
     /// Creates a billing alert.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -44,8 +46,86 @@ impl Alert {
         Ok(self)
     }
     /// Retrieves a billing alert given an ID.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `Alert` (the `Alert::STATUS_*` constants).
+    AlertStatus {
+        Active = "active",
+        Archived = "archived",
+        Inactive = "inactive",
+    }
+);
+crate::typed_view!(
+    /// The `usage_threshold.filters[]` object of `Alert`.
+    AlertUsageThresholdFilters
+);
+impl AlertUsageThresholdFilters {
+    #[inline]
+    pub fn customer(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Customer>> {
+        crate::typed::expandable(&self.0, "customer")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `usage_threshold` object of `Alert`.
+    AlertUsageThreshold
+);
+impl AlertUsageThreshold {
+    #[inline]
+    pub fn filters(&self) -> Vec<&crate::generated::resources::billing::AlertUsageThresholdFilters> {
+        crate::typed::object_list(&self.0, "filters")
+    }
+    #[inline]
+    pub fn gte(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "gte")
+    }
+    #[inline]
+    pub fn meter(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::billing::Meter>> {
+        crate::typed::expandable(&self.0, "meter")
+    }
+    #[inline]
+    pub fn recurrence(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "recurrence")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Alert {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Defines the type of the alert.
+    #[inline]
+    pub fn alert_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "alert_type")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Status of the alert. This can be active, inactive or archived.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::billing::AlertStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Title of the alert.
+    #[inline]
+    pub fn title(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "title")
+    }
+    /// Encapsulates configuration of the alert to monitor usage on a specific [Billing Meter](https://docs.stripe.com/api/billing/meter).
+    #[inline]
+    pub fn usage_threshold(&self) -> Option<&crate::generated::resources::billing::AlertUsageThreshold> {
+        crate::typed::object(&self.0, "usage_threshold")
     }
 }
 
@@ -58,6 +138,39 @@ crate::stripe_class!(
 impl AlertTriggered {
     pub const OBJECT_NAME: &'static str = "billing.alert_triggered";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl AlertTriggered {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// A billing alert is a resource that notifies you when a certain usage threshold on a meter is crossed. For example, you might create a billing alert to notify you when a certain user made 100 API requests.
+    #[inline]
+    pub fn alert(&self) -> Option<&crate::generated::resources::billing::Alert> {
+        crate::typed::object(&self.0, "alert")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// ID of customer for which the alert triggered
+    #[inline]
+    pub fn customer(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The value triggering the alert
+    #[inline]
+    pub fn value(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "value")
+    }
 }
 
 fn credit_balance_summary_class_url() -> Result<String> {
@@ -74,8 +187,107 @@ impl CreditBalanceSummary {
     pub const OBJECT_NAME: &'static str = "billing.credit_balance_summary";
     crate::api_resource_methods!();
     /// Retrieves the credit balance summary for a customer.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(opts: impl Into<Opts>) -> Result<Self> {
         api_resource::singleton_retrieve(Self::CLASS, opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `balances[].available_balance.monetary` object of `CreditBalanceSummary`.
+    CreditBalanceSummaryBalancesAvailableBalanceMonetary
+);
+impl CreditBalanceSummaryBalancesAvailableBalanceMonetary {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `balances[].available_balance` object of `CreditBalanceSummary`.
+    CreditBalanceSummaryBalancesAvailableBalance
+);
+impl CreditBalanceSummaryBalancesAvailableBalance {
+    #[inline]
+    pub fn monetary(&self) -> Option<&crate::generated::resources::billing::CreditBalanceSummaryBalancesAvailableBalanceMonetary> {
+        crate::typed::object(&self.0, "monetary")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `balances[].ledger_balance.monetary` object of `CreditBalanceSummary`.
+    CreditBalanceSummaryBalancesLedgerBalanceMonetary
+);
+impl CreditBalanceSummaryBalancesLedgerBalanceMonetary {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `balances[].ledger_balance` object of `CreditBalanceSummary`.
+    CreditBalanceSummaryBalancesLedgerBalance
+);
+impl CreditBalanceSummaryBalancesLedgerBalance {
+    #[inline]
+    pub fn monetary(&self) -> Option<&crate::generated::resources::billing::CreditBalanceSummaryBalancesLedgerBalanceMonetary> {
+        crate::typed::object(&self.0, "monetary")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `balances[]` object of `CreditBalanceSummary`.
+    CreditBalanceSummaryBalances
+);
+impl CreditBalanceSummaryBalances {
+    #[inline]
+    pub fn available_balance(&self) -> Option<&crate::generated::resources::billing::CreditBalanceSummaryBalancesAvailableBalance> {
+        crate::typed::object(&self.0, "available_balance")
+    }
+    #[inline]
+    pub fn ledger_balance(&self) -> Option<&crate::generated::resources::billing::CreditBalanceSummaryBalancesLedgerBalance> {
+        crate::typed::object(&self.0, "ledger_balance")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl CreditBalanceSummary {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The billing credit balances. One entry per credit grant currency. If a customer only has credit grants in a single currency, then this will have a single balance entry.
+    #[inline]
+    pub fn balances(&self) -> Vec<&crate::generated::resources::billing::CreditBalanceSummaryBalances> {
+        crate::typed::object_list(&self.0, "balances")
+    }
+    /// The customer the balance is for.
+    #[inline]
+    pub fn customer(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Customer>> {
+        crate::typed::expandable(&self.0, "customer")
+    }
+    /// The account the balance is for.
+    #[inline]
+    pub fn customer_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer_account")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
     }
 }
 
@@ -92,12 +304,189 @@ impl CreditBalanceTransaction {
     pub const TYPE_DEBIT: &'static str = "debit";
     crate::api_resource_methods!();
     /// Retrieve a list of credit balance transactions.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves a credit balance transaction.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `type` field of `CreditBalanceTransaction` (the `CreditBalanceTransaction::TYPE_*` constants).
+    CreditBalanceTransactionType {
+        Credit = "credit",
+        Debit = "debit",
+    }
+);
+crate::typed_view!(
+    /// The `credit.amount.monetary` object of `CreditBalanceTransaction`.
+    CreditBalanceTransactionCreditAmountMonetary
+);
+impl CreditBalanceTransactionCreditAmountMonetary {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `credit.amount` object of `CreditBalanceTransaction`.
+    CreditBalanceTransactionCreditAmount
+);
+impl CreditBalanceTransactionCreditAmount {
+    #[inline]
+    pub fn monetary(&self) -> Option<&crate::generated::resources::billing::CreditBalanceTransactionCreditAmountMonetary> {
+        crate::typed::object(&self.0, "monetary")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `credit.credits_application_invoice_voided` object of `CreditBalanceTransaction`.
+    CreditBalanceTransactionCreditCreditsApplicationInvoiceVoided
+);
+impl CreditBalanceTransactionCreditCreditsApplicationInvoiceVoided {
+    #[inline]
+    pub fn invoice(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Invoice>> {
+        crate::typed::expandable(&self.0, "invoice")
+    }
+    #[inline]
+    pub fn invoice_line_item(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "invoice_line_item")
+    }
+}
+crate::typed_view!(
+    /// The `credit` object of `CreditBalanceTransaction`.
+    CreditBalanceTransactionCredit
+);
+impl CreditBalanceTransactionCredit {
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::generated::resources::billing::CreditBalanceTransactionCreditAmount> {
+        crate::typed::object(&self.0, "amount")
+    }
+    #[inline]
+    pub fn credits_application_invoice_voided(&self) -> Option<&crate::generated::resources::billing::CreditBalanceTransactionCreditCreditsApplicationInvoiceVoided> {
+        crate::typed::object(&self.0, "credits_application_invoice_voided")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `debit.amount.monetary` object of `CreditBalanceTransaction`.
+    CreditBalanceTransactionDebitAmountMonetary
+);
+impl CreditBalanceTransactionDebitAmountMonetary {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `debit.amount` object of `CreditBalanceTransaction`.
+    CreditBalanceTransactionDebitAmount
+);
+impl CreditBalanceTransactionDebitAmount {
+    #[inline]
+    pub fn monetary(&self) -> Option<&crate::generated::resources::billing::CreditBalanceTransactionDebitAmountMonetary> {
+        crate::typed::object(&self.0, "monetary")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `debit.credits_applied` object of `CreditBalanceTransaction`.
+    CreditBalanceTransactionDebitCreditsApplied
+);
+impl CreditBalanceTransactionDebitCreditsApplied {
+    #[inline]
+    pub fn invoice(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Invoice>> {
+        crate::typed::expandable(&self.0, "invoice")
+    }
+    #[inline]
+    pub fn invoice_line_item(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "invoice_line_item")
+    }
+}
+crate::typed_view!(
+    /// The `debit` object of `CreditBalanceTransaction`.
+    CreditBalanceTransactionDebit
+);
+impl CreditBalanceTransactionDebit {
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::generated::resources::billing::CreditBalanceTransactionDebitAmount> {
+        crate::typed::object(&self.0, "amount")
+    }
+    #[inline]
+    pub fn credits_applied(&self) -> Option<&crate::generated::resources::billing::CreditBalanceTransactionDebitCreditsApplied> {
+        crate::typed::object(&self.0, "credits_applied")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl CreditBalanceTransaction {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// Credit details for this credit balance transaction. Only present if type is `credit`.
+    #[inline]
+    pub fn credit(&self) -> Option<&crate::generated::resources::billing::CreditBalanceTransactionCredit> {
+        crate::typed::object(&self.0, "credit")
+    }
+    /// The credit grant associated with this credit balance transaction.
+    #[inline]
+    pub fn credit_grant(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::billing::CreditGrant>> {
+        crate::typed::expandable(&self.0, "credit_grant")
+    }
+    /// Debit details for this credit balance transaction. Only present if type is `debit`.
+    #[inline]
+    pub fn debit(&self) -> Option<&crate::generated::resources::billing::CreditBalanceTransactionDebit> {
+        crate::typed::object(&self.0, "debit")
+    }
+    /// The effective time of this credit balance transaction.
+    #[inline]
+    pub fn effective_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "effective_at")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// ID of the test clock this credit balance transaction belongs to.
+    #[inline]
+    pub fn test_clock(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::test_helpers::TestClock>> {
+        crate::typed::expandable(&self.0, "test_clock")
+    }
+    /// The type of credit balance transaction (credit or debit).
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::billing::CreditBalanceTransactionType> {
+        crate::typed::enumeration(&self.0, "type")
     }
 }
 
@@ -114,10 +503,12 @@ impl CreditGrant {
     pub const CATEGORY_PROMOTIONAL: &'static str = "promotional";
     crate::api_resource_methods!();
     /// Retrieve a list of credit grants.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a credit grant.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -126,6 +517,7 @@ impl CreditGrant {
         Ok(self)
     }
     /// Retrieves a credit grant.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -134,12 +526,157 @@ impl CreditGrant {
         Ok(self)
     }
     /// Updates a credit grant.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     pub async fn void_grant(&mut self, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<&mut Self> {
         h::instance_op(&mut self.0, "post", "/void", params.into(), opts.into()).await?;
         Ok(self)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `category` field of `CreditGrant` (the `CreditGrant::CATEGORY_*` constants).
+    CreditGrantCategory {
+        Paid = "paid",
+        Promotional = "promotional",
+    }
+);
+crate::typed_view!(
+    /// The `amount.monetary` object of `CreditGrant`.
+    CreditGrantAmountMonetary
+);
+impl CreditGrantAmountMonetary {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `amount` object of `CreditGrant`.
+    CreditGrantAmount
+);
+impl CreditGrantAmount {
+    #[inline]
+    pub fn monetary(&self) -> Option<&crate::generated::resources::billing::CreditGrantAmountMonetary> {
+        crate::typed::object(&self.0, "monetary")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `applicability_config.scope.prices[]` object of `CreditGrant`.
+    CreditGrantApplicabilityConfigScopePrices
+);
+crate::typed_view!(
+    /// The `applicability_config.scope` object of `CreditGrant`.
+    CreditGrantApplicabilityConfigScope
+);
+impl CreditGrantApplicabilityConfigScope {
+    #[inline]
+    pub fn price_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "price_type")
+    }
+    #[inline]
+    pub fn prices(&self) -> Vec<&crate::generated::resources::billing::CreditGrantApplicabilityConfigScopePrices> {
+        crate::typed::object_list(&self.0, "prices")
+    }
+}
+crate::typed_view!(
+    /// The `applicability_config` object of `CreditGrant`.
+    CreditGrantApplicabilityConfig
+);
+impl CreditGrantApplicabilityConfig {
+    #[inline]
+    pub fn scope(&self) -> Option<&crate::generated::resources::billing::CreditGrantApplicabilityConfigScope> {
+        crate::typed::object(&self.0, "scope")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl CreditGrant {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    #[inline]
+    pub fn amount(&self) -> Option<&crate::generated::resources::billing::CreditGrantAmount> {
+        crate::typed::object(&self.0, "amount")
+    }
+    #[inline]
+    pub fn applicability_config(&self) -> Option<&crate::generated::resources::billing::CreditGrantApplicabilityConfig> {
+        crate::typed::object(&self.0, "applicability_config")
+    }
+    /// The category of this credit grant. This is for tracking purposes and isn't displayed to the customer.
+    #[inline]
+    pub fn category(&self) -> Option<crate::generated::resources::billing::CreditGrantCategory> {
+        crate::typed::enumeration(&self.0, "category")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// ID of the customer receiving the billing credits.
+    #[inline]
+    pub fn customer(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Customer>> {
+        crate::typed::expandable(&self.0, "customer")
+    }
+    /// ID of the account representing the customer receiving the billing credits
+    #[inline]
+    pub fn customer_account(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "customer_account")
+    }
+    /// The time when the billing credits become effective-when they're eligible for use.
+    #[inline]
+    pub fn effective_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "effective_at")
+    }
+    /// The time when the billing credits expire. If not present, the billing credits don't expire.
+    #[inline]
+    pub fn expires_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "expires_at")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// A descriptive name shown in dashboard.
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    /// The priority for applying this credit grant. The highest priority is 0 and the lowest is 100.
+    #[inline]
+    pub fn priority(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "priority")
+    }
+    /// ID of the test clock this credit grant belongs to.
+    #[inline]
+    pub fn test_clock(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::test_helpers::TestClock>> {
+        crate::typed::expandable(&self.0, "test_clock")
+    }
+    /// Time at which the object was last updated. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn updated(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "updated")
+    }
+    /// The time when this credit grant was voided. If not present, the credit grant hasn't been voided.
+    #[inline]
+    pub fn voided_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "voided_at")
     }
 }
 
@@ -158,10 +695,12 @@ impl FeedbackOption {
     pub const STATUS_INACTIVE: &'static str = "inactive";
     crate::api_resource_methods!();
     /// Returns a list of your feedback options.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a new feedback option.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -170,6 +709,7 @@ impl FeedbackOption {
         Ok(self)
     }
     /// Retrieves a feedback option object given an ID.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -178,8 +718,53 @@ impl FeedbackOption {
         Ok(self)
     }
     /// Updates the description of an existing feedback option.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `FeedbackOption` (the `FeedbackOption::STATUS_*` constants).
+    FeedbackOptionStatus {
+        Active = "active",
+        Inactive = "inactive",
+    }
+);
+crate::typed_view!(
+    /// The `status_transitions` object of `FeedbackOption`.
+    FeedbackOptionStatusTransitions
+);
+impl FeedbackOptionStatusTransitions {
+    #[inline]
+    pub fn deactivated_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "deactivated_at")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl FeedbackOption {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// An arbitrary string attached to the object. Often useful for displaying to users.
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The feedback option's status.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::billing::FeedbackOptionStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_transitions(&self) -> Option<&crate::generated::resources::billing::FeedbackOptionStatusTransitions> {
+        crate::typed::object(&self.0, "status_transitions")
     }
 }
 
@@ -199,13 +784,16 @@ impl Meter {
     pub const PATH_EVENT_SUMMARIES: &'static str = "/event_summaries";
     crate::api_resource_methods!();
     /// Retrieve a list of billing meters.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all_event_summaries(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<crate::generated::resources::billing::MeterEventSummary>> {
         api_resource::all_nested_resources(Self::CLASS, id.into(), Self::PATH_EVENT_SUMMARIES, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a billing meter.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -218,6 +806,7 @@ impl Meter {
         Ok(self)
     }
     /// Retrieves a billing meter given an ID.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -226,8 +815,126 @@ impl Meter {
         Ok(self)
     }
     /// Updates a billing meter.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `event_time_window` field of `Meter` (the `Meter::EVENT_TIME_WINDOW_*` constants).
+    MeterEventTimeWindow {
+        Day = "day",
+        Hour = "hour",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Meter` (the `Meter::STATUS_*` constants).
+    MeterStatus {
+        Active = "active",
+        Inactive = "inactive",
+    }
+);
+crate::typed_view!(
+    /// The `customer_mapping` object of `Meter`.
+    MeterCustomerMapping
+);
+impl MeterCustomerMapping {
+    #[inline]
+    pub fn event_payload_key(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "event_payload_key")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `default_aggregation` object of `Meter`.
+    MeterDefaultAggregation
+);
+impl MeterDefaultAggregation {
+    #[inline]
+    pub fn formula(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "formula")
+    }
+}
+crate::typed_view!(
+    /// The `status_transitions` object of `Meter`.
+    MeterStatusTransitions
+);
+impl MeterStatusTransitions {
+    #[inline]
+    pub fn deactivated_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "deactivated_at")
+    }
+}
+crate::typed_view!(
+    /// The `value_settings` object of `Meter`.
+    MeterValueSettings
+);
+impl MeterValueSettings {
+    #[inline]
+    pub fn event_payload_key(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "event_payload_key")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Meter {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    #[inline]
+    pub fn customer_mapping(&self) -> Option<&crate::generated::resources::billing::MeterCustomerMapping> {
+        crate::typed::object(&self.0, "customer_mapping")
+    }
+    #[inline]
+    pub fn default_aggregation(&self) -> Option<&crate::generated::resources::billing::MeterDefaultAggregation> {
+        crate::typed::object(&self.0, "default_aggregation")
+    }
+    /// The meter's name.
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    /// The name of the meter event to record usage for. Corresponds with the `event_name` field on meter events.
+    #[inline]
+    pub fn event_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "event_name")
+    }
+    /// The time window which meter events have been pre-aggregated for, if any.
+    #[inline]
+    pub fn event_time_window(&self) -> Option<crate::generated::resources::billing::MeterEventTimeWindow> {
+        crate::typed::enumeration(&self.0, "event_time_window")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The meter's status.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::billing::MeterStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    #[inline]
+    pub fn status_transitions(&self) -> Option<&crate::generated::resources::billing::MeterStatusTransitions> {
+        crate::typed::object(&self.0, "status_transitions")
+    }
+    /// Time at which the object was last updated. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn updated(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "updated")
+    }
+    #[inline]
+    pub fn value_settings(&self) -> Option<&crate::generated::resources::billing::MeterValueSettings> {
+        crate::typed::object(&self.0, "value_settings")
     }
 }
 
@@ -242,8 +949,47 @@ impl MeterEvent {
     pub const OBJECT_NAME: &'static str = "billing.meter_event";
     crate::api_resource_methods!();
     /// Creates a billing meter event.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl MeterEvent {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// The name of the meter event. Corresponds with the `event_name` field on a meter.
+    #[inline]
+    pub fn event_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "event_name")
+    }
+    /// A unique identifier for the event.
+    #[inline]
+    pub fn identifier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "identifier")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The payload of the event. This contains the fields corresponding to a meter's `customer_mapping.event_payload_key` (default is `stripe_customer_id`) and `value_settings.event_payload_key` (default is `value`). Read more about the [payload](https://docs.stripe.com/billing/subscriptions/usage-based/meters/configure#meter-configuration-attributes).
+    #[inline]
+    pub fn payload(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "payload")
+    }
+    /// The timestamp passed in when creating the event. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn timestamp(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "timestamp")
     }
 }
 
@@ -260,8 +1006,59 @@ impl MeterEventAdjustment {
     pub const STATUS_PENDING: &'static str = "pending";
     crate::api_resource_methods!();
     /// Creates a billing meter event adjustment.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `status` field of `MeterEventAdjustment` (the `MeterEventAdjustment::STATUS_*` constants).
+    MeterEventAdjustmentStatus {
+        Complete = "complete",
+        Pending = "pending",
+    }
+);
+crate::typed_view!(
+    /// The `cancel` object of `MeterEventAdjustment`.
+    MeterEventAdjustmentCancel
+);
+impl MeterEventAdjustmentCancel {
+    #[inline]
+    pub fn identifier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "identifier")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl MeterEventAdjustment {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Specifies which event to cancel.
+    #[inline]
+    pub fn cancel(&self) -> Option<&crate::generated::resources::billing::MeterEventAdjustmentCancel> {
+        crate::typed::object(&self.0, "cancel")
+    }
+    /// The name of the meter event. Corresponds with the `event_name` field on a meter.
+    #[inline]
+    pub fn event_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "event_name")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The meter event adjustment's status.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::billing::MeterEventAdjustmentStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Specifies whether to cancel a single event or a range of events for a time period. Time period cancellation is not supported yet.
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
     }
 }
 
@@ -276,4 +1073,37 @@ crate::stripe_class!(
 impl MeterEventSummary {
     pub const OBJECT_NAME: &'static str = "billing.meter_event_summary";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl MeterEventSummary {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Aggregated value of all the events within `start_time` (inclusive) and `end_time` (inclusive). The aggregation strategy is defined on meter via `default_aggregation`.
+    #[inline]
+    pub fn aggregated_value(&self) -> Option<f64> {
+        crate::typed::float(&self.0, "aggregated_value")
+    }
+    /// End timestamp for this event summary (exclusive). Must be aligned with minute boundaries.
+    #[inline]
+    pub fn end_time(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "end_time")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The meter associated with this event summary.
+    #[inline]
+    pub fn meter(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "meter")
+    }
+    /// Start timestamp for this event summary (inclusive). Must be aligned with minute boundaries.
+    #[inline]
+    pub fn start_time(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "start_time")
+    }
 }

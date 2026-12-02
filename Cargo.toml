@@ -12,12 +12,17 @@ name = "stripe"
 path = "src/lib.rs"
 
 [features]
-default = ["global-credentials"]
-# Process-wide API key, client ID and account ID (`Stripe::set_api_key` and
-# friends), as in stripe-php. Needed by the static resource API when no key is
-# passed per call. Turn it off in a server that handles more than one Stripe
-# account, so that no credential can be shared between tenants by accident.
-global-credentials = []
+default = []
+# stripe-php's process-wide static API: `Stripe::set_api_key` and friends
+# (key, client ID, account ID), the `OAuth` helper and the resource-level
+# entry points that depend on them (`Customer::retrieve("cus_...", ())`).
+# Off by default: every task in the process shares those credentials, which
+# is not what a server handling more than one Stripe account wants. Use a
+# `StripeClient` per account instead; objects it returns keep working
+# (`save`, `refresh`, paging) without this feature.
+legacy-static-api = []
+# `stripe::testing`: a fake Stripe for application tests (no network).
+testing = []
 
 [dependencies]
 async-trait = "0.1"
@@ -26,7 +31,6 @@ hex = "0.4"
 hmac = "0.12"
 indexmap = "2"
 rand = "0.8"
-regex = "1"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "multipart", "stream", "http2"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
@@ -35,5 +39,10 @@ tokio = { version = "1", features = ["rt", "macros", "time", "sync", "fs"] }
 futures-util = "0.3"
 
 [dev-dependencies]
+# The ported stripe-php suite exercises the static API and uses the fake:
+# plain `cargo test` builds the library with both features on.
+stripe-rust = { path = ".", features = ["legacy-static-api", "testing"] }
+regex = "1"
+anyhow = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "fs", "net", "io-util"] }
 tempfile = "3"

@@ -22,10 +22,12 @@ impl Configuration {
     pub const OBJECT_NAME: &'static str = "terminal.configuration";
     crate::api_resource_methods!();
     /// Returns a list of Configuration objects.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a new Configuration object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -35,6 +37,7 @@ impl Configuration {
         Ok(self)
     }
     /// Retrieves a Configuration object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -43,8 +46,792 @@ impl Configuration {
         Ok(self)
     }
     /// Updates a new Configuration object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `bbpos_wisepad3` object of `Configuration`.
+    ConfigurationBbposWisepad3
+);
+impl ConfigurationBbposWisepad3 {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `bbpos_wisepos_e` object of `Configuration`.
+    ConfigurationBbposWiseposE
+);
+impl ConfigurationBbposWiseposE {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `cellular` object of `Configuration`.
+    ConfigurationCellular
+);
+impl ConfigurationCellular {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+}
+crate::typed_view!(
+    /// The `offline` object of `Configuration`.
+    ConfigurationOffline
+);
+impl ConfigurationOffline {
+    #[inline]
+    pub fn enabled(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enabled")
+    }
+}
+crate::typed_view!(
+    /// The `reader_security` object of `Configuration`.
+    ConfigurationReaderSecurity
+);
+impl ConfigurationReaderSecurity {
+    #[inline]
+    pub fn admin_menu_passcode(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "admin_menu_passcode")
+    }
+}
+crate::typed_view!(
+    /// The `reboot_window` object of `Configuration`.
+    ConfigurationRebootWindow
+);
+impl ConfigurationRebootWindow {
+    #[inline]
+    pub fn end_hour(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "end_hour")
+    }
+    #[inline]
+    pub fn start_hour(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "start_hour")
+    }
+}
+crate::typed_view!(
+    /// The `stripe_s700` object of `Configuration`.
+    ConfigurationStripeS700
+);
+impl ConfigurationStripeS700 {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `stripe_s710` object of `Configuration`.
+    ConfigurationStripeS710
+);
+impl ConfigurationStripeS710 {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `stripe_t600` object of `Configuration`.
+    ConfigurationStripeT600
+);
+impl ConfigurationStripeT600 {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.aed` object of `Configuration`.
+    ConfigurationTippingAed
+);
+impl ConfigurationTippingAed {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.aud` object of `Configuration`.
+    ConfigurationTippingAud
+);
+impl ConfigurationTippingAud {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.cad` object of `Configuration`.
+    ConfigurationTippingCad
+);
+impl ConfigurationTippingCad {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.chf` object of `Configuration`.
+    ConfigurationTippingChf
+);
+impl ConfigurationTippingChf {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.czk` object of `Configuration`.
+    ConfigurationTippingCzk
+);
+impl ConfigurationTippingCzk {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.dkk` object of `Configuration`.
+    ConfigurationTippingDkk
+);
+impl ConfigurationTippingDkk {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.eur` object of `Configuration`.
+    ConfigurationTippingEur
+);
+impl ConfigurationTippingEur {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.gbp` object of `Configuration`.
+    ConfigurationTippingGbp
+);
+impl ConfigurationTippingGbp {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.gip` object of `Configuration`.
+    ConfigurationTippingGip
+);
+impl ConfigurationTippingGip {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.hkd` object of `Configuration`.
+    ConfigurationTippingHkd
+);
+impl ConfigurationTippingHkd {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.huf` object of `Configuration`.
+    ConfigurationTippingHuf
+);
+impl ConfigurationTippingHuf {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.jpy` object of `Configuration`.
+    ConfigurationTippingJpy
+);
+impl ConfigurationTippingJpy {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.mxn` object of `Configuration`.
+    ConfigurationTippingMxn
+);
+impl ConfigurationTippingMxn {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.myr` object of `Configuration`.
+    ConfigurationTippingMyr
+);
+impl ConfigurationTippingMyr {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.nok` object of `Configuration`.
+    ConfigurationTippingNok
+);
+impl ConfigurationTippingNok {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.nzd` object of `Configuration`.
+    ConfigurationTippingNzd
+);
+impl ConfigurationTippingNzd {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.pln` object of `Configuration`.
+    ConfigurationTippingPln
+);
+impl ConfigurationTippingPln {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.ron` object of `Configuration`.
+    ConfigurationTippingRon
+);
+impl ConfigurationTippingRon {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.sek` object of `Configuration`.
+    ConfigurationTippingSek
+);
+impl ConfigurationTippingSek {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.sgd` object of `Configuration`.
+    ConfigurationTippingSgd
+);
+impl ConfigurationTippingSgd {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping.usd` object of `Configuration`.
+    ConfigurationTippingUsd
+);
+impl ConfigurationTippingUsd {
+    #[inline]
+    pub fn fixed_amounts(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "fixed_amounts")
+    }
+    #[inline]
+    pub fn percentages(&self) -> Vec<i64> {
+        crate::typed::int_list(&self.0, "percentages")
+    }
+    #[inline]
+    pub fn smart_tip_threshold(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "smart_tip_threshold")
+    }
+}
+crate::typed_view!(
+    /// The `tipping` object of `Configuration`.
+    ConfigurationTipping
+);
+impl ConfigurationTipping {
+    #[inline]
+    pub fn aed(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingAed> {
+        crate::typed::object(&self.0, "aed")
+    }
+    #[inline]
+    pub fn aud(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingAud> {
+        crate::typed::object(&self.0, "aud")
+    }
+    #[inline]
+    pub fn cad(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingCad> {
+        crate::typed::object(&self.0, "cad")
+    }
+    #[inline]
+    pub fn chf(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingChf> {
+        crate::typed::object(&self.0, "chf")
+    }
+    #[inline]
+    pub fn czk(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingCzk> {
+        crate::typed::object(&self.0, "czk")
+    }
+    #[inline]
+    pub fn dkk(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingDkk> {
+        crate::typed::object(&self.0, "dkk")
+    }
+    #[inline]
+    pub fn eur(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingEur> {
+        crate::typed::object(&self.0, "eur")
+    }
+    #[inline]
+    pub fn gbp(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingGbp> {
+        crate::typed::object(&self.0, "gbp")
+    }
+    #[inline]
+    pub fn gip(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingGip> {
+        crate::typed::object(&self.0, "gip")
+    }
+    #[inline]
+    pub fn hkd(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingHkd> {
+        crate::typed::object(&self.0, "hkd")
+    }
+    #[inline]
+    pub fn huf(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingHuf> {
+        crate::typed::object(&self.0, "huf")
+    }
+    #[inline]
+    pub fn jpy(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingJpy> {
+        crate::typed::object(&self.0, "jpy")
+    }
+    #[inline]
+    pub fn mxn(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingMxn> {
+        crate::typed::object(&self.0, "mxn")
+    }
+    #[inline]
+    pub fn myr(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingMyr> {
+        crate::typed::object(&self.0, "myr")
+    }
+    #[inline]
+    pub fn nok(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingNok> {
+        crate::typed::object(&self.0, "nok")
+    }
+    #[inline]
+    pub fn nzd(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingNzd> {
+        crate::typed::object(&self.0, "nzd")
+    }
+    #[inline]
+    pub fn pln(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingPln> {
+        crate::typed::object(&self.0, "pln")
+    }
+    #[inline]
+    pub fn ron(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingRon> {
+        crate::typed::object(&self.0, "ron")
+    }
+    #[inline]
+    pub fn sek(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingSek> {
+        crate::typed::object(&self.0, "sek")
+    }
+    #[inline]
+    pub fn sgd(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingSgd> {
+        crate::typed::object(&self.0, "sgd")
+    }
+    #[inline]
+    pub fn usd(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTippingUsd> {
+        crate::typed::object(&self.0, "usd")
+    }
+}
+crate::typed_view!(
+    /// The `verifone_m425` object of `Configuration`.
+    ConfigurationVerifoneM425
+);
+impl ConfigurationVerifoneM425 {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `verifone_p400` object of `Configuration`.
+    ConfigurationVerifoneP400
+);
+impl ConfigurationVerifoneP400 {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `verifone_p630` object of `Configuration`.
+    ConfigurationVerifoneP630
+);
+impl ConfigurationVerifoneP630 {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `verifone_ux700` object of `Configuration`.
+    ConfigurationVerifoneUx700
+);
+impl ConfigurationVerifoneUx700 {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `verifone_v660p` object of `Configuration`.
+    ConfigurationVerifoneV660p
+);
+impl ConfigurationVerifoneV660p {
+    #[inline]
+    pub fn splashscreen(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::File>> {
+        crate::typed::expandable(&self.0, "splashscreen")
+    }
+}
+crate::typed_view!(
+    /// The `wifi.enterprise_eap_peap` object of `Configuration`.
+    ConfigurationWifiEnterpriseEapPeap
+);
+impl ConfigurationWifiEnterpriseEapPeap {
+    #[inline]
+    pub fn ca_certificate_file(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ca_certificate_file")
+    }
+    #[inline]
+    pub fn password(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "password")
+    }
+    #[inline]
+    pub fn ssid(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ssid")
+    }
+    #[inline]
+    pub fn username(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "username")
+    }
+}
+crate::typed_view!(
+    /// The `wifi.enterprise_eap_tls` object of `Configuration`.
+    ConfigurationWifiEnterpriseEapTls
+);
+impl ConfigurationWifiEnterpriseEapTls {
+    #[inline]
+    pub fn ca_certificate_file(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ca_certificate_file")
+    }
+    #[inline]
+    pub fn client_certificate_file(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "client_certificate_file")
+    }
+    #[inline]
+    pub fn private_key_file(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "private_key_file")
+    }
+    #[inline]
+    pub fn private_key_file_password(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "private_key_file_password")
+    }
+    #[inline]
+    pub fn ssid(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ssid")
+    }
+}
+crate::typed_view!(
+    /// The `wifi.personal_psk` object of `Configuration`.
+    ConfigurationWifiPersonalPsk
+);
+impl ConfigurationWifiPersonalPsk {
+    #[inline]
+    pub fn password(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "password")
+    }
+    #[inline]
+    pub fn ssid(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ssid")
+    }
+}
+crate::typed_view!(
+    /// The `wifi` object of `Configuration`.
+    ConfigurationWifi
+);
+impl ConfigurationWifi {
+    #[inline]
+    pub fn enterprise_eap_peap(&self) -> Option<&crate::generated::resources::terminal::ConfigurationWifiEnterpriseEapPeap> {
+        crate::typed::object(&self.0, "enterprise_eap_peap")
+    }
+    #[inline]
+    pub fn enterprise_eap_tls(&self) -> Option<&crate::generated::resources::terminal::ConfigurationWifiEnterpriseEapTls> {
+        crate::typed::object(&self.0, "enterprise_eap_tls")
+    }
+    #[inline]
+    pub fn personal_psk(&self) -> Option<&crate::generated::resources::terminal::ConfigurationWifiPersonalPsk> {
+        crate::typed::object(&self.0, "personal_psk")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Configuration {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    #[inline]
+    pub fn bbpos_wisepad3(&self) -> Option<&crate::generated::resources::terminal::ConfigurationBbposWisepad3> {
+        crate::typed::object(&self.0, "bbpos_wisepad3")
+    }
+    #[inline]
+    pub fn bbpos_wisepos_e(&self) -> Option<&crate::generated::resources::terminal::ConfigurationBbposWiseposE> {
+        crate::typed::object(&self.0, "bbpos_wisepos_e")
+    }
+    #[inline]
+    pub fn cellular(&self) -> Option<&crate::generated::resources::terminal::ConfigurationCellular> {
+        crate::typed::object(&self.0, "cellular")
+    }
+    /// Whether this Configuration is the default for your account
+    #[inline]
+    pub fn is_account_default(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "is_account_default")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// String indicating the name of the Configuration object, set by the user
+    #[inline]
+    pub fn name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "name")
+    }
+    #[inline]
+    pub fn offline(&self) -> Option<&crate::generated::resources::terminal::ConfigurationOffline> {
+        crate::typed::object(&self.0, "offline")
+    }
+    #[inline]
+    pub fn reader_security(&self) -> Option<&crate::generated::resources::terminal::ConfigurationReaderSecurity> {
+        crate::typed::object(&self.0, "reader_security")
+    }
+    #[inline]
+    pub fn reboot_window(&self) -> Option<&crate::generated::resources::terminal::ConfigurationRebootWindow> {
+        crate::typed::object(&self.0, "reboot_window")
+    }
+    #[inline]
+    pub fn stripe_s700(&self) -> Option<&crate::generated::resources::terminal::ConfigurationStripeS700> {
+        crate::typed::object(&self.0, "stripe_s700")
+    }
+    #[inline]
+    pub fn stripe_s710(&self) -> Option<&crate::generated::resources::terminal::ConfigurationStripeS710> {
+        crate::typed::object(&self.0, "stripe_s710")
+    }
+    #[inline]
+    pub fn stripe_t600(&self) -> Option<&crate::generated::resources::terminal::ConfigurationStripeT600> {
+        crate::typed::object(&self.0, "stripe_t600")
+    }
+    #[inline]
+    pub fn tipping(&self) -> Option<&crate::generated::resources::terminal::ConfigurationTipping> {
+        crate::typed::object(&self.0, "tipping")
+    }
+    #[inline]
+    pub fn verifone_m425(&self) -> Option<&crate::generated::resources::terminal::ConfigurationVerifoneM425> {
+        crate::typed::object(&self.0, "verifone_m425")
+    }
+    #[inline]
+    pub fn verifone_p400(&self) -> Option<&crate::generated::resources::terminal::ConfigurationVerifoneP400> {
+        crate::typed::object(&self.0, "verifone_p400")
+    }
+    #[inline]
+    pub fn verifone_p630(&self) -> Option<&crate::generated::resources::terminal::ConfigurationVerifoneP630> {
+        crate::typed::object(&self.0, "verifone_p630")
+    }
+    #[inline]
+    pub fn verifone_ux700(&self) -> Option<&crate::generated::resources::terminal::ConfigurationVerifoneUx700> {
+        crate::typed::object(&self.0, "verifone_ux700")
+    }
+    #[inline]
+    pub fn verifone_v660p(&self) -> Option<&crate::generated::resources::terminal::ConfigurationVerifoneV660p> {
+        crate::typed::object(&self.0, "verifone_v660p")
+    }
+    #[inline]
+    pub fn wifi(&self) -> Option<&crate::generated::resources::terminal::ConfigurationWifi> {
+        crate::typed::object(&self.0, "wifi")
     }
 }
 
@@ -61,8 +848,27 @@ impl ConnectionToken {
     /// To connect to a reader the Stripe Terminal SDK needs to retrieve a short-lived
     /// connection token from Stripe, proxied through your server. On your backend, add
     /// an endpoint that creates and returns a connection token.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl ConnectionToken {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The id of the location that this connection token is scoped to. Note that location scoping only applies to internet-connected readers. For more details, see [the docs on scoping connection tokens](https://docs.stripe.com/terminal/fleet/locations-and-zones?dashboard-or-api=api#connection-tokens).
+    #[inline]
+    pub fn location(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "location")
+    }
+    /// Your application should pass this token to the Stripe Terminal SDK.
+    #[inline]
+    pub fn secret(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "secret")
     }
 }
 
@@ -77,11 +883,13 @@ impl Location {
     pub const OBJECT_NAME: &'static str = "terminal.location";
     crate::api_resource_methods!();
     /// Returns a list of Location objects.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Creates a new Location object. For further details, including which
     /// address fields are required in each country, see the Manage locations guide.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -91,6 +899,7 @@ impl Location {
         Ok(self)
     }
     /// Retrieves a Location object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -100,8 +909,162 @@ impl Location {
     }
     /// Updates a Location object by setting the values of the parameters
     /// passed. Any parameters not provided will be left unchanged.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `address` object of `Location`.
+    LocationAddress
+);
+impl LocationAddress {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+}
+crate::typed_view!(
+    /// The `address_kana` object of `Location`.
+    LocationAddressKana
+);
+impl LocationAddressKana {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+crate::typed_view!(
+    /// The `address_kanji` object of `Location`.
+    LocationAddressKanji
+);
+impl LocationAddressKanji {
+    #[inline]
+    pub fn city(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "city")
+    }
+    #[inline]
+    pub fn country(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "country")
+    }
+    #[inline]
+    pub fn line1(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line1")
+    }
+    #[inline]
+    pub fn line2(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "line2")
+    }
+    #[inline]
+    pub fn postal_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "postal_code")
+    }
+    #[inline]
+    pub fn state(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "state")
+    }
+    #[inline]
+    pub fn town(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "town")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Location {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    #[inline]
+    pub fn address(&self) -> Option<&crate::generated::resources::terminal::LocationAddress> {
+        crate::typed::object(&self.0, "address")
+    }
+    #[inline]
+    pub fn address_kana(&self) -> Option<&crate::generated::resources::terminal::LocationAddressKana> {
+        crate::typed::object(&self.0, "address_kana")
+    }
+    #[inline]
+    pub fn address_kanji(&self) -> Option<&crate::generated::resources::terminal::LocationAddressKanji> {
+        crate::typed::object(&self.0, "address_kanji")
+    }
+    /// The ID of a configuration that will be used to customize all readers in this location.
+    #[inline]
+    pub fn configuration_overrides(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "configuration_overrides")
+    }
+    /// The display name of the location.
+    #[inline]
+    pub fn display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name")
+    }
+    /// The Kana variation of the display name of the location.
+    #[inline]
+    pub fn display_name_kana(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name_kana")
+    }
+    /// The Kanji variation of the display name of the location.
+    #[inline]
+    pub fn display_name_kanji(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "display_name_kanji")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// The phone number of the location.
+    #[inline]
+    pub fn phone(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "phone")
     }
 }
 
@@ -117,8 +1080,60 @@ impl OnboardingLink {
     crate::api_resource_methods!();
     /// Creates a new OnboardingLink object that contains a redirect_url
     /// used for onboarding onto Tap to Pay on iPhone.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `link_options.apple_terms_and_conditions` object of `OnboardingLink`.
+    OnboardingLinkLinkOptionsAppleTermsAndConditions
+);
+impl OnboardingLinkLinkOptionsAppleTermsAndConditions {
+    #[inline]
+    pub fn allow_relinking(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "allow_relinking")
+    }
+    #[inline]
+    pub fn merchant_display_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "merchant_display_name")
+    }
+}
+crate::typed_view!(
+    /// The `link_options` object of `OnboardingLink`.
+    OnboardingLinkLinkOptions
+);
+impl OnboardingLinkLinkOptions {
+    #[inline]
+    pub fn apple_terms_and_conditions(&self) -> Option<&crate::generated::resources::terminal::OnboardingLinkLinkOptionsAppleTermsAndConditions> {
+        crate::typed::object(&self.0, "apple_terms_and_conditions")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl OnboardingLink {
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Link type options associated with the current onboarding link object.
+    #[inline]
+    pub fn link_options(&self) -> Option<&crate::generated::resources::terminal::OnboardingLinkLinkOptions> {
+        crate::typed::object(&self.0, "link_options")
+    }
+    /// The type of link being generated.
+    #[inline]
+    pub fn link_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "link_type")
+    }
+    /// Stripe account ID to generate the link for.
+    #[inline]
+    pub fn on_behalf_of(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "on_behalf_of")
+    }
+    /// The link passed back to the user for their onboarding.
+    #[inline]
+    pub fn redirect_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "redirect_url")
     }
 }
 
@@ -161,6 +1176,7 @@ impl Reader {
     pub const STATUS_ONLINE: &'static str = "online";
     crate::api_resource_methods!();
     /// Returns a list of Reader objects.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -181,6 +1197,7 @@ impl Reader {
         Ok(self)
     }
     /// Creates a new Reader object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn create(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::create(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -202,6 +1219,7 @@ impl Reader {
         Ok(self)
     }
     /// Retrieves a Reader object.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
     }
@@ -215,7 +1233,709 @@ impl Reader {
     }
     /// Updates a Reader object by setting the values of the parameters
     /// passed. Any parameters not provided will be left unchanged.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn update(id: impl Into<Value>, params: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::update(Self::CLASS, id.into(), params.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_enum!(
+    /// Values of the `device_type` field of `Reader` (the `Reader::DEVICE_TYPE_*` constants).
+    ReaderDeviceType {
+        BbposChipper2x = "bbpos_chipper2x",
+        BbposWisepad3 = "bbpos_wisepad3",
+        BbposWiseposE = "bbpos_wisepos_e",
+        MobilePhoneReader = "mobile_phone_reader",
+        SimulatedStripeS700 = "simulated_stripe_s700",
+        SimulatedStripeS710 = "simulated_stripe_s710",
+        SimulatedStripeT600 = "simulated_stripe_t600",
+        SimulatedVerifoneM425 = "simulated_verifone_m425",
+        SimulatedVerifoneP630 = "simulated_verifone_p630",
+        SimulatedVerifoneUx700 = "simulated_verifone_ux700",
+        SimulatedVerifoneV660p = "simulated_verifone_v660p",
+        SimulatedWiseposE = "simulated_wisepos_e",
+        StripeM2 = "stripe_m2",
+        StripeS700 = "stripe_s700",
+        StripeS700Devkit = "stripe_s700_devkit",
+        StripeS710 = "stripe_s710",
+        StripeS710Devkit = "stripe_s710_devkit",
+        StripeT600 = "stripe_t600",
+        StripeT600Devkit = "stripe_t600_devkit",
+        VerifoneM425 = "verifone_m425",
+        VerifoneP400 = "verifone_P400",
+        VerifoneP630 = "verifone_p630",
+        VerifoneUx700 = "verifone_ux700",
+        VerifoneUx700Devkit = "verifone_ux700_devkit",
+        VerifoneV660p = "verifone_v660p",
+        VerifoneV660pDevkit = "verifone_v660p_devkit",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `status` field of `Reader` (the `Reader::STATUS_*` constants).
+    ReaderStatus {
+        Offline = "offline",
+        Online = "online",
+    }
+);
+crate::typed_view!(
+    /// The `action.api_error` object of `Reader`.
+    ReaderActionApiError
+);
+impl ReaderActionApiError {
+    #[inline]
+    pub fn advice_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "advice_code")
+    }
+    #[inline]
+    pub fn charge(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "charge")
+    }
+    #[inline]
+    pub fn code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "code")
+    }
+    #[inline]
+    pub fn decline_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "decline_code")
+    }
+    #[inline]
+    pub fn doc_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "doc_url")
+    }
+    #[inline]
+    pub fn message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "message")
+    }
+    #[inline]
+    pub fn network_advice_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "network_advice_code")
+    }
+    #[inline]
+    pub fn network_decline_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "network_decline_code")
+    }
+    #[inline]
+    pub fn param(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "param")
+    }
+    #[inline]
+    pub fn payment_intent(&self) -> Option<&crate::generated::resources::PaymentIntent> {
+        crate::typed::object(&self.0, "payment_intent")
+    }
+    #[inline]
+    pub fn payment_method(&self) -> Option<&crate::generated::resources::PaymentMethod> {
+        crate::typed::object(&self.0, "payment_method")
+    }
+    #[inline]
+    pub fn payment_method_type(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "payment_method_type")
+    }
+    #[inline]
+    pub fn request_log_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "request_log_url")
+    }
+    #[inline]
+    pub fn setup_intent(&self) -> Option<&crate::generated::resources::SetupIntent> {
+        crate::typed::object(&self.0, "setup_intent")
+    }
+    #[inline]
+    pub fn source(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "source")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[].custom_text` object of `Reader`.
+    ReaderActionCollectInputsInputsCustomText
+);
+impl ReaderActionCollectInputsInputsCustomText {
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn skip_button(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "skip_button")
+    }
+    #[inline]
+    pub fn submit_button(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "submit_button")
+    }
+    #[inline]
+    pub fn title(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "title")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[].email` object of `Reader`.
+    ReaderActionCollectInputsInputsEmail
+);
+impl ReaderActionCollectInputsInputsEmail {
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[].numeric` object of `Reader`.
+    ReaderActionCollectInputsInputsNumeric
+);
+impl ReaderActionCollectInputsInputsNumeric {
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[].phone` object of `Reader`.
+    ReaderActionCollectInputsInputsPhone
+);
+impl ReaderActionCollectInputsInputsPhone {
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[].selection.choices[]` object of `Reader`.
+    ReaderActionCollectInputsInputsSelectionChoices
+);
+impl ReaderActionCollectInputsInputsSelectionChoices {
+    #[inline]
+    pub fn style(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "style")
+    }
+    #[inline]
+    pub fn text(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "text")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[].selection` object of `Reader`.
+    ReaderActionCollectInputsInputsSelection
+);
+impl ReaderActionCollectInputsInputsSelection {
+    #[inline]
+    pub fn choices(&self) -> Vec<&crate::generated::resources::terminal::ReaderActionCollectInputsInputsSelectionChoices> {
+        crate::typed::object_list(&self.0, "choices")
+    }
+    #[inline]
+    pub fn text(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "text")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[].signature` object of `Reader`.
+    ReaderActionCollectInputsInputsSignature
+);
+impl ReaderActionCollectInputsInputsSignature {
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[].text` object of `Reader`.
+    ReaderActionCollectInputsInputsText
+);
+impl ReaderActionCollectInputsInputsText {
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[].toggles[]` object of `Reader`.
+    ReaderActionCollectInputsInputsToggles
+);
+impl ReaderActionCollectInputsInputsToggles {
+    #[inline]
+    pub fn default_value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "default_value")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn title(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "title")
+    }
+    #[inline]
+    pub fn value(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "value")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs.inputs[]` object of `Reader`.
+    ReaderActionCollectInputsInputs
+);
+impl ReaderActionCollectInputsInputs {
+    #[inline]
+    pub fn custom_text(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectInputsInputsCustomText> {
+        crate::typed::object(&self.0, "custom_text")
+    }
+    #[inline]
+    pub fn email(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectInputsInputsEmail> {
+        crate::typed::object(&self.0, "email")
+    }
+    #[inline]
+    pub fn numeric(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectInputsInputsNumeric> {
+        crate::typed::object(&self.0, "numeric")
+    }
+    #[inline]
+    pub fn phone(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectInputsInputsPhone> {
+        crate::typed::object(&self.0, "phone")
+    }
+    #[inline]
+    pub fn required(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "required")
+    }
+    #[inline]
+    pub fn selection(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectInputsInputsSelection> {
+        crate::typed::object(&self.0, "selection")
+    }
+    #[inline]
+    pub fn signature(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectInputsInputsSignature> {
+        crate::typed::object(&self.0, "signature")
+    }
+    #[inline]
+    pub fn skipped(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "skipped")
+    }
+    #[inline]
+    pub fn text(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectInputsInputsText> {
+        crate::typed::object(&self.0, "text")
+    }
+    #[inline]
+    pub fn toggles(&self) -> Vec<&crate::generated::resources::terminal::ReaderActionCollectInputsInputsToggles> {
+        crate::typed::object_list(&self.0, "toggles")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_inputs` object of `Reader`.
+    ReaderActionCollectInputs
+);
+impl ReaderActionCollectInputs {
+    #[inline]
+    pub fn inputs(&self) -> Vec<&crate::generated::resources::terminal::ReaderActionCollectInputsInputs> {
+        crate::typed::object_list(&self.0, "inputs")
+    }
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_payment_method.collect_config.tipping` object of `Reader`.
+    ReaderActionCollectPaymentMethodCollectConfigTipping
+);
+impl ReaderActionCollectPaymentMethodCollectConfigTipping {
+    #[inline]
+    pub fn amount_eligible(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_eligible")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_payment_method.collect_config` object of `Reader`.
+    ReaderActionCollectPaymentMethodCollectConfig
+);
+impl ReaderActionCollectPaymentMethodCollectConfig {
+    #[inline]
+    pub fn enable_customer_cancellation(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enable_customer_cancellation")
+    }
+    #[inline]
+    pub fn skip_tipping(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "skip_tipping")
+    }
+    #[inline]
+    pub fn tipping(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectPaymentMethodCollectConfigTipping> {
+        crate::typed::object(&self.0, "tipping")
+    }
+}
+crate::typed_view!(
+    /// The `action.collect_payment_method` object of `Reader`.
+    ReaderActionCollectPaymentMethod
+);
+impl ReaderActionCollectPaymentMethod {
+    #[inline]
+    pub fn collect_config(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectPaymentMethodCollectConfig> {
+        crate::typed::object(&self.0, "collect_config")
+    }
+    #[inline]
+    pub fn payment_intent(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PaymentIntent>> {
+        crate::typed::expandable(&self.0, "payment_intent")
+    }
+    #[inline]
+    pub fn payment_method(&self) -> Option<&crate::generated::resources::PaymentMethod> {
+        crate::typed::object(&self.0, "payment_method")
+    }
+}
+crate::typed_view!(
+    /// The `action.confirm_payment_intent.confirm_config` object of `Reader`.
+    ReaderActionConfirmPaymentIntentConfirmConfig
+);
+impl ReaderActionConfirmPaymentIntentConfirmConfig {
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
+    }
+}
+crate::typed_view!(
+    /// The `action.confirm_payment_intent` object of `Reader`.
+    ReaderActionConfirmPaymentIntent
+);
+impl ReaderActionConfirmPaymentIntent {
+    #[inline]
+    pub fn confirm_config(&self) -> Option<&crate::generated::resources::terminal::ReaderActionConfirmPaymentIntentConfirmConfig> {
+        crate::typed::object(&self.0, "confirm_config")
+    }
+    #[inline]
+    pub fn payment_intent(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PaymentIntent>> {
+        crate::typed::expandable(&self.0, "payment_intent")
+    }
+}
+crate::typed_view!(
+    /// The `action.print_content.image` object of `Reader`.
+    ReaderActionPrintContentImage
+);
+impl ReaderActionPrintContentImage {
+    #[inline]
+    pub fn created_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created_at")
+    }
+    #[inline]
+    pub fn filename(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "filename")
+    }
+    #[inline]
+    pub fn size(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "size")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `action.print_content` object of `Reader`.
+    ReaderActionPrintContent
+);
+impl ReaderActionPrintContent {
+    #[inline]
+    pub fn image(&self) -> Option<&crate::generated::resources::terminal::ReaderActionPrintContentImage> {
+        crate::typed::object(&self.0, "image")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `action.process_payment_intent.process_config.tipping` object of `Reader`.
+    ReaderActionProcessPaymentIntentProcessConfigTipping
+);
+impl ReaderActionProcessPaymentIntentProcessConfigTipping {
+    #[inline]
+    pub fn amount_eligible(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount_eligible")
+    }
+}
+crate::typed_view!(
+    /// The `action.process_payment_intent.process_config` object of `Reader`.
+    ReaderActionProcessPaymentIntentProcessConfig
+);
+impl ReaderActionProcessPaymentIntentProcessConfig {
+    #[inline]
+    pub fn enable_customer_cancellation(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enable_customer_cancellation")
+    }
+    #[inline]
+    pub fn return_url(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "return_url")
+    }
+    #[inline]
+    pub fn skip_tipping(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "skip_tipping")
+    }
+    #[inline]
+    pub fn tipping(&self) -> Option<&crate::generated::resources::terminal::ReaderActionProcessPaymentIntentProcessConfigTipping> {
+        crate::typed::object(&self.0, "tipping")
+    }
+}
+crate::typed_view!(
+    /// The `action.process_payment_intent` object of `Reader`.
+    ReaderActionProcessPaymentIntent
+);
+impl ReaderActionProcessPaymentIntent {
+    #[inline]
+    pub fn payment_intent(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PaymentIntent>> {
+        crate::typed::expandable(&self.0, "payment_intent")
+    }
+    #[inline]
+    pub fn process_config(&self) -> Option<&crate::generated::resources::terminal::ReaderActionProcessPaymentIntentProcessConfig> {
+        crate::typed::object(&self.0, "process_config")
+    }
+}
+crate::typed_view!(
+    /// The `action.process_setup_intent.process_config` object of `Reader`.
+    ReaderActionProcessSetupIntentProcessConfig
+);
+impl ReaderActionProcessSetupIntentProcessConfig {
+    #[inline]
+    pub fn enable_customer_cancellation(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enable_customer_cancellation")
+    }
+}
+crate::typed_view!(
+    /// The `action.process_setup_intent` object of `Reader`.
+    ReaderActionProcessSetupIntent
+);
+impl ReaderActionProcessSetupIntent {
+    #[inline]
+    pub fn generated_card(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "generated_card")
+    }
+    #[inline]
+    pub fn process_config(&self) -> Option<&crate::generated::resources::terminal::ReaderActionProcessSetupIntentProcessConfig> {
+        crate::typed::object(&self.0, "process_config")
+    }
+    #[inline]
+    pub fn setup_intent(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::SetupIntent>> {
+        crate::typed::expandable(&self.0, "setup_intent")
+    }
+}
+crate::typed_view!(
+    /// The `action.refund_payment.refund_payment_config` object of `Reader`.
+    ReaderActionRefundPaymentRefundPaymentConfig
+);
+impl ReaderActionRefundPaymentRefundPaymentConfig {
+    #[inline]
+    pub fn enable_customer_cancellation(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "enable_customer_cancellation")
+    }
+}
+crate::typed_view!(
+    /// The `action.refund_payment` object of `Reader`.
+    ReaderActionRefundPayment
+);
+impl ReaderActionRefundPayment {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn charge(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Charge>> {
+        crate::typed::expandable(&self.0, "charge")
+    }
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    #[inline]
+    pub fn payment_intent(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::PaymentIntent>> {
+        crate::typed::expandable(&self.0, "payment_intent")
+    }
+    #[inline]
+    pub fn reason(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "reason")
+    }
+    #[inline]
+    pub fn refund(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::Refund>> {
+        crate::typed::expandable(&self.0, "refund")
+    }
+    #[inline]
+    pub fn refund_application_fee(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "refund_application_fee")
+    }
+    #[inline]
+    pub fn refund_payment_config(&self) -> Option<&crate::generated::resources::terminal::ReaderActionRefundPaymentRefundPaymentConfig> {
+        crate::typed::object(&self.0, "refund_payment_config")
+    }
+    #[inline]
+    pub fn reverse_transfer(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "reverse_transfer")
+    }
+}
+crate::typed_view!(
+    /// The `action.set_reader_display.cart.line_items[]` object of `Reader`.
+    ReaderActionSetReaderDisplayCartLineItems
+);
+impl ReaderActionSetReaderDisplayCartLineItems {
+    #[inline]
+    pub fn amount(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "amount")
+    }
+    #[inline]
+    pub fn description(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "description")
+    }
+    #[inline]
+    pub fn quantity(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "quantity")
+    }
+}
+crate::typed_view!(
+    /// The `action.set_reader_display.cart` object of `Reader`.
+    ReaderActionSetReaderDisplayCart
+);
+impl ReaderActionSetReaderDisplayCart {
+    #[inline]
+    pub fn currency(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "currency")
+    }
+    #[inline]
+    pub fn line_items(&self) -> Vec<&crate::generated::resources::terminal::ReaderActionSetReaderDisplayCartLineItems> {
+        crate::typed::object_list(&self.0, "line_items")
+    }
+    #[inline]
+    pub fn tax(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "tax")
+    }
+    #[inline]
+    pub fn total(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "total")
+    }
+}
+crate::typed_view!(
+    /// The `action.set_reader_display` object of `Reader`.
+    ReaderActionSetReaderDisplay
+);
+impl ReaderActionSetReaderDisplay {
+    #[inline]
+    pub fn cart(&self) -> Option<&crate::generated::resources::terminal::ReaderActionSetReaderDisplayCart> {
+        crate::typed::object(&self.0, "cart")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+crate::typed_view!(
+    /// The `action` object of `Reader`.
+    ReaderAction
+);
+impl ReaderAction {
+    #[inline]
+    pub fn api_error(&self) -> Option<&crate::generated::resources::terminal::ReaderActionApiError> {
+        crate::typed::object(&self.0, "api_error")
+    }
+    #[inline]
+    pub fn collect_inputs(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectInputs> {
+        crate::typed::object(&self.0, "collect_inputs")
+    }
+    #[inline]
+    pub fn collect_payment_method(&self) -> Option<&crate::generated::resources::terminal::ReaderActionCollectPaymentMethod> {
+        crate::typed::object(&self.0, "collect_payment_method")
+    }
+    #[inline]
+    pub fn confirm_payment_intent(&self) -> Option<&crate::generated::resources::terminal::ReaderActionConfirmPaymentIntent> {
+        crate::typed::object(&self.0, "confirm_payment_intent")
+    }
+    #[inline]
+    pub fn failure_code(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "failure_code")
+    }
+    #[inline]
+    pub fn failure_message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "failure_message")
+    }
+    #[inline]
+    pub fn print_content(&self) -> Option<&crate::generated::resources::terminal::ReaderActionPrintContent> {
+        crate::typed::object(&self.0, "print_content")
+    }
+    #[inline]
+    pub fn process_payment_intent(&self) -> Option<&crate::generated::resources::terminal::ReaderActionProcessPaymentIntent> {
+        crate::typed::object(&self.0, "process_payment_intent")
+    }
+    #[inline]
+    pub fn process_setup_intent(&self) -> Option<&crate::generated::resources::terminal::ReaderActionProcessSetupIntent> {
+        crate::typed::object(&self.0, "process_setup_intent")
+    }
+    #[inline]
+    pub fn refund_payment(&self) -> Option<&crate::generated::resources::terminal::ReaderActionRefundPayment> {
+        crate::typed::object(&self.0, "refund_payment")
+    }
+    #[inline]
+    pub fn set_reader_display(&self) -> Option<&crate::generated::resources::terminal::ReaderActionSetReaderDisplay> {
+        crate::typed::object(&self.0, "set_reader_display")
+    }
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    #[inline]
+    pub fn type_(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "type")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl Reader {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The most recent action performed by the reader.
+    #[inline]
+    pub fn action(&self) -> Option<&crate::generated::resources::terminal::ReaderAction> {
+        crate::typed::object(&self.0, "action")
+    }
+    /// The current software version of the reader.
+    #[inline]
+    pub fn device_sw_version(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "device_sw_version")
+    }
+    /// Device type of the reader.
+    #[inline]
+    pub fn device_type(&self) -> Option<crate::generated::resources::terminal::ReaderDeviceType> {
+        crate::typed::enumeration(&self.0, "device_type")
+    }
+    /// The local IP address of the reader.
+    #[inline]
+    pub fn ip_address(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "ip_address")
+    }
+    /// Custom label given to the reader for easier identification.
+    #[inline]
+    pub fn label(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "label")
+    }
+    /// The last time this reader reported to Stripe backend. Timestamp is measured in milliseconds since the Unix epoch. Unlike most other Stripe timestamp fields which use seconds, this field uses milliseconds.
+    #[inline]
+    pub fn last_seen_at(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "last_seen_at")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The location identifier of the reader.
+    #[inline]
+    pub fn location(&self) -> Option<crate::expandable::Expandable<'_, crate::generated::resources::terminal::Location>> {
+        crate::typed::expandable(&self.0, "location")
+    }
+    /// Set of [key-value pairs](https://docs.stripe.com/api/metadata) that you can attach to an object. This can be useful for storing additional information about the object in a structured format.
+    #[inline]
+    pub fn metadata(&self) -> crate::typed::Metadata<'_> {
+        crate::typed::metadata(&self.0, "metadata")
+    }
+    /// Serial number of the reader.
+    #[inline]
+    pub fn serial_number(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "serial_number")
+    }
+    /// The networking status of the reader. This value is `null` for mobile readers. We do not recommend using this field in flows that may block taking payments.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::terminal::ReaderStatus> {
+        crate::typed::enumeration(&self.0, "status")
     }
 }

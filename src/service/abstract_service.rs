@@ -3,8 +3,9 @@
 //!
 //! In stripe-php every service extends `AbstractService` and calls its
 //! protected `request*` methods. Here the generated services are small
-//! structs holding a [`BaseStripeClient`]; their methods are thin typed
-//! wrappers around the free functions of this module.
+//! structs holding a [`BaseStripeClient`]; their methods return a
+//! [`Request`](crate::Request) builder, which does what the free functions
+//! of this module do when it is awaited.
 
 use crate::base_stripe_client::BaseStripeClient;
 use crate::error::{Error, Result};
@@ -127,7 +128,7 @@ pub fn format_params(params: Value, api_mode: &str) -> Value {
 
 /// `formatParams` followed by the int64 coercion the optional `$schemas`
 /// argument asks for.
-fn prepare_params(path: &str, params: Value, schemas: Option<&Value>) -> Result<Value> {
+pub(crate) fn prepare_params(path: &str, params: Value, schemas: Option<&Value>) -> Result<Value> {
     let api_mode = util::get_api_mode(path);
     let params = format_params(params, api_mode);
     match schemas.and_then(|s| s.get("request_schema")).filter(|s| !s.is_null()) {

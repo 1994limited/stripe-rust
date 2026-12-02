@@ -27,11 +27,75 @@ impl ScheduledQueryRun {
     pub const OBJECT_NAME: &'static str = "scheduled_query_run";
     crate::api_resource_methods!();
     /// Returns a list of scheduled query runs.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn all(params: impl Into<Value>, opts: impl Into<Opts>) -> Result<crate::collection::Collection<Self>> {
         api_resource::all(Self::CLASS, params.into(), opts.into()).await.map(StripeClass::from_object)
     }
     /// Retrieves the details of a scheduled query run.
+    #[cfg(feature = "legacy-static-api")]
     pub async fn retrieve(id: impl Into<Value>, opts: impl Into<Opts>) -> Result<Self> {
         api_resource::retrieve(Self::CLASS, id.into(), opts.into()).await.map(StripeClass::from_object)
+    }
+}
+crate::typed_view!(
+    /// The `error` object of `ScheduledQueryRun`.
+    ScheduledQueryRunError
+);
+impl ScheduledQueryRunError {
+    #[inline]
+    pub fn message(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "message")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl ScheduledQueryRun {
+    /// String representing the object's type. Objects of the same type share the same value.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Time at which the object was created. Measured in seconds since the Unix epoch.
+    #[inline]
+    pub fn created(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "created")
+    }
+    /// When the query was run, Sigma contained a snapshot of your Stripe data at this time.
+    #[inline]
+    pub fn data_load_time(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "data_load_time")
+    }
+    #[inline]
+    pub fn error(&self) -> Option<&crate::generated::resources::sigma::ScheduledQueryRunError> {
+        crate::typed::object(&self.0, "error")
+    }
+    /// The file object representing the results of the query.
+    #[inline]
+    pub fn file(&self) -> Option<&crate::generated::resources::File> {
+        crate::typed::object(&self.0, "file")
+    }
+    /// If the object exists in live mode, the value is `true`. If the object exists in test mode, the value is `false`.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Time at which the result expires and is no longer available for download.
+    #[inline]
+    pub fn result_available_until(&self) -> Option<i64> {
+        crate::typed::int(&self.0, "result_available_until")
+    }
+    /// SQL for the query.
+    #[inline]
+    pub fn sql(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "sql")
+    }
+    /// The query's execution status, which will be `completed` for successful runs, and `canceled`, `failed`, or `timed_out` otherwise.
+    #[inline]
+    pub fn status(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "status")
+    }
+    /// Title of the query.
+    #[inline]
+    pub fn title(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "title")
     }
 }

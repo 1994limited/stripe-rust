@@ -403,8 +403,74 @@ function emitHelperCall($name, $args)
     throw new RuntimeException('unknown helper ' . $name);
 }
 
+/**
+ * The Rust name of a service method: PHP's `all` is `list` and `allFoo` is
+ * `list_foo` (as in tools/generate.php).
+ */
+function serviceMethodName($php)
+{
+    if ('all' === $php) {
+        return 'list';
+    }
+    if (preg_match('/^all([A-Z].*)$/', $php, $m)) {
+        return 'list_' . snake($m[1]);
+    }
+
+    return snake($php);
+}
+
+/**
+ * Whether the Rust method takes the parameters as an argument: POST methods
+ * and list/search methods do; for the others they are set with `.params()`.
+ * (The rule of tools/generate.php, read off the PHP method body.)
+ */
+function takesParams(ReflectionMethod $method)
+{
+    $lines = file($method->getFileName());
+    $src = implode('', array_slice($lines, $method->getStartLine() - 1, $method->getEndLine() - $method->getStartLine() + 1));
+    if (!preg_match_all('/\$this->(request|requestCollection|requestSearchResult|requestStream|requestConnect)\(\s*\'(\w+)\'/', $src, $mm, PREG_SET_ORDER)) {
+        throw new RuntimeException('cannot tell how ' . $method->class . '::' . $method->getName() . ' sends its request');
+    }
+    $shapes = array_unique(array_map(static fn ($m) => ('post' === $m[2] || in_array($m[1], ['requestCollection', 'requestSearchResult'], true)) ? 'y' : 'n', $mm));
+    if (1 !== count($shapes)) {
+        throw new RuntimeException('ambiguous request shape in ' . $method->class . '::' . $method->getName());
+    }
+
+    return 'y' === $shapes[0];
+}
+
+function isNullNode($node)
+{
+    return null === $node || ('lit' === $node[0] && null === $node[1]);
+}
+
+/** PHP `$opts` as builder calls: one method per known key. */
+function optsCalls($node)
+{
+    if (isNullNode($node)) {
+        return '';
+    }
+    if ('array' !== $node[0]) {
+        return '.options(' . rustOf($node) . ')';
+    }
+    $out = '';
+    foreach ($node[1] as [$k, $v]) {
+        $key = (null !== $k && 'lit' === $k[0]) ? $k[1] : null;
+        if (in_array($key, ['idempotency_key', 'stripe_account', 'stripe_context', 'stripe_version', 'api_key', 'api_base'], true) && 'lit' === $v[0] && is_string($v[1])) {
+            $out .= ".{$key}(" . rustStr($v[1]) . ')';
+        } elseif ('max_network_retries' === $key && 'num' === $v[0]) {
+            $out .= ".max_network_retries({$v[1]})";
+        } else {
+            return '.options(' . rustOf($node) . ')';
+        }
+    }
+
+    return $out;
+}
+
 // Resolves `$this->client->v1->quotes->pdf(...)` against the real PHP client
-// so that omitted optional arguments can be spelled out for Rust.
+// and emits the Rust builder chain: IDs (and the parameters, where the Rust
+// method takes them) as arguments, the rest as builder calls.
 function emitServiceCall($chain, $unwrap = true)
 {
     [, $base, $steps] = $chain;
@@ -431,20 +497,37 @@ function emitServiceCall($chain, $unwrap = true)
             throw new RuntimeException('unexpected step in service chain');
         }
         $method = new ReflectionMethod($obj, $step[1]);
+        $name = serviceMethodName($step[1]);
+        $takesParams = takesParams($method);
         $args = [];
+        $builder = '';
         foreach ($method->getParameters() as $idx => $param) {
             $given = $step[2][$idx] ?? null;
-            if (null === $given) {
-                if (!$param->isOptional()) {
-                    throw new RuntimeException('missing required argument ' . $param->getName());
-                }
-                $args[] = '()';
-
-                continue;
+            if (null === $given && !$param->isOptional()) {
+                throw new RuntimeException('missing required argument ' . $param->getName());
             }
-            $args[] = rustOf($given);
+            $pname = $param->getName();
+            if ('params' === $pname) {
+                if ($takesParams) {
+                    $args[] = null === $given ? '()' : rustOf($given);
+                } elseif (!isNullNode($given) && ['array', []] !== $given) {
+                    // (An explicit `[]` is "no parameters", like null: the
+                    // requestor sends the same request for both.)
+                    $builder .= '.params(' . rustOf($given) . ')';
+                }
+            } elseif ('opts' === $pname) {
+                $builder .= optsCalls($given);
+            } elseif (isNullNode($given)) {
+                // `$client->accounts->retrieve()`: the only optional ID.
+                if (Stripe\Service\AccountService::class !== $method->class || 'retrieve' !== $step[1]) {
+                    throw new RuntimeException('unexpected null argument ' . $pname . ' of ' . $method->class . '::' . $step[1]);
+                }
+                $name = 'retrieve_current';
+            } else {
+                $args[] = rustOf($given);
+            }
         }
-        $rust .= '.' . snake($step[1]) . '(' . implode(', ', $args) . ').await' . ($unwrap ? '.unwrap()' : '');
+        $rust .= '.' . $name . '(' . implode(', ', $args) . ')' . $builder . '.await' . ($unwrap ? '.unwrap()' : '');
     }
 
     return $rust;

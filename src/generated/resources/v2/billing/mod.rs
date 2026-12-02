@@ -21,6 +21,44 @@ impl MeterEvent {
     pub const OBJECT_NAME: &'static str = "v2.billing.meter_event";
     crate::api_resource_methods!();
 }
+/// Typed, read-only access to the fields of the object.
+impl MeterEvent {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The creation time of this meter event.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// The name of the meter event. Corresponds with the `event_name` field on a meter.
+    #[inline]
+    pub fn event_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "event_name")
+    }
+    /// A unique identifier for the event. If not provided, one will be generated. We recommend using a globally unique identifier for this. We'll enforce uniqueness within a rolling 24 hour period.
+    #[inline]
+    pub fn identifier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "identifier")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// The payload of the event. This must contain the fields corresponding to a meter's `customer_mapping.event_payload_key` (default is `stripe_customer_id`) and `value_settings.event_payload_key` (default is `value`). Read more about the [payload](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#payload-key-overrides)..
+    #[inline]
+    pub fn payload(&self) -> Option<&crate::stripe_object::StripeObject> {
+        crate::typed::object(&self.0, "payload")
+    }
+    /// The time of the event. Must be within the past 35 calendar days or up to 5 minutes in the future. Defaults to current timestamp if not specified.
+    #[inline]
+    pub fn timestamp(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "timestamp")
+    }
+}
 
 /// Class of `Stripe\V2\Billing\MeterEventAdjustment`.
 pub static METER_EVENT_ADJUSTMENT: ClassMeta = ClassMeta { name: "stripe::v2::billing::MeterEventAdjustment", object_name: Some("v2.billing.meter_event_adjustment"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -36,6 +74,67 @@ impl MeterEventAdjustment {
     pub const TYPE_CANCEL: &'static str = "cancel";
     crate::api_resource_methods!();
 }
+crate::typed_enum!(
+    /// Values of the `status` field of `MeterEventAdjustment` (the `MeterEventAdjustment::STATUS_*` constants).
+    MeterEventAdjustmentStatus {
+        Complete = "complete",
+        Pending = "pending",
+    }
+);
+crate::typed_enum!(
+    /// Values of the `type` field of `MeterEventAdjustment` (the `MeterEventAdjustment::TYPE_*` constants).
+    MeterEventAdjustmentType {
+        Cancel = "cancel",
+    }
+);
+crate::typed_view!(
+    /// The `cancel` object of `MeterEventAdjustment`.
+    MeterEventAdjustmentCancel
+);
+impl MeterEventAdjustmentCancel {
+    #[inline]
+    pub fn identifier(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "identifier")
+    }
+}
+/// Typed, read-only access to the fields of the object.
+impl MeterEventAdjustment {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// Specifies which event to cancel.
+    #[inline]
+    pub fn cancel(&self) -> Option<&crate::generated::resources::v2::billing::MeterEventAdjustmentCancel> {
+        crate::typed::object(&self.0, "cancel")
+    }
+    /// The time the adjustment was created.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// The name of the meter event. Corresponds with the `event_name` field on a meter.
+    #[inline]
+    pub fn event_name(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "event_name")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
+    /// Open Enum. The meter event adjustment's status.
+    #[inline]
+    pub fn status(&self) -> Option<crate::generated::resources::v2::billing::MeterEventAdjustmentStatus> {
+        crate::typed::enumeration(&self.0, "status")
+    }
+    /// Open Enum. Specifies the type of cancellation. Currently supports canceling a single event.
+    #[inline]
+    pub fn type_(&self) -> Option<crate::generated::resources::v2::billing::MeterEventAdjustmentType> {
+        crate::typed::enumeration(&self.0, "type")
+    }
+}
 
 /// Class of `Stripe\V2\Billing\MeterEventSession`.
 pub static METER_EVENT_SESSION: ClassMeta = ClassMeta { name: "stripe::v2::billing::MeterEventSession", object_name: Some("v2.billing.meter_event_session"), parents: &["stripe::ApiResource", "stripe::StripeObject"], is_api_resource: true, ..ClassMeta::DEFAULT };
@@ -47,4 +146,32 @@ crate::stripe_class!(
 impl MeterEventSession {
     pub const OBJECT_NAME: &'static str = "v2.billing.meter_event_session";
     crate::api_resource_methods!();
+}
+/// Typed, read-only access to the fields of the object.
+impl MeterEventSession {
+    /// String representing the object's type. Objects of the same type share the same value of the object field.
+    #[inline]
+    pub fn object_field(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "object")
+    }
+    /// The authentication token for this session. Use this token when calling the high-throughput meter event API.
+    #[inline]
+    pub fn authentication_token(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "authentication_token")
+    }
+    /// The creation time of this session.
+    #[inline]
+    pub fn created(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "created")
+    }
+    /// The time at which this session expires.
+    #[inline]
+    pub fn expires_at(&self) -> Option<&str> {
+        crate::typed::str(&self.0, "expires_at")
+    }
+    /// Has the value `true` if the object exists in live mode or the value `false` if the object exists in test mode.
+    #[inline]
+    pub fn livemode(&self) -> Option<bool> {
+        crate::typed::bool(&self.0, "livemode")
+    }
 }

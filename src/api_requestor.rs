@@ -84,6 +84,22 @@ impl ClientScope {
     }
 }
 
+/// What an object remembers about the client that fetched it: the client's
+/// [`ClientScope`] and the settings its follow-up requests (`save`,
+/// `refresh`, paging, ...) must use instead of the process-wide ones.
+///
+/// It travels inside the object's [`RequestOptions`], is never printed or
+/// compared, and is dropped when the object is serialized.
+pub(crate) struct ClientBinding {
+    pub(crate) scope: Arc<ClientScope>,
+    /// The client's `api_base`.
+    pub(crate) api_base: String,
+    /// The client's `files_base`.
+    pub(crate) files_base: String,
+    /// The client's `app_info`.
+    pub(crate) app_info: Option<Value>,
+}
+
 impl std::fmt::Debug for ClientScope {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("ClientScope")
@@ -525,7 +541,10 @@ impl ApiRequestor {
 
         let my_api_key = match &self.api_key {
             Some(k) if !k.is_empty() && k != "0" => Some(k.clone()),
-            _ => Stripe::get_api_key(),
+            // A request that belongs to a client never borrows the
+            // process-wide key.
+            _ if self.scope.is_some() => None,
+            _ => Stripe::global_api_key(),
         };
         RequestOptions::assert_api_key_attached(my_api_key.as_deref())?;
         let my_api_key = match my_api_key {
@@ -564,7 +583,7 @@ impl ApiRequestor {
         // `Stripe::$accountId` belongs to the static API. A client has its own
         // `stripe_account` setting, and must not inherit a process-wide one.
         if self.scope.is_none() {
-            if let Some(account_id) = Stripe::get_account_id().filter(|a| !a.is_empty()) {
+            if let Some(account_id) = Stripe::global_account_id().filter(|a| !a.is_empty()) {
                 default_headers.insert("Stripe-Account".into(), account_id);
             }
         }

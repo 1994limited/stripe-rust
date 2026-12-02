@@ -7,6 +7,8 @@
 
 #[doc(hidden)]
 pub use serde_json as __serde_json;
+#[doc(hidden)]
+pub use serde as __serde;
 pub use serde_json::json;
 
 pub mod abstract_event_notification_handler;
@@ -17,15 +19,20 @@ pub mod base_stripe_client;
 pub mod collection;
 pub mod error;
 pub mod error_object;
+pub mod expandable;
 pub mod generated;
 pub mod http_client;
+#[cfg(feature = "legacy-static-api")]
 pub mod oauth;
 pub mod reason;
 pub mod related_object;
 pub mod object_types;
+pub mod params;
+pub mod request;
 pub mod request_telemetry;
 pub mod resources_ext;
 pub mod search_result;
+pub mod serde_impls;
 pub mod service;
 pub mod stripe;
 pub mod stripe_client;
@@ -33,6 +40,9 @@ pub mod stripe_context;
 pub mod stripe_event_notification_handler;
 pub mod stripe_object;
 pub mod telemetry_id;
+#[cfg(feature = "testing")]
+pub mod testing;
+pub mod typed;
 pub mod unhandled_notification_details;
 pub mod util;
 pub mod v2;
@@ -45,12 +55,16 @@ pub use api_requestor::ApiRequestor;
 pub use api_response::ApiResponse;
 pub use base_stripe_client::BaseStripeClient;
 pub use collection::Collection;
-pub use error::{ApiError, ApiErrorKind, Error, Result, SignatureVerificationError};
+pub use error::{ApiError, ApiErrorKind, Error, NetworkError, Result, SignatureVerificationError};
 pub use error_object::{ErrorObject, OAuthErrorObject};
+pub use expandable::Expandable;
 pub use generated::resources::*;
+#[cfg(feature = "legacy-static-api")]
 pub use oauth::OAuth;
+pub use params::IntoParams;
 pub use reason::{Reason, ReasonRequest};
 pub use related_object::{AnyRelatedObject, RelatedObject, RelatedObjectClass, RelatedSingletonObject};
+pub use request::{Request, StreamRequest};
 pub use request_telemetry::RequestTelemetry;
 pub use search_result::SearchResult;
 pub use stripe::Stripe;
