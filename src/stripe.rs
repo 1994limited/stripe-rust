@@ -108,6 +108,12 @@ impl Stripe {
     pub fn get_api_key() -> Option<String> {
         read(|c| c.api_key.clone())
     }
+    /// Process-wide credential, used only by the static resource API
+    /// (`Customer::retrieve(...)`). Every task in the process shares it, so a
+    /// server handling more than one Stripe account must not use it: build a
+    /// [`crate::StripeClient`] per account instead, and compile this crate
+    /// with `default-features = false` to remove these setters entirely.
+    #[cfg(feature = "global-credentials")]
     pub fn set_api_key(api_key: impl IntoOptString) {
         let v = api_key.into_opt_string();
         write(|c| c.api_key = v);
@@ -115,6 +121,12 @@ impl Stripe {
     pub fn get_client_id() -> Option<String> {
         read(|c| c.client_id.clone())
     }
+    /// Process-wide credential, used only by the static resource API
+    /// (`Customer::retrieve(...)`). Every task in the process shares it, so a
+    /// server handling more than one Stripe account must not use it: build a
+    /// [`crate::StripeClient`] per account instead, and compile this crate
+    /// with `default-features = false` to remove these setters entirely.
+    #[cfg(feature = "global-credentials")]
     pub fn set_client_id(client_id: impl IntoOptString) {
         let v = client_id.into_opt_string();
         write(|c| c.client_id = v);
@@ -184,6 +196,12 @@ impl Stripe {
     pub fn get_account_id() -> Option<String> {
         read(|c| c.account_id.clone())
     }
+    /// Process-wide credential, used only by the static resource API
+    /// (`Customer::retrieve(...)`). Every task in the process shares it, so a
+    /// server handling more than one Stripe account must not use it: build a
+    /// [`crate::StripeClient`] per account instead, and compile this crate
+    /// with `default-features = false` to remove these setters entirely.
+    #[cfg(feature = "global-credentials")]
     pub fn set_account_id(v: impl IntoOptString) {
         let v = v.into_opt_string();
         write(|c| c.account_id = v);

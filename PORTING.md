@@ -27,6 +27,25 @@ by porting stripe-php's own PHPUnit suite. Read this before touching code.
 
 Everything that does I/O is `async` (Tokio). There is no blocking API.
 
+## Deliberate differences from stripe-php: process-wide state
+
+A PHP process serves one request at a time, so stripe-php's static state is
+effectively per request. A Rust server shares one process between every
+tenant, so requests made through a `StripeClient` are scoped to that client:
+
+- they never pick up `Stripe::$accountId` (the client has `stripe_account`);
+- last-request telemetry is kept on the client (`client.request_telemetry()`),
+  not in the `ApiRequestor` static;
+- a client can be given its own HTTP client with
+  `ClientConfig::http_client(...)`, which is also how one client gets its own
+  TLS settings, proxy or timeouts; without one it uses the process-wide
+  client set by `ApiRequestor::set_http_client`.
+
+The static resource API (`Customer::retrieve`, `Stripe::set_api_key`) keeps
+stripe-php's global behaviour. The `global-credentials` cargo feature (on by
+default) provides the global key, client ID and account ID setters; a
+multi-tenant server should turn it off. The ported tests need it on.
+
 ## Naming
 
 - Namespaces become modules, lower snake case: `Stripe\Checkout\Session` is

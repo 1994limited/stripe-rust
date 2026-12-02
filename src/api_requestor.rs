@@ -52,10 +52,54 @@ fn default_get_env(name: &str) -> Option<String> {
     std::env::var(name).ok()
 }
 
+/// Per-client request state.
+///
+/// stripe-php keeps the HTTP client, the last-request telemetry and
+/// `Stripe::$accountId` in static properties, which is safe there because a
+/// PHP process serves one request at a time. In a long-lived async server
+/// many tenants share one process, so a request made through a
+/// [`crate::StripeClient`] is scoped to that client instead: it uses the
+/// client's own HTTP client when one was configured, records telemetry on
+/// the client, and never picks up the process-wide account ID.
+#[derive(Default)]
+pub struct ClientScope {
+    pub(crate) http_client: Option<Arc<dyn ClientInterface>>,
+    pub(crate) streaming_http_client: Option<Arc<dyn StreamingClientInterface>>,
+    pub(crate) enable_telemetry: Option<bool>,
+    request_telemetry: std::sync::Mutex<Option<RequestTelemetry>>,
+}
+
+impl ClientScope {
+    pub(crate) fn new(http_client: Option<Arc<dyn ClientInterface>>, streaming_http_client: Option<Arc<dyn StreamingClientInterface>>, enable_telemetry: Option<bool>) -> Self {
+        ClientScope { http_client, streaming_http_client, enable_telemetry, request_telemetry: std::sync::Mutex::new(None) }
+    }
+
+    /// Telemetry of the last request made through this client.
+    pub fn request_telemetry(&self) -> Option<RequestTelemetry> {
+        self.request_telemetry.lock().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    fn set_request_telemetry(&self, telemetry: Option<RequestTelemetry>) {
+        *self.request_telemetry.lock().unwrap_or_else(|e| e.into_inner()) = telemetry;
+    }
+}
+
+impl std::fmt::Debug for ClientScope {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("ClientScope")
+            .field("http_client", &self.http_client.as_ref().map(|_| "custom"))
+            .field("streaming_http_client", &self.streaming_http_client.as_ref().map(|_| "custom"))
+            .field("enable_telemetry", &self.enable_telemetry)
+            .finish()
+    }
+}
+
 pub struct ApiRequestor {
     api_key: Option<String>,
     api_base: String,
     app_info: Option<Value>,
+    /// Set for requests made through a client; `None` for the static API.
+    scope: Option<Arc<ClientScope>>,
 }
 
 impl ApiRequestor {
@@ -64,7 +108,40 @@ impl ApiRequestor {
             Some(b) if !b.is_empty() => b,
             _ => Stripe::api_base(),
         };
-        ApiRequestor { api_key, api_base, app_info }
+        ApiRequestor { api_key, api_base, app_info, scope: None }
+    }
+
+    /// A requestor for a request made through a client: see [`ClientScope`].
+    pub fn for_client(api_key: Option<String>, api_base: Option<String>, app_info: Option<Value>, scope: Arc<ClientScope>) -> Self {
+        let mut requestor = Self::new(api_key, api_base, app_info);
+        requestor.scope = Some(scope);
+        requestor
+    }
+
+    fn effective_http_client(&self) -> Arc<dyn ClientInterface> {
+        self.scope.as_ref().and_then(|s| s.http_client.clone()).unwrap_or_else(Self::http_client)
+    }
+
+    fn effective_streaming_http_client(&self) -> Arc<dyn StreamingClientInterface> {
+        self.scope.as_ref().and_then(|s| s.streaming_http_client.clone()).unwrap_or_else(Self::streaming_http_client)
+    }
+
+    fn telemetry_enabled(&self) -> bool {
+        self.scope.as_ref().and_then(|s| s.enable_telemetry).unwrap_or_else(Stripe::get_enable_telemetry)
+    }
+
+    fn last_request_telemetry(&self) -> Option<RequestTelemetry> {
+        match &self.scope {
+            Some(scope) => scope.request_telemetry(),
+            None => statics_read(|s| s.request_telemetry.clone()),
+        }
+    }
+
+    fn record_request_telemetry(&self, telemetry: RequestTelemetry) {
+        match &self.scope {
+            Some(scope) => scope.set_request_telemetry(Some(telemetry)),
+            None => statics_write(|s| s.request_telemetry = Some(telemetry)),
+        }
     }
 
     /// Creates a telemetry json blob for use in the
@@ -465,7 +542,7 @@ impl ApiRequestor {
         // Clients can supply arbitrary additional keys to be included in the
         // X-Stripe-Client-User-Agent header via the optional
         // get_user_agent_info() method
-        let client_ua_info = Self::http_client().get_user_agent_info();
+        let client_ua_info = self.effective_http_client().get_user_agent_info();
 
         if let Value::Map(m) = &params {
             let option_keys_in_params: Vec<&str> = OPTIONS_KEYS.iter().copied().filter(|k| m.contains_key(*k)).collect();
@@ -484,12 +561,16 @@ impl ApiRequestor {
         let mut params = if api_mode == "v1" { Self::encode_objects(&params) } else { params };
         let mut default_headers = Self::default_headers(&my_api_key, client_ua_info.as_ref(), self.app_info.as_ref(), api_mode);
 
-        if let Some(account_id) = Stripe::get_account_id().filter(|a| !a.is_empty()) {
-            default_headers.insert("Stripe-Account".into(), account_id);
+        // `Stripe::$accountId` belongs to the static API. A client has its own
+        // `stripe_account` setting, and must not inherit a process-wide one.
+        if self.scope.is_none() {
+            if let Some(account_id) = Stripe::get_account_id().filter(|a| !a.is_empty()) {
+                default_headers.insert("Stripe-Account".into(), account_id);
+            }
         }
 
-        if Stripe::get_enable_telemetry() {
-            if let Some(t) = statics_read(|s| s.request_telemetry.clone()) {
+        if self.telemetry_enabled() {
+            if let Some(t) = self.last_request_telemetry() {
                 default_headers.insert("X-Stripe-Client-Telemetry".into(), Self::telemetry_json(&t));
             }
         }
@@ -572,11 +653,11 @@ impl ApiRequestor {
 
         let request_start_ms = util::current_time_millis();
 
-        let (rbody, rcode, rheaders): RawResponse = Self::http_client().request(method, &abs_url, &raw_headers, &params, has_file, api_mode, max_network_retries).await?;
+        let (rbody, rcode, rheaders): RawResponse = self.effective_http_client().request(method, &abs_url, &raw_headers, &params, has_file, api_mode, max_network_retries).await?;
 
         if let Some(request_id) = rheaders.get("request-id").filter(|s| !s.is_empty()) {
             let telemetry = RequestTelemetry { request_id: request_id.to_string(), request_duration: util::current_time_millis() - request_start_ms, usage: usage.iter().map(|s| s.to_string()).collect() };
-            statics_write(|s| s.request_telemetry = Some(telemetry));
+            self.record_request_telemetry(telemetry);
         }
 
         Ok((rbody, rcode, rheaders, my_api_key))
@@ -599,11 +680,11 @@ impl ApiRequestor {
         let request_start_ms = util::current_time_millis();
 
         let (rbody, rcode, rheaders): RawResponse =
-            Self::streaming_http_client().request_stream(method, &abs_url, &raw_headers, &params, has_file, read_body_chunk, api_mode, max_network_retries).await?;
+            self.effective_streaming_http_client().request_stream(method, &abs_url, &raw_headers, &params, has_file, read_body_chunk, api_mode, max_network_retries).await?;
 
         if let Some(request_id) = rheaders.get("request-id").filter(|s| !s.is_empty()) {
             let telemetry = RequestTelemetry { request_id: request_id.to_string(), request_duration: util::current_time_millis() - request_start_ms, usage: vec![] };
-            statics_write(|s| s.request_telemetry = Some(telemetry));
+            self.record_request_telemetry(telemetry);
         }
 
         Ok((rbody, rcode, rheaders, my_api_key))

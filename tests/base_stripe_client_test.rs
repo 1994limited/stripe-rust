@@ -556,7 +556,7 @@ async fn test_raw_request_usage_telemetry() {
     client.raw_request("post", "/v1/xyz", empty(), empty(), None, None).await.unwrap();
 
     assert_eq!(format!("{}/v1/xyz", mock_url()), curl_client_stub.once().abs_url);
-    assert_eq!(vec!["raw_request".to_string()], ApiRequestor::request_telemetry().unwrap().usage);
+    assert_eq!(vec!["raw_request".to_string()], client.request_telemetry().unwrap().usage);
 }
 
 #[tokio::test]

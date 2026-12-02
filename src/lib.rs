@@ -64,3 +64,8 @@ pub use util::request_options::{Opts, RequestOptions};
 pub use value::{FileParam, Map, Value};
 pub use webhook::Webhook;
 pub use webhook_signature::WebhookSignature;
+
+/// Compiles the examples in the README as doctests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;

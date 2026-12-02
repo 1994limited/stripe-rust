@@ -9,6 +9,14 @@ license = "MIT"
 name = "stripe"
 path = "src/lib.rs"
 
+[features]
+default = ["global-credentials"]
+# Process-wide API key, client ID and account ID (`Stripe::set_api_key` and
+# friends), as in stripe-php. Needed by the static resource API when no key is
+# passed per call. Turn it off in a server that handles more than one Stripe
+# account, so that no credential can be shared between tenants by accident.
+global-credentials = []
+
 [dependencies]
 async-trait = "0.1"
 base64 = "0.22"

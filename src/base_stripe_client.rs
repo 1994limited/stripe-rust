@@ -33,6 +33,8 @@ pub(crate) struct Inner {
     pub(crate) config: Map,
     pub(crate) stripe_context: Option<StripeContext>,
     pub(crate) default_opts: RequestOptions,
+    /// Request state owned by this client rather than the process.
+    pub(crate) scope: Arc<crate::api_requestor::ClientScope>,
 }
 
 /// The argument of [`BaseStripeClient::new`]: an API key string or a
@@ -47,6 +49,9 @@ pub(crate) struct Inner {
 pub struct ClientConfig {
     values: Value,
     stripe_context: Option<StripeContext>,
+    http_client: Option<Arc<dyn crate::http_client::ClientInterface>>,
+    streaming_http_client: Option<Arc<dyn crate::http_client::StreamingClientInterface>>,
+    enable_telemetry: Option<bool>,
 }
 
 /// Like the client's `Debug`, this never prints the full API key.
@@ -67,12 +72,34 @@ impl fmt::Debug for ClientConfig {
 
 impl ClientConfig {
     pub fn new(values: impl Into<Value>) -> Self {
-        ClientConfig { values: values.into(), stripe_context: None }
+        ClientConfig { values: values.into(), stripe_context: None, http_client: None, streaming_http_client: None, enable_telemetry: None }
     }
 
     /// Sets the `stripe_context` setting to a [`StripeContext`] object.
     pub fn stripe_context(mut self, context: impl Into<StripeContext>) -> Self {
         self.stripe_context = Some(context.into());
+        self
+    }
+
+    /// Gives this client its own HTTP client instead of the process-wide one
+    /// set with `ApiRequestor::set_http_client`. Use it to give one client
+    /// its own TLS settings, proxy or timeouts, for example
+    /// `ReqwestClient::new_with(...)`.
+    pub fn http_client(mut self, client: Arc<dyn crate::http_client::ClientInterface>) -> Self {
+        self.http_client = Some(client);
+        self
+    }
+
+    /// Like [`ClientConfig::http_client`], for streaming requests.
+    pub fn streaming_http_client(mut self, client: Arc<dyn crate::http_client::StreamingClientInterface>) -> Self {
+        self.streaming_http_client = Some(client);
+        self
+    }
+
+    /// Turns the `X-Stripe-Client-Telemetry` header on or off for this
+    /// client, overriding `Stripe::set_enable_telemetry`.
+    pub fn enable_telemetry(mut self, enable: bool) -> Self {
+        self.enable_telemetry = Some(enable);
         self
     }
 }
@@ -223,7 +250,8 @@ impl BaseStripeClient {
     /// - `meter_events_base` (string): the base URL for high throughput
     ///   requests. Defaults to [`DEFAULT_METER_EVENTS_BASE`].
     pub fn new(config: impl Into<ClientConfig>) -> Result<Self> {
-        let ClientConfig { values, stripe_context } = config.into();
+        let ClientConfig { values, stripe_context, http_client, streaming_http_client, enable_telemetry } = config.into();
+        let scope = Arc::new(crate::api_requestor::ClientScope::new(http_client, streaming_http_client, enable_telemetry));
         let mut config = match values {
             Value::String(s) => {
                 let mut m = Map::new();
@@ -261,7 +289,7 @@ impl BaseStripeClient {
 
         AgentPluginHint::maybe_emit();
 
-        Ok(BaseStripeClient { inner: Arc::new(Inner { config: merged, stripe_context, default_opts }) })
+        Ok(BaseStripeClient { inner: Arc::new(Inner { config: merged, stripe_context, default_opts, scope }) })
     }
 
     /// `DEFAULT_CONFIG`.
@@ -302,7 +330,7 @@ impl BaseStripeClient {
         let mut config = config.unwrap_or_else(Self::default_config);
         config.insert("api_key".into(), Value::Null);
         let default_opts = default_opts.unwrap_or_default().to_serialized_form();
-        BaseStripeClient { inner: Arc::new(Inner { config, stripe_context, default_opts }) }
+        BaseStripeClient { inner: Arc::new(Inner { config, stripe_context, default_opts, scope: Arc::default() }) }
     }
 
     /// The client as it comes back from a serialize/unserialize round trip:
@@ -378,7 +406,24 @@ impl BaseStripeClient {
 
         let mut config = ClientConfig::new(Value::Map(config));
         config.stripe_context = config_context;
-        Self::new(config)
+        // The new client is the same tenant: it keeps this client's HTTP
+        // client, telemetry setting and telemetry state.
+        let client = Self::new(config)?;
+        Ok(BaseStripeClient {
+            inner: Arc::new(Inner {
+                config: client.inner.config.clone(),
+                stripe_context: client.inner.stripe_context.clone(),
+                default_opts: client.inner.default_opts.clone(),
+                scope: self.inner.scope.clone(),
+            }),
+        })
+    }
+
+    /// Telemetry of the last request made through this client (sent as
+    /// `X-Stripe-Client-Telemetry` on its next request when telemetry is on).
+    /// It is kept per client, never shared between clients.
+    pub fn request_telemetry(&self) -> Option<crate::RequestTelemetry> {
+        self.inner.scope.request_telemetry()
     }
 
     /// Gets the Stripe Version used by the client to send requests.
@@ -447,7 +492,7 @@ impl BaseStripeClient {
 
         let base_url = self.base_url_for_request(&opts);
         opts.api_base = Some(base_url.clone());
-        let requestor = ApiRequestor::new(Some(self.api_key_for_request(&opts)?), Some(base_url), self.get_app_info());
+        let requestor = ApiRequestor::for_client(Some(self.api_key_for_request(&opts)?), Some(base_url), self.get_app_info(), self.inner.scope.clone());
         let params = if params.is_null() { None } else { Some(params) };
         let (response, api_key) = requestor.request(method, path, params, Some(opts.headers.clone()), api_mode, &["stripe_client"], opts.max_network_retries).await?;
         opts.api_key = Some(api_key);
@@ -497,7 +542,7 @@ impl BaseStripeClient {
         // Concatenate `headers` to `opts.headers`, removing duplicates.
         opts.headers.extend(headers);
         let base_url = self.base_url_for_request(&opts);
-        let requestor = ApiRequestor::new(Some(self.api_key_for_request(&opts)?), Some(base_url), None);
+        let requestor = ApiRequestor::for_client(Some(self.api_key_for_request(&opts)?), Some(base_url), None, self.inner.scope.clone());
 
         let usage = usage.unwrap_or(&["raw_request"]);
 
@@ -519,7 +564,7 @@ impl BaseStripeClient {
     pub async fn request_stream(&self, method: &str, path: &str, read_body_chunk: ReadBodyChunk<'_>, params: Value, opts: impl Into<Opts>) -> Result<()> {
         let opts = self.inner.default_opts.merge(opts, true)?;
         let base_url = self.base_url_for_request(&opts);
-        let requestor = ApiRequestor::new(Some(self.api_key_for_request(&opts)?), Some(base_url), self.get_app_info());
+        let requestor = ApiRequestor::for_client(Some(self.api_key_for_request(&opts)?), Some(base_url), self.get_app_info(), self.inner.scope.clone());
         let api_mode = util::get_api_mode(path);
         let params = if params.is_null() { None } else { Some(params) };
         requestor.request_stream(method, path, read_body_chunk, params, Some(opts.headers.clone()), api_mode, &["stripe_client"], opts.max_network_retries).await
