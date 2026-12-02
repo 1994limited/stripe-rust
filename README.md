@@ -32,7 +32,7 @@ crates.io.
 
 ```toml
 [dependencies]
-stripe = { package = "stripe-sdk", git = "https://github.com/1994limited/stripe-rust" }
+stripe = { package = "stripe-rust", git = "https://github.com/1994limited/stripe-rust" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -228,5 +228,8 @@ php tools/transpile_generated_examples.php /path/to/stripe-php > tests/generated
 
 ## Credits
 
-Ported from [stripe-php](https://github.com/stripe/stripe-php), © Stripe, MIT
-licensed.
+Ported from [stripe-php](https://github.com/stripe/stripe-php), © Stripe, Inc.
+
+## License
+
+MIT; see [LICENSE](LICENSE), which keeps stripe-php's copyright notice.
