@@ -65,34 +65,12 @@ class ParamsPlanner
         'external_account' => ['account_number' => 'BankAccount', 'exp_month' => 'Card', 'token' => 'Token'],
     ];
 
-    /**
-     * Cargo feature of a top-level params module (null: always compiled).
-     * Core, billing, billing_portal, checkout and webhooks are never gated.
-     */
-    public const FEATURES = [
-        'issuing' => 'params-issuing',
-        'treasury' => 'params-treasury',
-        'terminal' => 'params-terminal',
-        'identity' => 'params-identity',
-        'climate' => 'params-climate',
-        'financial_connections' => 'params-financial-connections',
-        'tax' => 'params-tax',
-        'radar' => 'params-radar',
-        'sigma' => 'params-reporting',
-        'reporting' => 'params-reporting',
-        'test_helpers' => 'params-test-helpers',
-        'apps' => 'params-apps',
-        'forwarding' => 'params-apps',
-        'entitlements' => 'params-apps',
-        'v2' => 'params-v2',
-    ];
-
     /** module path ('checkout/sessions') => module plan. */
     public $modules = [];
     /** service class => module path. */
     public $moduleOf = [];
     public $notes = ['value' => [], 'renamed' => [], 'untyped' => [], 'override' => [], 'setter' => [], 'union' => []];
-    public $counts = ['methods' => 0, 'structs' => 0, 'top' => 0, 'enums' => 0, 'enum_fields' => 0, 'unions' => 0, 'fields' => 0, 'nullable' => 0, 'value' => 0, 'no_shape' => 0];
+    public $counts = ['methods' => 0, 'structs' => 0, 'aliases' => 0, 'top' => 0, 'enums' => 0, 'enum_fields' => 0, 'unions' => 0, 'fields' => 0, 'nullable' => 0, 'value' => 0, 'no_shape' => 0];
 
     private $taken = [];
     private $current;
@@ -223,8 +201,7 @@ class ParamsPlanner
         }
         foreach ($shapes as $rust => [$m, $type]) {
             $name = self::camel($rust);
-            $enums = $this->resourceEnums($m);
-            $struct = $this->planStruct($type, $name, "{$accessor}{$rust}", "Parameters of `{$accessor}{$rust}()`.", $enums);
+            $struct = $this->planStruct($type, $name, "{$accessor}{$rust}", "Parameters of `{$accessor}{$rust}()`.", $this->resourceEnums($m));
             ++$this->counts['methods'];
             ++$this->counts['top'];
             $this->current['methods'][$m->getName()] = ['rust' => $rust, 'struct' => $struct];
@@ -360,8 +337,28 @@ class ParamsPlanner
         return $ty;
     }
 
-    private function planStruct(array $shape, $name, $where, $doc, array $enums = [])
+    /**
+     * @param null|array $enums enums of the top-level keys of a method's
+     *                          struct; null for a nested shape. A nested
+     *                          shape that repeats an earlier nested shape of
+     *                          its module becomes a type alias of it (and so
+     *                          do the shapes nested in it).
+     */
+    private function planStruct(array $shape, $name, $where, $doc, $enums = null)
     {
+        if (null === $enums) {
+            $sig = json_encode($shape);
+            if (isset($this->current['shapes'][$sig])) {
+                $first = $this->current['shapes'][$sig];
+                $this->current['defs'][] = ['kind' => 'alias', 'name' => $name, 'target' => $first['name'], 'doc' => $doc];
+                ++$this->counts['aliases'];
+                $this->aliasChildren($shape, $name, $where);
+
+                // Referred to by its own name wherever it is used.
+                return ['k' => 'struct', 'name' => $name, 'fields' => $first['fields']];
+            }
+        }
+        $enums ??= [];
         // Reserve the slot so that the struct is emitted before its children.
         $slot = count($this->current['defs']);
         $this->current['defs'][] = null;
@@ -374,7 +371,7 @@ class ParamsPlanner
             $t = $f['type'];
             $ident = self::ident($key);
             $setter = $ident;
-            if (in_array($ident, self::RESERVED_METHODS, true)) {
+            if ($f['optional'] && in_array($ident, self::RESERVED_METHODS, true)) {
                 $setter = $ident . '_';
                 $this->notes['setter'][] = "{$where}.{$key}: the setter is `{$setter}()`";
             }
@@ -398,8 +395,58 @@ class ParamsPlanner
         $struct = ['k' => 'struct', 'name' => $name, 'fields' => $fields];
         $this->current['defs'][$slot] = ['kind' => 'struct', 'name' => $name, 'fields' => $fields, 'doc' => $doc];
         ++$this->counts['structs'];
+        if (isset($sig)) {
+            $this->current['shapes'][$sig] = $struct;
+        }
 
         return $struct;
+    }
+
+    /** Names (as aliases) the shapes nested in a shape that is itself an alias. */
+    private function aliasChildren(array $t, $base, $where)
+    {
+        switch ($t['k']) {
+            case 'shape':
+                foreach ($t['fields'] as $key => $f) {
+                    $this->aliasChild($f['type'], $base . self::camel($key), "{$where}.{$key}", $key, $base);
+                }
+
+                break;
+        }
+    }
+
+    private function aliasChild(array $t, $base, $where, $key, $parent)
+    {
+        switch ($t['k']) {
+            case 'list':
+                $this->aliasChild($t['of'], $base, $where, $key, $parent);
+
+                break;
+
+            case 'generic':
+                foreach ($t['args'] as $a) {
+                    $this->aliasChild($a, $base, $where, $key, $parent);
+                }
+
+                break;
+
+            case 'shape':
+            case 'union':
+                // Planned again: every shape in it is known, so only aliases
+                // (and, for a union, its enum) are added.
+                $before = $this->counts;
+                $this->planType($t, $base, $where, $key, $parent);
+                $this->counts['fields'] = $before['fields'];
+                $this->counts['nullable'] = $before['nullable'];
+
+                break;
+
+            case 'name':
+                // For the manifest: a key typed as `Value` is listed at every path.
+                $this->planType($t, $base, $where, $key, $parent);
+
+                break;
+        }
     }
 
     private static function isName($t, $name)
@@ -514,7 +561,7 @@ class ParamsPlanner
         if (1 === count($shapes)) {
             // The shape keeps the natural name; the enum is `<name>Or<Scalar>`.
             $struct = $this->planStruct($shapes[0], $this->unique($base, "`{$key}` of `{$parent}`"), $where, "`{$key}` of [`{$parent}`], as an object.");
-            $name = $this->unique($base . 'Or' . $scalarVariant[$scalars[0]][0], "union of `{$key}` of `{$parent}`");
+            $name = $this->unique($struct['name'] . 'Or' . $scalarVariant[$scalars[0]][0], "union of `{$key}` of `{$parent}`");
             $variants[] = ['Object', $struct];
         } else {
             $name = $this->unique($base, "`{$key}` of `{$parent}`");
@@ -532,7 +579,7 @@ class ParamsPlanner
                     return $this->value($where, 'a union of shapes that their required keys do not tell apart');
                 }
                 $variant = self::UNION_VARIANTS[$key][$own[0]] ?? self::camel($own[0]);
-                $struct = $this->planStruct($shape, $this->unique($base . $variant, "`{$key}` of `{$parent}`"), $where, "`{$key}` of [`{$parent}`]: the `{$variant}` form.");
+                $struct = $this->planStruct($shape, $this->unique($name . $variant, "`{$key}` of `{$parent}`"), $where, "`{$key}` of [`{$parent}`]: the `{$variant}` form.");
                 $variants[] = [$variant, $struct];
             }
         }
@@ -619,6 +666,8 @@ class ParamsPlanner
                     $out .= 'struct' === $ty['k'] ? "        boxed {$variant}({$t}),\n" : ('str' === $ty['k'] ? "        string {$variant}({$t}),\n" : "        plain {$variant}({$t}),\n");
                 }
                 $out .= "    }\n);\n";
+            } elseif ('alias' === $def['kind']) {
+                $out .= "\n/// {$def['doc']} The same shape as [`{$def['target']}`].\npub type {$def['name']} = {$def['target']};\n";
             } else {
                 $out .= $this->emitStruct($def);
             }
@@ -656,9 +705,9 @@ class ParamsPlanner
                 $args[] = "{$f['ident']}: {$arg}";
                 $inits[] = $conv === $f['ident'] ? $f['ident'] : "{$f['ident']}: {$conv}";
             }
-            $out .= '    pub fn new(' . implode(', ', $args) . ") -> Self {\n        Self { " . implode(', ', $inits) . " }\n    }\n";
+            $out .= "    #[inline]\n" . '    pub fn new(' . implode(', ', $args) . ") -> Self {\n        Self { " . implode(', ', $inits) . " }\n    }\n";
         } else {
-            $out .= "    pub fn new() -> Self {\n        Self::default()\n    }\n";
+            $out .= "    #[inline]\n    pub fn new() -> Self {\n        Self::default()\n    }\n";
         }
         foreach ($def['fields'] as $f) {
             if (!$f['optional']) {
@@ -669,12 +718,12 @@ class ParamsPlanner
             if ($f['nullable']) {
                 $conv = "ps::Nullable::Value({$conv})";
             }
-            $out .= "    pub fn {$f['setter']}(mut self, value: {$arg}) -> Self {\n        self.{$f['ident']} = Some({$conv});\n        self\n    }\n";
+            $out .= "    #[inline]\n    pub fn {$f['setter']}(mut self, value: {$arg}) -> Self {\n        self.{$f['ident']} = Some({$conv});\n        self\n    }\n";
             if ($f['nullable']) {
-                $out .= "    /// Sends `{$f['key']}` empty, which unsets it.\n    pub fn unset_{$f['ident']}(mut self) -> Self {\n        self.{$f['ident']} = Some(ps::Nullable::Null);\n        self\n    }\n";
+                $out .= "    /// Sends `{$f['key']}` empty, which unsets it.\n    #[inline]\n    pub fn unset_{$f['ident']}(mut self) -> Self {\n        self.{$f['ident']} = Some(ps::Nullable::Null);\n        self\n    }\n";
             }
         }
-        $out .= "}\nimpl serde::Serialize for {$name} {\n    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {\n        let mut m = ps::begin(s)?;\n";
+        $out .= "}\nimpl serde::Serialize for {$name} {\n    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {\n        let " . ($def['fields'] ? 'mut ' : '') . "m = ps::begin(s)?;\n";
         foreach ($def['fields'] as $f) {
             $out .= '        ps::' . ($f['optional'] ? 'opt' : 'req') . "(&mut m, \"{$f['key']}\", &self.{$f['ident']})?;\n";
         }
@@ -688,9 +737,8 @@ class ParamsPlanner
      * A module with sub-modules is `<path>/mod.rs`, a leaf is `<path>.rs`.
      *
      * @param string $header the "generated, do not edit" line
-     * @param bool   $gate   put the modules of FEATURES behind their cargo feature
      */
-    public function files($header, $gate)
+    public function files($header)
     {
         $children = ['' => []];
         foreach ($this->modules as $key => $mod) {
@@ -720,9 +768,6 @@ class ParamsPlanner
                 $out .= "#![allow(unused_imports)]\nuse crate::params_support as ps;\n\n";
             }
             foreach ($mods as $mod) {
-                if ('' === $key && $gate && isset(self::FEATURES[$mod])) {
-                    $out .= '#[cfg(feature = "' . self::FEATURES[$mod] . "\")]\n";
-                }
                 $out .= "pub mod {$mod};\n";
             }
             if (!empty($this->modules[$key]['defs'])) {
@@ -743,8 +788,13 @@ class ParamsPlanner
     {
         $c = $this->counts;
         $man = "\n[typed parameters]\n";
+        $man .= "  naming: stripe::params::<accessor chain of the service>::<Rust method name in CamelCase>\n";
+        $man .= "    (client.checkout().sessions().create(..) takes stripe::params::checkout::sessions::Create);\n";
+        $man .= "    a nested shape is <parent><Key> (CreateLineItems), a union of a shape and a scalar is <nested>OrString,\n";
+        $man .= "    an enum from class constants is <Resource><Key> (SessionMode); a taken name gets the suffix `Field`\n";
         $man .= "  service methods with a params struct: {$c['methods']}\n";
         $man .= "  structs: {$c['structs']} ({$c['top']} for methods, " . ($c['structs'] - $c['top']) . " nested)\n";
+        $man .= "  type aliases: {$c['aliases']} (a nested shape that repeats an earlier nested shape of its module)\n";
         $man .= "  fields: {$c['fields']} ({$c['nullable']} nullable, with an `unset_*` method; {$c['enum_fields']} typed with an enum; {$c['value']} typed as stripe::Value)\n";
         $man .= "  enums from class constants: {$c['enums']}\n";
         $man .= "  generated union enums: {$c['unions']} (plus the shared IntOrString, BoolOrString and IntOrRange)\n";

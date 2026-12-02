@@ -607,3 +607,118 @@ event notification classes: 332 (331 in EventNotificationTypes, 331 with a handl
 [typed accessors: properties WITHOUT an accessor (docblock not understood): 0]
 
 [typed accessors: classes without any documented property: 0]
+
+[typed parameters]
+  naming: stripe::params::<accessor chain of the service>::<Rust method name in CamelCase>
+    (client.checkout().sessions().create(..) takes stripe::params::checkout::sessions::Create);
+    a nested shape is <parent><Key> (CreateLineItems), a union of a shape and a scalar is <nested>OrString,
+    an enum from class constants is <Resource><Key> (SessionMode); a taken name gets the suffix `Field`
+  service methods with a params struct: 588
+  structs: 1849 (588 for methods, 1261 nested)
+  type aliases: 2438 (a nested shape that repeats an earlier nested shape of its module)
+  fields: 7998 (760 nullable, with an `unset_*` method; 164 typed with an enum; 10 typed as stripe::Value)
+  enums from class constants: 124
+  generated union enums: 5 (plus the shared IntOrString, BoolOrString and IntOrRange)
+  service methods without a params struct: 66
+
+[typed parameters: fields typed as stripe::Value: 10]
+  client.v2().core().account_tokens().create.identity.business_details.annual_revenue.amount: documented as `\Stripe\StripeObject`
+  client.v2().core().account_tokens().create.identity.business_details.monthly_estimated_revenue.amount: documented as `\Stripe\StripeObject`
+  client.v2().core().accounts().create.identity.business_details.annual_revenue.amount: documented as `\Stripe\StripeObject`
+  client.v2().core().accounts().create.identity.business_details.monthly_estimated_revenue.amount: documented as `\Stripe\StripeObject`
+  client.v2().core().accounts().update.identity.business_details.annual_revenue.amount: documented as `\Stripe\StripeObject`
+  client.v2().core().accounts().update.identity.business_details.monthly_estimated_revenue.amount: documented as `\Stripe\StripeObject`
+  client.v2().money_management().inbound_transfers().create.amount: documented as `\Stripe\StripeObject`
+  client.v2().money_management().outbound_payments().create.amount: documented as `\Stripe\StripeObject`
+  client.v2().money_management().payout_intents().create.amount: documented as `\Stripe\StripeObject`
+  client.v2().money_management().test_helpers().financial_addresses().credit.amount: documented as `\Stripe\StripeObject`
+
+[typed parameters: shapes that are not from a docblock: 1]
+  Stripe\Service\FileService::create: no shape in the docblock; typed from the API reference
+
+[typed parameters: generated union enums: 5]
+  stripe::params::accounts::CreateExternalAccountField  (client.accounts().create.external_account)
+  stripe::params::accounts::CreateExternalAccountExternalAccount  (client.accounts().create_external_account.external_account)
+  stripe::params::accounts::UpdateExternalAccountField  (client.accounts().update.external_account)
+  stripe::params::plans::CreateProductOrString  (client.plans().create.product)
+  stripe::params::tokens::CreateCardOrString  (client.tokens().create.card)
+
+[typed parameters: names changed to avoid a collision: 8]
+  stripe::params::accounts::CreateExternalAccountField  (`external_account` of `Create`; `CreateExternalAccount` is taken)
+  stripe::params::accounts::UpdateExternalAccountField  (`external_account` of `Update`; `UpdateExternalAccount` is taken)
+  stripe::params::credit_notes::PreviewLinesField  (`lines` of `Preview`; `PreviewLines` is taken)
+  stripe::params::customers::UpdateCashBalanceField  (`cash_balance` of `Update`; `UpdateCashBalance` is taken)
+  stripe::params::payment_records::ReportPaymentAttemptCanceledField  (`canceled` of `ReportPaymentAttempt`; `ReportPaymentAttemptCanceled` is taken)
+  stripe::params::payment_records::ReportPaymentAttemptFailedField  (`failed` of `ReportPaymentAttempt`; `ReportPaymentAttemptFailed` is taken)
+  stripe::params::payment_records::ReportPaymentAttemptGuaranteedField  (`guaranteed` of `ReportPaymentAttempt`; `ReportPaymentAttemptGuaranteed` is taken)
+  stripe::params::treasury::financial_accounts::UpdateFeaturesField  (`features` of `Update`; `UpdateFeatures` is taken)
+
+[typed parameters: setters renamed (the key is the name of a method of every params struct): 0]
+
+[typed parameters: service methods without a params struct (stripe-php documents no shape): 66]
+  client.accounts().delete  (Stripe\Service\AccountService::delete: `null|array`)
+  client.accounts().delete_external_account  (Stripe\Service\AccountService::deleteExternalAccount: `null|array`)
+  client.accounts().delete_person  (Stripe\Service\AccountService::deletePerson: `null|array`)
+  client.accounts().retrieve  (Stripe\Service\AccountService::retrieve: `null|array`)
+  client.apple_pay_domains().delete  (Stripe\Service\ApplePayDomainService::delete: `null|array`)
+  client.coupons().delete  (Stripe\Service\CouponService::delete: `null|array`)
+  client.customers().delete  (Stripe\Service\CustomerService::delete: `null|array`)
+  client.customers().delete_discount  (Stripe\Service\CustomerService::deleteDiscount: `null|array`)
+  client.customers().delete_tax_id  (Stripe\Service\CustomerService::deleteTaxId: `null|array`)
+  client.ephemeral_keys().create  (Stripe\Service\EphemeralKeyService::create: `null|array`)
+  client.invoice_items().delete  (Stripe\Service\InvoiceItemService::delete: `null|array`)
+  client.invoices().delete  (Stripe\Service\InvoiceService::delete: `null|array`)
+  client.oauth().authorize_url  (Stripe\Service\OAuthService::authorizeUrl: `null|array`)
+  client.oauth().deauthorize  (Stripe\Service\OAuthService::deauthorize: `null|array`)
+  client.oauth().token  (Stripe\Service\OAuthService::token: `null|array`)
+  client.plans().delete  (Stripe\Service\PlanService::delete: `null|array`)
+  client.products().delete  (Stripe\Service\ProductService::delete: `null|array`)
+  client.products().delete_feature  (Stripe\Service\ProductService::deleteFeature: `null|array`)
+  client.radar().value_list_items().delete  (Stripe\Service\Radar\ValueListItemService::delete: `null|array`)
+  client.radar().value_lists().delete  (Stripe\Service\Radar\ValueListService::delete: `null|array`)
+  client.subscriptions().delete_discount  (Stripe\Service\SubscriptionService::deleteDiscount: `null|array`)
+  client.tax_ids().delete  (Stripe\Service\TaxIdService::delete: `null|array`)
+  client.terminal().configurations().delete  (Stripe\Service\Terminal\ConfigurationService::delete: `null|array`)
+  client.terminal().locations().delete  (Stripe\Service\Terminal\LocationService::delete: `null|array`)
+  client.terminal().readers().delete  (Stripe\Service\Terminal\ReaderService::delete: `null|array`)
+  client.test_helpers().test_clocks().delete  (Stripe\Service\TestHelpers\TestClockService::delete: `null|array`)
+  client.v2().billing().meter_event_session().create  (Stripe\Service\V2\Billing\MeterEventSessionService::create: `null|array`)
+  client.v2().commerce().product_catalog().imports().retrieve  (Stripe\Service\V2\Commerce\ProductCatalog\ImportService::retrieve: `null|array`)
+  client.v2().core().account_tokens().retrieve  (Stripe\Service\V2\Core\AccountTokenService::retrieve: `null|array`)
+  client.v2().core().accounts().person_tokens().retrieve  (Stripe\Service\V2\Core\Accounts\PersonTokenService::retrieve: `null|array`)
+  client.v2().core().accounts().persons().delete  (Stripe\Service\V2\Core\Accounts\PersonService::delete: `null|array`)
+  client.v2().core().accounts().persons().retrieve  (Stripe\Service\V2\Core\Accounts\PersonService::retrieve: `null|array`)
+  client.v2().core().event_destinations().delete  (Stripe\Service\V2\Core\EventDestinationService::delete: `null|array`)
+  client.v2().core().event_destinations().disable  (Stripe\Service\V2\Core\EventDestinationService::disable: `null|array`)
+  client.v2().core().event_destinations().enable  (Stripe\Service\V2\Core\EventDestinationService::enable: `null|array`)
+  client.v2().core().event_destinations().ping  (Stripe\Service\V2\Core\EventDestinationService::ping: `null|array`)
+  client.v2().core().events().retrieve  (Stripe\Service\V2\Core\EventService::retrieve: `null|array`)
+  client.v2().core().vault().gb_bank_accounts().archive  (Stripe\Service\V2\Core\Vault\GbBankAccountService::archive: `null|array`)
+  client.v2().core().vault().gb_bank_accounts().retrieve  (Stripe\Service\V2\Core\Vault\GbBankAccountService::retrieve: `null|array`)
+  client.v2().core().vault().gb_bank_accounts().unarchive  (Stripe\Service\V2\Core\Vault\GbBankAccountService::unarchive: `null|array`)
+  client.v2().core().vault().us_bank_accounts().archive  (Stripe\Service\V2\Core\Vault\UsBankAccountService::archive: `null|array`)
+  client.v2().core().vault().us_bank_accounts().retrieve  (Stripe\Service\V2\Core\Vault\UsBankAccountService::retrieve: `null|array`)
+  client.v2().core().vault().us_bank_accounts().send_microdeposits  (Stripe\Service\V2\Core\Vault\UsBankAccountService::sendMicrodeposits: `null|array`)
+  client.v2().core().vault().us_bank_accounts().unarchive  (Stripe\Service\V2\Core\Vault\UsBankAccountService::unarchive: `null|array`)
+  client.v2().money_management().adjustments().retrieve  (Stripe\Service\V2\MoneyManagement\AdjustmentService::retrieve: `null|array`)
+  client.v2().money_management().financial_addresses().retrieve  (Stripe\Service\V2\MoneyManagement\FinancialAddressService::retrieve: `null|array`)
+  client.v2().money_management().inbound_transfers().retrieve  (Stripe\Service\V2\MoneyManagement\InboundTransferService::retrieve: `null|array`)
+  client.v2().money_management().outbound_payments().cancel  (Stripe\Service\V2\MoneyManagement\OutboundPaymentService::cancel: `null|array`)
+  client.v2().money_management().outbound_payments().retrieve  (Stripe\Service\V2\MoneyManagement\OutboundPaymentService::retrieve: `null|array`)
+  client.v2().money_management().outbound_setup_intents().cancel  (Stripe\Service\V2\MoneyManagement\OutboundSetupIntentService::cancel: `null|array`)
+  client.v2().money_management().outbound_setup_intents().retrieve  (Stripe\Service\V2\MoneyManagement\OutboundSetupIntentService::retrieve: `null|array`)
+  client.v2().money_management().payout_intents().cancel  (Stripe\Service\V2\MoneyManagement\PayoutIntentService::cancel: `null|array`)
+  client.v2().money_management().payout_intents().confirm  (Stripe\Service\V2\MoneyManagement\PayoutIntentService::confirm: `null|array`)
+  client.v2().money_management().payout_intents().refresh_fx_quote  (Stripe\Service\V2\MoneyManagement\PayoutIntentService::refreshFxQuote: `null|array`)
+  client.v2().money_management().payout_intents().refresh_recipient_verification  (Stripe\Service\V2\MoneyManagement\PayoutIntentService::refreshRecipientVerification: `null|array`)
+  client.v2().money_management().payout_intents().retrieve  (Stripe\Service\V2\MoneyManagement\PayoutIntentService::retrieve: `null|array`)
+  client.v2().money_management().payout_methods().archive  (Stripe\Service\V2\MoneyManagement\PayoutMethodService::archive: `null|array`)
+  client.v2().money_management().payout_methods().retrieve  (Stripe\Service\V2\MoneyManagement\PayoutMethodService::retrieve: `null|array`)
+  client.v2().money_management().payout_methods().unarchive  (Stripe\Service\V2\MoneyManagement\PayoutMethodService::unarchive: `null|array`)
+  client.v2().money_management().received_credits().retrieve  (Stripe\Service\V2\MoneyManagement\ReceivedCreditService::retrieve: `null|array`)
+  client.v2().money_management().recipient_verifications().acknowledge  (Stripe\Service\V2\MoneyManagement\RecipientVerificationService::acknowledge: `null|array`)
+  client.v2().money_management().recipient_verifications().retrieve  (Stripe\Service\V2\MoneyManagement\RecipientVerificationService::retrieve: `null|array`)
+  client.v2().money_management().transaction_entries().retrieve  (Stripe\Service\V2\MoneyManagement\TransactionEntryService::retrieve: `null|array`)
+  client.v2().money_management().transactions().refresh_regulatory_receipt  (Stripe\Service\V2\MoneyManagement\TransactionService::refreshRegulatoryReceipt: `null|array`)
+  client.v2().money_management().transactions().retrieve  (Stripe\Service\V2\MoneyManagement\TransactionService::retrieve: `null|array`)
+  client.webhook_endpoints().delete  (Stripe\Service\WebhookEndpointService::delete: `null|array`)

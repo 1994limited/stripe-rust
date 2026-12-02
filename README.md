@@ -114,6 +114,39 @@ let customer = client.customers().create(CreateCustomer { email: "jenny@example.
 A `None` that is not skipped is sent as `null`, which unsets the attribute in
 the v1 API, as a `null` in `$params` does in stripe-php.
 
+### Typed parameters
+
+Every service method whose parameters stripe-php documents also has a
+generated struct, so a misspelt key or a wrong type is a compile error. The
+module is the accessor chain of the service, the struct is the method name:
+`client.subscriptions().create(..)` takes `stripe::params::subscriptions::Create`.
+
+```rust,no_run
+# async fn run(client: stripe::StripeClient) -> stripe::Result<()> {
+use stripe::params::subscriptions::{Create, CreateItems, SubscriptionCollectionMethod};
+
+let subscription = client
+    .subscriptions()
+    .create(
+        Create::new()
+            .customer("cus_123")
+            .items([CreateItems::new().price("price_123")])
+            .collection_method(SubscriptionCollectionMethod::SendInvoice)
+            .days_until_due(30)
+            .trial_period_days(14)
+            .metadata([("order", "6735")]),
+    )
+    .await?;
+# let _ = subscription;
+# Ok(())
+# }
+```
+
+Required keys are arguments of `new(..)`; a key documented as nullable has an
+`unset_<key>()` method that sends it empty. `json!` remains accepted
+everywhere, and `Value::from(params)` turns a typed struct into a dynamic
+value. See the [`stripe::params`](src/params.rs) module documentation.
+
 ### Objects
 
 Every API object is a `StripeObject` under a thin typed wrapper (`Customer`,

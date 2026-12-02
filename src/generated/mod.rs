@@ -7,6 +7,7 @@
 pub mod event_notification_handler;
 pub mod event_notification_types;
 pub mod object_types;
+pub mod params;
 pub mod resources;
 mod serde_impls;
 pub mod services;

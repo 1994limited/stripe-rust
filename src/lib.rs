@@ -28,6 +28,7 @@ pub mod reason;
 pub mod related_object;
 pub mod object_types;
 pub mod params;
+pub mod params_support;
 pub mod request;
 pub mod request_telemetry;
 pub mod resources_ext;

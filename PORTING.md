@@ -102,6 +102,17 @@ is new: a pattern-matching, recording fake for application tests.
 - Parameters are anything `Serialize` (`IntoParams`, `src/params.rs`):
   `json!`, `()`, a `Value`, a `#[derive(Serialize)]` struct. The conversion
   to `Value` is lossless (`src/serde_impls.rs`).
+- Typed parameters (`stripe::params::<accessor chain>::<Method>`, e.g.
+  `params::checkout::sessions::Create`) are generated from the array shape of
+  `$params` in the service docblocks by the typed-params section of
+  `tools/generate.php` (`tools/params_shapes.php`). Service methods keep
+  taking `impl IntoParams`: a typed struct is just another `Serialize`, and
+  must convert to the `Value` the equivalent `json!` converts to
+  (`tests/generated_params_test.rs`, written by
+  `tools/transpile_generated_examples.php --typed-params` from the same shape
+  table, checks that for every example of stripe-php that passes parameters).
+  The naming rules, the fields typed as `Value` and every renamed item are
+  in `src/generated/MANIFEST.txt`.
 - `T` is taken from the PHP `@return` type: `Customer`,
   `Collection<Customer>`, `SearchResult<Customer>`, `v2::Collection<…>`,
   `v2::DeletedObject`; a union is `StripeObject`. The response's runtime
