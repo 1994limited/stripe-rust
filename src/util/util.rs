@@ -63,8 +63,8 @@ pub fn utf8_bytes(value: &[u8]) -> String {
 }
 
 /// Compares two strings for equality in constant time.
-pub fn secure_compare(a: &str, b: &str) -> bool {
-    let (a, b) = (a.as_bytes(), b.as_bytes());
+pub fn secure_compare(a: impl AsRef<[u8]>, b: impl AsRef<[u8]>) -> bool {
+    let (a, b) = (a.as_ref(), b.as_ref());
     if a.len() != b.len() {
         return false;
     }
@@ -73,6 +73,15 @@ pub fn secure_compare(a: &str, b: &str) -> bool {
         result |= x ^ y;
     }
     result == 0
+}
+
+/// The class of PHP's `stdClass`, used for the empty-object marker returned
+/// by [`objects_to_ids`]. `php_json` encodes it as `{}`.
+pub static STD_CLASS: ClassMeta = ClassMeta { name: "stdClass", ..ClassMeta::DEFAULT };
+
+/// An empty `stdClass` object (PHP `(object) []`).
+pub fn std_class() -> Value {
+    Value::from(StripeObject::empty_with_class(&STD_CLASS))
 }
 
 /// Recursively goes through an array of parameters. If a parameter is an
@@ -92,6 +101,12 @@ pub fn objects_to_ids(h: &Value, serialize_null: bool) -> Value {
                     continue;
                 }
                 results.insert(k.clone(), objects_to_ids(v, serialize_null));
+            }
+            // If the input was an associative array but all values were
+            // stripped, the result must still encode as a JSON object (`{}`)
+            // rather than as an empty list (`[]`): PHP casts it to stdClass.
+            if results.is_empty() && !m.is_empty() {
+                return std_class();
             }
             Value::Map(results)
         }
@@ -148,8 +163,13 @@ pub fn flatten_params_list(value: &Value, calculated_key: &str, api_mode: &str) 
 
 /// PHP's `urlencode` (spaces become `+`).
 pub fn php_urlencode(s: &str) -> String {
+    php_urlencode_bytes(s.as_bytes())
+}
+
+/// [`php_urlencode`] for arbitrary bytes.
+pub fn php_urlencode_bytes(s: &[u8]) -> String {
     let mut out = String::with_capacity(s.len());
-    for &b in s.as_bytes() {
+    for &b in s {
         match b {
             b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' => out.push(b as char),
             b' ' => out.push('+'),

@@ -11,13 +11,7 @@ use crate::value::{FileParam, Map, Value};
 use indexmap::IndexMap;
 use std::sync::{Arc, LazyLock, RwLock};
 
-/// Port of `Stripe\RequestTelemetry`.
-#[derive(Clone, Debug, PartialEq)]
-pub struct RequestTelemetry {
-    pub request_id: String,
-    pub request_duration: i64,
-    pub usage: Vec<String>,
-}
+pub use crate::request_telemetry::RequestTelemetry;
 
 struct Statics {
     http_client: Option<Arc<dyn ClientInterface>>,
@@ -322,6 +316,20 @@ impl ApiRequestor {
         String::new()
     }
 
+    /// The counterpart of `php_uname('s') . ' ' . php_uname('r') . ' ' .
+    /// php_uname('m')`: system name, kernel release (where the system exposes
+    /// it under `/proc`) and machine architecture.
+    fn platform() -> String {
+        static PLATFORM: LazyLock<String> = LazyLock::new(|| {
+            let read = |path: &str| std::fs::read_to_string(path).ok().map(|s| s.trim().to_string()).filter(|s| !s.is_empty());
+            let mut parts = vec![read("/proc/sys/kernel/ostype").unwrap_or_else(|| std::env::consts::OS.to_string())];
+            parts.extend(read("/proc/sys/kernel/osrelease"));
+            parts.push(std::env::consts::ARCH.to_string());
+            parts.join(" ")
+        });
+        PLATFORM.clone()
+    }
+
     /// Port of `_defaultHeaders`.
     pub fn default_headers(api_key: &str, client_info: Option<&Map>, app_info: Option<&Value>, api_mode: &str) -> IndexMap<String, String> {
         let mut ua_string = format!("Stripe/{api_mode} RustBindings/{}", Stripe::VERSION);
@@ -337,7 +345,8 @@ impl ApiRequestor {
             if let Some(id) = crate::telemetry_id::TelemetryId::get() {
                 ua.insert("telemetry_id".into(), Value::from(id));
             }
-            ua.insert("platform".into(), Value::from(format!("{} {}", std::env::consts::OS, std::env::consts::ARCH)));
+            // only get general platform information, e.g. `Linux 6.8.0 x86_64`
+            ua.insert("platform".into(), Value::from(Self::platform()));
         }
         if let Some(client_info) = client_info.filter(|m| !m.is_empty()) {
             let mut merged = client_info.clone();
@@ -368,24 +377,62 @@ impl ApiRequestor {
         headers
     }
 
-    /// Port of `validatePath`.
+    /// Port of `validatePath`: asserts that a request path is origin-relative,
+    /// i.e. that it begins with a single "/" and carries no scheme, authority
+    /// or userinfo.
+    ///
+    /// The absolute URL is built by concatenating the API base onto this
+    /// path, and no base URL ends in a slash. A path like
+    /// "@evil.example/v1/x" or ".evil.example/v1/x" would modify the resulting
+    /// host and direct the request (including the API key) to a non-Stripe
+    /// host. "." and ".." segments (also percent-encoded, and with "%2F"
+    /// counted as a separator) are rejected because HTTP clients and proxies
+    /// remove them, which changes the endpoint that is called.
     pub fn validate_path(url: &str) -> Result<()> {
         if !url.starts_with('/') || url.starts_with("//") {
             return Err(Error::invalid_argument("Request path must be a string beginning with a single \"/\"."));
         }
+
+        if !Self::php_parse_url_accepts_path(url) {
+            return Err(Error::invalid_argument("Request path may not contain a scheme or authority."));
+        }
+
         let end = url.find(['?', '#']).unwrap_or(url.len());
         let path = &url[..end];
         let lowered = path.replace("%2f", "/").replace("%2F", "/");
         for segment in lowered.split('/') {
             let seg = segment.to_lowercase().replace("%2e", ".");
             if seg == "." || seg == ".." {
+                // The message leaves out the query string, which can carry
+                // secrets such as a client_secret.
                 return Err(Error::invalid_argument(format!("Request path may not contain a \".\" or \"..\" segment, got: \"{path}\"")));
             }
         }
         Ok(())
     }
 
-    fn assert_no_header_injection(header: &str, value: &str) -> Result<()> {
+    /// What PHP's `parse_url()` makes of a string that starts with a single
+    /// "/": it is a plain path (no scheme, host or user) unless the first ":"
+    /// sits before any "?" or "#" and is followed by one to five digits and
+    /// then "/" or the end of the string. PHP reads that as a port, finds no
+    /// host to go with it and returns `false`.
+    fn php_parse_url_accepts_path(url: &str) -> bool {
+        let bytes = url.as_bytes();
+        let Some(colon) = bytes.iter().position(|&b| b == b':') else { return true };
+        let query_start = bytes.iter().position(|&b| b == b'?' || b == b'#').unwrap_or(bytes.len());
+        if colon + 1 >= bytes.len() || colon >= query_start {
+            return true;
+        }
+        let digits = bytes[colon + 1..].iter().take(6).take_while(|b| b.is_ascii_digit()).count();
+        let after = bytes.get(colon + 1 + digits);
+        !((1..6).contains(&digits) && (after.is_none() || after == Some(&b'/')))
+    }
+
+    /// Port of `assertNoHeaderInjection`: rejects CR, LF and NUL in a header
+    /// name or value. Header lines are assembled by concatenation, so a
+    /// newline in either half would let the remainder be parsed as additional
+    /// headers.
+    pub fn assert_no_header_injection(header: &str, value: &str) -> Result<()> {
         for part in [header, value] {
             if part.contains(['\r', '\n', '\0']) {
                 return Err(Error::invalid_argument("Header names and values may not contain CR, LF or NUL characters."));
@@ -575,8 +622,10 @@ impl ApiRequestor {
     pub fn interpret_response(&self, rbody: &str, rcode: u16, rheaders: &CaseInsensitiveArray, api_mode: &str) -> Result<Value> {
         let resp = match serde_json::from_str::<serde_json::Value>(rbody) {
             Ok(v) => Value::from(v),
-            Err(_) => {
-                let msg = format!("Invalid response body from API: {rbody} (HTTP response code was {rcode}, json_last_error() was 4)");
+            Err(e) => {
+                // json_last_error(): JSON_ERROR_CTRL_CHAR is 3, JSON_ERROR_SYNTAX is 4.
+                let json_error = if e.to_string().starts_with("control character") { 3 } else { 4 };
+                let msg = format!("Invalid response body from API: {rbody} (HTTP response code was {rcode}, json_last_error() was {json_error})");
                 return Err(Error::unexpected_value(msg));
             }
         };
@@ -591,6 +640,15 @@ impl ApiRequestor {
     /// Sets the HTTP client used for all requests.
     pub fn set_http_client(client: Arc<dyn ClientInterface>) {
         statics_write(|s| s.http_client = Some(client));
+    }
+
+    /// Forgets the injected HTTP clients (PHP: `setHttpClient(null)`); the
+    /// default client is used again.
+    pub fn reset_http_clients() {
+        statics_write(|s| {
+            s.http_client = None;
+            s.streaming_http_client = None;
+        });
     }
 
     /// Sets the HTTP client used for streaming requests.

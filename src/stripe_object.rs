@@ -40,6 +40,16 @@ pub struct ClassMeta {
     pub base_url: Option<fn() -> String>,
     /// `fieldEncodings()` (int64-as-string fields).
     pub field_encodings: Option<fn() -> Value>,
+    /// Override of `serializeParameters($force)`. The override reaches the
+    /// parent implementation through
+    /// [`StripeObject::serialize_parameters_default`].
+    pub serialize_parameters: Option<fn(&StripeObject, bool) -> Result<Value>>,
+    /// Tail of an overridden `refreshFrom()`: runs after the default refresh
+    /// with the API mode.
+    pub after_refresh: Option<fn(&mut StripeObject, &str)>,
+    /// Tail of an overridden `constructFrom()`: runs after the default
+    /// construction with the original options and API mode.
+    pub after_construct: Option<fn(&mut StripeObject, &RequestOptions, &str)>,
 }
 
 impl ClassMeta {
@@ -54,6 +64,9 @@ impl ClassMeta {
         instance_url: None,
         base_url: None,
         field_encodings: None,
+        serialize_parameters: None,
+        after_refresh: None,
+        after_construct: None,
     };
 
     /// PHP `instanceof`: is this class `other` or a subclass of it?
@@ -86,7 +99,43 @@ pub trait StripeClass: Sized {
         let opts = RequestOptions::parse(opts, false).unwrap_or_default();
         Self::from_object(StripeObject::construct_from_class(Self::CLASS, values.into(), opts, "v1"))
     }
+
+    /// Port of `static::constructFrom($values, $opts, $apiMode)` with an
+    /// explicit API mode (`"v1"` or `"v2"`).
+    fn construct_from_with_api_mode(values: impl Into<Value>, opts: impl Into<Opts>, api_mode: &str) -> Self {
+        let opts = RequestOptions::parse(opts, false).unwrap_or_default();
+        Self::from_object(StripeObject::construct_from_class(Self::CLASS, values.into(), opts, api_mode))
+    }
 }
+
+/// Marker for classes that are `#[repr(transparent)]` wrappers around a
+/// [`StripeObject`] (everything declared with [`stripe_class!`], the
+/// collection types, and `StripeObject` itself). It allows viewing a borrowed
+/// object as the typed class without copying it, which is what typed
+/// iteration over a collection's `data` relies on.
+///
+/// # Safety
+///
+/// The implementing type must be `StripeObject` or a `#[repr(transparent)]`
+/// struct whose only non-zero-sized field is a `StripeObject`.
+pub unsafe trait TransparentClass: StripeClass {
+    /// Views a borrowed object as this class without checking its runtime
+    /// class (the borrowed counterpart of [`StripeClass::from_object`]).
+    fn from_object_ref(object: &StripeObject) -> &Self {
+        // SAFETY: guaranteed by the trait contract: `Self` has the same
+        // layout as `StripeObject`.
+        unsafe { &*(object as *const StripeObject as *const Self) }
+    }
+
+    /// Mutable counterpart of [`TransparentClass::from_object_ref`].
+    fn from_object_mut(object: &mut StripeObject) -> &mut Self {
+        // SAFETY: as above.
+        unsafe { &mut *(object as *mut StripeObject as *mut Self) }
+    }
+}
+
+// SAFETY: `StripeObject` is trivially layout-compatible with itself.
+unsafe impl TransparentClass for StripeObject {}
 
 impl StripeClass for StripeObject {
     const CLASS: &'static ClassMeta = &STRIPE_OBJECT;
@@ -122,6 +171,8 @@ pub struct StripeObject {
 
 const PERMANENT_ATTRIBUTES: [&str; 1] = ["id"];
 const ADDITIVE_PARAMS: [&str; 1] = ["metadata"];
+/// The characters PHP's `trim()` strips by default.
+const PHP_TRIM_CHARS: &[char] = &[' ', '\n', '\r', '\t', '\u{0B}', '\0'];
 
 impl Default for StripeObject {
     fn default() -> Self {
@@ -226,35 +277,53 @@ impl StripeObject {
     pub fn get_filters(&self) -> &Value {
         &self.filters
     }
-    /// Port of `setFilters`.
+    /// Port of `setFilters`. The value is stored as given (PHP stores
+    /// `null` too); readers treat any falsy value as "no filters".
     pub fn set_filters(&mut self, filters: impl Into<Value>) {
-        let f = filters.into();
-        self.filters = if f.is_null() { Value::Array(vec![]) } else { f };
+        self.filters = filters.into();
     }
 
     /// Marks this object (and everything nested in it) as restored from
-    /// serialization: all state is kept except API keys.
+    /// serialization, i.e. puts it in the state PHP's
+    /// `unserialize(serialize($obj))` produces: all state is kept (values,
+    /// original values, unsaved and transient keys, retrieve options, the
+    /// last response, filters, `save_with_parent`, and every request option)
+    /// except API keys, which are replaced by
+    /// [`RequestOptions::API_KEY_SERIALIZATION_CONSTANT`].
     pub fn strip_api_keys_for_serialization(&mut self) {
         self.opts = self.opts.to_serialized_form();
-        self.last_response = None;
         for v in self.values.values_mut().chain(self.original_values.values_mut()) {
             strip_keys(v);
         }
     }
 
+    /// The port of `unserialize(serialize($this))`: a copy of this object in
+    /// the state described on
+    /// [`StripeObject::strip_api_keys_for_serialization`]. The original
+    /// object is left untouched.
+    pub fn to_serialized_form(&self) -> StripeObject {
+        let mut copy = self.clone();
+        copy.strip_api_keys_for_serialization();
+        copy
+    }
+
     /// Reattaches an API key to this object and its nested objects after it
     /// has been restored from serialization.
-    pub fn reattach_api_key(&mut self, api_key: &str) -> Result<()> {
+    ///
+    /// `api_key` is anything convertible to a [`Value`] because PHP accepts
+    /// (and rejects at runtime) non-string keys; pass a `&str`.
+    pub fn reattach_api_key(&mut self, api_key: impl Into<Value>) -> Result<()> {
         if self.opts.api_key.as_deref() != Some(RequestOptions::API_KEY_SERIALIZATION_CONSTANT) {
             return Err(Error::invalid_argument(
                 "API credentials can only be reattached to an unserialized \
                  object that has not already been reattached.",
             ));
         }
-        if api_key.trim().is_empty() || api_key == "0" || api_key == RequestOptions::API_KEY_SERIALIZATION_CONSTANT {
-            return Err(Error::invalid_argument("apiKey must be a non-empty, valid API key."));
-        }
-        self.reattach(api_key);
+        let api_key = match api_key.into() {
+            Value::String(k) if !(k.trim_matches(PHP_TRIM_CHARS).is_empty() || k == "0" || k == RequestOptions::API_KEY_SERIALIZATION_CONSTANT) => k,
+            _ => return Err(Error::invalid_argument("apiKey must be a non-empty, valid API key.")),
+        };
+        self.reattach(&api_key);
         Ok(())
     }
 
@@ -407,13 +476,23 @@ impl StripeObject {
 
     /// `$class::constructFrom($values, $opts, $apiMode)`.
     pub fn construct_from_class(class: &'static ClassMeta, values: Value, opts: RequestOptions, api_mode: &str) -> Self {
+        // `new static(isset($values['id']) ? $values['id'] : null)`: the id
+        // goes through `normalizeId`, like in the constructor.
         let mut obj = Self::empty_with_class(class);
         if let Some(id) = values.get("id") {
+            let (id, retrieve_options) = util::normalize_id(id.clone());
+            obj.retrieve_options = retrieve_options;
             if !id.is_null() {
-                obj.values.insert("id".into(), id.clone());
+                obj.values.insert("id".into(), id);
             }
         }
-        obj.refresh_from(values, opts, false, api_mode);
+        match class.after_construct {
+            Some(hook) => {
+                obj.refresh_from(values, opts.clone(), false, api_mode);
+                hook(&mut obj, &opts, api_mode);
+            }
+            None => obj.refresh_from(values, opts, false, api_mode),
+        }
         obj
     }
 
@@ -443,7 +522,9 @@ impl StripeObject {
             values = merged;
         }
 
-        self.original_values = values.clone();
+        // `deepCopy`: nested objects are rebuilt, so the originals carry no
+        // unsaved state of the objects they were copied from.
+        self.original_values = values.iter().map(|(k, v)| (k.clone(), Self::deep_copy(v))).collect();
 
         if let Some(encodings) = self.class.field_encodings {
             let enc = encodings();
@@ -469,6 +550,9 @@ impl StripeObject {
         for k in keys {
             self.transient_values.shift_remove(&k);
             self.unsaved_values.shift_remove(&k);
+        }
+        if let Some(hook) = self.class.after_refresh {
+            hook(self, api_mode);
         }
     }
 
@@ -502,6 +586,15 @@ impl StripeObject {
     /// A recursive mapping of attributes to values for this object,
     /// including the proper value for deleted attributes.
     pub fn serialize_parameters(&self, force: bool) -> Result<Value> {
+        match self.class.serialize_parameters {
+            Some(hook) => hook(self, force),
+            None => self.serialize_parameters_default(force),
+        }
+    }
+
+    /// `StripeObject::serializeParameters` itself, ignoring class overrides
+    /// (PHP: `parent::serializeParameters($force)`).
+    pub fn serialize_parameters_default(&self, force: bool) -> Result<Value> {
         let mut update_params = Map::new();
         for (k, v) in &self.values {
             // There are a few reasons that we may want to add in a parameter
@@ -644,9 +737,19 @@ impl StripeObject {
         }
     }
 
-    /// Produces a deep copy of the given value.
+    /// Produces a deep copy of the given value. Like in PHP, nested
+    /// `StripeObject`s are rebuilt with `constructFrom` (same class, copied
+    /// options), so the copies carry no unsaved or transient state.
     pub fn deep_copy(obj: &Value) -> Value {
-        obj.clone()
+        match obj {
+            Value::Array(a) => Value::Array(a.iter().map(Self::deep_copy).collect()),
+            Value::Map(m) => Value::Map(m.iter().map(|(k, v)| (k.clone(), Self::deep_copy(v))).collect()),
+            Value::Object(o) => {
+                let values: Map = o.values.iter().map(|(k, v)| (k.clone(), Self::deep_copy(v))).collect();
+                Value::from(Self::construct_from_class(o.class, Value::Map(values), o.opts.clone(), "v1"))
+            }
+            other => other.clone(),
+        }
     }
 
     /// The last response from the Stripe API.
@@ -759,6 +862,9 @@ macro_rules! stripe_class {
                 self.0
             }
         }
+        // SAFETY: `$name` is a `#[repr(transparent)]` wrapper around
+        // `StripeObject` (declared just above).
+        unsafe impl $crate::stripe_object::TransparentClass for $name {}
         impl ::std::ops::Deref for $name {
             type Target = $crate::StripeObject;
             fn deref(&self) -> &$crate::StripeObject {

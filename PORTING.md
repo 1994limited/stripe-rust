@@ -67,8 +67,8 @@ Everything that does I/O is `async` (Tokio). There is no blocking API.
 - A PHP test is never silently dropped. If something genuinely cannot exist
   in Rust (PHP `serialize()`, `var_export`, curl option constants, magic
   methods the type system makes unrepresentable), port the closest meaningful
-  behaviour and record the test in `tests/PORTING_NOTES.md` under its PHP
-  file with one line saying what differs and why.
+  behaviour and record the test in `tests/porting_notes/<PhpTestFile>.md`
+  with one line saying what differs and why.
 - Tests assert the same things the PHP tests assert. Do not weaken an
   assertion to make it pass; fix the library instead.
 

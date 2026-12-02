@@ -96,6 +96,29 @@ impl RequestOptions {
         o
     }
 
+    /// Port of `__serialize`: the serialized state, without the API key.
+    pub fn serialize(&self) -> Value {
+        let mut m = crate::value::Map::new();
+        m.insert("apiKey".into(), Value::from(Self::API_KEY_SERIALIZATION_CONSTANT));
+        m.insert("headers".into(), Value::Map(self.headers.iter().map(|(k, v)| (k.clone(), Value::from(v.as_str()))).collect()));
+        m.insert("apiBase".into(), Value::from(self.api_base.clone()));
+        m.insert("maxNetworkRetries".into(), Value::from(self.max_network_retries));
+        Value::Map(m)
+    }
+
+    /// Port of `__unserialize`: restores request options with a placeholder
+    /// API key, discarding API keys embedded by older SDK versions too.
+    /// Restored resources require `reattach_api_key` before making requests.
+    pub fn unserialize(data: &Value) -> RequestOptions {
+        let headers = match data.get("headers") {
+            Some(Value::Map(h)) => h.iter().map(|(k, v)| (k.clone(), v.to_php_string())).collect(),
+            _ => IndexMap::new(),
+        };
+        let api_base = data.get("apiBase").filter(|v| !v.is_null()).map(Value::to_php_string);
+        let max_network_retries = data.get("maxNetworkRetries").filter(|v| !v.is_null()).map(|v| v.as_i64().unwrap_or_else(|| v.to_php_string().parse().unwrap_or(0)));
+        RequestOptions::new(Some(Self::API_KEY_SERIALIZATION_CONSTANT.to_string()), headers, api_base, max_network_retries)
+    }
+
     /// Port of `__debugInfo`: a map with a redacted API key.
     pub fn debug_info(&self) -> Value {
         let mut m = crate::value::Map::new();
@@ -165,7 +188,14 @@ impl RequestOptions {
                 }
                 Ok(RequestOptions::new(Some(s), IndexMap::new(), None, None))
             }
-            Value::Array(a) if a.is_empty() => Ok(RequestOptions::default()),
+            Value::Array(a) => {
+                // A PHP list has none of the recognised option keys.
+                if strict && !a.is_empty() {
+                    let keys: Vec<String> = (0..a.len()).map(|i| i.to_string()).collect();
+                    return Err(Error::invalid_argument(format!("Got unexpected keys in options array: {}", keys.join(", "))));
+                }
+                Ok(RequestOptions::default())
+            }
             Value::Map(mut options) => {
                 let mut headers: IndexMap<String, String> = IndexMap::new();
                 let mut key = None;

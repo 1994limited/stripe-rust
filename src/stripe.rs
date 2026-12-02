@@ -164,8 +164,11 @@ impl Stripe {
         api_version::CURRENT_MAJOR
     }
 
+    /// The configured CA bundle path. stripe-php falls back to the bundle it
+    /// ships; this port ships none (the HTTP client uses its built-in roots),
+    /// so an unset or empty path is `None`.
     pub fn get_ca_bundle_path() -> Option<String> {
-        read(|c| c.ca_bundle_path.clone())
+        read(|c| c.ca_bundle_path.clone()).filter(|p| !p.is_empty() && p != "0")
     }
     pub fn set_ca_bundle_path(v: impl IntoOptString) {
         let v = v.into_opt_string();
@@ -191,12 +194,18 @@ impl Stripe {
         read(|c| c.app_info.clone())
     }
     pub fn set_app_info(app_name: &str, app_version: Option<&str>, app_url: Option<&str>, app_partner_id: Option<&str>) {
-        let mut m = crate::value::Map::new();
-        m.insert("name".into(), Value::from(app_name));
-        m.insert("partner_id".into(), Value::from(app_partner_id));
-        m.insert("url".into(), Value::from(app_url));
-        m.insert("version".into(), Value::from(app_version));
-        write(|c| c.app_info = Some(Value::Map(m)));
+        write(|c| {
+            // Like PHP, update the existing array in place.
+            let mut m = match c.app_info.take() {
+                Some(Value::Map(m)) => m,
+                _ => crate::value::Map::new(),
+            };
+            m.insert("name".into(), Value::from(app_name));
+            m.insert("partner_id".into(), Value::from(app_partner_id));
+            m.insert("url".into(), Value::from(app_url));
+            m.insert("version".into(), Value::from(app_version));
+            c.app_info = Some(Value::Map(m));
+        });
     }
     /// Clears the app info (PHP: `Stripe::$appInfo = null`).
     pub fn clear_app_info() {

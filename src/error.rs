@@ -7,7 +7,9 @@
 use crate::stripe_object::StripeObject;
 use crate::util::case_insensitive_array::CaseInsensitiveArray;
 use crate::value::Value;
+use std::backtrace::Backtrace;
 use std::fmt;
+use std::sync::Arc;
 
 pub type Result<T> = std::result::Result<T, Error>;
 
@@ -125,6 +127,9 @@ pub struct ApiError {
     pub invalid_param: Option<String>,
     /// `getVerificationStatus` on the verification errors.
     pub verification_status: Option<String>,
+    /// Where the error was created (PHP: the exception's stack trace).
+    /// Only captured when backtraces are enabled (`RUST_BACKTRACE`).
+    pub backtrace: Arc<Backtrace>,
 }
 
 impl ApiError {
@@ -145,6 +150,7 @@ impl ApiError {
             reason: None,
             invalid_param: None,
             verification_status: None,
+            backtrace: Arc::new(Backtrace::capture()),
         }
     }
 
@@ -208,6 +214,42 @@ impl ApiError {
     pub fn get_message(&self) -> &str {
         &self.message
     }
+    pub fn set_error(&mut self, error: Option<StripeObject>) {
+        self.error = error;
+    }
+    pub fn set_http_body(&mut self, http_body: Option<&str>) {
+        self.http_body = http_body.map(String::from);
+    }
+    pub fn set_http_headers(&mut self, http_headers: Option<CaseInsensitiveArray>) {
+        self.http_headers = http_headers;
+    }
+    pub fn set_http_status(&mut self, http_status: Option<u16>) {
+        self.http_status = http_status;
+    }
+    pub fn set_json_body(&mut self, json_body: Option<Value>) {
+        self.json_body = json_body;
+    }
+    pub fn set_request_id(&mut self, request_id: Option<&str>) {
+        self.request_id = request_id.map(String::from);
+    }
+    pub fn set_stripe_code(&mut self, stripe_code: Option<&str>) {
+        self.stripe_code = stripe_code.map(String::from);
+    }
+    pub fn set_decline_code(&mut self, decline_code: Option<&str>) {
+        self.decline_code = decline_code.map(String::from);
+    }
+    pub fn set_stripe_param(&mut self, stripe_param: Option<&str>) {
+        self.stripe_param = stripe_param.map(String::from);
+    }
+    pub fn set_reason(&mut self, reason: Option<&str>) {
+        self.reason = reason.map(String::from);
+    }
+    pub fn set_invalid_param(&mut self, invalid_param: Option<&str>) {
+        self.invalid_param = invalid_param.map(String::from);
+    }
+    pub fn set_verification_status(&mut self, verification_status: Option<&str>) {
+        self.verification_status = verification_status.map(String::from);
+    }
     pub fn get_decline_code(&self) -> Option<&str> {
         self.decline_code.as_deref()
     }
@@ -237,7 +279,9 @@ impl fmt::Display for ApiError {
             Some(s) => format!("(Status {s}) "),
             None => String::new(),
         };
-        write!(f, "Error sending request to Stripe: {status}{}", self.message)
+        // PHP appends the parent exception's string form: class, message
+        // and stack trace.
+        write!(f, "Error sending request to Stripe: {status}{}\nstripe::ApiError({:?}): {}\nStack trace:\n{}", self.message, self.kind, self.message, self.backtrace)
     }
 }
 
@@ -261,6 +305,12 @@ impl SignatureVerificationError {
     }
     pub fn get_sig_header(&self) -> Option<&str> {
         self.sig_header.as_deref()
+    }
+    pub fn set_http_body(&mut self, http_body: Option<&str>) {
+        self.http_body = http_body.map(String::from);
+    }
+    pub fn set_sig_header(&mut self, sig_header: Option<&str>) {
+        self.sig_header = sig_header.map(String::from);
     }
 }
 

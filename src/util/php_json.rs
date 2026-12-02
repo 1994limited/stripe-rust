@@ -5,13 +5,13 @@ use crate::value::Value;
 
 pub fn encode(value: &Value) -> String {
     let mut out = String::new();
-    write_value(&mut out, &value.to_plain(), false, 0);
+    write_value(&mut out, value, false, 0);
     out
 }
 
 pub fn encode_pretty(value: &Value) -> String {
     let mut out = String::new();
-    write_value(&mut out, &value.to_plain(), true, 0);
+    write_value(&mut out, value, true, 0);
     out
 }
 
@@ -29,6 +29,8 @@ fn write_value(out: &mut String, v: &Value, pretty: bool, level: usize) {
         Value::Float(f) => out.push_str(&format_float(*f)),
         Value::String(s) => write_string(out, s),
         Value::File(f) => write_string(out, &f.path.to_string_lossy()),
+        // An empty stdClass is PHP's way of spelling the JSON object `{}`.
+        Value::Object(o) if o.count() == 0 && std::ptr::eq(o.class(), &crate::util::util::STD_CLASS) => out.push_str("{}"),
         Value::Object(o) => write_value(out, &o.to_array(), pretty, level),
         Value::Array(a) => {
             if a.is_empty() {

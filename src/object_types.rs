@@ -11,7 +11,12 @@ pub fn lookup(object_name: &str) -> Option<&'static ClassMeta> {
 
 /// `ObjectTypes::v2Mapping`: v2 `object` name to class.
 pub fn lookup_v2(object_name: &str) -> Option<&'static ClassMeta> {
-    crate::generated::object_types::v2_mapping(object_name)
+    crate::generated::object_types::v2_mapping(object_name).or_else(|| match object_name {
+        // Hand-written class; kept here so that it resolves whether or not
+        // the generated map lists it.
+        "v2.search_result" => Some(&crate::v2::search_result::V2_SEARCH_RESULT),
+        _ => None,
+    })
 }
 
 /// `EventTypes::v2EventMapping`: v2 event `type` to class.

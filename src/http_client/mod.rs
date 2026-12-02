@@ -7,7 +7,7 @@ use crate::util::case_insensitive_array::CaseInsensitiveArray;
 use crate::value::{Map, Value};
 use async_trait::async_trait;
 
-pub use reqwest_client::ReqwestClient;
+pub use reqwest_client::{DefaultOptions, HttpVersion, IpResolve, ReqwestClient, ReqwestOptions, RequestBody, RequestStatusCallback, SslVersion, curl_errno};
 
 /// `[$rbody, $rcode, $rheaders]`.
 pub type RawResponse = (String, u16, CaseInsensitiveArray);
